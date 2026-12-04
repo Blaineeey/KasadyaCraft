@@ -14,6 +14,10 @@ import { voteRewards } from '@/lib/vote'
  *   Spawner keys: PURCHASE/Keys.yml Spawner_Key (100 Tokens) + Playtime.yml L27 (CHANGELOG gameplay fixer)
  * - epic_crate.yml epic_crossbow ItemsData (re-read 06:55): id minecraft:crossbow named EPIC CROSSBOW, mending, multishot,
  *   piercing 4, quick_charge 3, unbreaking 3, charged_projectiles = 3 intangible arrows (comes loaded).
+ * - 2026-12-02 (owner): vote crate without the cobblestone generator kit, turtle shell, wind charges, fireworks and 2 diamonds;
+ *   Fly Vouchers added (COMMAND rewards -> Skript flyvoucher.sk): 15 min uncommon w30, 30 min uncommon w20, 1 hour legendary w25.
+ *   Odds now: common 70/120 over 10 rewards = 5.8 % each; uncommon 40/120: keys 8.3 % each, 15 min 10 %, 30 min 6.7 %;
+ *   legendary 10/120: totem, EGA, 1 hour voucher 2.8 % each.
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -22,7 +26,7 @@ export const crates: WikiPage = {
   icon: 'key',
   category: 'features',
   order: 5,
-  updated: '2026-11-25',
+  updated: '2026-12-02',
   keywords: [
     '/warp crates',
     '/keys',
@@ -39,6 +43,7 @@ export const crates: WikiPage = {
     'loot',
     'mace',
     'elytra',
+    'fly voucher',
   ],
   related: ['economy', 'rewards', 'spawners', 'ranks'],
   body: [
@@ -48,7 +53,7 @@ export const crates: WikiPage = {
     },
     { type: 'h2', text: 'Getting keys' },
     { type: 'h2', text: 'Vote crate' },
-    { type: 'p', text: 'A grab bag of diamond gear, handy supplies and extra keys, with a small shot at diamonds, a Totem or an Enchanted Golden Apple.' },
+    { type: 'p', text: 'A grab bag of diamond gear, extra keys and Fly Vouchers, with a small shot at a Totem, an Enchanted Golden Apple or a 1 hour Fly Voucher.' },
     {
       type: 'p',
       text: `Every vote gives you **${voteRewards.keysPerVote} Vote key**. The links are in \`/vote\` and on the [vote page](/vote).`,
@@ -58,16 +63,20 @@ export const crates: WikiPage = {
       caption: 'Vote crate rewards',
       head: ['Reward', 'Rarity', 'Chance'],
       rows: [
-        ['2 Diamonds, a Totem of Undying or an Enchanted Golden Apple', 'Legendary', 'about 3% each'],
-        ['Turtle Shell', 'Uncommon', 'about 8%'],
-        ['Cobblestone generator kit (diamond pickaxe, lava bucket, water bucket)', 'Uncommon', 'about 8%'],
+        ['A Totem of Undying, an Enchanted Golden Apple or a 1 hour Fly Voucher', 'Legendary', 'about 3% each'],
+        ['15 minute Fly Voucher', 'Uncommon', '10%'],
+        ['30 minute Fly Voucher', 'Uncommon', 'about 7%'],
         ['1 Trim key or 1 Resource key', 'Uncommon', 'about 8% each'],
-        ['Vote Helmet, Chestplate, Leggings or Boots (diamond, Protection II, Unbreaking II)', 'Common', 'about 5% each'],
-        ['Vote Sword (diamond, Sharpness II, Unbreaking II)', 'Common', 'about 5%'],
-        ['Vote Pickaxe, Axe or Shovel (diamond, Efficiency II, Unbreaking II)', 'Common', 'about 5% each'],
-        ['Vote Shield (Unbreaking II)', 'Common', 'about 5%'],
-        ['16 Wind Charges, 16 Firework Rockets or 3 Golden Apples', 'Common', 'about 5% each'],
+        ['Vote Helmet, Chestplate, Leggings or Boots (diamond, Protection II, Unbreaking II)', 'Common', 'about 6% each'],
+        ['Vote Sword (diamond, Sharpness II, Unbreaking II)', 'Common', 'about 6%'],
+        ['Vote Pickaxe, Axe or Shovel (diamond, Efficiency II, Unbreaking II)', 'Common', 'about 6% each'],
+        ['Vote Shield (Unbreaking II)', 'Common', 'about 6%'],
+        ['3 Golden Apples', 'Common', 'about 6%'],
       ],
+    },
+    {
+      type: 'p',
+      text: 'A **Fly Voucher** is an item. Right-click it (or hold it and type `/flyvoucher use`) to add its time to your fly time for `/fly` on your plots. Or keep it, give it to a friend or sell it in a player shop. See [Plots](/wiki/plots#fly-time).',
     },
     { type: 'h2', text: 'Resource crate' },
     {

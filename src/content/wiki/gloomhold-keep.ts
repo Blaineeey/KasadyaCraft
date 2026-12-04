@@ -42,7 +42,7 @@ export const gloomholdKeep: WikiPage = {
     'regent snuffer',
     '/dungeon solo gloomhold',
   ],
-  related: ['delves', 'cinderworks', 'dungeon', 'commands'],
+  related: ['delves', 'rootbound-foundry', 'dungeon', 'commands'],
   body: [
     {
       type: 'p',

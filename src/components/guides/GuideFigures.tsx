@@ -220,9 +220,9 @@ export function DungeonRoute() {
   )
 }
 
-/* -------------------------------------------------------- locksmith recipes */
+/* ------------------------------------------------- chamber keys (merchant) */
 
-export function LocksmithRecipes() {
+export function ChamberKeyTrades() {
   return (
     <figure className={s.figure}>
       <div className={s.recipes}>
@@ -230,7 +230,7 @@ export function LocksmithRecipes() {
           <div key={k.name} className={s.recipe}>
             <p className={s.recipeTitle}>{k.name}</p>
             <div className={s.recipeRow}>
-              <SlotGrid label={`Ingredients for the ${k.name}`} columns={k.recipe.length}>
+              <SlotGrid label={`Price of the ${k.name}`} columns={k.recipe.length}>
                 {k.recipe.map((i) => (
                   <Slot
                     key={i.item}
@@ -257,7 +257,7 @@ export function LocksmithRecipes() {
           </div>
         ))}
       </div>
-      <Caption>The three Locksmith recipes, exactly as in /locksmith. Everything is taken only if you carry all of it.</Caption>
+      <Caption>The three Chamber Keys at the Dungeon Merchant (/warp dungeon), exactly as in /dungeontrader.</Caption>
     </figure>
   )
 }
@@ -313,7 +313,7 @@ export const guideFigures: Record<string, FigurePlacement[]> = {
   'open-a-shop': [{ section: 'make-a-selling-shop', Figure: ShopChat }],
   'first-dungeon': [
     { section: 'room-by-room', Figure: DungeonRoute },
-    { section: 'forging-chamber-keys', Figure: LocksmithRecipes },
+    { section: 'getting-chamber-keys', Figure: ChamberKeyTrades },
   ],
   'ranks-and-kits': [{ section: 'kits', Figure: RankKits }],
 }

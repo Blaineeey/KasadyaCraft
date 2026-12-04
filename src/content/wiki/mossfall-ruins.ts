@@ -1,0 +1,152 @@
+import type { WikiPage } from '@/lib/content'
+
+/*
+ * Sources (read-only, 2026-12-02): KasadyaDelves 1.1.0, mossfall.yml defaults and the code in dev.kasadya.delve.open.
+ * KasadyaDelves 1.2.0 (live 2026-12-02 09:36): green light pillar above each safe spot (safe-beam range 90, height 36);
+ * staff-only /mossfall (staff mode, boss/safe here) is not listed here on purpose.
+ * Owner decisions 2026-12-02: one open map for everybody (no copies), PvP outside the safe spots, you drop EVERYTHING when you
+ * die, Key Fragments (64 a day at first, no daily limit since 2026-12-03: mossfall.yml daily-fragments unlimited), arrive in the center and it gets harder outward, party members can not hurt each other.
+ * - Mossfall.enter (3 s warm-up, arrival at The Heart), PartyService (create/quick/solo mossfall, START = all go in, party stays)
+ * - Guard: teleports in/out only at safe spots, commands outside safe spots only msg/tell/w/whisper/m/t/pm/r/reply/mail/helpop/
+ *   report/dungeon/list/ping/rules/discord/ignore, combat-seconds 12 (no safe spot after a PvP hit), no elytra/fly, blocks and
+ *   containers protected, keep-inventory false on death, respawn at /spawn
+ * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 15/30/50/80 since the 2026-12-02 tuning), fragment-chance
+ *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 3000, fragments 16, max 8 each,
+ *   min-share 2 %, rolls 1 + share x 6, top damage +1), safe spots (The Heart + 6 camps)
+ */
+export const mossfallRuins: WikiPage = {
+  slug: 'mossfall-ruins',
+  title: 'Mossfall Ruins',
+  summary:
+    'Our open PvP dungeon: one big overgrown city for everybody. Farm monsters, bosses and Key Fragments, and get out through a safe spot before somebody takes your loot.',
+  icon: 'skull',
+  category: 'dungeon',
+  order: 6,
+  updated: '2026-12-04',
+  keywords: [
+    'mossfall',
+    'mossfall ruins',
+    'open dungeon',
+    'pvp dungeon',
+    'farm',
+    'key fragment',
+    'key fragments',
+    'boss',
+    'rotmaw',
+    'hollow king',
+    'mossback',
+    'safe spot',
+    '/dungeon mossfall',
+    '/dungeon leave',
+  ],
+  related: ['delves', 'dungeon-merchant', 'dungeon-items', 'dungeon'],
+  body: [
+    {
+      type: 'callout',
+      tone: 'warn',
+      title: 'PvP and full loot',
+      text: 'Outside the safe spots other players can attack you, and when you die you **drop everything** you carry. Only bring what you are ready to lose.',
+    },
+    {
+      type: 'p',
+      text: 'Mossfall Ruins is one shared map, not a copy for your party. Everybody who goes in plays in the same overgrown city at the same time. Monsters, materials and Key Fragments get better the further you go from the center, and three bosses wait near the walls.',
+    },
+    { type: 'h2', text: 'Going in' },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Open the dungeon menu', text: 'Type `/dungeon` and click **Mossfall Ruins**.', command: '/dungeon' },
+        { title: 'Alone', text: 'Click **Enter** and stand still for 3 seconds. Or type the command.', command: '/dungeon mossfall enter' },
+        {
+          title: 'With friends',
+          text: 'Click **Create a party** (or type `/dungeon create mossfall`), invite your friends, then press **ENTER TOGETHER** in the party menu. You all go in after a short countdown, and the party stays together inside.',
+          command: '/dungeon create mossfall',
+        },
+      ],
+    },
+    {
+      type: 'p',
+      text: 'You arrive at **The Heart**, the safe plaza in the middle of the city. The further you walk from it, the stronger the monsters get.',
+    },
+    { type: 'h2', text: 'Party: no friendly fire' },
+    {
+      type: 'p',
+      text: 'Players in the same `/dungeon` party can not hurt each other in Mossfall Ruins: no hits, arrows, potions or fishing rods. That makes a party the safest way to farm. Anybody else can still attack you.',
+    },
+    { type: 'h2', text: 'Tiers' },
+    {
+      type: 'table',
+      caption: 'Further from The Heart = stronger monsters and better loot',
+      head: ['Tier', 'Where', 'Monsters', 'XP a kill', 'Key Fragment chance'],
+      rows: [
+        ['I Mossy Streets', 'Up to 50 blocks from the center', 'Zombies, skeletons, spiders, husks (normal strength)', '15', '3%'],
+        ['II Old Quarter', '50 to 85 blocks', 'Adds strays, creepers and witches. 1.6 x health, chainmail', '30', '6%'],
+        ['III Broken Wards', '85 to 115 blocks', 'Wither skeletons, vindicators, pillagers and more. 2.3 x health, iron gear', '50', '10%'],
+        ['IV The Thornwall', 'Past 115 blocks, along the walls', 'Wither skeletons, vindicators, piglin brutes, blazes, evokers. 3.2 x health, diamond gear', '80', '15%'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Monsters drop dungeon materials (Infected Flesh, Lab Samples, Cobalt, Mithril and Soulsteel Ingots, Undeciphered Books), plus ores, food, XP bottles and pearls. Higher tiers drop more and rarer items. Only monsters killed by a player drop anything.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'No daily limit',
+      text: 'Key Fragments, XP and materials have no daily limit in Mossfall Ruins. Farm as long as you dare: 64 Key Fragments buy a Chamber Key at the Dungeon Merchant.',
+    },
+    { type: 'h2', text: 'Safe spots' },
+    {
+      type: 'p',
+      text: 'Safe spots are marked with a green ring on the ground and a floating sign, and a thin green pillar of light rises above each one. You can see a pillar over the rooftops from up to about 90 blocks away, but you still have to find your way through the ruins to it. Inside a safe spot, PvP is off, monsters can not hurt you, and you can not attack from there either. `/dungeon mossfall spots` shows how far away each one is.',
+    },
+    {
+      type: 'list',
+      items: [
+        '**The Heart**: the big plaza in the center, where you arrive.',
+        '**North, Northeast, East, South, West and Northwest Camp**: small camps spread around the city, some deep in the outer tiers.',
+      ],
+    },
+    { type: 'h2', text: 'Leaving' },
+    {
+      type: 'p',
+      text: 'You can only leave from a safe spot. Stand in one and type `/dungeon leave`, and you go back to spawn with everything you carry. Outside the safe spots `/spawn`, `/home`, `/tpa`, `/back` and the other teleports do not work.',
+    },
+    { type: 'h2', text: 'Bosses' },
+    {
+      type: 'table',
+      caption: 'They come back 25 minutes after they die',
+      head: ['Boss', 'Where', 'Watch out for'],
+      rows: [
+        ['Rotmaw the Colossus', 'The factory in the north-west', 'A giant zombie that leaps onto players and slams the ground'],
+        ['The Hollow King', 'The Southern Crypt', 'A giant wither skeleton that fires wither skulls'],
+        ['Mossback', 'The East Ward', 'A ravager that charges through the crowd'],
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        'A boss appears when a player comes near its spot. Its floating sign shows when it is back.',
+        'Every boss slams the ground: a red ring warns you a second before. Below 75%, 50% and 25% health it calls monsters for help, and below 30% it gets angry and faster.',
+        'Everybody who does at least **2% of the damage** gets a reward, by their share: XP, Key Fragments (up to 8 each) and boss loot rolls. The player with the most damage gets one extra roll.',
+        'Boss loot: more and rarer dungeon materials, Raw Hextech, Rare, Legendary and Fabled books, diamonds, emeralds, netherite scrap and golden apples. It goes straight into your inventory.',
+      ],
+    },
+    { type: 'h2', text: 'Rules inside' },
+    {
+      type: 'list',
+      items: [
+        'When you die, you drop everything and come back at spawn.',
+        'Only chat and a few commands work outside the safe spots: `/msg`, `/r`, `/mail`, `/helpop`, `/report`, `/dungeon`, `/list`, `/rules` and `/ignore`.',
+        'After you hit a player or get hit by one, you can not step into a safe spot for 12 seconds.',
+        'No flying and no elytra. You can not break or place blocks, and the chests and barrels of the ruins are sealed.',
+        'If you stand still for 3 minutes, no more monsters come to you.',
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'tip',
+      text: 'Trade your Key Fragments, Dungeon Coins and boss relics at the [Dungeon Merchant](/wiki/dungeon-merchant) (`/warp dungeon`). The bosses of Mossfall Ruins also stand as wardens in [The Rootbound Foundry](/wiki/rootbound-foundry).',
+    },
+  ],
+}

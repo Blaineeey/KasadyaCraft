@@ -24,6 +24,7 @@ import type { WikiPage } from '@/lib/content'
  * 2026-11-27: InfiniteFishing replaced CustomFishing (/sellfish, /fishshop, /fishingbag are gone); /ae (AdvancedEnchantments menu);
  * chat is LPC Pro (/msg aliases via /commands.yml, /ignore, /report, /color; /msgtoggle disabled; /unignore /emoji /toggle untested);
  * /chatcolor is the DeluxeMenus colour shop, /glowshop the glow shop; /fly + /tempfly = vote fly time on own or trusted plots.
+ * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -32,7 +33,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-11-28',
+  updated: '2026-12-04',
   keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -125,6 +126,7 @@ export const commands: WikiPage = {
         { command: '/plot deny <player>', description: 'Ban someone from your plot.' },
         { command: '/fly', description: 'Use your vote fly time, on your own plots and plots you are trusted on.' },
         { command: '/tempfly', description: 'How much fly time you have left.' },
+        { command: '/flyvoucher use', description: 'Use the Fly Voucher in your hand (right-clicking it does the same).' },
       ],
     },
     { type: 'p', text: 'All plot commands, and how fly time works, are on [Plots](/wiki/plots).' },
@@ -191,14 +193,16 @@ export const commands: WikiPage = {
         { command: '/room accept <player>', description: 'Accept a party invite.' },
         { command: '/dungeon leave', description: 'Leave a run. In a party the others are asked first, and you leave together.' },
         { command: '/dungeoninfo', description: 'The Dungeon Codex: mobs, boss and loot. `/codex` works too.' },
-        { command: '/locksmith', description: 'Forge Chamber Keys, decipher dungeon books and trade loot for crate keys.' },
+        { command: '/locksmith', description: 'Decipher dungeon books and trade Lab loot for crate keys.' },
+        { command: '/dungeontrader', description: 'Every Dungeon Merchant trade: Chamber Keys, Tavern weapons, the Cleric Helmet, coin exchange. The merchant itself is at `/warp dungeon`.' },
+        { command: '/dungeondrops', description: 'Every dungeon coin, boss relic and Lab material: where it drops and what it is for.' },
         { command: '/dchat <message>', description: 'Talk only to your dungeon party.' },
       ],
     },
     { type: 'h2', text: 'Delves' },
     {
       type: 'p',
-      text: 'Gloomhold Keep and Cinderworks. Type `gloomhold` or `cinderworks` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
+      text: 'Gloomhold Keep and The Rootbound Foundry. Type `gloomhold` or `rootbound` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
     },
     {
       type: 'commands',
@@ -206,6 +210,8 @@ export const commands: WikiPage = {
       items: [
         { command: '/dungeon', description: 'The dungeon menu: pick a delve, see open parties and invitations, read the codex. In a party it opens your party.' },
         { command: '/dungeon solo <delve>', description: 'Go in alone, at once.' },
+        { command: '/dungeon mossfall', description: 'The page of [Mossfall Ruins](/wiki/mossfall-ruins), our open PvP dungeon. `/dungeon mossfall enter` goes in alone, `/dungeon create mossfall` makes a party for it.' },
+        { command: '/dungeon mossfall spots', description: 'The safe spots of Mossfall Ruins and how far away they are. `/dungeon mossfall bosses` shows the bosses.' },
         { command: '/dungeon create <delve>', description: 'Make a party for up to 5 players.' },
         { command: '/dungeon quick <delve>', description: 'Join an open party, or wait for other players.' },
         { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
@@ -216,7 +222,7 @@ export const commands: WikiPage = {
         { command: '/dungeon start', description: 'Leader only: start the run. `/dungeon stop` stops the countdown.' },
         { command: '/dungeon kick <player>', description: 'Leader only: remove someone from your party.' },
         { command: '/dungeon promote <player>', description: 'Leader only: make someone else the leader.' },
-        { command: '/dungeon leave', description: 'Leave your party.' },
+        { command: '/dungeon leave', description: 'Leave your party. Inside Mossfall Ruins it takes you back to spawn with your loot (only from a safe spot).' },
         { command: '/dungeon claim', description: 'Delve rewards that did not fit in your inventory.' },
         { command: '/dungeon help', description: 'A short list of these commands in chat.' },
       ],

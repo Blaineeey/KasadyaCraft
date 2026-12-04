@@ -12,6 +12,8 @@ import { voteRewards } from '@/lib/vote'
  * - QuickShop config: shops allowed in PlotWorld (not blacklisted)
  * - Fly time (2026-11-27): Skript tempfly.sk (/fly, /tempfly, cap 480 min, counts only in the air, 10 s no fall damage) +
  *   KasadyaPlotFly (kasadya.plotfly.here: plot owner or trusted, checked 5x a second; leaving the plot = fly off at once).
+ * - Fly Vouchers (2026-12-02): Skript flyvoucher.sk, paper items from the vote crate (15 min / 30 min / 1 hour); right-click or
+ *   /flyvoucher use adds the time (not used if it would go over the 8 hour cap); tradeable, the server shop refuses lore items.
  */
 export const plots: WikiPage = {
   slug: 'plots',
@@ -20,8 +22,8 @@ export const plots: WikiPage = {
   icon: 'plot',
   category: 'basics',
   order: 3,
-  updated: '2026-11-27',
-  keywords: ['/plot auto', '/plot home', '/plot add', '/plot trust', '/plot visit', '/fly', '/tempfly', 'fly time', 'plotsquared', 'claim', 'base', 'land', 'protect', 'build'],
+  updated: '2026-12-02',
+  keywords: ['/plot auto', '/plot home', '/plot add', '/plot trust', '/plot visit', '/fly', '/tempfly', 'fly time', 'fly voucher', '/flyvoucher', 'plotsquared', 'claim', 'base', 'land', 'protect', 'build'],
   related: ['player-shops', 'world-and-warps', 'spawners', 'ranks'],
   body: [
     {
@@ -87,6 +89,7 @@ export const plots: WikiPage = {
         'Time only counts down while you are in the air. Standing or walking with fly on costs nothing.',
         'Fly over the edge of your plot and flying switches off at once, so nobody can hover over other players’ builds. You take no fall damage for the next 10 seconds.',
         'You can save up to 8 hours. Your time left is in the sidebar, and `/tempfly` shows it in chat.',
+        'A **Fly Voucher** from the [Vote crate](/wiki/crates#vote-crate) adds 15 minutes, 30 minutes or 1 hour: right-click it, or hold it and type `/flyvoucher use`. Vouchers are items, so you can also give them away or sell them in a player shop. A voucher that would take you over 8 hours is not used.',
         'Players a plot owner only **added** (not trusted) cannot fly there.',
       ],
     },
@@ -100,7 +103,7 @@ export const plots: WikiPage = {
       type: 'table',
       head: ['Thing', 'On your plot?'],
       rows: [
-        ['Building, crops, redstone', 'Yes'],
+        ['Building, crops, redstone', 'Yes. Piston clocks and auto farms work. Only a clock that fires many times a second pauses for a few seconds (more often when the server is lagging).'],
         ['Chest shops', 'Yes. See [Player shops](/wiki/player-shops).'],
         ['Iron golems and snow golems you build', 'Yes'],
         ['Natural mob spawning', 'No'],

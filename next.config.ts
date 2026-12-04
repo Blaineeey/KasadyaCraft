@@ -52,10 +52,16 @@ const nextConfig: NextConfig = {
       { source: '/ranks', destination: '/wiki/ranks', permanent: false },
       { source: '/commands', destination: '/wiki/commands', permanent: false },
       { source: '/dungeon', destination: '/wiki/dungeon', permanent: false },
-      // The delves (KasadyaDelves): `/dungeon delves`, `/dungeon solo gloomhold|cinderworks` in game.
+      // The delves (KasadyaDelves): `/dungeon delves`, `/dungeon solo gloomhold|rootbound` in game.
       { source: '/delves', destination: '/wiki/delves', permanent: false },
       { source: '/gloomhold', destination: '/wiki/gloomhold-keep', permanent: false },
-      { source: '/cinderworks', destination: '/wiki/cinderworks', permanent: false },
+      { source: '/rootbound', destination: '/wiki/rootbound-foundry', permanent: false },
+      { source: '/foundry', destination: '/wiki/rootbound-foundry', permanent: false },
+      { source: '/mossfall', destination: '/wiki/mossfall-ruins', permanent: false },
+      // Cinderworks is switched off on the server (2026-12-04): its old links land on the Hard delve that replaced it.
+      // Not permanent, in case it comes back.
+      { source: '/cinderworks', destination: '/wiki/rootbound-foundry', permanent: false },
+      { source: '/wiki/cinderworks', destination: '/wiki/rootbound-foundry', permanent: false },
       { source: '/shop', destination: '/store', permanent: false },
       { source: '/buy', destination: '/store', permanent: false },
       { source: '/discord', destination: DISCORD, permanent: false },

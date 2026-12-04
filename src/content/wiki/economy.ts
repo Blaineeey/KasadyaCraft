@@ -14,8 +14,9 @@ import type { ContentBlock, WikiPage } from '@/lib/content'
  * Sources (read-only, 2026-11-25):
  * - Essentials config: starting-balance 250, currency $, /sell disabled
  * - EconomyShopGUI sections/*.yml + shops/*.yml: 8 section files, but Z_EverythingElse has `enable: false`
- *   (re-read 09:28), so the live /shop is 7 sections with 338 items. Raw iron, raw gold, nuggets, netherite
- *   scrap, chests, torches and golden apples only live in that section, so players cannot buy OR sell them.
+ *   (re-read 09:28). Raw iron, raw gold, nuggets, netherite scrap, chests and torches only live in that section,
+ *   so players cannot buy OR sell them. 2026-11-28: Food section (21 items, golden apples included) and 26 more
+ *   Redstone items (redstone dust, redstone block, rails, minecarts...), all buy-only: 8 sections, 385 items.
  *   The price table renders from SHOP in src/content/facts.ts (shared with the guides) and drops rows whose
  *   `inShop` is false; the section list comes from LIVE_SHOP_SECTIONS. Prices re-read after the round 3
  *   reprice (files dated 07:22). Economy balancer log in /root/launch/CHANGELOG.md (sell = 25% of buy,
@@ -101,7 +102,7 @@ export const economy: WikiPage = {
   icon: 'coin',
   category: 'economy',
   order: 1,
-  updated: '2026-11-28',
+  updated: '2026-12-04',
   keywords: [
     '/shop',
     '/sell',
@@ -149,7 +150,7 @@ export const economy: WikiPage = {
     { type: 'h2', text: 'The server shop' },
     {
       type: 'p',
-      text: `\`/shop\` has ${LIVE_SHOP_SECTIONS.length} sections: ${liveSections}. You can **buy** blocks, crops, logs, mob drops, ores, redstone parts and handy tools there. You can only **sell** raw materials back.`,
+      text: `\`/shop\` has ${LIVE_SHOP_SECTIONS.length} sections: ${liveSections}. You can **buy** blocks, crops, logs, food, mob drops, ores, redstone (dust, blocks and parts) and handy tools there. You can only **sell** raw materials back.`,
     },
     {
       type: 'list',
@@ -160,7 +161,7 @@ export const economy: WikiPage = {
         ...(everythingElseLive
           ? []
           : [
-              'Some things are not in the shop at all right now: raw iron and gold, nuggets, netherite scrap, chests, torches and golden apples. Craft them, or buy them from other players.',
+              'Some things are not in the shop at all right now: raw iron and gold, nuggets, netherite scrap, chests and torches. Craft them, or buy them from other players.',
             ]),
       ],
     },
@@ -221,7 +222,6 @@ export const economy: WikiPage = {
         ['Shopping Mall stall', '$5,000 or $10,000 per 7 days'],
         ['Picture tags', '$10,000, $30,000 or $100,000 each'],
         ['Coinflip', '5% of every pot'],
-        ['Chamber Keys for the dungeon', '64 diamonds or 64 emeralds, plus dungeon materials'],
       ],
     },
     { type: 'h2', text: 'Why the shop works like this' },

@@ -191,8 +191,8 @@
   box-shadow: inset var(--s-1) 0 0 0 var(--kc-teal);
 }
 
-.delveCard[data-delve='cinderworks'] {
-  box-shadow: inset var(--s-1) 0 0 0 var(--kc-orange);
+.delveCard[data-delve='rootbound'] {
+  box-shadow: inset var(--s-1) 0 0 0 var(--kc-leaf);
 }
 
 .delveName {
@@ -201,8 +201,8 @@
   color: var(--chat-aqua);
 }
 
-.delveCard[data-delve='cinderworks'] .delveName {
-  color: var(--chat-gold);
+.delveCard[data-delve='rootbound'] .delveName {
+  color: var(--chat-green);
 }
 
 .delveAbout {

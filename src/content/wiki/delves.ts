@@ -12,7 +12,8 @@ import {
 } from './delve-facts'
 
 /*
- * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts.
+ * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts. 2026-12-04 (1.6.1): the
+ * second delve is The Rootbound Foundry (script-C.json), Cinderworks is off; per-delve time limits, Rootbound rare chest table (loot.yml rare_C).
  * - ui/HubMenu.java (/dungeon outside a run: "Dungeons" menu with Lab of Horrors, the delves, Open parties, an invitation,
  *   How it works, Codex, Rewards are waiting), ui/DungeonMenu.java (Recommended gear, Lives, Rewards, Your results,
  *   Play solo, Party "up to 4 friends", Quick join, Codex), ui/GuideMenu.java (goal, progress, tips + omen, lives and
@@ -31,7 +32,7 @@ import {
  *   core/listen/RulesListener ("Your inventory is full: the item is kept for you. Use /dungeon claim.")
  */
 const G = DELVES.gloomhold
-const C = DELVES.cinderworks
+const C = DELVES.rootbound
 const R = DELVE_REWARDS
 const pct = (n: number) => `${n}%`
 
@@ -39,7 +40,7 @@ export const delves: WikiPage = {
   slug: 'delves',
   title: 'Delves',
   summary:
-    'Gloomhold Keep and Cinderworks, our two delves for 1 to 5 players: how to start, shared lives, the on-screen guide, chests and mimics, rewards and the rules inside.',
+    'Gloomhold Keep and The Rootbound Foundry, our two delves for 1 to 5 players: how to start, shared lives, the on-screen guide, chests and mimics, rewards and the rules inside.',
   icon: 'boss',
   category: 'dungeon',
   order: 3,
@@ -49,7 +50,8 @@ export const delves: WikiPage = {
     'delves',
     'gloomhold',
     'gloomhold keep',
-    'cinderworks',
+    'rootbound',
+    'rootbound foundry',
     '/dungeon',
     '/dungeon solo',
     '/dungeon guide',
@@ -66,7 +68,7 @@ export const delves: WikiPage = {
     'special gear',
     'bedrock',
   ],
-  related: ['gloomhold-keep', 'cinderworks', 'dungeon', 'commands'],
+  related: ['gloomhold-keep', 'rootbound-foundry', 'dungeon', 'commands'],
   body: [
     {
       type: 'p',
@@ -75,7 +77,7 @@ export const delves: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
-      text: '`/dungeon` opens one menu with all three dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep and Cinderworks.',
+      text: '`/dungeon` opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep, The Rootbound Foundry and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins).',
     },
     {
       type: 'table',
@@ -84,10 +86,11 @@ export const delves: WikiPage = {
       rows: [
         ['Difficulty', G.difficulty, C.difficulty],
         ['In short', G.about, C.about],
-        ['Meter', `${G.meter}: dark rooms raise it`, `${C.meter}: fire raises it, water cools you`],
+        ['The twist', 'The Gloom meter: dark rooms raise it, light lowers it', 'Five wardens: a boss from another dungeon on every floor'],
         ['Boss', G.boss, C.boss],
         ['Recommended gear', G.gear, C.gear],
         ['Par time', `${G.par.solo} min alone, ${G.par.party} min together`, `${C.par.solo} min alone, ${C.par.party} min together`],
+        ['Time limit', `${G.timeLimitMinutes} minutes`, `${C.timeLimitMinutes} minutes`],
         ['Points per clear', `${G.points} (rank B)`, `${C.points} (rank B)`],
         ['Full guide', `[${G.name}](/wiki/${G.slug})`, `[${C.name}](/wiki/${C.slug})`],
       ],
@@ -102,7 +105,7 @@ export const delves: WikiPage = {
           'Cost to enter',
           `Free. ${DELVE_RULES.startsPerDay === 0 ? 'No daily limit' : `Up to ${DELVE_RULES.startsPerDay} starts a day`}, but after a run you wait ${DELVE_RULES.runCooldownMinutes} minutes before the next.`,
         ],
-        ['Time limit', `${DELVE_RULES.timeLimitMinutes} minutes per run`],
+        ['Time limit', `${G.timeLimitMinutes} minutes in ${G.name}, ${C.timeLimitMinutes} in ${C.name}`],
         ['Lives', `One pool for the party: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} for each player (${livesFor(1)} alone, ${livesFor(5)} for five)`],
         [
           'If you die',
@@ -118,7 +121,7 @@ export const delves: WikiPage = {
       items: [
         {
           title: 'Open the dungeon menu',
-          text: 'Type it anywhere in Survival. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click Gloomhold Keep or Cinderworks to see its gear, lives, rewards and your own results.',
+          text: 'Type it anywhere in Survival. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click Gloomhold Keep or The Rootbound Foundry to see its gear, lives, rewards and your own results. The same menu opens the Codex of every dungeon and the Dungeon Merchant.',
           command: '/dungeon',
         },
         {
@@ -154,7 +157,7 @@ export const delves: WikiPage = {
       type: 'list',
       items: [
         '**Boss bar**: your goal right now, and how far along you are.',
-        '**Action bar**: an arrow that points to your next target, and your Gloom or Heat number.',
+        '**Action bar**: an arrow that points to your next target, and in Gloomhold Keep your Gloom number.',
         '**Glowing floor**: a trail of light blocks that leads to the next target. `/dungeon trail` hides it or shows it again, just for you.',
         '**Guide menu** (`/dungeon guide`, or `/dungeon` inside a run): your goal, the steps of this floor, tips, the omen of the run, your lives, the trail switch, the codex and a Leave button. Optional rooms have a **Lead me there** button.',
         '**Codex** (`/dungeon codex`, or `/codex` inside): the monsters, dangers and boss of each delve. It works outside a run too.',
@@ -163,7 +166,7 @@ export const delves: WikiPage = {
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Every stair landing between floors is a checkpoint. In Cinderworks they also have a water tub and no monsters.',
+      text: 'The end of every floor is a checkpoint: after a death your party comes back there.',
     },
     { type: 'h2', text: 'Lives and deaths' },
     {
@@ -217,7 +220,7 @@ export const delves: WikiPage = {
         ['Common', 'Bread, cooked beef, arrows, coal, iron ingots, gold ingots, redstone, lapis lazuli, bones'],
         ['Uncommon', 'Golden carrots, emeralds, quartz, amethyst shards, obsidian, bottles o’ enchanting, spectral arrows, a Potion of Healing'],
         [`Rare (${G.name})`, `A diamond, a golden apple, a name tag or an enchanted book: ${G.books}`],
-        [`Rare (${C.name})`, `A diamond, a golden apple, a name tag, netherite scrap or an enchanted book: ${C.books}`],
+        [`Rare (${C.name})`, `One or two diamonds, a golden apple, a name tag, netherite scrap, ender pearls or an enchanted book: ${C.books}`],
       ],
     },
     {

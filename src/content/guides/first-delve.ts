@@ -2,14 +2,14 @@ import type { Guide } from '@/lib/content'
 import { DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, livesFor } from '@/content/wiki/delve-facts'
 
 /*
- * Sources: KasadyaDelves 1.0.0 (2026-11-26), numbers in src/content/wiki/delve-facts.ts:
+ * Sources: KasadyaDelves 1.0.0 (2026-11-26; second delve The Rootbound Foundry since 1.6.0, 2026-12-04), numbers in src/content/wiki/delve-facts.ts:
  * config.yml (players, respawn 10 s, protection 5 s, rejoin 300 s, leave vote 120 s, start countdown 8 s),
  * balance.json/rewards.yml (lives 2 + 3 per player, 3 paid clears a day, vault 180 s), script-A.json (Gloomhold Keep:
  * difficulty, recommended_gear, floor 1 steps and hints, lights.gloom, codex "Start here" and "The Regent"),
  * ui/DungeonMenu.java (Play solo, Party, Quick join), ui/GuideMenu.java, core/vote/LeaveVotes.java.
  */
 const G = DELVES.gloomhold
-const C = DELVES.cinderworks
+const C = DELVES.rootbound
 
 export const firstDelve: Guide = {
   slug: 'first-delve',
@@ -21,11 +21,11 @@ export const firstDelve: Guide = {
   minutes: 4,
   updated: DELVES_CHECKED,
   next: 'ranks-and-kits',
-  related: ['delves', 'gloomhold-keep', 'cinderworks', 'commands'],
+  related: ['delves', 'gloomhold-keep', 'rootbound-foundry', 'commands'],
   body: [
     {
       type: 'p',
-      text: `Delves are our newer dungeons: five floors and a boss, alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. Start with **${G.name}** (${G.difficulty}). Leave **${C.name}** (${C.difficulty}) for when you have better gear.`,
+      text: `Delves are our newer dungeons: five floors and a boss, alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. Start with **${G.name}** (${G.difficulty}). Leave **${C.name}** (${C.difficulty}) for when you have netherite gear and a party.`,
     },
     { type: 'h2', text: 'Before you go' },
     {

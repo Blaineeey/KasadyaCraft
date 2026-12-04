@@ -10,9 +10,10 @@ import type { WikiPage } from '@/lib/content'
  *   OWNER: confirm before the site promises staff events or a forge opening date.
  * - The WeaponHandle / VulcansSkull / IllusionCore recipes are enabled, so players can craft the parts today even
  *   though nothing uses them. The page warns them not to (a Weapon Handle eats a Nether Star).
- * - KasadyaWildGuard-1.0.0 (log: "Block destruction from explosions/abilities is limited to: [world]"):
- *   outside "world" it clears explosion block lists, cancels explosion/fireball/lightning/end-crystal fire and removes
- *   plugin-spawned falling blocks. No bypass.
+ * - KasadyaWildGuard 1.1.0 + re-patched AltarSMP WildGate (2026-12-01, owner: "world, world_nether and world_the_end
+ *   allow all explosions"): explosions (incl. AltarSMP createExplosion) break blocks and start fires in world,
+ *   world_nether, world_the_end; other ability block changes (setType/breakNaturally), lightning fire and
+ *   plugin-thrown falling blocks stay world-only. No bypass.
  * - plugin.yml: /controls has no permission (players can use it)
  */
 export const legendaryWeapons: WikiPage = {
@@ -22,7 +23,7 @@ export const legendaryWeapons: WikiPage = {
   icon: 'sword',
   category: 'features',
   order: 7,
-  updated: '2026-11-25',
+  updated: '2026-12-01',
   keywords: [
     'legendary',
     'legendaries',
@@ -55,14 +56,14 @@ export const legendaryWeapons: WikiPage = {
     { type: 'h2', text: 'The wild-only rule' },
     {
       type: 'p',
-      text: 'Some abilities break blocks: TNT shots, fireballs, sonic blasts, magma and flying earth. On KasadyaCraft that block damage **only happens in the overworld Wild**.',
+      text: 'Some abilities break blocks: TNT shots, fireballs, sonic blasts, magma and flying earth. On KasadyaCraft **explosions** break blocks in the overworld Wild, the Nether and the End. Abilities that change blocks without an explosion (like magma and flying earth) **only work on blocks in the overworld Wild**.',
     },
     {
       type: 'table',
       head: ['Where', 'Do abilities and explosions break blocks?'],
       rows: [
         ['The Wild (overworld)', 'Yes'],
-        ['Nether and End', 'No'],
+        ['Nether and End', 'Explosions yes. Other block-changing abilities no.'],
         ['Plots', 'No'],
         ['Spawn and the Shopping Mall', 'No'],
         ['Lab of Horrors', 'No'],

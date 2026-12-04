@@ -23,7 +23,7 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  *   /ranks is a showcase; Tokens no longer buy ranks (src/lib/store.ts header). "Opening soon" while CHECKOUT_MODE is off.
  */
 const G = DELVES.gloomhold
-const C = DELVES.cinderworks
+const C = DELVES.rootbound
 
 export const faq: WikiPage = {
   slug: 'faq',
@@ -32,7 +32,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-11-28',
+  updated: '2026-12-04',
   keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction'],
   related: ['features', 'commands', 'rules', 'world-and-warps'],
   body: [
@@ -73,12 +73,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Do I keep my items when I die?' },
     {
       type: 'p',
-      text: 'Only at spawn (including the PvP field, but not the duel pit), in the Shopping Mall and inside the dungeons (the Lab of Horrors and both delves). In the Wild, Nether, End and on plots your items drop, and there are no graves.',
+      text: 'Only at spawn (including the PvP field, but not the duel pit), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether, End, on plots and in Mossfall Ruins your items drop, and there are no graves.',
     },
     { type: 'h3', text: 'Is there PvP?' },
     {
       type: 'p',
-      text: 'Yes, in the Wild, the Nether and the End, and at `/warp pvp` (you keep your items) and `/warp duel` (you drop them). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
+      text: 'Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at `/warp pvp` (you keep your items) and `/warp duel` (you drop them). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
     },
     { type: 'h3', text: 'Why can my animals not breed on my plot?' },
     {
@@ -88,7 +88,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Why did my TNT or creeper not break anything?' },
     {
       type: 'p',
-      text: 'Explosions only break blocks in the overworld Wild. In the Nether, End, plots, spawn and the Mall they do no block damage.',
+      text: 'Explosions break blocks only in the overworld Wild, the Nether and the End. On plots, at spawn, in the Mall and in dungeons they do no block damage.',
     },
     { type: 'h3', text: 'My spawner broke when I mined it. Why?' },
     {
@@ -98,22 +98,22 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I fly?' },
     {
       type: 'p',
-      text: `Yes, on your own plots and plots where you are trusted. Every vote gives ${voteRewards.flyMinutes} minutes of fly time (you can save up to 8 hours), and \`/fly\` turns it on. Time only runs while you are in the air, and flying stops the moment you leave the plot. See [Plots](/wiki/plots#fly-time).`,
+      text: `Yes, on your own plots and plots where you are trusted. Every vote gives ${voteRewards.flyMinutes} minutes of fly time (you can save up to 8 hours), Fly Vouchers from the Vote crate add more, and \`/fly\` turns it on. Time only runs while you are in the air, and flying stops the moment you leave the plot. See [Plots](/wiki/plots#fly-time).`,
     },
     { type: 'h3', text: 'Do I lose my gear if I die in a dungeon?' },
     {
       type: 'p',
-      text: `No. In all three dungeons you keep your items and XP. In the Lab of Horrors you come back at the last door you reached. In a delve you come back at the last landing, and the party loses one of its shared lives. See [Lab of Horrors](/wiki/dungeon) and [Delves](/wiki/delves).`,
+      text: `Not in the Lab of Horrors or the delves: there you keep your items and XP. Mossfall Ruins is different: it has PvP and you drop everything when you die. In the Lab of Horrors you come back at the last door you reached. In a delve you come back at the last landing, and the party loses one of its shared lives. See [Lab of Horrors](/wiki/dungeon) and [Delves](/wiki/delves).`,
     },
     { type: 'h3', text: 'Which dungeon should I try first?' },
     {
       type: 'p',
-      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: diamond III gear alone, diamond II in a party. Type \`/dungeon\` to see all three.`,
+      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. Type \`/dungeon\` to see them all.`,
     },
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. All three take 1 to 5 players. In the Lab of Horrors click Play Solo. For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo cinderworks\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
+      text: `Yes. All three take 1 to 5 players. In the Lab of Horrors click Play Solo. For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

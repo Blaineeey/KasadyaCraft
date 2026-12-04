@@ -45,7 +45,7 @@ export const network = {
   },
   survival: {
     name: 'Survival',
-    blurb: 'Plots, homes, warps, player shops, quests and three dungeons: the Lab of Horrors, Gloomhold Keep and Cinderworks.',
+    blurb: 'Plots, homes, warps, player shops, quests and four dungeons: the Lab of Horrors, Gloomhold Keep, The Rootbound Foundry and Mossfall Ruins.',
   },
   resourcePack: {
     required: true,
@@ -78,7 +78,7 @@ export const servers: GameServer[] = [
     joinLabel: 'How to join',
     joinUrl: '/play',
     summary:
-      'Survival with plots, player shops in a shopping mall, daily quests, crates and three dungeons with boss fights. You start in the hub, then hop into Survival.',
+      'Survival with plots, player shops in a shopping mall, daily quests, crates and four dungeons with boss fights. You start in the hub, then hop into Survival.',
     tags: ['Java 1.21.x', 'Survival', 'Plots', 'Dungeons', 'Player shops'],
     href: '/games/minecraft',
   },

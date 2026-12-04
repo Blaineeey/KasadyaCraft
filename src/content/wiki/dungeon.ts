@@ -28,7 +28,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-11-25',
+  updated: '2026-12-04',
   keywords: [
     'dungeon',
     'lab of horrors',
@@ -151,7 +151,7 @@ export const dungeon: WikiPage = {
     },
     {
       type: 'p',
-      text: 'Keys are forged at the **Locksmith** with `/locksmith`. The Locksmith also deciphers your books into enchanted books and trades Raw Hextech, Warden Ingots and Hextech Crystals for crate keys. Every recipe, trade and drop table is on [Lab of Horrors items](/wiki/dungeon-items).',
+      text: 'Each key costs **64 Key Fragments** at the [Dungeon Merchant](/wiki/dungeon-merchant) (`/warp dungeon`). The **Locksmith** (`/locksmith`) deciphers your books into enchanted books and trades Raw Hextech, Warden Ingots and Hextech Crystals for crate keys. Every trade and drop table is on [Lab of Horrors items](/wiki/dungeon-items).',
     },
     { type: 'h2', text: 'Leaving a run' },
     {
@@ -170,8 +170,8 @@ export const dungeon: WikiPage = {
     {
       type: 'list',
       items: [
-        'Your first runs are for materials. Save Key Fragments and Infected Flesh for your first Diamond Chamber Key.',
-        'The Diamond key also costs 64 diamonds. Start saving early.',
+        'Your first runs are for Key Fragments: 64 buy any Chamber Key at the Dungeon Merchant. The Star key holds the best loot.',
+        'Monsters and supply chests also drop Dungeon Coins. Save them for the Tavern weapons and the Cleric Helmet.',
         'Your inventory is safe inside, but bring food, potions and good armour. Poison adds up.',
         'Talk to just your party with `/dchat <message>`.',
       ],

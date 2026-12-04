@@ -40,7 +40,7 @@ const features: { icon: PixelIconName; title: string; body: string; href: string
   {
     icon: 'lantern',
     title: 'The delves',
-    body: `${DELVES.gloomhold.name} (${DELVES.gloomhold.difficulty}) and ${DELVES.cinderworks.name} (${DELVES.cinderworks.difficulty}): five floors and a boss each. Solo or up to ${DELVE_RULES.maxPlayers}, open them with /dungeon.`,
+    body: `${DELVES.gloomhold.name} (${DELVES.gloomhold.difficulty}) and ${DELVES.rootbound.name} (${DELVES.rootbound.difficulty}): five floors and a boss each. Solo or up to ${DELVE_RULES.maxPlayers}, open them with /dungeon.`,
     href: '/wiki/delves',
   },
   {

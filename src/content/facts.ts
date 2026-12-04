@@ -55,12 +55,15 @@ export function roman(n: number): string {
  * <srv>/plugins/EconomyShopGUI/sections/*.yml `enable:` flags (re-read 2026-11-25 09:28).
  * A section with `enable: false` does not load at all: its items cannot be bought OR sold.
  * Z_EverythingElse (505 entries: raw ores, nuggets, netherite scrap, chests, torches, golden apples...)
- * is switched off, so the live /shop has 7 sections and 338 items. When the server team turns it
+ * is switched off. 2026-11-28: Redstone grew to 43 items (redstone dust, redstone block, lamps, plates, rails,
+ * minecarts...) and a Food section (21 items, cooked food, golden apples) was added, all buy-only, so the live /shop
+ * has 8 sections and 385 items. When the server team turns it
  * back on, flip `enabled` here and every page that checks `inShop` picks the items up again.
  */
 export const SHOP_SECTIONS = [
   { id: 'Blocks', label: 'Blocks', enabled: true },
   { id: 'Farming', label: 'Farming', enabled: true },
+  { id: 'Food', label: 'Food', enabled: true },
   { id: 'Foraging', label: 'Foraging', enabled: true },
   { id: 'Mobdrops', label: 'Mob Drops', enabled: true },
   { id: 'Ores', label: 'Ores', enabled: true },
@@ -88,7 +91,8 @@ interface PriceEntry {
 /**
  * <srv>/plugins/EconomyShopGUI/shops/*.yml, buy / sell per item (re-read after the round 3 reprice,
  * files dated 2026-11-25 07:22). Raw materials sell for 25% of the buy price.
- * Raw iron, raw gold, netherite scrap, chests and golden apples are only listed in Z_EverythingElse,
+ * Raw iron, raw gold, netherite scrap and chests are only listed in Z_EverythingElse (golden apples are
+ * buy-only in the Food section since 2026-11-28),
  * which is switched off (see SHOP_SECTIONS), so check `inShop` before quoting them to players.
  * Do NOT tell players to sell iron or gold raw while that section is off: the shop will not take them.
  */

@@ -7,8 +7,8 @@ import type { PixelIconName, Rarity } from '@/components/ui'
  * 2026-11-25 (see the INTERACTIVITY report): LuckPerms groups (plots.plot.N),
  * Essentials (starting-balance 250, warps), ToastedAFK (10 points / 1200 s),
  * ExcellentCrates (5 crates), DeluxeMenus DUNGEON/*.yml, BetterRTP, ODailyQuests.
- * The dungeon card covers all three dungeons since KasadyaDelves 1.0.0 (2026-11-26): /dungeon opens one menu with the
- * Lab of Horrors, Gloomhold Keep and Cinderworks, 1 to 5 players each (src/content/wiki/delve-facts.ts). It stays one card
+ * The dungeon card covers every dungeon: /dungeon opens one menu with the Lab of Horrors, Gloomhold Keep and The Rootbound
+ * Foundry (1 to 5 players each, src/content/wiki/delve-facts.ts) and the open PvP world Mossfall Ruins (2026-12-04). It stays one card
  * so the inventory keeps its nine slots.
  * 2026-11-27: the tags card covers picture tags (AlonsoTags, money) plus chat colours and glow (points), see wiki/tags.ts.
  * Owner: INTERACTIVITY ENGINEER.
@@ -76,9 +76,9 @@ export const features: Feature[] = [
     icon: 'boss',
     rarity: 'epic',
     recipe: ['sword', _, 'shield', _, 'skull', _, 'potion', 'key', 'lantern'],
-    flavour: 'Three dungeons. Three bosses. Bring friends.',
-    body: 'The Lab of Horrors, Gloomhold Keep and Cinderworks, each with a boss at the end. Type /dungeon, pick one, then go alone or bring up to 4 friends. You keep your items when you die.',
-    commands: ['/dungeon', '/dungeon codex', '/warp dungeon', '/locksmith'],
+    flavour: 'Four dungeons. Big bosses. Bring friends.',
+    body: 'The Lab of Horrors, Gloomhold Keep and The Rootbound Foundry, each with a boss at the end: go alone or bring up to 4 friends, and keep your items when you die. Mossfall Ruins is the open PvP city. Type /dungeon to pick one, and trade the loot at the Dungeon Merchant.',
+    commands: ['/dungeon', '/codex', '/warp dungeon', '/dungeontrader'],
     href: '/wiki/delves',
     linkLabel: 'The delves',
   },

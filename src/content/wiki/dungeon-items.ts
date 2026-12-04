@@ -15,17 +15,20 @@ import { DECIPHER, HEXTECH_TAG, LOCKSMITH, LOCKSMITH_TRADES } from './locksmith'
  *   at the Locksmith (/locksmith)". Codex.yml LOOT_* lines say the same.
  * Tier glyphs map to site rarity: ꁉ common, ꁊ uncommon, ꁋ rare, ꁌ epic, ꁍ legendary.
  * NOTE: the Codex says Lab Samples are "guaranteed" in raid chests; the droptable gives them weight 1000, not 100%.
+ * 2026-12-04: Chamber Keys are no longer forged at the Locksmith (owner 2026-12-03). The Dungeon Merchant trades each key for
+ * 64 Key Fragments (MC SERVER/DungeonTrader, KEY_PRICE). The in-game /dungeondrops page says the other Lab materials have no
+ * trade at the moment: Infected Flesh, Lab Sample, Cobalt, Mithril and Soulsteel. Mossfall fragments: no daily limit (mossfall.yml).
  */
 const loh = { text: 'Lab of Horrors', color: 'dark-gray' } as const
 
 export const dungeonItems: WikiPage = {
   slug: 'dungeon-items',
   title: 'Lab of Horrors items',
-  summary: 'Every Lab of Horrors item, what it is for and exactly where it drops, plus the Locksmith: Chamber Key recipes, book deciphering and loot trades.',
+  summary: 'Every Lab of Horrors item, what it is for and exactly where it drops, where Chamber Keys come from, and the Locksmith: book deciphering and loot trades.',
   icon: 'gem',
   category: 'dungeon',
   order: 2,
-  updated: '2026-11-25',
+  updated: '2026-12-04',
   keywords: [
     'infected flesh',
     'key fragment',
@@ -50,7 +53,7 @@ export const dungeonItems: WikiPage = {
     'drops',
     'drop table',
   ],
-  related: ['dungeon', 'economy'],
+  related: ['dungeon', 'dungeon-merchant', 'economy'],
   body: [
     {
       type: 'p',
@@ -62,12 +65,12 @@ export const dungeonItems: WikiPage = {
       label: 'Lab of Horrors items',
       columns: 8,
       items: [
-        { label: 'Infected Flesh', art: 'flesh', rarity: 'uncommon', lines: ['Dropped by lab monsters.', 'Used for every Chamber Key.', loh] },
-        { label: 'Key Fragment', art: 'fragment', rarity: 'uncommon', lines: ['Found in supply chests.', 'Used for every Chamber Key.', loh] },
-        { label: 'Cobalt Ingot', art: 'ingot-cobalt', rarity: 'common', lines: ['Supply and raid chests.', 'Used for every Chamber Key.', loh] },
-        { label: 'Mithril Ingot', art: 'ingot-mithril', rarity: 'uncommon', lines: ['Supply and raid chests.', 'Emerald and Star keys.', loh] },
-        { label: 'Lab Sample', art: 'sample', rarity: 'uncommon', lines: ['In almost every raid chest.', 'Emerald and Star keys.', loh] },
-        { label: 'Soulsteel Ingot', art: 'ingot-soulsteel', rarity: 'rare', lines: ['Star raid chests.', 'Star key.', loh] },
+        { label: 'Infected Flesh', art: 'flesh', rarity: 'uncommon', lines: ['Dropped by lab monsters.', 'No trade uses it yet.', loh] },
+        { label: 'Key Fragment', art: 'fragment', rarity: 'uncommon', lines: ['Found in supply chests.', '64 buy a Chamber Key', 'at the Dungeon Merchant.', loh] },
+        { label: 'Cobalt Ingot', art: 'ingot-cobalt', rarity: 'common', lines: ['Supply and raid chests.', 'No trade uses it yet.', loh] },
+        { label: 'Mithril Ingot', art: 'ingot-mithril', rarity: 'uncommon', lines: ['Supply and raid chests.', 'No trade uses it yet.', loh] },
+        { label: 'Lab Sample', art: 'sample', rarity: 'uncommon', lines: ['In almost every raid chest.', 'No trade uses it yet.', loh] },
+        { label: 'Soulsteel Ingot', art: 'ingot-soulsteel', rarity: 'rare', lines: ['Star raid chests.', 'No trade uses it yet.', loh] },
         {
           label: 'Warden Ingot',
           art: 'ingot-warden',
@@ -110,13 +113,13 @@ export const dungeonItems: WikiPage = {
       caption: 'Where each item drops and what it is for',
       head: ['Item', 'Where it drops', 'Used for'],
       rows: [
-        ['Infected Flesh', 'Lab monsters: 10% each, Confused Hextechnologist 50%, Draedon Disciple always 1 to 3', 'All three Chamber Keys'],
-        ['Key Fragment', 'Supply chests, very common, 1 or 2 at a time', 'All three Chamber Keys'],
-        ['Cobalt Ingot', 'Supply chests (uncommon) and every raid chest', 'All three Chamber Keys'],
-        ['Mithril Ingot', 'Supply chests (uncommon) and every raid chest', 'Emerald and Star keys'],
-        ['Lab Sample', 'Every raid chest, top of the drop table', 'Emerald and Star keys'],
-        ['Soulsteel Ingot', 'Star raid chests', 'Star key'],
-        ['Raw Hextech', 'Every raid chest', `Trade ${LOCKSMITH.rawHextechPerEpicKey} for 1 Epic crate key`],
+        ['Infected Flesh', 'Lab monsters: 10% each, Confused Hextechnologist 50%, Draedon Disciple always 1 to 3. Mossfall Ruins monsters and bosses', 'No trade at the moment'],
+        ['Key Fragment', 'Supply chests, very common, 1 or 2 at a time. Mossfall Ruins monsters (3 to 15% by tier) and bosses, with no daily limit', '64 for any Chamber Key at the [Dungeon Merchant](/wiki/dungeon-merchant)'],
+        ['Cobalt Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier II and up, and bosses', 'No trade at the moment'],
+        ['Mithril Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier III and up, and bosses', 'No trade at the moment'],
+        ['Lab Sample', 'Every raid chest, top of the drop table. Mossfall Ruins tier II and up, and bosses', 'No trade at the moment'],
+        ['Soulsteel Ingot', 'Star raid chests. Mossfall Ruins tier IV (rare) and bosses', 'No trade at the moment'],
+        ['Raw Hextech', 'Every raid chest. Mossfall Ruins bosses (rare)', `Trade ${LOCKSMITH.rawHextechPerEpicKey} for 1 Epic crate key`],
         ['Warden Ingot', 'Emerald and Star raid chests', `Trade ${LOCKSMITH.wardenIngotsPerSpawnerKey} for 1 Spawner crate key`],
         [
           'Hextech Crystal',
@@ -130,41 +133,33 @@ export const dungeonItems: WikiPage = {
         ],
       ],
     },
-    { type: 'h2', text: 'Chamber Keys (Locksmith)' },
+    { type: 'h2', text: 'Chamber Keys' },
     {
       type: 'p',
-      text: 'Type `/locksmith` or open it from the Codex. Forging is instant. The Locksmith checks everything first, so if one ingredient is missing, nothing is taken.',
+      text: 'The **Dungeon Merchant** at `/warp dungeon` trades every Chamber Key for **64 Key Fragments**. `/dungeontrader` shows its trades from anywhere. The Locksmith no longer makes keys.',
     },
     {
       type: 'table',
-      caption: 'Locksmith recipes',
-      head: ['Key', 'Opens', 'Recipe'],
+      caption: 'Dungeon Merchant: Chamber Keys',
+      head: ['Key', 'Opens', 'Price'],
       rows: [
-        ['Diamond Chamber Key', 'Diamond raid chest (2 items)', '64 Diamond, 16 Key Fragment, 4 Infected Flesh, 3 Cobalt Ingot'],
-        [
-          'Emerald Chamber Key',
-          'Emerald raid chest (3 items)',
-          '64 Emerald, 32 Key Fragment, 16 Infected Flesh, 5 Lab Sample, 4 Cobalt Ingot, 2 Mithril Ingot',
-        ],
-        [
-          'Star Chamber Key',
-          'Star raid chest (3 items)',
-          '64 Key Fragment, 32 Infected Flesh, 10 Lab Sample, 6 Cobalt Ingot, 4 Mithril Ingot, 3 Soulsteel Ingot',
-        ],
+        ['Diamond Chamber Key', 'Diamond raid chest (2 items)', '64 Key Fragments'],
+        ['Emerald Chamber Key', 'Emerald raid chest (3 items)', '64 Key Fragments'],
+        ['Star Chamber Key', 'Star raid chest (3 items)', '64 Key Fragments'],
       ],
     },
     {
       type: 'list',
       items: [
         'A key is used up when you open a chest with it.',
-        'Emeralds are buy-only in `/shop` at $24 each, so 64 cost $1,536 there. Trading with villagers is much cheaper.',
-        'The Star key needs no diamonds or emeralds at all, only dungeon materials. You need Soulsteel from a Star chest though, so a friend with a Star key helps.',
+        'All three cost the same, so the Star key is the best deal: Soulsteel, Fabled books and the best Hextech Crystal odds.',
+        'Coins, boss relics and the other merchant trades: [Dungeon Merchant and drops](/wiki/dungeon-merchant).',
       ],
     },
     { type: 'h2', text: 'Decipher and trade' },
     {
       type: 'p',
-      text: 'The Locksmith does more than keys. Under the key recipes you will find a row of books to decipher and a row of trades. Same rule as the forge: it checks first, so nothing is taken unless you get paid. None of it pays money.',
+      text: 'The Locksmith (`/locksmith`, or from the Codex) deciphers books and trades loot for crate keys. It checks first, so nothing is taken unless you get paid. None of it pays money.',
     },
     { type: 'h3', text: 'Decipher a book' },
     {
