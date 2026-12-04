@@ -25,6 +25,7 @@ import { faq } from './faq'
 import { features } from './features'
 import { fishing } from './fishing'
 import { gloomholdKeep } from './gloomhold-keep'
+import { mossfallRuins } from './mossfall-ruins'
 import { legendaryWeapons } from './legendary-weapons'
 import { painting } from './painting'
 import { playerShops } from './player-shops'
@@ -63,6 +64,7 @@ export const wikiPages: WikiPage[] = [
   delves,
   gloomholdKeep,
   cinderworks,
+  mossfallRuins,
   // ranks, rules, help
   ranks,
   rules,
@@ -74,7 +76,7 @@ export const wikiCategories: { id: WikiCategory; label: string; icon: PixelIconN
   { id: 'basics', label: wikiCategoryLabels.basics, icon: 'compass', blurb: 'The map, your plot, warps, chat and every command.' },
   { id: 'economy', label: wikiCategoryLabels.economy, icon: 'coin', blurb: 'Money, the server shop and player shops.' },
   { id: 'features', label: wikiCategoryLabels.features, icon: 'star', blurb: 'Rewards, fishing, custom enchants, crates, spawners and the fun extras.' },
-  { id: 'dungeon', label: wikiCategoryLabels.dungeon, icon: 'skull', blurb: 'The Lab of Horrors, the delves Gloomhold Keep and Cinderworks, and their loot.' },
+  { id: 'dungeon', label: wikiCategoryLabels.dungeon, icon: 'skull', blurb: 'The Lab of Horrors, the delves Gloomhold Keep and Cinderworks, the open PvP dungeon Mossfall Ruins, and their loot.' },
   { id: 'ranks', label: wikiCategoryLabels.ranks, icon: 'crown', blurb: 'What each rank adds and how to get it.' },
   { id: 'rules', label: wikiCategoryLabels.rules, icon: 'shield', blurb: 'How we keep the server friendly.' },
   { id: 'help', label: wikiCategoryLabels.help, icon: 'question', blurb: 'Quick answers to common questions.' },

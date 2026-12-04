@@ -75,7 +75,7 @@ export const delves: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
-      text: '`/dungeon` opens one menu with all three dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep and Cinderworks.',
+      text: '`/dungeon` opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep, Cinderworks and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins).',
     },
     {
       type: 'table',

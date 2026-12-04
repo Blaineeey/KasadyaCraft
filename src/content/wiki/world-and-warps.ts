@@ -5,7 +5,7 @@ import type { WikiPage } from '@/lib/content'
  * - Borders: `worldborder get` in survival logs/latest.log (world 10000, nether 5000, end 5000, spawn 250, PlotWorld none)
  * - Gamerules: level.dat of each world (keepInventory false in world/nether/end/PlotWorld, true in spawn/shoppingmall)
  * - Multiverse-Core worlds.yml (pvp true everywhere), WorldGuard spawn + mall regions deny pvp (QA log)
- * - KasadyaWildGuard: "Block destruction from explosions/abilities is limited to: [world]"
+ * - KasadyaWildGuard 1.1.0 (2026-12-01, owner): explosions break blocks in world, world_nether, world_the_end only
  * - Essentials warps/*.yml, config.yml (teleport-delay 3, tpa-accept-cancellation 120, auto-afk 300, auto-afk-kick -1)
  * - Skript rtp.sk (/wild /rtp /randomtp /wildtp -> world, /nethertp, /endtp, 60 s cooldown), DeluxeMenus WARP/Rtp.yml (/rtpmenu)
  * - Hub: KasadyaLobby + Velocity (/survival /smp /server smp, /hub /lobby, failover to hub) per /root/launch/CHANGELOG.md
@@ -19,7 +19,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-11-25',
+  updated: '2026-12-01',
   keywords: [
     '/warp',
     '/warps',
@@ -76,23 +76,24 @@ export const worldAndWarps: WikiPage = {
         ['Shopping Mall', '`/warp mall`', '30 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
         ['Lab of Horrors', '`/warp dungeon`', 'Instanced', 'On during a run', 'Our first dungeon. See [Lab of Horrors](/wiki/dungeon).'],
         ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and Cinderworks. You start them from the menu, from anywhere in Survival. See [Delves](/wiki/delves).'],
+        ['Mossfall Ruins', '`/dungeon mossfall`', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
       ],
     },
     {
       type: 'p',
-      text: 'PvP is on in the Wild, the Nether, the End, the PvP field and the duel pit. The rest of spawn and the Shopping Mall are safe zones.',
+      text: 'PvP is on in the Wild, the Nether, the End, the PvP field, the duel pit and Mossfall Ruins (outside its safe spots). The rest of spawn and the Shopping Mall are safe zones.',
     },
     {
       type: 'callout',
       tone: 'warn',
       title: 'No graves',
-      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world and duel pit, and there are no graves. If you die out there, your items drop on the spot. Run back fast.',
+      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world, duel pit and Mossfall Ruins, and there are no graves. If you die out there, your items drop on the spot. Run back fast.',
     },
     {
       type: 'callout',
       tone: 'info',
-      title: 'Explosions only break blocks in the Wild',
-      text: 'TNT, creepers, beds, respawn anchors, end crystals and weapon abilities only damage blocks in the overworld Wild. Everywhere else (Nether, End, plots, spawn, the Mall) they do no block damage. So bed or TNT mining for ancient debris in the Nether will not work. Bring a good pickaxe.',
+      title: 'Explosions break blocks in the Wild, Nether and End',
+      text: 'TNT, creepers, beds, respawn anchors, end crystals, ghast fireballs and weapon explosions break blocks in the overworld Wild, the Nether and the End. So bed and TNT mining for ancient debris works. On plots, at spawn, in the Mall and in dungeons explosions do no block damage.',
     },
     { type: 'h2', text: 'Warps' },
     { type: 'p', text: '`/warps` opens the warp menu. Or go straight there:' },
