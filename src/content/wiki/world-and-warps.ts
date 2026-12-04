@@ -19,7 +19,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-01',
+  updated: '2026-12-04',
   keywords: [
     '/warp',
     '/warps',
@@ -75,7 +75,7 @@ export const worldAndWarps: WikiPage = {
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
         ['Shopping Mall', '`/warp mall`', '30 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
         ['Lab of Horrors', '`/warp dungeon`', 'Instanced', 'On during a run', 'Our first dungeon. See [Lab of Horrors](/wiki/dungeon).'],
-        ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and Cinderworks. You start them from the menu, from anywhere in Survival. See [Delves](/wiki/delves).'],
+        ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and The Rootbound Foundry. You start them from the menu, from anywhere in Survival. See [Delves](/wiki/delves).'],
         ['Mossfall Ruins', '`/dungeon mossfall`', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
       ],
     },

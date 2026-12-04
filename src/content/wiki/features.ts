@@ -20,7 +20,7 @@ export const features: WikiPage = {
   icon: 'star',
   category: 'basics',
   order: 1,
-  updated: '2026-11-28',
+  updated: '2026-12-04',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
   related: ['world-and-warps', 'plots', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
   body: [
@@ -87,7 +87,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'The delves' },
     {
       type: 'p',
-      text: `Two more dungeons, each with five floors and a boss: **${DELVES.gloomhold.name}** (${DELVES.gloomhold.difficulty}), where you bring the light back, and **${DELVES.cinderworks.name}** (${DELVES.cinderworks.difficulty}), a burning manor. Go alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. The party shares one pool of lives: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} per player. A clear pays points, sometimes a crate key or special gear. Type \`/dungeon\` and read [Delves](/wiki/delves).`,
+      text: `Two more dungeons, each with five floors and a boss: **${DELVES.gloomhold.name}** (${DELVES.gloomhold.difficulty}), where you bring the light back, and **${DELVES.rootbound.name}** (${DELVES.rootbound.difficulty}), a foundry swallowed by roots where five wardens from our other dungeons guard the old mech. Go alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. The party shares one pool of lives: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} per player. A clear pays points, sometimes a crate key or special gear. Type \`/dungeon\` and read [Delves](/wiki/delves).`,
     },
     { type: 'h2', text: 'Crates, spawners and legendary weapons' },
     {

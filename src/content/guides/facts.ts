@@ -179,7 +179,7 @@ export const KITS: { kit: string; title: string; every: string; items: string[] 
  * The /shop prices the guides show (PriceTooltips, first-day). The numbers live in ONE list shared
  * with the wiki economy page: SHOP in src/content/facts.ts (EconomyShopGUI shops/*.yml, re-read after
  * the round 3 reprice of 07:22: Iron Ingot 6/1.5, Gold Ingot 10/2.5, Diamond 400/100, Glass 1.6).
- * Raw iron, raw gold, netherite scrap, chests and golden apples are NOT listed: they only live in the
+ * Raw iron, raw gold, netherite scrap and chests are NOT listed: they only live in the
  * Z_EverythingElse section, which is switched off (SHOP_SECTIONS in src/content/facts.ts), so /shop can
  * neither sell nor buy them. The filter drops any item whose section is off, so a card can never show a
  * price players cannot get. The economy team is still tuning, so re-check
@@ -223,7 +223,8 @@ export const PLAYTIME_LEVELS = PLAYTIME_LADDER.slice(0, 5).map((l) => ({
 
 /**
  * Lab of Horrors. MythicDungeons groups/LabOfHorrors/{general,stages,lootchests}.yml,
- * MythicMobs mobs/LabOfHorrors/*.yml, skills/LabOfHorrors/locksmith.yml, droptables/LabOfHorrors/loh.yml.
+ * MythicMobs mobs/LabOfHorrors/*.yml, droptables/LabOfHorrors/loh.yml. Chamber Keys: the Dungeon Merchant, 64 Key Fragments each
+ * (MC SERVER/DungeonTrader KEY_PRICE, 2026-12-03); the Locksmith no longer forges them.
  * Monster counts are the kill objectives of each stage.
  * Points and daily caps: plugins/KasadyaDungeon/config.yml (re-read 2026-11-27): points-per-clear 40, first-clear-bonus 20,
  * paid-clears-per-day 5, repeat-guard-minutes 5, loot.chests-per-day 36 (reset at midnight Asia/Manila).
@@ -256,39 +257,20 @@ export const CHAMBER_KEYS: { name: string; art: GuideArtName; opens: string; ite
     art: 'key-diamond',
     opens: 'Diamond Raid Chest',
     items: 2,
-    recipe: [
-      { item: 'Diamond', count: 64, art: 'diamond' },
-      { item: 'Key Fragment', count: 16, art: 'fragment' },
-      { item: 'Infected Flesh', count: 4, art: 'flesh' },
-      { item: 'Cobalt Ingot', count: 3, art: 'ingot-cobalt' },
-    ],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
   },
   {
     name: 'Emerald Chamber Key',
     art: 'key-emerald',
     opens: 'Emerald Raid Chest',
     items: 3,
-    recipe: [
-      { item: 'Emerald', count: 64, art: 'emerald' },
-      { item: 'Key Fragment', count: 32, art: 'fragment' },
-      { item: 'Infected Flesh', count: 16, art: 'flesh' },
-      { item: 'Lab Sample', count: 5, art: 'sample' },
-      { item: 'Cobalt Ingot', count: 4, art: 'ingot-cobalt' },
-      { item: 'Mithril Ingot', count: 2, art: 'ingot-mithril' },
-    ],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
   },
   {
     name: 'Star Chamber Key',
     art: 'key-star',
     opens: 'Star Raid Chest',
     items: 3,
-    recipe: [
-      { item: 'Key Fragment', count: 64, art: 'fragment' },
-      { item: 'Infected Flesh', count: 32, art: 'flesh' },
-      { item: 'Lab Sample', count: 10, art: 'sample' },
-      { item: 'Cobalt Ingot', count: 6, art: 'ingot-cobalt' },
-      { item: 'Mithril Ingot', count: 4, art: 'ingot-mithril' },
-      { item: 'Soulsteel Ingot', count: 3, art: 'ingot-soulsteel' },
-    ],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
   },
 ]

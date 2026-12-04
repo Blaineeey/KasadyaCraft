@@ -23,7 +23,7 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  *   /ranks is a showcase; Tokens no longer buy ranks (src/lib/store.ts header). "Opening soon" while CHECKOUT_MODE is off.
  */
 const G = DELVES.gloomhold
-const C = DELVES.cinderworks
+const C = DELVES.rootbound
 
 export const faq: WikiPage = {
   slug: 'faq',
@@ -32,7 +32,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-02',
+  updated: '2026-12-04',
   keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction'],
   related: ['features', 'commands', 'rules', 'world-and-warps'],
   body: [
@@ -108,12 +108,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Which dungeon should I try first?' },
     {
       type: 'p',
-      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: diamond III gear alone, diamond II in a party. Type \`/dungeon\` to see all three.`,
+      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. Type \`/dungeon\` to see them all.`,
     },
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. All three take 1 to 5 players. In the Lab of Horrors click Play Solo. For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo cinderworks\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
+      text: `Yes. All three take 1 to 5 players. In the Lab of Horrors click Play Solo. For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

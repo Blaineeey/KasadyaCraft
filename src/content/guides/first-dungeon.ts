@@ -104,15 +104,15 @@ export const firstDungeon: Guide = {
         ['Star', '3', 'Mostly Lab Samples, plus Cobalt, Mithril, Soulsteel and Warden Ingots, Raw Hextech, books up to fabled, Hextech Crystal'],
       ],
     },
-    { type: 'h2', text: 'Forging Chamber Keys' },
+    { type: 'h2', text: 'Getting Chamber Keys' },
     {
       type: 'p',
-      text: 'Keys are made at the Locksmith: type `/locksmith`, or open it from the Codex. Click a key, and if you carry every ingredient it is forged on the spot.',
+      text: 'Keys come from the **Dungeon Merchant** at `/warp dungeon`: each one costs **64 Key Fragments**. The supply chests of the lab are full of fragments, and the monsters of Mossfall Ruins drop them too. `/dungeontrader` shows every trade from anywhere.',
     },
     { type: 'h3', text: 'Which key first?' },
     {
       type: 'p',
-      text: 'Start with the **Diamond** key. Everything for it comes from the lab plus 64 of your own diamonds. Raid chests give **Lab Samples**, which the Emerald key needs. **Soulsteel Ingots** for the Star key come from Star Raid Chests.',
+      text: 'All three cost the same, so save up for the **Star** key: its chest holds 3 items and the best loot. The Diamond chest holds only 2. Monsters and chests also drop **Dungeon Coins**: see [Dungeon Merchant and drops](/wiki/dungeon-merchant).',
     },
     {
       type: 'callout',

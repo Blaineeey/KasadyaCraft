@@ -5,7 +5,7 @@ import type { WikiPage } from '@/lib/content'
  * KasadyaDelves 1.2.0 (live 2026-12-02 09:36): green light pillar above each safe spot (safe-beam range 90, height 36);
  * staff-only /mossfall (staff mode, boss/safe here) is not listed here on purpose.
  * Owner decisions 2026-12-02: one open map for everybody (no copies), PvP outside the safe spots, you drop EVERYTHING when you
- * die, 64 Key Fragments a day, arrive in the center and it gets harder outward, party members can not hurt each other.
+ * die, Key Fragments (64 a day at first, no daily limit since 2026-12-03: mossfall.yml daily-fragments unlimited), arrive in the center and it gets harder outward, party members can not hurt each other.
  * - Mossfall.enter (3 s warm-up, arrival at The Heart), PartyService (create/quick/solo mossfall, START = all go in, party stays)
  * - Guard: teleports in/out only at safe spots, commands outside safe spots only msg/tell/w/whisper/m/t/pm/r/reply/mail/helpop/
  *   report/dungeon/list/ping/rules/discord/ignore, combat-seconds 12 (no safe spot after a PvP hit), no elytra/fly, blocks and
@@ -22,7 +22,7 @@ export const mossfallRuins: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 6,
-  updated: '2026-12-02',
+  updated: '2026-12-04',
   keywords: [
     'mossfall',
     'mossfall ruins',
@@ -39,7 +39,7 @@ export const mossfallRuins: WikiPage = {
     '/dungeon mossfall',
     '/dungeon leave',
   ],
-  related: ['delves', 'dungeon-items', 'locksmith', 'dungeon'],
+  related: ['delves', 'dungeon-merchant', 'dungeon-items', 'dungeon'],
   body: [
     {
       type: 'callout',
@@ -92,8 +92,8 @@ export const mossfallRuins: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
-      title: '64 Key Fragments a day',
-      text: 'You can get up to **64 Key Fragments a day** in Mossfall Ruins, monsters and bosses together. The action bar shows your count. It resets at midnight (Philippine time). XP and materials have no daily limit.',
+      title: 'No daily limit',
+      text: 'Key Fragments, XP and materials have no daily limit in Mossfall Ruins. Farm as long as you dare: 64 Key Fragments buy a Chamber Key at the Dungeon Merchant.',
     },
     { type: 'h2', text: 'Safe spots' },
     {
@@ -128,7 +128,7 @@ export const mossfallRuins: WikiPage = {
       items: [
         'A boss appears when a player comes near its spot. Its floating sign shows when it is back.',
         'Every boss slams the ground: a red ring warns you a second before. Below 75%, 50% and 25% health it calls monsters for help, and below 30% it gets angry and faster.',
-        'Everybody who does at least **2% of the damage** gets a reward, by their share: XP, Key Fragments (up to 8 each, within your daily 64) and boss loot rolls. The player with the most damage gets one extra roll.',
+        'Everybody who does at least **2% of the damage** gets a reward, by their share: XP, Key Fragments (up to 8 each) and boss loot rolls. The player with the most damage gets one extra roll.',
         'Boss loot: more and rarer dungeon materials, Raw Hextech, Rare, Legendary and Fabled books, diamonds, emeralds, netherite scrap and golden apples. It goes straight into your inventory.',
       ],
     },
@@ -146,7 +146,7 @@ export const mossfallRuins: WikiPage = {
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Bring your materials to the [Locksmith](/wiki/locksmith) at the Lab of Horrors to forge Chamber Keys. See [Dungeon items](/wiki/dungeon-items) for what each material is for.',
+      text: 'Trade your Key Fragments, Dungeon Coins and boss relics at the [Dungeon Merchant](/wiki/dungeon-merchant) (`/warp dungeon`). The bosses of Mossfall Ruins also stand as wardens in [The Rootbound Foundry](/wiki/rootbound-foundry).',
     },
   ],
 }

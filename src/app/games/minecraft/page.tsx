@@ -14,7 +14,7 @@ import { pageMetadata } from '@/lib/seo'
 export const metadata: Metadata = pageMetadata({
   title: 'KasadyaCraft Survival',
   description:
-    'KasadyaCraft Survival: free plots, player shops, daily quests and three dungeons: the Lab of Horrors, Gloomhold Keep and Cinderworks. Minecraft Java and Bedrock, play.kasadyacraft.com.',
+    'KasadyaCraft Survival: free plots, player shops, daily quests and four dungeons: the Lab of Horrors, Gloomhold Keep, The Rootbound Foundry and Mossfall Ruins. Minecraft Java and Bedrock, play.kasadyacraft.com.',
   path: '/games/minecraft',
 })
 

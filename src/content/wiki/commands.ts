@@ -33,7 +33,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-02',
+  updated: '2026-12-04',
   keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -193,14 +193,16 @@ export const commands: WikiPage = {
         { command: '/room accept <player>', description: 'Accept a party invite.' },
         { command: '/dungeon leave', description: 'Leave a run. In a party the others are asked first, and you leave together.' },
         { command: '/dungeoninfo', description: 'The Dungeon Codex: mobs, boss and loot. `/codex` works too.' },
-        { command: '/locksmith', description: 'Forge Chamber Keys, decipher dungeon books and trade loot for crate keys.' },
+        { command: '/locksmith', description: 'Decipher dungeon books and trade Lab loot for crate keys.' },
+        { command: '/dungeontrader', description: 'Every Dungeon Merchant trade: Chamber Keys, Tavern weapons, the Cleric Helmet, coin exchange. The merchant itself is at `/warp dungeon`.' },
+        { command: '/dungeondrops', description: 'Every dungeon coin, boss relic and Lab material: where it drops and what it is for.' },
         { command: '/dchat <message>', description: 'Talk only to your dungeon party.' },
       ],
     },
     { type: 'h2', text: 'Delves' },
     {
       type: 'p',
-      text: 'Gloomhold Keep and Cinderworks. Type `gloomhold` or `cinderworks` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
+      text: 'Gloomhold Keep and The Rootbound Foundry. Type `gloomhold` or `rootbound` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
     },
     {
       type: 'commands',

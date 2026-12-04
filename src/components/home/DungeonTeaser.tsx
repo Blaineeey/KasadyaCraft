@@ -5,9 +5,10 @@ import s from './DungeonTeaser.module.css'
 
 /**
  * Lab of Horrors teaser. Every fact comes from the in-game dungeon codex and
- * locksmith menus (plugins/DeluxeMenus/gui_menus/DUNGEON/Codex.yml, Locksmith.yml).
- * Below it, the two delves (KasadyaDelves 1.0.0, 2026-11-26): names, difficulty, menu line, boss, gear,
- * lives and points from src/content/wiki/delve-facts.ts (script-A/B.json, rewards.yml, config.yml).
+ * locksmith menus (plugins/DeluxeMenus/gui_menus/DUNGEON/Codex.yml, Locksmith.yml); Chamber Keys come from the Dungeon Merchant
+ * (64 Key Fragments each, MC SERVER/DungeonTrader, 2026-12-03).
+ * Below it, the two delves (KasadyaDelves 1.6.1, 2026-12-04): names, difficulty, twist, boss, gear,
+ * lives and points from src/content/wiki/delve-facts.ts (script-A/C.json, rewards.yml, config.yml).
  * Owner: INTERACTIVITY ENGINEER.
  */
 
@@ -54,7 +55,7 @@ export default function DungeonTeaser() {
             Check what drops where with <code className="kc-cmd-inline">/dungeoninfo</code>.
           </li>
           <li>
-            Forge Chamber keys at <code className="kc-cmd-inline">/locksmith</code>. They open the raid chests behind Draedon.
+            Trade 64 Key Fragments for a Chamber Key at the Dungeon Merchant (<code className="kc-cmd-inline">/warp dungeon</code>). Keys open the raid chests behind Draedon.
           </li>
         </ol>
 
@@ -70,9 +71,9 @@ export default function DungeonTeaser() {
 
         <div className={s.keys}>
           <SlotGrid label="Chamber keys" title="Chamber keys" columns={3}>
-            <Slot label="Diamond Chamber Key" icon="key" rarity="rare" lines={['Opens a Diamond Raid Chest (2 items).', 'Forged at the Locksmith.']} />
-            <Slot label="Emerald Chamber Key" icon="key" rarity="rare" lines={['Opens an Emerald Raid Chest (3 items).', 'Forged at the Locksmith.']} />
-            <Slot label="Star Chamber Key" icon="key" rarity="rare" lines={['Opens a Star Raid Chest (3 items).', 'Forged at the Locksmith.']} />
+            <Slot label="Diamond Chamber Key" icon="key" rarity="rare" lines={['Opens a Diamond Raid Chest (2 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            <Slot label="Emerald Chamber Key" icon="key" rarity="rare" lines={['Opens an Emerald Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            <Slot label="Star Chamber Key" icon="key" rarity="rare" lines={['Opens a Star Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
           </SlotGrid>
         </div>
 
@@ -120,8 +121,8 @@ export default function DungeonTeaser() {
                   <dd>{d.boss}</dd>
                 </div>
                 <div>
-                  <dt>Meter</dt>
-                  <dd>{d.meter}</dd>
+                  <dt>Twist</dt>
+                  <dd>{d.twist}</dd>
                 </div>
                 <div>
                   <dt>Points</dt>
