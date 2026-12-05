@@ -71,7 +71,7 @@ export const joining: Guide = {
     { type: 'h2', text: 'Joining on Bedrock' },
     {
       type: 'p',
-      text: `In Minecraft open **Play**, then **Servers**, then **Add Server**. Address \`${site.address}\`, port \`${site.bedrockPort}\`. The first time, Minecraft may ask if you trust the server. Consoles need a helper app such as BedrockConnect. The first time you join, Minecraft downloads our Bedrock resource packs (about 9 MB): accept them and you get our custom item icons, armor, rank tags, sounds, dungeon monsters and pets. Some monsters show as plain shadow figures on Bedrock, and some items look like their plain Minecraft item.`,
+      text: `In Minecraft open **Play**, then **Servers**, then **Add Server**. Address \`${site.address}\`, port \`${site.bedrockPort}\`. The first time, Minecraft may ask if you trust the server. Consoles need a helper app such as BedrockConnect. The first time you join, Minecraft downloads our Bedrock resource packs (about 9 MB): accept them and you get our custom items (3D weapons in your hand too), armor, rank tags, sounds, dungeon monsters and pets. Some monsters show as plain shadow figures on Bedrock, and some items look like their plain Minecraft item.`,
     },
     {
       type: 'callout',

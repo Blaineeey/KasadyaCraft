@@ -45,7 +45,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play on Bedrock (phone, console, Windows Bedrock)?' },
     {
       type: 'p',
-      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom item icons, armor, rank tags, sounds, dungeon monsters and pets. Some monsters show as plain shadow figures on Bedrock.`,
+      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom items (3D weapons too), armor, rank tags, sounds, dungeon monsters and pets. Some monsters show as plain shadow figures on Bedrock.`,
     },
     { type: 'h3', text: 'Do I need a paid Minecraft account?' },
     {
