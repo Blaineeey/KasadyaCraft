@@ -1,4 +1,5 @@
 import type { WikiPage } from '@/lib/content'
+import { PET_EGG_LINE } from '@/content/facts'
 
 /*
  * Sources (read-only, 2026-12-02): KasadyaDelves 1.1.0, mossfall.yml defaults and the code in dev.kasadya.delve.open.
@@ -95,6 +96,7 @@ export const mossfallRuins: WikiPage = {
       title: 'No daily limit',
       text: 'Key Fragments, XP and materials have no daily limit in Mossfall Ruins. Farm as long as you dare: 64 Key Fragments buy a Chamber Key at the Dungeon Merchant.',
     },
+    { type: 'p', text: PET_EGG_LINE },
     { type: 'h2', text: 'Safe spots' },
     {
       type: 'p',

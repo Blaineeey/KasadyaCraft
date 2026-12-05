@@ -1,4 +1,4 @@
-import { DAILY_QUEST_BONUS, DAILY_QUESTS, count } from '@/content/facts'
+import { DAILY_QUEST_BONUS, DAILY_QUEST_XP, DAILY_QUESTS, count } from '@/content/facts'
 import type { WikiPage } from '@/lib/content'
 import { CHECKOUT_MODE } from '@/lib/store'
 import { VOTE_REWARD_TEXT, voteSites } from '@/lib/vote'
@@ -60,8 +60,8 @@ export const features: WikiPage = {
     {
       type: 'list',
       items: [
-        `${DAILY_QUESTS.perDay} daily quests in \`/dquests\`, ${count(DAILY_QUESTS.xpEach)} XP each. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`,
-        'Daily, weekly and monthly rewards in `/rewards`, Tokens included.',
+        `${DAILY_QUESTS.perDay} daily dungeon quests in \`/dquests\`, drawn from ${DAILY_QUESTS.pool.length}, ${count(DAILY_QUEST_XP.min)} to ${count(DAILY_QUEST_XP.max)} XP each. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`,
+        'Daily, weekly and monthly rewards in `/rewards`: a crate key, ores, diamonds and points.',
         `Voting in \`/vote\`: ${VOTE_REWARD_TEXT} per vote, on ${voteSites.length} sites. Links on the [vote page](/vote).`,
         'Playtime levels in `/levels`: money, XP, points and Tokens as your hours add up.',
         'The AFK pool at `/warp afk`: 10 points every 20 minutes. See [AFK pool](/wiki/afk-pool).',

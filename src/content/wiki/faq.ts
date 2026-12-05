@@ -45,7 +45,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play on Bedrock (phone, console, Windows Bedrock)?' },
     {
       type: 'p',
-      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Custom dungeon monsters and some icons may not show on Bedrock.`,
+      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom item icons, armor, rank tags, sounds, dungeon monsters and pets. Some monsters show as plain shadow figures on Bedrock.`,
     },
     { type: 'h3', text: 'Do I need a paid Minecraft account?' },
     {
@@ -57,7 +57,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Do I need the resource pack?' },
     {
       type: 'p',
-      text: 'Yes, Survival needs it for the custom items, dungeon mobs and menus. The game asks with two buttons: click **Proceed**. Disconnect takes you off the server. Clicked it by accident? Rejoin and pick Proceed. To skip the question, go to Multiplayer, select the server, click Edit and set Server Resource Packs to Enabled.',
+      text: 'Yes, Survival needs it for the custom items, dungeon mobs and menus. The game asks with two buttons: click **Proceed**. Disconnect takes you off the server. Clicked it by accident? Rejoin and pick Proceed. To skip the question, go to Multiplayer, select the server, click Edit and set Server Resource Packs to Enabled. On Bedrock, Minecraft downloads our Bedrock packs (about 9 MB) the first time you join: accept them when asked.',
     },
     { type: 'h3', text: 'I joined but I am in a plaza. Where is Survival?' },
     {

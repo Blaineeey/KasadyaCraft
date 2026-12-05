@@ -1,5 +1,6 @@
 import {
   DAILY_QUEST_BONUS,
+  DAILY_QUESTS,
   LIVE_SHOP_SECTIONS,
   TOKEN_SOURCES_TEXT,
   joinAnd,
@@ -30,8 +31,8 @@ import type { ContentBlock, WikiPage } from '@/lib/content'
  * - FreeCoinFlip: min 1000, tax enabled 5% (balancer log)
  * - QuickShop: cost 100, refund false, fee-for-price-change 50, tax 0.05; ARM stall prices; AlonsoTags prices
  * - LuckPerms default: essentials.pay, no playerpoints.pay, no flaretokens pay
- * - Tokens: DailyRewards `tokens give` 10/50/150, ODailyQuests global_reward 25, Playtime.yml `ft give` (850),
- *   via TOKEN_SOURCES in src/content/facts.ts
+ * - Tokens (since 2026-12-05): Playtime.yml `ft give` (850) and /pointshop (25 points each); /rewards and the
+ *   daily quest bonus pay no Tokens any more. Via TOKEN_SOURCES in src/content/facts.ts
  */
 const priceRows = shopPrices([
   'Diamond',
@@ -140,7 +141,7 @@ export const economy: WikiPage = {
           'AFK pool, chat games (5 a win), Lab of Horrors and delve clears, weekly and monthly rewards, playtime level V',
           'Chat colours (`/chatcolor`, ✪250 or ✪500), glow (`/glowshop`, ✪500 to ✪3,000), and Tokens or crate keys in `/pointshop` (✪25 = ⛃1)',
         ],
-        ['Tokens (⛃)', TOKEN_SOURCES_TEXT, 'Crate keys in `/keys`, also inside `/purchase`. Tokens are worth the most and never turn back into points.'],
+        ['Tokens (⛃)', TOKEN_SOURCES_TEXT.charAt(0).toUpperCase() + TOKEN_SOURCES_TEXT.slice(1), 'Crate keys in `/keys`, also inside `/purchase`. Tokens are worth the most and never turn back into points.'],
       ],
     },
     {
@@ -238,7 +239,7 @@ export const economy: WikiPage = {
       type: 'list',
       items: [
         'Mining is the steady earner at the start. Diamonds sell for $100 each.',
-        `Do all 3 daily quests: you get ${DAILY_QUEST_BONUS} on top of the XP from each quest.`,
+        `Do all ${DAILY_QUESTS.perDay} daily dungeon quests: you get ${DAILY_QUEST_BONUS} on top of the XP from each quest.`,
         'Claim `/rewards` every day and check `/levels` as your playtime grows. Level II already pays $500.',
         'Sell to players for more than the shop pays. Set up a [chest shop](/wiki/player-shops) on your plot.',
         'A Mall stall costs at least $5,000 a week. Start with chest shops on your plot and rent a stall once you sell enough to cover it.',

@@ -8,6 +8,8 @@ import type { WikiPage } from '@/lib/content'
  *   Sweeping Edge III; the axe Sharpness V, Unbreaking III, Efficiency V), CLERIC + CLERIC_PRICE (5 tiers).
  * - Drop lines: LOH_CHEST / LOH_CLEAR / LOH_MOBS (KasadyaDungeon config.yml, MythicMobs loh.yml), GH_CHEST (KasadyaDelves loot.yml
  *   extra: every delve chest and mimic), GH_CLEAR / RF_CLEAR (rewards.yml clear-drops A / C), MF_TIER / MF_BOSS (mossfall.yml).
+ * - 2026-12-05 KasadyaDelves 1.8.0, The Rootbound Foundry: only dungeon items (loot.yml common_C / uncommon_C / rare_C, extra_C instead
+ *   of extra, mob-drops.C), RF_CLEAR silver 4-6 / gold 1-2 55% / crest 25%, vault 2-3 silver; numbers in ./delve-facts.ts FOUNDRY_LOOT.
  * - In game: the villager at /warp dungeon (datapack kasadya_merchant), /dungeontrader, /dungeondrops, the Codex and /dungeon buttons.
  * Change the numbers here when the generator changes.
  */
@@ -66,8 +68,8 @@ export const dungeonMerchant: WikiPage = {
       head: ['Coin', 'Rarity', 'Worth', 'Where it drops'],
       rows: [
         ['Bronze Dungeon Coin', 'Common', '1', 'Monsters and chests of every dungeon'],
-        ['Silver Dungeon Coin', 'Uncommon', '9 Bronze', 'Every paid clear, the Mossfall bosses, some chests and the outer Mossfall rings'],
-        ['Gold Dungeon Coin', 'Rare', '9 Silver', 'Paid clears and the Mossfall bosses (a chance each time)'],
+        ['Silver Dungeon Coin', 'Uncommon', '9 Bronze', 'Every paid clear, the Mossfall bosses, some chests, the outer Mossfall rings, and the chests and monsters of The Rootbound Foundry'],
+        ['Gold Dungeon Coin', 'Rare', '9 Silver', 'Paid clears and the Mossfall bosses (a chance each time), rare chests and wardens of The Rootbound Foundry'],
       ],
     },
     {
@@ -81,7 +83,7 @@ export const dungeonMerchant: WikiPage = {
       head: ['Relic', 'Drops from', 'Needed for'],
       rows: [
         ["Draedon's Serum", 'Draedon, Lab of Horrors (paid clears, 10%)', 'Baruka, Kirly'],
-        ["Regent's Crest", 'Gloomhold Keep (paid clears, 15%) and The Rootbound Foundry (paid clears, 20%)', 'Celestial Staff, Cleric Helmet V'],
+        ["Regent's Crest", 'Gloomhold Keep (paid clears, 15%) and The Rootbound Foundry (paid clears 25%, rare chests 6%)', 'Celestial Staff, Cleric Helmet V'],
         ["Reaper's Skull Pendant", 'The Reaper, Mossfall Ruins (4%)', 'Bloodmoon'],
         ["Necromancer's Phylactery", 'The Necromancer, Mossfall Ruins (4%)', 'Twilight Grandstaff, Cleric Helmet IV'],
         ['Eye of Argos', 'Argos, Mossfall Ruins (4%)', 'Axe, Kuzans Wrath'],
@@ -159,9 +161,9 @@ export const dungeonMerchant: WikiPage = {
         ],
         [
           '[The Rootbound Foundry](/wiki/rootbound-foundry)',
-          'Every chest and mimic: 1 to 3 Bronze (50%), 1 Silver (6%)',
-          'None',
-          "3 to 5 Silver, 1 or 2 Gold (45%), Regent's Crest (20%)",
+          'Only dungeon items. Every chest and mimic: 1 or 2 Bronze (60%), 1 Silver (8%) on top; rare rolls: 1 Gold (22%), Regent’s Crest (6%)',
+          'Troops: 1 or 2 Bronze (12%), 1 Silver (1.5%). Elites: 2 to 4 Bronze (50%), 1 Silver (15%). Wardens: 1 Silver (60%), 1 Gold (4%)',
+          "4 to 6 Silver, 1 or 2 Gold (55%), Regent's Crest (25%), and 2 or 3 Silver in the vault",
         ],
         [
           '[Mossfall Ruins](/wiki/mossfall-ruins)',
@@ -175,7 +177,7 @@ export const dungeonMerchant: WikiPage = {
       type: 'callout',
       tone: 'info',
       title: 'How long does it take?',
-      text: 'A busy player earns about 200 to 250 Bronze worth a day in each dungeon. A Tavern weapon takes two to three days of play, the Cleric Helmet V about two weeks.',
+      text: 'A busy player earns about 200 to 250 Bronze worth a day in each dungeon, and more in The Rootbound Foundry, our hardest. A Tavern weapon takes two to three days of play, the Cleric Helmet V about two weeks.',
     },
   ],
 }

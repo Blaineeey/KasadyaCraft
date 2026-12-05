@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { PixelButton } from '@/components/ui'
-import { CHECKOUT_MODE, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, ranks, tokensFirstRewards } from '@/lib/store'
+import { CHECKOUT_MODE, PLAYTIME_MENU, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, ranks, tokensFromPlaytime } from '@/lib/store'
 import s from './StoreTeaser.module.css'
 
 /**
@@ -44,9 +44,9 @@ export default function StoreTeaser() {
 
       <p className={s.text}>
         Ranks are sold on our web store{webOpen ? '' : ', which is opening soon'}. The crate keys in{' '}
-        <code className="kc-cmd-inline">/keys</code> cost Tokens, which you earn by playing. Your first{' '}
-        <code className="kc-cmd-inline">/rewards</code> claims already give{' '}
-        {formatPrice({ currency: 'tokens', amount: tokensFirstRewards })}.
+        <code className="kc-cmd-inline">/keys</code> cost Tokens, which you earn by playing: playtime levels in{' '}
+        <code className="kc-cmd-inline">{PLAYTIME_MENU}</code> give {formatPrice({ currency: 'tokens', amount: tokensFromPlaytime })}, and{' '}
+        <code className="kc-cmd-inline">/pointshop</code> turns Points into Tokens.
       </p>
 
       <p className={s.fine}>Cosmetics are looks only. They never win fights.</p>

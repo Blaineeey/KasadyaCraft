@@ -15,9 +15,9 @@
  *   (ranks are permanent). /store in game now links to the web store.
  * - /purchase (aliases /buy, /beli, /tokenshop) no longer sells ranks for Tokens: Tokens buy every
  *   crate key in /keys (also inside /purchase). Points buy Tokens and keys in /pointshop.
- * - Tokens come from /rewards (daily 10, weekly 50, monthly 150), all 3 daily
- *   quests (25) and the playtime ladder (/levels, 850 in total). See
- *   tokenSources below (CHANGELOG, ECONOMY FIXER ~04:40-05:00, 2026-11-25).
+ * - Tokens come only from the playtime ladder (/levels, 850 in total) and the point shop
+ *   (/pointshop, 25 Points = 1 Token). /rewards and the daily quests stopped paying Tokens on
+ *   2026-12-05 (owner: Tokens are worth the most, so keep them scarce). See tokenSources below.
  * - Never build a fake checkout, never collect payment details, never invent
  *   prices. Every in-game price below comes from a config (cited per item).
  * - Real-money prices (`web.price`): the site never shows a price while `placeholder: true`.
@@ -40,7 +40,7 @@
  * RE-CHECKED after the GAMEPLAY + ECONOMY FIXERS (CHANGELOG 04:30-05:00):
  * - LP export /root/launch/work/gameplay/gameplay-fix-after.json.gz: mvp++ has no
  *   essentials.god; mvp+ fly only in world=plotworld / world=shoppingmall
- * - PURCHASE/Keys.yml Spawner_Key (100 Tokens, single key), spawner_crate.yml placed
+ * - PURCHASE/Keys.yml Spawner_Key (150 Tokens since 2026-12-05, was 100; single key), spawner_crate.yml placed
  * - DailyRewards config.yml + ODailyQuests global_reward (token sources)
  *
  * ENVIRONMENT (all optional, read at build time):
@@ -604,7 +604,7 @@ export const tokenMilestones: { level: string; playtime: string; hours: number; 
 export const tokensFromPlaytime = tokenMilestones.reduce((sum, m) => sum + m.tokens, 0)
 
 export interface TokenSource {
-  id: 'daily' | 'weekly' | 'monthly' | 'quests' | 'playtime'
+  id: 'pointshop' | 'playtime'
   /** Short name, e.g. 'Daily reward'. */
   name: string
   /** The command that opens it in game. */
@@ -612,41 +612,25 @@ export interface TokenSource {
   tokens: number
   /** How often, in plain words: 'Every day', 'Once per level'. */
   every: string
-  /** true = you can claim it again and again; false = one-off (the playtime ladder). */
+  /** true = any time, as often as you like (the point shop); false = one-off (the playtime ladder). */
   repeats: boolean
 }
 
+/** DeluxeMenus PURCHASE/Points.yml (/pointshop): `points take 25` + `tokens give 1` (5 for 125 and so on). */
+export const POINTS_PER_TOKEN = 25
+
 /**
- * EVERY way to earn Tokens today (grep of `ft|tokens give` over the plugins, ECONOMY FIXER):
- * - DailyRewards config.yml: daily +10, weekly +50, monthly +150 (normal and premium lists)
- * - ODailyQuests config.yml global_reward (all 3 daily quests done): +25, next to $1,500 + a diamond block
+ * EVERY way to get Tokens (grep of `ft|tokens give` over the plugins, re-checked 2026-12-05):
  * - DeluxeMenus BASIC/Playtime.yml: 850 in total (tokenMilestones)
- * Not a source: mob or mining drops (FlareTokens drops.yml is empty), voting (it gives Vote crate keys, see src/lib/vote.ts), the dungeon.
+ * - DeluxeMenus PURCHASE/Points.yml (/pointshop): 25 Points = 1 Token, any time
+ * No longer a source (owner, 2026-12-05: Tokens are worth the most): DailyRewards /rewards (was 10 / 50 / 150)
+ * and the ODailyQuests all-done bonus (was 25). Never a source: mob or mining drops (FlareTokens drops.yml is
+ * empty), voting (it gives Vote crate keys, see src/lib/vote.ts), the dungeons.
  */
 export const tokenSources: TokenSource[] = [
-  { id: 'daily', name: 'Daily reward', command: '/rewards', tokens: 10, every: 'Every day', repeats: true },
-  { id: 'weekly', name: 'Weekly reward', command: '/rewards', tokens: 50, every: 'Every week', repeats: true },
-  { id: 'monthly', name: 'Monthly reward', command: '/rewards', tokens: 150, every: 'Every 30 days', repeats: true },
-  { id: 'quests', name: 'All 3 daily quests', command: '/dquests', tokens: 25, every: 'Every day', repeats: true },
+  { id: 'pointshop', name: 'Point shop', command: '/pointshop', tokens: 1, every: `For every ${POINTS_PER_TOKEN} Points`, repeats: true },
   { id: 'playtime', name: 'Playtime levels', command: PLAYTIME_MENU, tokens: tokensFromPlaytime, every: 'Once per level', repeats: false },
 ]
-
-function sourceTokens(id: TokenSource['id']): number {
-  return tokenSources.find((t) => t.id === id)?.tokens ?? 0
-}
-
-/** Your very first /rewards claims (daily, weekly and monthly are all open on day one): 210. */
-export const tokensFirstRewards = sourceTokens('daily') + sourceTokens('weekly') + sourceTokens('monthly')
-
-/** Day one for someone who also finishes all 3 daily quests: 235. */
-export const tokensFirstDay = tokensFirstRewards + sourceTokens('quests')
-
-/**
- * ECONOMY FIXER pace estimate (CHANGELOG ~04:40-05:00): an active daily player earns about 47 Tokens a
- * day, playtime levels V and XI included. (The old "VIP after 2 to 2.5 weeks" went away on 2026-11-28:
- * Tokens no longer buy ranks.)
- */
-export const tokenPace = { perDay: 47 } as const
 
 /* ------------------------------------------------------------------------ */
 /* Store items                                                              */
@@ -792,7 +776,8 @@ const keyItems: StoreItem[] = [
     web: { tebexPackageId: null, price: { PHP: 30, USD: 0.59 }, placeholder: true },
   },
   {
-    // PURCHASE/Keys.yml Spawner_Key: `ft remove 100` + `crate key give spawner 1` (single keys only, no 12-pack).
+    // PURCHASE/Keys.yml Spawner_Key: `ft remove 150` + `crate key give spawner 1` (single keys only, no 12-pack).
+    // 150 Tokens since 2026-12-05 (owner: 100 was too cheap).
     // The Spawner crate stands at /warp crates (spawner_crate.yml Positions -52,71,46,spawn).
     id: 'key-spawner',
     category: 'keys',
@@ -800,7 +785,7 @@ const keyItems: StoreItem[] = [
     summary: 'A real mob spawner for your grinder in the Wild.',
     icon: 'spawner',
     rarity: 'legendary',
-    price: { currency: 'tokens', amount: 100 },
+    price: { currency: 'tokens', amount: 150 },
     howToGet: 'In game: type /keys (or /purchase, then Keys) and pay with Tokens. One key at a time. Open the Spawner crate at /warp crates.',
     status: 'in-game',
     sprite: { shape: 'key', tone: 'spawner' },

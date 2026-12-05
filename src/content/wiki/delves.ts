@@ -6,13 +6,18 @@ import {
   DELVE_RULES,
   DELVES,
   DELVES_CHECKED,
+  FOUNDRY_LOOT,
   keyChanceText,
   livesFor,
   vaultText,
 } from './delve-facts'
+import { PET_EGG_LINE } from '@/content/facts'
 
 /*
- * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts. 2026-12-04 (1.6.1): the
+ * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts. 2026-12-05 (1.8.0): the chests,
+ * vault, kills and pet egg of The Rootbound Foundry (FOUNDRY_LOOT), warden chests (loot.yml odds.warden). 2026-12-05 (1.9.0): every mini boss of
+ * both delves leaves a glowing chest where it falls (chest/DelveChests.miniBossChest, odds.warden), Pet Eggs drop from delve kills (KasadyaPets). 2026-12-05 (1.7.0): the sidebar
+ * (TAB scoreboard "delve", %kasadyadelves_objective_1/2, time, time_limit, difficulty, floor, lives_total, omen, kills, players%). 2026-12-04 (1.6.1): the
  * second delve is The Rootbound Foundry (script-C.json), Cinderworks is off; per-delve time limits, Rootbound rare chest table (loot.yml rare_C).
  * - ui/HubMenu.java (/dungeon outside a run: "Dungeons" menu with Lab of Horrors, the delves, Open parties, an invitation,
  *   How it works, Codex, Rewards are waiting), ui/DungeonMenu.java (Recommended gear, Lives, Rewards, Your results,
@@ -156,6 +161,7 @@ export const delves: WikiPage = {
     {
       type: 'list',
       items: [
+        '**Sidebar**: the dungeon and its difficulty, the floor, your goal and how far along it is, the open bonus room, the time and the time limit, the lives left, the omen, your kills and the party size.',
         '**Boss bar**: your goal right now, and how far along you are.',
         '**Action bar**: an arrow that points to your next target, and in Gloomhold Keep your Gloom number.',
         '**Glowing floor**: a trail of light blocks that leads to the next target. `/dungeon trail` hides it or shows it again, just for you.',
@@ -198,10 +204,11 @@ export const delves: WikiPage = {
     {
       type: 'list',
       items: [
-        `Each floor has its own chests, in new spots every run (${G.name}: ${G.chestsPerFloor.join(', ')} per floor; ${C.name}: ${C.chestsPerFloor.join(', ')}). Each run also hides one secret chest. ${G.name} adds one dark chest in a far wing, and the optional rooms of ${C.name} can add more.`,
+        `Each floor has its own chests, in new spots every run (${G.name}: ${G.chestsPerFloor.join(', ')} per floor; ${C.name}: ${C.chestsPerFloor.join(', ')}). Each run also hides one secret chest. ${G.name} adds one dark chest in a far wing. In ${C.name} the optional rooms can add more, and each of the five wardens leaves a chest when it falls.`,
         'Every player gets their own loot from each chest. Nobody can take yours.',
         `A chest opens once the main job of its floor is done (in ${G.name}: once its room is lit). The chat tells you when.`,
         `Unopened chests sparkle and chime softly when you are within ${R.chestHintBlocks} blocks.`,
+        `Every **mini boss** leaves a chest **where it falls**: the Barrack Reaver and the Court Bulwark in ${G.name}, the five wardens in ${C.name}. It glows through walls until you have opened it, and it is open at once.`,
         `Each chest gives ${R.chestRollsMin} or ${R.chestRollsMax} items. Higher floors have better odds, and the secret chest the best.`,
         `You can loot **${R.chestsPerDay} chests a day**, both delves together. After that, chests are empty for you until midnight (Philippine time). Failed runs count too.`,
       ],
@@ -215,12 +222,12 @@ export const delves: WikiPage = {
     {
       type: 'table',
       caption: 'What a chest can hold',
-      head: ['Tier', 'Items'],
+      head: ['Tier', G.name, `${C.name} (only dungeon items)`],
       rows: [
-        ['Common', 'Bread, cooked beef, arrows, coal, iron ingots, gold ingots, redstone, lapis lazuli, bones'],
-        ['Uncommon', 'Golden carrots, emeralds, quartz, amethyst shards, obsidian, bottles o’ enchanting, spectral arrows, a Potion of Healing'],
-        [`Rare (${G.name})`, `A diamond, a golden apple, a name tag or an enchanted book: ${G.books}`],
-        [`Rare (${C.name})`, `One or two diamonds, a golden apple, a name tag, netherite scrap, ender pearls or an enchanted book: ${C.books}`],
+        ['Common', 'Bread, cooked beef, arrows, coal, iron ingots, gold ingots, redstone, lapis lazuli, bones', FOUNDRY_LOOT.common],
+        ['Uncommon', 'Golden carrots, emeralds, quartz, amethyst shards, obsidian, bottles o’ enchanting, spectral arrows, a Potion of Healing', FOUNDRY_LOOT.uncommon],
+        ['Rare', `A diamond, a golden apple, a name tag or an enchanted book: ${G.books}`, FOUNDRY_LOOT.rare],
+        ['On top, every chest and mimic', '1 to 3 Bronze Dungeon Coins (50%), a Silver Dungeon Coin (6%)', FOUNDRY_LOOT.onTop],
       ],
     },
     {
@@ -235,6 +242,7 @@ export const delves: WikiPage = {
         ['Floor 5', '57%', '33%', '10%'],
         ['Secret chest', '40%', '45%', '15%'],
         ['Vault roll', '45%', '43%', '12%'],
+        ['Mini boss chest (both delves)', pct(FOUNDRY_LOOT.wardenOdds.common), pct(FOUNDRY_LOOT.wardenOdds.uncommon), pct(FOUNDRY_LOOT.wardenOdds.rare)],
       ],
     },
     { type: 'h2', text: 'Rewards' },
@@ -257,11 +265,17 @@ export const delves: WikiPage = {
         ['Vault', vaultText(G), vaultText(C)],
         ['Crate key (one roll, at most one key)', keyChanceText(G), keyChanceText(C)],
         ['Special gear', `${G.specialChance}% chance`, `${C.specialChance}% chance`],
+        ['Pet Egg', 'None', `Always one: Rare ${FOUNDRY_LOOT.petEgg.rare}%, Epic ${FOUNDRY_LOOT.petEgg.epic}%, Legendary ${FOUNDRY_LOOT.petEgg.legendary}%`],
       ],
     },
     {
       type: 'p',
       text: 'The first-clear-of-the-day bonus counts once per delve per day. Days end at midnight Philippine time. Rewards that do not fit in your inventory wait for you: type `/dungeon claim`.',
+    },
+    { type: 'p', text: `${PET_EGG_LINE} A paid clear of ${C.name} always gives one more, rare or better.` },
+    {
+      type: 'p',
+      text: `In ${C.name} every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks and dungeon items to the one who kills it, and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,
     },
     { type: 'h3', text: 'Rank' },
     {

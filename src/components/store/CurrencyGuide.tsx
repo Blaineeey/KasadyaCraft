@@ -12,7 +12,8 @@ interface Currency {
   spend: ReactNode
 }
 
-/* Sources: FlareTokens (tokenSources in src/lib/store.ts: /rewards, daily quests, playtime levels),
+/* Sources: FlareTokens (tokenSources in src/lib/store.ts: playtime levels and /pointshop; /rewards and the daily
+   quests stopped paying Tokens on 2026-12-05),
    PlayerPoints (AFK pool 10 per 20 min, chat games 5, Lab of Horrors 40-60 per clear, delve clears, Playtime L5 500,
    weekly reward 50, monthly 100; spent in /chatcolor, /glowshop and /pointshop: 25 points = 1 Token, never the other way),
    Vault money ($250 start). CHANGELOG economy audit + ECONOMY FIXER 2026-11-25, re-checked 2026-11-27.
@@ -24,8 +25,8 @@ const currencies: Currency[] = [
     art: <StoreSprite shape="tokens" size={48} />,
     earn: (
       <>
-        <code>/rewards</code> every day, week and month, all three daily quests in <code>/dquests</code>, and playtime levels
-        in <code>{PLAYTIME_MENU}</code>.
+        Playtime levels in <code>{PLAYTIME_MENU}</code>, and Points turned into Tokens in <code>/pointshop</code>. Daily
+        rewards and quests do not pay Tokens.
       </>
     ),
     spend: (

@@ -65,7 +65,7 @@ export const features: Feature[] = [
     rarity: 'common',
     recipe: [_, 'book', _, 'star', 'check', 'star', _, 'coin', _],
     flavour: 'Something to do every single day.',
-    body: 'New quests show up every day. Finish them for rewards, then grab your daily reward too. Log in, check the list, go.',
+    body: 'New dungeon quests every day: hunt the monsters and bosses on your list for XP and a bonus, then grab your daily reward too.',
     commands: ['/dquests', '/rewards'],
     href: '/wiki/rewards',
     linkLabel: 'Rewards and quests',

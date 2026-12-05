@@ -1,4 +1,4 @@
-import { DAILY_QUESTS, TOKEN_SOURCES, count } from '@/content/facts'
+import { TOKEN_SOURCES, count } from '@/content/facts'
 import type { Guide } from '@/lib/content'
 import { CHECKOUT_MODE, formatPrice, getRank, listPrice } from '@/lib/store'
 import { PLAYTIME_COMMAND, PLAYTIME_LEVELS, RANK_COMMANDS, RANK_LADDER } from './facts'
@@ -9,8 +9,8 @@ import { PLAYTIME_COMMAND, PLAYTIME_LEVELS, RANK_COMMANDS, RANK_LADDER } from '.
  * /ranks (also /purchase > Ranks) is a showcase with perks, dollar price and the web store link; Tokens no longer
  * buy ranks. Dollar prices from src/lib/store.ts (`web`). LuckPerms groups (inheritance default > vip > ... > mvp++,
  * plots, homes, kits, commands), Essentials kits.yml + config.yml sethome-multiple, ARM Limits, FlareTokens sources
- * (TOKEN_SOURCES in src/content/facts.ts: DailyRewards 10/50/150, ODailyQuests global_reward 25, Playtime.yml levels
- * V, XI, XII, XVII = 850; FlareTokens drops.yml empty), Tokens buy crate keys in /keys,
+ * (TOKEN_SOURCES in src/content/facts.ts: Playtime.yml levels V, XI, XII, XVII = 850 and /pointshop 25 points each;
+ * /rewards and the daily quest bonus pay no Tokens since 2026-12-05; FlareTokens drops.yml empty), Tokens buy crate keys in /keys,
  * LuckPerms mvp+ essentials.fly only with world contexts plotworld + shoppingmall (Essentials world-change-fly-reset),
  * MythicDungeons LabOfHorrors Requirements.Permission false (no rank needed).
  */
@@ -45,7 +45,7 @@ export const ranksAndKits: Guide = {
     },
     {
       type: 'p',
-      text: `Tokens no longer buy ranks, but you still earn them by playing. Claim \`/rewards\` for ${TOKEN_SOURCES.daily} a day, ${TOKEN_SOURCES.weekly} a week and ${TOKEN_SOURCES.monthly} a month, finish all ${DAILY_QUESTS.perDay} daily quests for ${TOKEN_SOURCES.quests} more, and playtime levels in \`${PLAYTIME_COMMAND}\` add ${count(TOKEN_SOURCES.playtime)} over time (your first 100 come at ${firstTokenLevel.after}). Spend them on crate keys in \`/keys\`.`,
+      text: `Tokens no longer buy ranks, but you still earn them by playing. Playtime levels in \`${PLAYTIME_COMMAND}\` add ${count(TOKEN_SOURCES.playtime)} over time (your first 100 come at ${firstTokenLevel.after}), and \`/pointshop\` turns Points into Tokens (${TOKEN_SOURCES.pointsPerToken} Points each). Spend them on crate keys in \`/keys\`.`,
     },
     {
       type: 'table',
