@@ -7,18 +7,36 @@
  * Token amounts are NOT repeated here: they come from tokenSources in src/lib/store.ts (the store's
  * single source of truth), so /store, /wiki and /guides always agree.
  */
-import { PLAYTIME_MENU, tokenSources, type TokenSource } from '@/lib/store'
+import { PLAYTIME_MENU, POINTS_PER_TOKEN } from '@/lib/store'
 
 export const FACTS_CHECKED = '2026-11-25'
-
-/** Tokens one source pays (DailyRewards, ODailyQuests global_reward, Playtime.yml), via src/lib/store.ts. */
-const tokensFrom = (id: TokenSource['id']): number => tokenSources.find((t) => t.id === id)?.tokens ?? 0
 
 /** Money formatting: 0.4 -> "$0.40", 8 -> "$8", 5000 -> "$5,000". */
 export function money(n: number): string {
   const whole = Number.isInteger(n)
   return `$${n.toLocaleString('en-US', { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 })}`
 }
+
+/**
+ * Pet Eggs (KasadyaPets 1.2.0, plugins/KasadyaPets/config.yml eggs, owner's rule 2026-12-05): they drop ONLY from mobs
+ * killed in the dungeon worlds (eggs.worlds: delves, mossfall, dungeons), 1 in eggs.chance.damage kills; mining/farming/fishing 0.
+ * KasadyaPets 1.3.0 (2026-12-06): every /pets action is one click / tap (Bedrock + mobile): Hatch Eggs button, click a pet for its
+ * options (summon, boost, feed, ascend, release), a click while holding an egg opens the hatch menu.
+ */
+export const PET_EGG_CHANCE = 250
+/**
+ * 2026-12-06 (KasadyaDelves 1.10.0, KasadyaDungeon 1.5.0; DungeonTrader EGG / EGG_HARD): one guaranteed egg every paid clear of every
+ * dungeon and every Mossfall boss kill (helpers with 25%+ of the damage, and the top damage). Rarity -> % (weights add up to 100).
+ */
+export const BOSS_EGG = { common: 50, uncommon: 30, rare: 14, epic: 5, legendary: 1 } as const
+export const BOSS_EGG_HARD = { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 } as const
+/** "Common 50%, Uncommon 30%, Rare 14%, Epic 5%, Legendary 1%" */
+export const eggOdds = (w: Record<string, number>) =>
+  Object.entries(w)
+    .map(([r, n]) => `${r[0].toUpperCase()}${r.slice(1)} ${n}%`)
+    .join(', ')
+
+export const PET_EGG_LINE = `Every mob you kill in a dungeon, bosses too, has a 1 in ${PET_EGG_CHANCE} chance to drop a **Pet Egg**. On top of that, **every paid clear of a dungeon and every Mossfall boss kill gives one egg for sure** (${eggOdds(BOSS_EGG)}; The Rootbound Foundry gives better odds). Dungeons are the only place eggs drop. To hatch one, open \`/pets\` and click **Hatch Eggs**, or click with the egg in your hand. Click a pet in \`/pets\` to summon it, pick its boost, feed it treats, ascend or release it. One tap does it all, on Bedrock and phones too.`
 
 /** Plain count with thousands separators: 2000 -> "2,000". */
 export const count = (n: number) => n.toLocaleString('en-US')
@@ -89,33 +107,48 @@ interface PriceEntry {
 }
 
 /**
- * <srv>/plugins/EconomyShopGUI/shops/*.yml, buy / sell per item (re-read after the round 3 reprice,
- * files dated 2026-11-25 07:22). Raw materials sell for 25% of the buy price.
+ * <srv>/plugins/EconomyShopGUI/shops/*.yml, buy / sell per item, re-read after the 2026-12-06 rebalance
+ * (/root/econ/rebalance.py; owner: farming "wayy to cheap", cactus "feels right", mob drops "little bit good",
+ * only farmable items sellable). Selling pays far less than buying (about 1/20 for most raw materials).
  * Raw iron, raw gold, netherite scrap and chests are only listed in Z_EverythingElse (golden apples are
  * buy-only in the Food section since 2026-11-28),
  * which is switched off (see SHOP_SECTIONS), so check `inShop` before quoting them to players.
  * Do NOT tell players to sell iron or gold raw while that section is off: the shop will not take them.
+ * KasadyaSeasons can raise some sell prices by 50% for a season: these are the base prices.
  */
 const SHOP = {
-  Diamond: { buy: 400, sell: 100, section: 'Ores' },
-  'Gold Ingot': { buy: 10, sell: 2.5, section: 'Ores' },
-  'Raw Gold': { buy: 15.2, sell: 3.8, section: 'Z_EverythingElse' },
-  'Iron Ingot': { buy: 6, sell: 1.5, section: 'Ores' },
-  'Raw Iron': { buy: 11.2, sell: 2.8, section: 'Z_EverythingElse' },
-  Coal: { buy: 8, sell: 2, section: 'Ores' },
-  'Lapis Lazuli': { buy: 8, sell: 2, section: 'Ores' },
-  'Oak Log': { buy: 4, sell: 1, section: 'Foraging' },
-  Cod: { buy: 4, sell: 1, section: 'Mobdrops' },
-  'Sugar Cane': { buy: 1, sell: 0.25, section: 'Farming' },
-  Bone: { buy: 0.6, sell: 0.15, section: 'Mobdrops' },
-  Cobblestone: { buy: 0.4, sell: 0.1, section: 'Blocks' },
+  Diamond: { buy: 2000, sell: 100, section: 'Ores' },
+  'Gold Ingot': { buy: 50, sell: 2.5, section: 'Ores' },
+  'Raw Gold': { buy: 76, sell: 3.8, section: 'Z_EverythingElse' },
+  'Iron Ingot': { buy: 30, sell: 1.5, section: 'Ores' },
+  'Raw Iron': { buy: 56, sell: 2.8, section: 'Z_EverythingElse' },
+  Coal: { buy: 40, sell: 2, section: 'Ores' },
+  'Lapis Lazuli': { buy: 40, sell: 2, section: 'Ores' },
+  'Oak Log': { buy: 20, sell: 1, section: 'Foraging' },
+  Cod: { buy: 20, sell: 1, section: 'Mobdrops' },
+  Cactus: { buy: 20, sell: 1, section: 'Farming' },
+  'Sugar Cane': { buy: 17, sell: 1, section: 'Farming' },
+  Pumpkin: { buy: 20, sell: 1, section: 'Farming' },
+  Wheat: { buy: 40, sell: 2, section: 'Farming' },
+  Beetroot: { buy: 20, sell: 2, section: 'Farming' },
+  Potato: { buy: 8, sell: 0.8, section: 'Farming' },
+  Carrot: { buy: 8, sell: 0.8, section: 'Farming' },
+  'Nether Wart': { buy: 6, sell: 1, section: 'Farming' },
+  'Wheat Seeds': { buy: 2.6, sell: null, section: 'Farming', note: 'Seeds are not bought back' },
+  'Rotten Flesh': { buy: 2.6, sell: 0.25, section: 'Mobdrops' },
+  Bone: { buy: 3.4, sell: 0.35, section: 'Mobdrops' },
+  String: { buy: 3.4, sell: 0.35, section: 'Mobdrops' },
+  Gunpowder: { buy: 10, sell: 1, section: 'Mobdrops' },
+  'Ender Pearl': { buy: 15, sell: 1, section: 'Mobdrops' },
+  'Blaze Rod': { buy: 10, sell: 1.5, section: 'Mobdrops' },
+  Cobblestone: { buy: 2.6, sell: 0.1, section: 'Blocks' },
   'Netherite Scrap': { buy: 320, sell: 80, section: 'Z_EverythingElse' },
-  Emerald: { buy: 24, sell: null, section: 'Ores', note: 'Not on the sell list' },
+  Emerald: { buy: 120, sell: null, section: 'Ores', note: 'Not on the sell list' },
   'Netherite Ingot': { buy: 1386, sell: null, section: 'Ores' },
   'Totem of Undying': { buy: 3500, sell: 20, section: 'Tools' },
-  Glass: { buy: 1.6, sell: null, section: 'Blocks', note: 'Crafted' },
-  Chest: { buy: 6.62, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
-  'Golden Apple': { buy: 86.1, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
+  Glass: { buy: 8, sell: null, section: 'Blocks', note: 'Crafted' },
+  Chest: { buy: 33, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
+  'Golden Apple': { buy: 430, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
 } satisfies Record<string, PriceEntry>
 
 export type ShopItem = keyof typeof SHOP
@@ -203,67 +236,87 @@ export const PLAYTIME_TOKEN_LEVELS = PLAYTIME_LADDER.filter((l) => l.tokens)
 /* ------------------------------------------------------------ daily quests */
 
 /**
- * <srv>/plugins/ODailyQuests: global mode only (quests_per_category.global 3, renew_interval 1d),
- * quests/global.yml (4 KILL quests, reward EXP_POINTS 2000 each; quest 2 is HOGLIN since the
- * economy fixer), config.yml global_reward: eco give 1500, diamond_block 1, tokens give 25.
+ * <srv>/plugins/ODailyQuests since 2026-12-05 (owner request): global mode, quests_per_category.global 5, renewal at
+ * midnight Asia/Manila; quests/global.yml = 24 MYTHIC_MOBS quests (written by /root/dq/gen_global.py), each counting
+ * only in the dungeon worlds (required_worlds delves, mossfall, dungeons), reward EXP_POINTS. Every player draws their
+ * own 5. synchronised_progression true: one kill counts for every quest it fits.
+ * config.yml global_reward: eco give 1500, diamond_block 1 (the 25 Tokens are gone).
  */
 export const DAILY_QUESTS = {
-  perDay: 3,
-  xpEach: 2000,
+  perDay: 5,
   pool: [
-    { name: 'Danger..', task: 'Kill 20 zombified piglins' },
-    { name: 'Pigs can fight', task: 'Kill 10 hoglins (crimson forest)' },
-    { name: 'Hot Rod', task: 'Kill 20 blazes' },
-    { name: 'Hot Slime Collector', task: 'Kill 15 magma cubes' },
+    { name: 'Reaver Hunt', task: 'Kill 25 Skeleton Reavers', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 1500 },
+    { name: 'Break the Breakers', task: 'Kill 8 Skeleton Breakers', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 2000 },
+    { name: 'Marksmen Down', task: 'Kill 12 Skeleton Marksmen', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 1500 },
+    { name: 'Deep Delver', task: 'Kill 40 skeleton troops', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 2500 },
+    { name: 'Regicide', task: 'Defeat Tiberius once', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 3000 },
+    { name: 'Scrap the Mech', task: 'Defeat Ergeox once', where: 'The Rootbound Foundry', xp: 4000 },
+    { name: 'Lab Cleanup', task: 'Kill 15 Infected Scientists', where: 'The Lab of Horrors', xp: 1500 },
+    { name: 'Half and Half', task: 'Kill 12 Half-Converted Researchers', where: 'The Lab of Horrors', xp: 1500 },
+    { name: 'Rest in Pieces', task: 'Kill 20 Converted Undead', where: 'The Lab of Horrors', xp: 1500 },
+    { name: 'Cage Breaker', task: 'Kill 10 Uncaged Subjects', where: 'The Lab of Horrors', xp: 1500 },
+    { name: 'Hextech Meltdown', task: 'Kill 6 Confused Hextechnologists', where: 'The Lab of Horrors', xp: 2000 },
+    { name: 'Horror Show', task: 'Kill 50 Lab of Horrors monsters', where: 'The Lab of Horrors', xp: 2500 },
+    { name: 'Pull the Plug', task: 'Defeat Draedon once', where: 'The Lab of Horrors or the Rootbound Foundry', xp: 3000 },
+    { name: 'Goblin Slayer', task: 'Kill 20 goblins', where: 'Mossfall Ruins', xp: 1500 },
+    { name: 'Crawler Squasher', task: 'Kill 15 Ritual Crawlers', where: 'Mossfall Ruins', xp: 1500 },
+    { name: 'Rattled Bones', task: 'Kill 15 skeleton soldiers', where: 'Mossfall Ruins', xp: 2000 },
+    { name: 'Empty Armour', task: 'Kill 10 Possessed Armours', where: 'Mossfall Ruins (outer rings)', xp: 2500 },
+    { name: 'Break the Ritual', task: 'Kill 10 cultists', where: 'Mossfall Ruins (outer rings)', xp: 2500 },
+    { name: 'Bone Guard Duty', task: 'Kill 12 Skeleton Guards', where: 'Mossfall Ruins or the Rootbound Foundry', xp: 2000 },
+    { name: 'Giant Slayer', task: 'Kill 3 giants', where: 'Mossfall Ruins (outer ring)', xp: 3000 },
+    { name: 'Ruin Raider', task: 'Kill 40 Mossfall monsters', where: 'Mossfall Ruins', xp: 2500 },
+    { name: 'Lords of the Ruins', task: 'Defeat a Mossfall boss once', where: 'Mossfall Ruins', xp: 3500 },
+    { name: 'Boss Hunter', task: 'Defeat 2 dungeon bosses', where: 'Any dungeon', xp: 4000 },
+    { name: 'Dungeon Crawler', task: 'Kill 75 dungeon monsters', where: 'Any dungeon', xp: 3000 },
   ],
-  bonus: { money: 1500, item: 'a diamond block', tokens: tokensFrom('quests') },
+  bonus: { money: 1500, item: 'a diamond block' },
 } as const
 
-/** "$1,500, a diamond block and 25 Tokens" */
-export const DAILY_QUEST_BONUS = joinAnd([
-  money(DAILY_QUESTS.bonus.money),
-  DAILY_QUESTS.bonus.item,
-  `${DAILY_QUESTS.bonus.tokens} Tokens`,
-])
+/** XP range of one quest: 1,500 to 4,000. */
+export const DAILY_QUEST_XP = {
+  min: Math.min(...DAILY_QUESTS.pool.map((q) => q.xp)),
+  max: Math.max(...DAILY_QUESTS.pool.map((q) => q.xp)),
+}
 
-/** One line for guides: "3 Nether hunting quests a day, 2,000 XP each; finish all 3 for ..." */
-export const DAILY_QUESTS_LINE = `${DAILY_QUESTS.perDay} Nether hunting quests a day, ${count(DAILY_QUESTS.xpEach)} XP each. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`
+/** "$1,500 and a diamond block" */
+export const DAILY_QUEST_BONUS = joinAnd([money(DAILY_QUESTS.bonus.money), DAILY_QUESTS.bonus.item])
+
+/** One line for guides: "5 dungeon quests a day, drawn at random from 24. ... Finish all 5 for $1,500 and a diamond block." */
+export const DAILY_QUESTS_LINE = `${DAILY_QUESTS.perDay} dungeon quests a day, drawn at random from ${DAILY_QUESTS.pool.length}. Kill dungeon monsters and bosses for ${count(DAILY_QUEST_XP.min)} to ${count(DAILY_QUEST_XP.max)} XP a quest. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`
 
 /* ----------------------------------------------------------- /rewards menu */
 
 /**
  * <srv>/plugins/DailyRewards/config.yml: daily-cooldown 24, weekly-cooldown 168, monthly-cooldown 720,
- * reward commands (crate key, give, playerpoints, `tokens give` 10 / 50 / 150 since the economy fixer).
+ * reward commands (crate key, give, playerpoints). The `tokens give` 10 / 50 / 150 lines were removed on 2026-12-05.
  */
 export const DAILY_REWARDS = [
-  { name: 'Daily', every: '24 hours', items: ['1 Resource crate key', '8 iron ingots', '2 gold ingots'], tokens: tokensFrom('daily') },
-  { name: 'Weekly', every: '7 days', items: ['50 points', '2 diamonds', '1 emerald'], tokens: tokensFrom('weekly') },
+  { name: 'Daily', every: '24 hours', items: ['1 Resource crate key', '8 iron ingots', '2 gold ingots'] },
+  { name: 'Weekly', every: '7 days', items: ['50 points', '2 diamonds', '1 emerald'] },
   {
     name: 'Monthly',
     every: '30 days',
     items: ['100 points', '16 diamonds', '64 iron ingots', '32 gold ingots'],
-    tokens: tokensFrom('monthly'),
   },
 ] as const
 
-export const dailyRewardText = (r: (typeof DAILY_REWARDS)[number]) => joinAnd([`${r.tokens} Tokens`, ...r.items])
+export const dailyRewardText = (r: (typeof DAILY_REWARDS)[number]) => joinAnd([...r.items])
 
 /* ------------------------------------------------------------------ Tokens */
 
 /**
- * Every Token source (grep '(ft|tokens|flaretokens) give' over the plugins, CHANGELOG economy fixer).
- * Amounts from src/lib/store.ts tokenSources; the playtime total is summed from PLAYTIME_LADDER above.
+ * Every Token source (grep '(ft|tokens|flaretokens) give' over the plugins, re-checked 2026-12-05): the playtime
+ * ladder (summed from PLAYTIME_LADDER above) and the point shop exchange (POINTS_PER_TOKEN in src/lib/store.ts).
+ * /rewards and the daily quest bonus stopped paying Tokens on 2026-12-05.
  */
 export const TOKEN_SOURCES = {
-  daily: tokensFrom('daily'),
-  weekly: tokensFrom('weekly'),
-  monthly: tokensFrom('monthly'),
-  quests: tokensFrom('quests'),
   playtime: PLAYTIME_TOKENS,
+  pointsPerToken: POINTS_PER_TOKEN,
 } as const
 
 /**
- * "`/rewards` (10 a day, 50 a week, 150 a month), the daily quest bonus (25 a day) and playtime levels in
- * `/levels` (850 in total)". /levels, not /playtime: EssentialsX keeps its own /playtime.
+ * "playtime levels in `/levels` (850 in total) and the point shop, `/pointshop` (25 points = 1 Token)".
+ * /levels, not /playtime: EssentialsX keeps its own /playtime.
  */
-export const TOKEN_SOURCES_TEXT = `\`/rewards\` (${TOKEN_SOURCES.daily} a day, ${TOKEN_SOURCES.weekly} a week, ${TOKEN_SOURCES.monthly} a month), the daily quest bonus (${TOKEN_SOURCES.quests} a day) and playtime levels in \`${PLAYTIME_MENU}\` (${count(TOKEN_SOURCES.playtime)} in total)`
+export const TOKEN_SOURCES_TEXT = `playtime levels in \`${PLAYTIME_MENU}\` (${count(TOKEN_SOURCES.playtime)} in total) and the point shop, \`/pointshop\` (${TOKEN_SOURCES.pointsPerToken} points = 1 Token)`

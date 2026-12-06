@@ -70,7 +70,7 @@ export const worldAndWarps: WikiPage = {
         ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
         ['Duel pit', '`/warp duel`', 'At spawn', 'Off', 'A pit with no way out. The loser drops everything.'],
         ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. No land claims.'],
-        ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite, blazes and the daily quests.'],
+        ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite and blazes.'],
         ['The End', '`/endtp` or a portal', '5,000 blocks across', 'Off', 'Endermen, shulkers and elytra hunting.'],
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
         ['Shopping Mall', '`/warp mall`', '30 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],

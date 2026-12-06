@@ -1,7 +1,8 @@
 import type { PixelIconName } from '@/components/ui/pixel-icons'
 
 /**
- * The delves (plugin KasadyaDelves 1.6.1): Gloomhold Keep (Medium) and The Rootbound Foundry (Hard). Shared facts for the
+ * The delves (plugin KasadyaDelves 1.8.0, 2026-12-05: Rootbound loot is only dungeon items, troops hunt, kill quota, warden chests, a Pet Egg every
+ * paid clear; 1.7.0 the same day: Rootbound as fights, quests and escorts, and the TAB sidebar): Gloomhold Keep (Medium) and The Rootbound Foundry (Hard). Shared facts for the
  * delves, gloomhold-keep, rootbound-foundry, commands and faq wiki pages, the first-delve guide and the home and
  * /games/minecraft cards, so a retune means one edit here. Not a wiki page itself (index.ts does not list it).
  * Cinderworks (script-B.json) is switched off on live (config.yml disabled-dungeons: [cinderworks]) and is not on the site;
@@ -23,12 +24,15 @@ import type { PixelIconName } from '@/components/ui/pixel-icons'
  * - 2026-12-04 re-read from live: config.yml time-limit-by-dungeon rootbound 3900 (65 min), rewards.yml C (points 60, first clear
  *   100 + trim + resource + mech_heart, keys as B, unique 0.1, items netherite), vault C diamonds 2 bottles 16-20, loot.yml
  *   per-floor C [3,2,3,3,0], mimic-share C 0.15, books C; unique items of A are netherite since 2026-12-03 (DungeonTrader).
+ * - 2026-12-05 (1.8.0, engine resources = what golive-1.8.0.sh installs): rewards.yml vault.guaranteed.C [silver 2-3, KEY_FRAGMENT 8-12],
+ *   pet-egg.C {common 35, uncommon 35, rare 20, epic 8, legendary 2} (2026-12-06; A and B {50, 30, 14, 5, 1}), clear-drops C; loot.yml common_C / uncommon_C / rare_C / extra_C, odds.warden, mob-drops.C,
+ *   mob-xp.C (FOUNDRY_LOOT below); the C chests have no enchanted books any more (rare_C has none).
  * - engine code: RewardConfig.points() = round(base x rank) + first-of-day; Rank.java has S, A, B, C only;
  *   daily counters reset at midnight Asia/Manila (DataStore.ZONE)
  * The owner can retune config.yml, rewards.yml and loot.yml: re-read them before every release.
  */
 
-export const DELVES_CHECKED = '2026-12-04'
+export const DELVES_CHECKED = '2026-12-05'
 
 export type DelveId = 'gloomhold' | 'rootbound'
 export type DelveRank = 'S' | 'A' | 'B' | 'C'
@@ -128,13 +132,14 @@ export interface DelveInfo {
   /** rewards.yml unique.chance, percent */
   specialChance: number
   special: SpecialItem[]
-  vault: { diamonds: number; bottles: string }
+  /** rewards.yml vault.guaranteed: diamonds and bottles, or (The Rootbound Foundry since 1.8.0) dungeon items */
+  vault: { diamonds: number; bottles: string } | { items: string }
   /** loot.yml chests.per-floor, plus 1 secret chest per run */
   chestsPerFloor: number[]
   /** loot.yml mimic-share, percent */
   mimicPercent: number
-  /** loot.yml books: the enchanted books a rare roll can give */
-  books: string
+  /** loot.yml books: the enchanted books a rare roll can give (none: the chests of the delve hold only dungeon items) */
+  books?: string
 }
 
 export const DELVES: Record<DelveId, DelveInfo> = {
@@ -183,10 +188,9 @@ export const DELVES: Record<DelveId, DelveInfo> = {
       { name: 'Rootwarden Plate', item: 'Netherite chestplate: Protection III, Thorns II, Unbreaking III', icon: 'shield' },
       { name: 'Mechbreaker Bow', item: 'Bow: Power IV, Punch I, Unbreaking III', icon: 'crosshair' },
     ],
-    vault: { diamonds: 2, bottles: '16 to 20' },
+    vault: { items: '2 or 3 Silver Dungeon Coins and 8 to 12 Key Fragments' },
     chestsPerFloor: [3, 2, 3, 3, 0],
     mimicPercent: 15,
-    books: 'Protection III, Sharpness III, Power III, Efficiency III, Unbreaking III or Feather Falling III',
   },
 }
 
@@ -198,8 +202,37 @@ export function keyChanceText(d: DelveInfo): string {
   return `Vote ${k.vote}%, Resource ${k.resource}%, Trim ${k.trim}%, Epic ${k.epic}%`
 }
 
-/** "1 diamond and 8 to 12 bottles o’ enchanting, plus 3 rolls" */
+/** "1 diamond and 8 to 12 bottles o’ enchanting, plus 3 rolls", or with dungeon items "2 or 3 Silver ..., plus 3 rolls of dungeon items" */
 export function vaultText(d: DelveInfo): string {
+  if ('items' in d.vault) return `${d.vault.items}, plus ${DELVE_REWARDS.vaultRolls} rolls of dungeon items`
   const diamonds = `${d.vault.diamonds} ${d.vault.diamonds === 1 ? 'diamond' : 'diamonds'}`
   return `${diamonds} and ${d.vault.bottles} bottles o’ enchanting, plus ${DELVE_REWARDS.vaultRolls} rolls`
 }
+
+/**
+ * The Rootbound Foundry since KasadyaDelves 1.8.0 (owner 2026-12-05): only dungeon items, troops that hunt, a kill quota.
+ * loot.yml common_C / uncommon_C / rare_C (weights add up to 100, so they are percent), extra_C, odds.warden, mob-drops.C, mob-xp.C;
+ * rewards.yml pet-egg.C and clear-drops C; scriptC/build_script.py EXTRA (0.5); reward/DelveRewards.XP_RANGE (24 blocks).
+ */
+export const FOUNDRY_LOOT = {
+  common: '1 to 3 Bronze Dungeon Coins (42%), 1 to 3 Key Fragments (34%), an Undeciphered Book (Common) (16%) or a Silver Dungeon Coin (8%)',
+  uncommon: 'A Silver Dungeon Coin (30%), 2 to 4 Key Fragments (30%), 3 to 6 Bronze Dungeon Coins (18%), an Undeciphered Book (Rare) (14%) or a Raw Hextech (8%)',
+  rare: 'A Gold Dungeon Coin (22%), an Undeciphered Book (Legendary) (20%), 1 or 2 Raw Hextech (20%), 6 to 10 Key Fragments (16%), 2 to 4 Silver Dungeon Coins (12%), the Regent’s Crest (6%) or an Undeciphered Book (Fabled) (4%)',
+  onTop: '1 or 2 Bronze Dungeon Coins (60%) and a Silver Dungeon Coin (8%)',
+  /** odds.warden: the chest a warden leaves, percent per item */
+  wardenOdds: { common: 25, uncommon: 70, rare: 5 },
+  /** mob-drops.C and mob-xp.C: [kind, XP, drops] */
+  kills: [
+    ['Troop', 12, '1 or 2 Bronze (12%), a Key Fragment (8%), a Silver (1.5%), an Undeciphered Book (Common) (1%)'],
+    ['Elite troop (glowing)', 40, '2 to 4 Bronze (50%), 1 to 3 Key Fragments (35%), a Silver (15%), an Undeciphered Book (Rare) (2%), a Raw Hextech (1.5%)'],
+    ['Minion of a warden', 3, 'A Bronze (8%)'],
+    ['Warden', 200, '2 to 4 Key Fragments (80%), a Silver (60%), an Undeciphered Book (Rare) (15%), a Raw Hextech (8%), a Gold (4%)'],
+  ] as [string, number, string][],
+  bossXp: 1000,
+  xpRangeBlocks: 24,
+  /** 2026-12-06 (1.10.0): all five rarities, the rare ones rarer (was rare 70, epic 25, legendary 5); same numbers as BOSS_EGG_HARD in ../facts.ts */
+  petEgg: { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 },
+  clear: '4 to 6 Silver Dungeon Coins, a 65% chance of 1 or 2 Gold Dungeon Coins and a 30% chance of **Regent’s Crest**',
+  /** EXTRA: clear and NPC steps bring this share of troops more; only the planned number has to die */
+  extraTroopsPercent: 50,
+} as const

@@ -11,7 +11,7 @@ import { voteRewards } from '@/lib/vote'
  * - Odds = rarity weight / sum of rarity weights present in that crate x reward weight / sum of reward weights in
  *   that rarity (same model as /root/launch/work/econ-balancer/crate_ev.py and the zSpawner integrator's odds)
  * - Crate positions: spawn world (warp crates); spawner_crate.yml Positions -52,71,46,spawn since the gameplay fixer.
- *   Spawner keys: PURCHASE/Keys.yml Spawner_Key (100 Tokens) + Playtime.yml L27 (CHANGELOG gameplay fixer)
+ *   Spawner keys: PURCHASE/Keys.yml Spawner_Key (150 Tokens since 2026-12-05) + Playtime.yml L27 (CHANGELOG gameplay fixer)
  * - epic_crate.yml epic_crossbow ItemsData (re-read 06:55): id minecraft:crossbow named EPIC CROSSBOW, mending, multishot,
  *   piercing 4, quick_charge 3, unbreaking 3, charged_projectiles = 3 intangible arrows (comes loaded).
  * - 2026-12-02 (owner): vote crate without the cobblestone generator kit, turtle shell, wind charges, fireworks and 2 diamonds;
@@ -142,7 +142,7 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Spawner crate' },
     {
       type: 'p',
-      text: 'Gives a placeable spawner that you can move later with a Silk Touch diamond or netherite pickaxe. It stands with the other crates at `/warp crates`. Buy a Spawner key in `/keys` for 100 Tokens, get one free at playtime level XXVII, or trade Lab of Horrors loot for one at `/locksmith`. These are the odds:',
+      text: 'Gives a placeable spawner that you can move later with a Silk Touch diamond or netherite pickaxe. It stands with the other crates at `/warp crates`. Buy a Spawner key in `/keys` for 150 Tokens, get one free at playtime level XXVII, or trade Lab of Horrors loot for one at `/locksmith`. These are the odds:',
     },
     {
       type: 'table',

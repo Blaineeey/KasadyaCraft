@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { site } from '@/lib/site'
-import { CHECKOUT_MODE, formatPrice, PLAYTIME_MENU, tokenSources, type TokenSource } from '@/lib/store'
+import { CHECKOUT_MODE, formatPrice, PLAYTIME_MENU, POINTS_PER_TOKEN, tokenSources, type TokenSource } from '@/lib/store'
 import s from './StorePage.module.css'
 
 const webOpen = CHECKOUT_MODE !== 'off'
@@ -40,10 +40,10 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: 'How do I get Tokens?',
     a: (
       <>
-        By playing. <code>/rewards</code> pays {earn('daily')} a day, {earn('weekly')} a week and {earn('monthly')} a month.
-        Finish all three daily quests in <code>/dquests</code> for {earn('quests')} more. Playtime levels in{' '}
-        <code>{PLAYTIME_MENU}</code> add {earn('playtime')} in total as your hours go up. You can also turn Points into Tokens in{' '}
-        <code>/pointshop</code>. Spend Tokens on crate keys in <code>/keys</code>, which is also inside <code>/purchase</code>.
+        By playing. Playtime levels in <code>{PLAYTIME_MENU}</code> give {earn('playtime')} in total as your hours go up,
+        and <code>/pointshop</code> turns Points into Tokens ({POINTS_PER_TOKEN} Points each) whenever you like.{' '}
+        <code>/rewards</code> and the daily quests pay other things, not Tokens. Spend Tokens on crate keys in{' '}
+        <code>/keys</code>, which is also inside <code>/purchase</code>.
       </>
     ),
   },

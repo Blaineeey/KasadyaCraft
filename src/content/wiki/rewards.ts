@@ -38,7 +38,7 @@ export const rewards: WikiPage = {
   icon: 'gift',
   category: 'features',
   order: 1,
-  updated: '2026-11-28',
+  updated: '2026-12-06',
   keywords: [
     '/dquests',
     '/quests',
@@ -91,16 +91,16 @@ export const rewards: WikiPage = {
     { type: 'h2', text: 'Daily quests' },
     {
       type: 'p',
-      text: `\`/dquests\` (or \`/quests\`) shows your **${DAILY_QUESTS.perDay} quests** for the day. Everyone gets the same ones, and right now they are all Nether hunts, picked from this list:`,
+      text: `\`/dquests\` (or \`/quests\`) shows your **${DAILY_QUESTS.perDay} quests** for the day. They are all dungeon hunts: every day you get ${DAILY_QUESTS.perDay} drawn at random from these ${DAILY_QUESTS.pool.length}, and every player gets their own mix.`,
     },
     {
       type: 'table',
-      head: ['Quest', 'Task', 'Reward'],
-      rows: DAILY_QUESTS.pool.map((q) => [q.name, q.task, `${count(DAILY_QUESTS.xpEach)} XP`]),
+      head: ['Quest', 'Task', 'Where', 'Reward'],
+      rows: DAILY_QUESTS.pool.map((q) => [q.name, q.task, q.where, `${count(q.xp)} XP`]),
     },
     {
       type: 'p',
-      text: `Each quest pays XP only. Finish all ${DAILY_QUESTS.perDay} in one day and you also get **${DAILY_QUEST_BONUS}**. New quests come once a day.`,
+      text: `Kills count only inside the dungeons, and one kill counts for every quest it fits: a Skeleton Reaver moves Reaver Hunt, Deep Delver and Dungeon Crawler at once. Each quest pays XP. Finish all ${DAILY_QUESTS.perDay} in one day and you also get **${DAILY_QUEST_BONUS}**. New quests come every day at midnight (Philippine time).`,
     },
     { type: 'h2', text: 'Playtime levels' },
     {
@@ -121,7 +121,7 @@ export const rewards: WikiPage = {
     },
     {
       type: 'p',
-      text: `Levels ${tokenLevels} pay **${count(PLAYTIME_TOKENS)} Tokens** in total. You also earn them from \`/rewards\` (${TOKEN_SOURCES.daily} a day, ${TOKEN_SOURCES.weekly} a week, ${TOKEN_SOURCES.monthly} a month) and the daily quest bonus (${TOKEN_SOURCES.quests} a day). Spend them on crate keys in \`/keys\`, also inside \`/purchase\`.`,
+      text: `Levels ${tokenLevels} pay **${count(PLAYTIME_TOKENS)} Tokens** in total. Apart from these, Tokens come only from \`/pointshop\`, where ${TOKEN_SOURCES.pointsPerToken} Points buy 1 Token. \`/rewards\` and the daily quests do not pay Tokens. Spend them on crate keys in \`/keys\`, also inside \`/purchase\`.`,
     },
     { type: 'h2', text: 'AFK pool' },
     {
@@ -136,7 +136,7 @@ export const rewards: WikiPage = {
     { type: 'h2', text: 'Tags and cosmetics' },
     {
       type: 'p',
-      text: 'Spend your earnings on looks: picture tags for money in `/tags`, chat colours and glow for points in `/chatcolor` and `/glowshop`. See [Chat tags and cosmetics](/wiki/tags).',
+      text: 'Spend your earnings on looks: picture tags for money in `/tags`, chat colours and glow for points in `/colors` and `/glow`. See [Chat tags and cosmetics](/wiki/tags).',
     },
   ],
 }

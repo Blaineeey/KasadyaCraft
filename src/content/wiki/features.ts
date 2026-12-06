@@ -1,4 +1,4 @@
-import { DAILY_QUEST_BONUS, DAILY_QUESTS, count } from '@/content/facts'
+import { DAILY_QUEST_BONUS, DAILY_QUEST_XP, DAILY_QUESTS, count } from '@/content/facts'
 import type { WikiPage } from '@/lib/content'
 import { CHECKOUT_MODE } from '@/lib/store'
 import { VOTE_REWARD_TEXT, voteSites } from '@/lib/vote'
@@ -20,7 +20,7 @@ export const features: WikiPage = {
   icon: 'star',
   category: 'basics',
   order: 1,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
   related: ['world-and-warps', 'plots', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
   body: [
@@ -60,8 +60,8 @@ export const features: WikiPage = {
     {
       type: 'list',
       items: [
-        `${DAILY_QUESTS.perDay} daily quests in \`/dquests\`, ${count(DAILY_QUESTS.xpEach)} XP each. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`,
-        'Daily, weekly and monthly rewards in `/rewards`, Tokens included.',
+        `${DAILY_QUESTS.perDay} daily dungeon quests in \`/dquests\`, drawn from ${DAILY_QUESTS.pool.length}, ${count(DAILY_QUEST_XP.min)} to ${count(DAILY_QUEST_XP.max)} XP each. Finish all ${DAILY_QUESTS.perDay} for ${DAILY_QUEST_BONUS}.`,
+        'Daily, weekly and monthly rewards in `/rewards`: a crate key, ores, diamonds and points.',
         `Voting in \`/vote\`: ${VOTE_REWARD_TEXT} per vote, on ${voteSites.length} sites. Links on the [vote page](/vote).`,
         'Playtime levels in `/levels`: money, XP, points and Tokens as your hours add up.',
         'The AFK pool at `/warp afk`: 10 points every 20 minutes. See [AFK pool](/wiki/afk-pool).',
@@ -106,7 +106,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'Looking good' },
     {
       type: 'p',
-      text: 'Buy a picture tag with in-game money in `/tags`, chat colours with points in `/chatcolor`, and a glow with points in `/glowshop`. See [Chat tags and cosmetics](/wiki/tags).',
+      text: 'Buy a picture tag with in-game money in `/tags`, chat colours with points in `/colors`, and a glow with points in `/glow`. See [Chat tags and cosmetics](/wiki/tags).',
     },
     { type: 'h2', text: 'Chat' },
     {

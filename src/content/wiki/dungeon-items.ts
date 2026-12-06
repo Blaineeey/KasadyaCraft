@@ -18,6 +18,8 @@ import { DECIPHER, HEXTECH_TAG, LOCKSMITH, LOCKSMITH_TRADES } from './locksmith'
  * 2026-12-04: Chamber Keys are no longer forged at the Locksmith (owner 2026-12-03). The Dungeon Merchant trades each key for
  * 64 Key Fragments (MC SERVER/DungeonTrader, KEY_PRICE). The in-game /dungeondrops page says the other Lab materials have no
  * trade at the moment: Infected Flesh, Lab Sample, Cobalt, Mithril and Soulsteel. Mossfall fragments: no daily limit (mossfall.yml).
+ * 2026-12-05 KasadyaDelves 1.8.0: The Rootbound Foundry drops Key Fragments, Raw Hextech and Undeciphered Books in its chests, from its
+ * monsters and in its vault (loot.yml common_C / uncommon_C / rare_C, mob-drops.C; rewards.yml vault.guaranteed.C KEY_FRAGMENT 8-12).
  */
 const loh = { text: 'Lab of Horrors', color: 'dark-gray' } as const
 
@@ -28,7 +30,7 @@ export const dungeonItems: WikiPage = {
   icon: 'gem',
   category: 'dungeon',
   order: 2,
-  updated: '2026-12-04',
+  updated: '2026-12-05',
   keywords: [
     'infected flesh',
     'key fragment',
@@ -65,12 +67,12 @@ export const dungeonItems: WikiPage = {
       label: 'Lab of Horrors items',
       columns: 8,
       items: [
-        { label: 'Infected Flesh', art: 'flesh', rarity: 'uncommon', lines: ['Dropped by lab monsters.', 'No trade uses it yet.', loh] },
+        { label: 'Infected Flesh', art: 'flesh', rarity: 'uncommon', lines: ['Dropped by lab monsters.', 'Merchant: 16 = 1 Bronze Coin.', loh] },
         { label: 'Key Fragment', art: 'fragment', rarity: 'uncommon', lines: ['Found in supply chests.', '64 buy a Chamber Key', 'at the Dungeon Merchant.', loh] },
-        { label: 'Cobalt Ingot', art: 'ingot-cobalt', rarity: 'common', lines: ['Supply and raid chests.', 'No trade uses it yet.', loh] },
-        { label: 'Mithril Ingot', art: 'ingot-mithril', rarity: 'uncommon', lines: ['Supply and raid chests.', 'No trade uses it yet.', loh] },
-        { label: 'Lab Sample', art: 'sample', rarity: 'uncommon', lines: ['In almost every raid chest.', 'No trade uses it yet.', loh] },
-        { label: 'Soulsteel Ingot', art: 'ingot-soulsteel', rarity: 'rare', lines: ['Star raid chests.', 'No trade uses it yet.', loh] },
+        { label: 'Cobalt Ingot', art: 'ingot-cobalt', rarity: 'common', lines: ['Supply and raid chests.', 'Merchant: 12 = 1 Silver Coin.', loh] },
+        { label: 'Mithril Ingot', art: 'ingot-mithril', rarity: 'uncommon', lines: ['Supply and raid chests.', 'Merchant: 4 = 1 Silver Coin.', loh] },
+        { label: 'Lab Sample', art: 'sample', rarity: 'uncommon', lines: ['In almost every raid chest.', 'Merchant: 12 = 1 Silver Coin.', loh] },
+        { label: 'Soulsteel Ingot', art: 'ingot-soulsteel', rarity: 'rare', lines: ['Star raid chests.', 'Merchant: 8 = 1 Gold Coin.', loh] },
         {
           label: 'Warden Ingot',
           art: 'ingot-warden',
@@ -113,13 +115,13 @@ export const dungeonItems: WikiPage = {
       caption: 'Where each item drops and what it is for',
       head: ['Item', 'Where it drops', 'Used for'],
       rows: [
-        ['Infected Flesh', 'Lab monsters: 10% each, Confused Hextechnologist 50%, Draedon Disciple always 1 to 3. Mossfall Ruins monsters and bosses', 'No trade at the moment'],
-        ['Key Fragment', 'Supply chests, very common, 1 or 2 at a time. Mossfall Ruins monsters (3 to 15% by tier) and bosses, with no daily limit', '64 for any Chamber Key at the [Dungeon Merchant](/wiki/dungeon-merchant)'],
-        ['Cobalt Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier II and up, and bosses', 'No trade at the moment'],
-        ['Mithril Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier III and up, and bosses', 'No trade at the moment'],
-        ['Lab Sample', 'Every raid chest, top of the drop table. Mossfall Ruins tier II and up, and bosses', 'No trade at the moment'],
-        ['Soulsteel Ingot', 'Star raid chests. Mossfall Ruins tier IV (rare) and bosses', 'No trade at the moment'],
-        ['Raw Hextech', 'Every raid chest. Mossfall Ruins bosses (rare)', `Trade ${LOCKSMITH.rawHextechPerEpicKey} for 1 Epic crate key`],
+        ['Infected Flesh', 'Lab monsters: 10% each, Confused Hextechnologist 50%, Draedon Disciple always 1 to 3. Mossfall Ruins monsters and bosses', 'Sell 16 to the [Dungeon Merchant](/wiki/dungeon-merchant) for 1 Bronze Coin'],
+        ['Key Fragment', 'Supply chests, very common, 1 or 2 at a time. Mossfall Ruins monsters (3 to 15% by tier) and bosses, with no daily limit. [The Rootbound Foundry](/wiki/rootbound-foundry): its chests, its monsters and 8 to 12 in its vault', '64 for any Chamber Key at the [Dungeon Merchant](/wiki/dungeon-merchant)'],
+        ['Cobalt Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier II and up, and bosses', 'Sell 12 to the Dungeon Merchant for 1 Silver Coin'],
+        ['Mithril Ingot', 'Supply chests (uncommon) and every raid chest. Mossfall Ruins tier III and up, and bosses', 'Sell 4 to the Dungeon Merchant for 1 Silver Coin'],
+        ['Lab Sample', 'Every raid chest, top of the drop table. Mossfall Ruins tier II and up, and bosses', 'Sell 12 to the Dungeon Merchant for 1 Silver Coin'],
+        ['Soulsteel Ingot', 'Star raid chests. Mossfall Ruins tier IV (rare) and bosses', 'Sell 8 to the Dungeon Merchant for 1 Gold Coin'],
+        ['Raw Hextech', 'Every raid chest. Mossfall Ruins bosses (rare). The Rootbound Foundry: uncommon and rare chests, elite troops and wardens', `Trade ${LOCKSMITH.rawHextechPerEpicKey} for 1 Epic crate key`],
         ['Warden Ingot', 'Emerald and Star raid chests', `Trade ${LOCKSMITH.wardenIngotsPerSpawnerKey} for 1 Spawner crate key`],
         [
           'Hextech Crystal',
@@ -128,7 +130,7 @@ export const dungeonItems: WikiPage = {
         ],
         [
           'Undeciphered Books',
-          'Common and Rare: supply and raid chests. Legendary: Emerald and Star chests. Fabled: Star chests only',
+          'Common and Rare: supply and raid chests. Legendary: Emerald and Star chests. Fabled: Star chests only. The Rootbound Foundry has all four in its chests (Legendary and Fabled in rare rolls), and its monsters drop Common and Rare',
           `Decipher into an enchanted book. A Fabled book also unlocks the ${HEXTECH_TAG} tag`,
         ],
       ],

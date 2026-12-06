@@ -1,6 +1,7 @@
 import type { WikiPage } from '@/lib/content'
 import { DUNGEON } from '@/content/guides/facts'
 import { HEXTECH_TAG } from './locksmith'
+import { PET_EGG_LINE } from '@/content/facts'
 
 /*
  * Sources (read-only, 2026-11-25):
@@ -28,7 +29,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: [
     'dungeon',
     'lab of horrors',
@@ -134,6 +135,7 @@ export const dungeon: WikiPage = {
       type: 'p',
       text: '12 supply chests are hidden around the lab. Every player gets their own loot from each one, so nobody can steal yours. Each holds 2 or 3 stacks of ores, food or supplies, plus 1 or 2 dungeon items: mostly Key Fragments, sometimes Cobalt or Mithril Ingots, and once in a while an Undeciphered Book. You can loot 36 supply chests a day; after that they open again at midnight (Philippine time).',
     },
+    { type: 'p', text: PET_EGG_LINE },
     { type: 'h2', text: 'Raid chests' },
     {
       type: 'p',

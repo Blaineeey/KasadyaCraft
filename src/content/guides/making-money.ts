@@ -102,7 +102,7 @@ export const makingMoney: Guide = {
       items: [
         '**Money ($):** the shop, player shops, mall stalls and tags. Check it with `/bal`.',
         '**Points:** from the AFK room, chat games, dungeon clears, weekly and monthly rewards and playtime levels. Spend them on chat colours, glow, or Tokens and keys in `/pointshop`.',
-        `**Tokens:** from ${TOKEN_SOURCES_TEXT}. Spend them on crate keys in \`/keys\`, also inside \`/purchase\`.`,
+        `**Tokens:** from ${TOKEN_SOURCES_TEXT}. Spend them on crate keys in the Token Shop, \`/tokenshop\` (or \`/keys\`).`,
       ],
     },
     { type: 'h2', text: 'Spending tips' },

@@ -14,7 +14,7 @@ export const afkPool: WikiPage = {
   icon: 'pool',
   category: 'features',
   order: 3,
-  updated: '2026-11-25',
+  updated: '2026-12-06',
   keywords: ['/warp afk', 'afk', 'away', 'points', 'pool', 'toastedafk', 'idle', 'overnight'],
   related: ['rewards', 'tags', 'economy'],
   body: [
@@ -43,7 +43,7 @@ export const afkPool: WikiPage = {
     {
       type: 'list',
       items: [
-        'Points buy chat colours (`/chatcolor`, ✪250 or ✪500), glow (`/glowshop`) and Tokens or crate keys in `/pointshop` (✪25 = ⛃1). They cannot be turned into money.',
+        'Points buy chat colours (`/colors`, ✪250 or ✪500), glow (`/glow`) and Tokens or crate keys in `/pointshop` (✪25 = ⛃1). They cannot be turned into money.',
         'You are never kicked for being AFK, so the pool is safe overnight.',
         'Stay inside the area. Walk out and you stop earning until you come back.',
         '`/shop` does not work while you are in the pool.',

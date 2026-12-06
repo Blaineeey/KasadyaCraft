@@ -1,5 +1,6 @@
 import {
   DAILY_QUEST_BONUS,
+  DAILY_QUESTS,
   LIVE_SHOP_SECTIONS,
   TOKEN_SOURCES_TEXT,
   joinAnd,
@@ -18,9 +19,14 @@ import type { ContentBlock, WikiPage } from '@/lib/content'
  *   so players cannot buy OR sell them. 2026-11-28: Food section (21 items, golden apples included) and 26 more
  *   Redstone items (redstone dust, redstone block, rails, minecarts...), all buy-only: 8 sections, 385 items.
  *   The price table renders from SHOP in src/content/facts.ts (shared with the guides) and drops rows whose
- *   `inShop` is false; the section list comes from LIVE_SHOP_SECTIONS. Prices re-read after the round 3
- *   reprice (files dated 07:22). Economy balancer log in /root/launch/CHANGELOG.md (sell = 25% of buy,
- *   loop fixes, totem 3500/20)
+ *   `inShop` is false; the section list comes from LIVE_SHOP_SECTIONS. Prices re-read after the 2026-12-06
+ *   rebalance (/root/econ/rebalance.py: crops up, mob drops 2-3x, only farmable items sellable, Wheat/Hay/meats added;
+ *   Farming page 2 = flowers). Economy log in /root/launch/CHANGELOG.md.
+ * - KasadyaSeasons 1.0.0 (2026-12-06, owner: "make 4 season that last 2 weeks long each and each season boosts the prices in the shop to
+ *   50% ... make it random. but makesure the boosted prices are farmable"): Winter, Spring, Summer, Autumn, 14 days each from
+ *   2026-12-06 00:00 Manila; each season raises the SELL price of 3 crops, 2 ores and 3 mob drops by 50% (picked at random from the
+ *   config groups; no diamonds, netherite or emeralds); buy prices never change. /season (menu), /season list. Plugin source:
+ *   MC SERVER/KasadyaSeasons.
  * - ToastedAFK denied_commands: /shop
  * - InfiniteFishing (2026-11-26, replaced CustomFishing): /fishmarket, price = base x (weight + size) / 120, no daily cap;
  *   about $1.1k an hour with a starter rod, about $2.8k with the Celestial rod. Details: ./fishing.ts
@@ -30,8 +36,8 @@ import type { ContentBlock, WikiPage } from '@/lib/content'
  * - FreeCoinFlip: min 1000, tax enabled 5% (balancer log)
  * - QuickShop: cost 100, refund false, fee-for-price-change 50, tax 0.05; ARM stall prices; AlonsoTags prices
  * - LuckPerms default: essentials.pay, no playerpoints.pay, no flaretokens pay
- * - Tokens: DailyRewards `tokens give` 10/50/150, ODailyQuests global_reward 25, Playtime.yml `ft give` (850),
- *   via TOKEN_SOURCES in src/content/facts.ts
+ * - Tokens (since 2026-12-05): Playtime.yml `ft give` (850) and /pointshop (25 points each); /rewards and the
+ *   daily quest bonus pay no Tokens any more. Via TOKEN_SOURCES in src/content/facts.ts
  */
 const priceRows = shopPrices([
   'Diamond',
@@ -42,9 +48,16 @@ const priceRows = shopPrices([
   'Coal',
   'Lapis Lazuli',
   'Oak Log',
-  'Cod',
+  'Cactus',
   'Sugar Cane',
+  'Wheat',
+  'Potato',
+  'Nether Wart',
+  'Rotten Flesh',
   'Bone',
+  'Gunpowder',
+  'Ender Pearl',
+  'Cod',
   'Cobblestone',
   'Emerald',
   'Netherite Ingot',
@@ -98,13 +111,16 @@ const everythingElseLive = LIVE_SHOP_SECTIONS.includes('Everything Else')
 export const economy: WikiPage = {
   slug: 'economy',
   title: 'Money and the shop',
-  summary: 'How money works: $250 to start, a server shop that only buys raw materials at 25%, three currencies, and where your money goes.',
+  summary: 'How money works: $250 to start, a server shop that buys what you farm, mine and hunt, seasons that raise some prices, three currencies, and where your money goes.',
   icon: 'coin',
   category: 'economy',
   order: 1,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: [
     '/shop',
+    '/season',
+    'seasons',
+    'seasonal prices',
     '/sell',
     '/sellall',
     '/sellgui',
@@ -138,9 +154,9 @@ export const economy: WikiPage = {
         [
           'Points (✪)',
           'AFK pool, chat games (5 a win), Lab of Horrors and delve clears, weekly and monthly rewards, playtime level V',
-          'Chat colours (`/chatcolor`, ✪250 or ✪500), glow (`/glowshop`, ✪500 to ✪3,000), and Tokens or crate keys in `/pointshop` (✪25 = ⛃1)',
+          'Chat colours (`/colors`, ✪250 or ✪500), glow (`/glow`, ✪500 to ✪3,000), and Tokens or crate keys in `/pointshop` (✪25 = ⛃1)',
         ],
-        ['Tokens (⛃)', TOKEN_SOURCES_TEXT, 'Crate keys in `/keys`, also inside `/purchase`. Tokens are worth the most and never turn back into points.'],
+        ['Tokens (⛃)', TOKEN_SOURCES_TEXT.charAt(0).toUpperCase() + TOKEN_SOURCES_TEXT.slice(1), 'Crate keys in `/keys`, also inside `/purchase`. Tokens are worth the most and never turn back into points.'],
       ],
     },
     {
@@ -150,14 +166,15 @@ export const economy: WikiPage = {
     { type: 'h2', text: 'The server shop' },
     {
       type: 'p',
-      text: `\`/shop\` has ${LIVE_SHOP_SECTIONS.length} sections: ${liveSections}. You can **buy** blocks, crops, logs, food, mob drops, ores, redstone (dust, blocks and parts) and handy tools there. You can only **sell** raw materials back.`,
+      text: `\`/shop\` has ${LIVE_SHOP_SECTIONS.length} sections: ${liveSections}. You can **buy** blocks, crops, logs, food, mob drops, ores, redstone (dust, blocks and parts) and handy tools there. You can only **sell** things you can farm back: crops, mob drops, ores, logs and mined blocks.`,
     },
     {
       type: 'list',
       items: [
-        'Selling always pays **25%** of the buy price. Put the other way round: buying costs 4 times what selling gives.',
-        'Gear (tools, armour, weapons), rank kit items, crate gear and dungeon loot cannot be sold to the shop.',
-        'Some things are buy-only, like emeralds, copper ingots, stone and netherite ingots.',
+        'Selling pays much less than buying: most raw materials sell for about a twentieth of their buy price.',
+        'Crops pay the most per item when you harvest and replant them by hand: wheat and beetroot $2, potatoes and carrots $0.80. Cactus, sugar cane and pumpkins pay $1 and can run on their own.',
+        'Seeds, crafted items, gear (tools, armour, weapons), rank kit items, crate gear, dungeon loot and loot-only treasure (like the Heart of the Sea or Echo Shards) cannot be sold to the shop.',
+        'Some things are buy-only, like emeralds, stone and netherite ingots.',
         ...(everythingElseLive
           ? []
           : [
@@ -191,6 +208,27 @@ export const economy: WikiPage = {
       text: '`/sellall inventory` sells **everything** the shop accepts, diamonds included. Put what you want to keep in a chest first.',
     },
     { type: 'callout', tone: 'info', text: '`/shop` does not work while you stand in the AFK pool.' },
+    { type: 'h2', text: 'Seasons' },
+    {
+      type: 'p',
+      text: 'The year has four seasons: **Winter, Spring, Summer and Autumn**, two weeks each. Every season the shop pays **50% more** for 8 random things you can farm: 3 crops, 2 ores and 3 mob drops. When the season ends the prices go back to normal and the next season picks new items.',
+    },
+    {
+      type: 'list',
+      items: [
+        'Only sell prices go up. Buy prices never change.',
+        'Only farmable items get picked: crops, common ores (no diamonds, netherite or emeralds) and mob drops. That is the time to fill your farm chests.',
+        'You see the season when you join. `/season` shows the items, their normal and season price, and how long the season lasts.',
+        'The price table above shows the normal prices. During a season, `/shop` shows the higher ones.',
+      ],
+    },
+    {
+      type: 'commands',
+      items: [
+        { command: '/season', description: 'The current season, its items and prices, and when it ends.' },
+        { command: '/season list', description: 'The same in chat.' },
+      ],
+    },
     { type: 'h2', text: 'Fishing' },
     {
       type: 'p',
@@ -227,7 +265,7 @@ export const economy: WikiPage = {
     { type: 'h2', text: 'Why the shop works like this' },
     {
       type: 'p',
-      text: 'We want players to trade with each other. The server shop is a safety net, not the main market. Because it only pays 25%, a player who offers a bit more always wins. Because buying costs 4 times as much, farming and crafting it yourself is always worth it.',
+      text: 'We want players to trade with each other. The server shop is a safety net, not the main market. Because it pays much less than it charges, a player who offers a bit more always wins, and farming or crafting it yourself is always worth it.',
     },
     {
       type: 'p',
@@ -238,7 +276,7 @@ export const economy: WikiPage = {
       type: 'list',
       items: [
         'Mining is the steady earner at the start. Diamonds sell for $100 each.',
-        `Do all 3 daily quests: you get ${DAILY_QUEST_BONUS} on top of the XP from each quest.`,
+        `Do all ${DAILY_QUESTS.perDay} daily dungeon quests: you get ${DAILY_QUEST_BONUS} on top of the XP from each quest.`,
         'Claim `/rewards` every day and check `/levels` as your playtime grows. Level II already pays $500.',
         'Sell to players for more than the shop pays. Set up a [chest shop](/wiki/player-shops) on your plot.',
         'A Mall stall costs at least $5,000 a week. Start with chest shops on your plot and rent a stall once you sell enough to cover it.',

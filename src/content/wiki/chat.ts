@@ -13,7 +13,7 @@ import type { WikiPage } from '@/lib/content'
  *   owns that label as an alias of its own /ignore), /emoji and /toggle (not in advanced/command-settings.yml).
  * - /commands.yml aliases: /msg /tell /whisper /w /m /t /pm -> lpcpro:msg, /r /reply -> lpcpro:r, /ignore, /mute.
  * - InteractiveChat (item showcase only): [item]/[i], [inv]/[inventory], [ender]/[e].
- * - /chatcolor = DeluxeMenus colour shop (see ./tags.ts), /mail = EssentialsX.
+ * - /colors (/color, /chatcolor) = the one DeluxeMenus colour menu, unlock + pick (see ./tags.ts, 2026-12-06), /mail = EssentialsX.
  */
 export const chat: WikiPage = {
   slug: 'chat',
@@ -22,7 +22,7 @@ export const chat: WikiPage = {
   icon: 'chat',
   category: 'basics',
   order: 5,
-  updated: '2026-11-27',
+  updated: '2026-12-06',
   keywords: [
     '/msg',
     '/tell',
@@ -82,7 +82,7 @@ export const chat: WikiPage = {
     { type: 'h2', text: 'Chat colours' },
     {
       type: 'p',
-      text: '`/chatcolor` sells chat colours for points; `/color` picks which one you write in. Prices on [Chat tags and cosmetics](/wiki/tags).',
+      text: '`/colors` is one menu for chat colours: unlock a colour with points, then click it to write in it, or switch to colouring your name. Prices on [Chat tags and cosmetics](/wiki/tags).',
     },
     { type: 'h2', text: 'The chat filter' },
     {

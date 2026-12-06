@@ -2,9 +2,8 @@ import {
   formatPrice,
   itemsIn,
   PLAYTIME_MENU,
+  POINTS_PER_TOKEN,
   tokenMilestones,
-  tokensFirstDay,
-  tokensFirstRewards,
   tokensFromPlaytime,
   tokenSources,
 } from '@/lib/store'
@@ -15,9 +14,10 @@ const tokens = (amount: number) => formatPrice({ currency: 'tokens', amount })
 
 /**
  * Where Tokens come from, rendered from tokenSources in src/lib/store.ts:
- * the repeat claims (/rewards and daily quests) as advancement cards, then the
- * one-off playtime ladder on an XP-style track. Owner: STORE ENGINEER.
+ * the point shop exchange as an advancement card, then the one-off playtime ladder
+ * on an XP-style track. Owner: STORE ENGINEER.
  * Since 2026-11-28 Tokens no longer buy ranks (web store only): they buy crate keys in /keys.
+ * Since 2026-12-05 /rewards and the daily quests pay no Tokens (owner: keep Tokens scarce).
  */
 export default function TokenLadder() {
   // Key prices in Tokens, from the /keys items in src/lib/store.ts (web-only keys have no Token price).
@@ -27,7 +27,7 @@ export default function TokenLadder() {
 
   return (
     <div className={s.ladder}>
-      <h3 className={s.ladderHead}>Claim again and again</h3>
+      <h3 className={s.ladderHead}>Any time</h3>
       <ul className={s.ladderSteps}>
         {repeats.map((t) => (
           <li key={t.id} className={s.ladderStep}>
@@ -62,17 +62,16 @@ export default function TokenLadder() {
 
       <div className={s.ladderNote}>
         <p>
-          Your first day is the big one. The daily, weekly and monthly rewards all open at once, so <code>/rewards</code> gives{' '}
-          <strong>{tokens(tokensFirstRewards)}</strong> straight away, or <strong>{tokens(tokensFirstDay)}</strong> if you also
-          finish your three daily quests. Playtime levels add <strong>{tokens(tokensFromPlaytime)}</strong> on top as your hours
-          go up. Open them with <code>{PLAYTIME_MENU}</code>.
+          Tokens are the rarest currency on the server. Playtime levels give <strong>{tokens(tokensFromPlaytime)}</strong> in
+          total as your hours go up. Open them with <code>{PLAYTIME_MENU}</code>. Any time you like, <code>/pointshop</code>{' '}
+          turns Points into Tokens: <strong>{formatPrice({ currency: 'points', amount: POINTS_PER_TOKEN })}</strong> buys{' '}
+          <strong>{tokens(1)}</strong>. Daily rewards and daily quests pay other things, not Tokens.
         </p>
         <p>
           Spend your Tokens on crate keys in <code>/keys</code>, which is also inside <code>/purchase</code>.
           {keyPrices.length > 0
             ? ` A key costs ${tokens(Math.min(...keyPrices))} to ${tokens(Math.max(...keyPrices))}.`
-            : null}{' '}
-          Points turn into Tokens too, in <code>/pointshop</code>.
+            : null}
         </p>
       </div>
     </div>
