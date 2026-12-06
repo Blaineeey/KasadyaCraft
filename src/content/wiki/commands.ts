@@ -26,6 +26,8 @@ import type { WikiPage } from '@/lib/content'
  * 2026-12-06: /colors (also /color, /chatcolor) and /glow (also /glowshop) are one menu each: unlock with points + pick.
  * /fly + /tempfly = vote fly time on own or trusted plots.
  * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
+ * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
+ *   click / tap (Menus.java), so it works the same on Bedrock and phones.
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -35,7 +37,7 @@ export const commands: WikiPage = {
   category: 'basics',
   order: 4,
   updated: '2026-12-06',
-  keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah'],
+  keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
     {
@@ -184,6 +186,17 @@ export const commands: WikiPage = {
         { command: '/colors', description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.' },
         { command: '/glow', description: 'Glow outline: unlock colours with points, turn one on or off. /glowshop opens the same menu.' },
         { command: '/paint', description: 'Draw pixel art, look at your paintings and show them to friends. See [Painting](/wiki/painting).' },
+      ],
+    },
+    { type: 'h2', text: 'Pets' },
+    {
+      type: 'commands',
+      items: [
+        { command: '/pets', description: 'Your pets. Click a pet to summon it or put it away, pick its boost, feed it treats, ascend or release it. One tap works on Bedrock and phones too. `/pet` works too.' },
+        { command: '/pets hatch', description: 'Hatch the Pet Eggs you carry. Eggs only drop in the dungeons.' },
+        { command: '/pets feed', description: 'Feed a Pet Treat to your active pet.' },
+        { command: '/pets boost [pet]', description: 'Pick the boost of your active pet, or of the pet you name.' },
+        { command: '/pets index', description: 'Every pet there is, and which ones you have found.' },
       ],
     },
     { type: 'h2', text: 'Lab of Horrors' },

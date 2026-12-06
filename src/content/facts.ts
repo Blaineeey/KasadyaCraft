@@ -20,6 +20,8 @@ export function money(n: number): string {
 /**
  * Pet Eggs (KasadyaPets 1.2.0, plugins/KasadyaPets/config.yml eggs, owner's rule 2026-12-05): they drop ONLY from mobs
  * killed in the dungeon worlds (eggs.worlds: delves, mossfall, dungeons), 1 in eggs.chance.damage kills; mining/farming/fishing 0.
+ * KasadyaPets 1.3.0 (2026-12-06): every /pets action is one click / tap (Bedrock + mobile): Hatch Eggs button, click a pet for its
+ * options (summon, boost, feed, ascend, release), a click while holding an egg opens the hatch menu.
  */
 export const PET_EGG_CHANCE = 250
 /**
@@ -34,7 +36,7 @@ export const eggOdds = (w: Record<string, number>) =>
     .map(([r, n]) => `${r[0].toUpperCase()}${r.slice(1)} ${n}%`)
     .join(', ')
 
-export const PET_EGG_LINE = `Every mob you kill in a dungeon, bosses too, has a 1 in ${PET_EGG_CHANCE} chance to drop a **Pet Egg**. On top of that, **every paid clear of a dungeon and every Mossfall boss kill gives one egg for sure** (${eggOdds(BOSS_EGG)}; The Rootbound Foundry gives better odds). Dungeons are the only place eggs drop. Right-click an egg to hatch a pet, then manage it with \`/pets\`.`
+export const PET_EGG_LINE = `Every mob you kill in a dungeon, bosses too, has a 1 in ${PET_EGG_CHANCE} chance to drop a **Pet Egg**. On top of that, **every paid clear of a dungeon and every Mossfall boss kill gives one egg for sure** (${eggOdds(BOSS_EGG)}; The Rootbound Foundry gives better odds). Dungeons are the only place eggs drop. To hatch one, open \`/pets\` and click **Hatch Eggs**, or click with the egg in your hand. Click a pet in \`/pets\` to summon it, pick its boost, feed it treats, ascend or release it. One tap does it all, on Bedrock and phones too.`
 
 /** Plain count with thousands separators: 2000 -> "2,000". */
 export const count = (n: number) => n.toLocaleString('en-US')

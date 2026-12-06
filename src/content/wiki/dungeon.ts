@@ -29,7 +29,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: [
     'dungeon',
     'lab of horrors',
