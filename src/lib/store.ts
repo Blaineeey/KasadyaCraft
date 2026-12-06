@@ -289,7 +289,7 @@ export const defaultLimits: RankLimits = { plots: 1, homes: 1, stalls: 1 }
 export const everyoneCommands: RankCommand[] = [
   { command: '/trash', description: 'Throw items away' },
   { command: '/kit starter', description: 'Starter kit once a day' },
-  { command: '/chatcolor', description: 'Colour codes in chat' },
+  { command: '/colors', description: 'Chat and name colours (unlocked with points)' },
 ]
 
 /**
@@ -828,7 +828,7 @@ const keyItems: StoreItem[] = [
 
 /*
  * Tags: AlonsoTags tags.yml (Price, paid in in-game money; re-read 2026-11-27: 10000 / 30000 / 100000, three renamed).
- * Chat colours: DeluxeMenus CHATCOLOR/Minecraft.yml (250 or 500 points, white too). Glow: COSMETICS/Glow.yml (/glowshop,
+ * Chat colours: DeluxeMenus CHATCOLOR/Minecraft.yml (/colors, 250 or 500 points, white too). Glow: COSMETICS/Glow.yml (/glow,
  * 500 / 750 / 2000 / 3000 points). Point shop: PURCHASE/Points.yml (/pointshop): points -> Tokens 25:1, Vote key 500,
  * Resource key 750. Tokens no longer buy points. Item ids are unchanged so saved shopping lists still work.
  */
@@ -903,11 +903,11 @@ const cosmeticItems: StoreItem[] = [
     rarity: 'uncommon',
     price: { currency: 'points', amount: 250 },
     priceFrom: true,
-    howToGet: 'In game: type /chatcolor (or /cosmetics, then Chat Color) and pay with Points. Pick the colour you write in with /color.',
+    howToGet: 'In game: type /colors (or /cosmetics, then Chat Colors) and pay with Points. The same menu picks the colour for your messages or your name.',
     status: 'in-game',
     sprite: { shape: 'chatbubble' },
-    commands: ['/chatcolor', '/color', '/cosmetics'],
-    perks: ['9 darker colours at 250 Points (white, grey, black too)', '7 bright colours at 500 Points', 'Switch between the ones you own with /color'],
+    commands: ['/colors', '/cosmetics'],
+    perks: ['9 darker colours at 250 Points (white, grey, black too)', '7 bright colours at 500 Points', 'Colour your messages or your name, switch any time in /colors'],
     maxQuantity: 16,
   },
   {
@@ -919,10 +919,10 @@ const cosmeticItems: StoreItem[] = [
     rarity: 'rare',
     price: { currency: 'points', amount: 500 },
     priceFrom: true,
-    howToGet: 'In game: type /glowshop (or /cosmetics, then Glow) and pay with Points.',
+    howToGet: 'In game: type /glow (or /cosmetics, then Glow) and pay with Points. The same menu turns it on and off.',
     status: 'in-game',
     sprite: { shape: 'glow' },
-    commands: ['/glowshop', '/cosmetics'],
+    commands: ['/glow', '/cosmetics'],
     perks: ['Dark colours: 500 Points', 'Bright colours: 750 Points', 'Flashing glow: 2,000 Points', 'Rainbow glow: 3,000 Points'],
     maxQuantity: 18,
   },

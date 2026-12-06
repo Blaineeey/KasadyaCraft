@@ -126,7 +126,7 @@ export const features: Feature[] = [
     recipe: [_, 'coin', _, 'chat', 'tag', 'chat', _, 'coin', _],
     flavour: 'Show off in chat. Pure looks, no power.',
     body: 'Pick a picture tag that shows next to your name, in chat, the tab list and above your head. Tags cost in-game money; chat colours and glow cost points. None of them cost real money.',
-    commands: ['/tags', '/chatcolor', '/glowshop'],
+    commands: ['/tags', '/colors', '/glow'],
     href: '/wiki/tags',
     linkLabel: 'Tags and cosmetics',
   },

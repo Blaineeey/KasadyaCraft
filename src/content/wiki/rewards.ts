@@ -38,7 +38,7 @@ export const rewards: WikiPage = {
   icon: 'gift',
   category: 'features',
   order: 1,
-  updated: '2026-11-28',
+  updated: '2026-12-06',
   keywords: [
     '/dquests',
     '/quests',
@@ -136,7 +136,7 @@ export const rewards: WikiPage = {
     { type: 'h2', text: 'Tags and cosmetics' },
     {
       type: 'p',
-      text: 'Spend your earnings on looks: picture tags for money in `/tags`, chat colours and glow for points in `/chatcolor` and `/glowshop`. See [Chat tags and cosmetics](/wiki/tags).',
+      text: 'Spend your earnings on looks: picture tags for money in `/tags`, chat colours and glow for points in `/colors` and `/glow`. See [Chat tags and cosmetics](/wiki/tags).',
     },
   ],
 }

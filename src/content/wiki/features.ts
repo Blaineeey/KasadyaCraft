@@ -20,7 +20,7 @@ export const features: WikiPage = {
   icon: 'star',
   category: 'basics',
   order: 1,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
   related: ['world-and-warps', 'plots', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
   body: [
@@ -106,7 +106,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'Looking good' },
     {
       type: 'p',
-      text: 'Buy a picture tag with in-game money in `/tags`, chat colours with points in `/chatcolor`, and a glow with points in `/glowshop`. See [Chat tags and cosmetics](/wiki/tags).',
+      text: 'Buy a picture tag with in-game money in `/tags`, chat colours with points in `/colors`, and a glow with points in `/glow`. See [Chat tags and cosmetics](/wiki/tags).',
     },
     { type: 'h2', text: 'Chat' },
     {

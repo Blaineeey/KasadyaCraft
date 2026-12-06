@@ -25,7 +25,7 @@ import type { PixelIconName } from '@/components/ui/pixel-icons'
  *   100 + trim + resource + mech_heart, keys as B, unique 0.1, items netherite), vault C diamonds 2 bottles 16-20, loot.yml
  *   per-floor C [3,2,3,3,0], mimic-share C 0.15, books C; unique items of A are netherite since 2026-12-03 (DungeonTrader).
  * - 2026-12-05 (1.8.0, engine resources = what golive-1.8.0.sh installs): rewards.yml vault.guaranteed.C [silver 2-3, KEY_FRAGMENT 8-12],
- *   pet-egg.C {rare 70, epic 25, legendary 5}, clear-drops C; loot.yml common_C / uncommon_C / rare_C / extra_C, odds.warden, mob-drops.C,
+ *   pet-egg.C {common 35, uncommon 35, rare 20, epic 8, legendary 2} (2026-12-06; A and B {50, 30, 14, 5, 1}), clear-drops C; loot.yml common_C / uncommon_C / rare_C / extra_C, odds.warden, mob-drops.C,
  *   mob-xp.C (FOUNDRY_LOOT below); the C chests have no enchanted books any more (rare_C has none).
  * - engine code: RewardConfig.points() = round(base x rank) + first-of-day; Rank.java has S, A, B, C only;
  *   daily counters reset at midnight Asia/Manila (DataStore.ZONE)
@@ -230,8 +230,9 @@ export const FOUNDRY_LOOT = {
   ] as [string, number, string][],
   bossXp: 1000,
   xpRangeBlocks: 24,
-  petEgg: { rare: 70, epic: 25, legendary: 5 },
-  clear: '4 to 6 Silver Dungeon Coins, a 55% chance of 1 or 2 Gold Dungeon Coins and a 25% chance of **Regent’s Crest**',
+  /** 2026-12-06 (1.10.0): all five rarities, the rare ones rarer (was rare 70, epic 25, legendary 5); same numbers as BOSS_EGG_HARD in ../facts.ts */
+  petEgg: { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 },
+  clear: '4 to 6 Silver Dungeon Coins, a 65% chance of 1 or 2 Gold Dungeon Coins and a 30% chance of **Regent’s Crest**',
   /** EXTRA: clear and NPC steps bring this share of troops more; only the planned number has to die */
   extraTroopsPercent: 50,
 } as const

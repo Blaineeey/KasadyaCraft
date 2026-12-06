@@ -1,4 +1,5 @@
 import type { WikiPage } from '@/lib/content'
+import { eggOdds } from '@/content/facts'
 import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, FOUNDRY_LOOT as F, keyChanceText, livesFor, vaultText } from './delve-facts'
 
 /*
@@ -238,7 +239,7 @@ export const rootboundFoundry: WikiPage = {
         ['First clear ever', `${D.firstClear.points} points, ${D.firstClear.keys} and **${D.firstClear.trophy}** (${D.firstClear.trophyItem})`],
         ['Vault', vaultText(D)],
         ['Dungeon drops', `${F.clear}. See [Dungeon Merchant and drops](/wiki/dungeon-merchant).`],
-        ['Pet Egg', `One every paid clear: Rare ${F.petEgg.rare}%, Epic ${F.petEgg.epic}%, Legendary ${F.petEgg.legendary}%. Right-click it to hatch a pet (\`/pets\`).`],
+        ['Pet Egg', `One every paid clear: ${eggOdds(F.petEgg)}. Right-click it to hatch a pet (\`/pets\`).`],
         ['Crate key', `${keyChanceText(D)}. At most one key per clear.`],
         ['Special gear', `${D.specialChance}% chance: ${D.special.map((s) => `**${s.name}** (${s.item})`).join('; ')}`],
         ['Chests', `${D.chestsPerFloor.slice(0, 4).join(', ')} on floors 1 to 4 (the chest of someone you helped is one of them), plus a secret chest, one more for each optional room, one from each of the five wardens and ${D.mimicPercent}% mimics. Only dungeon items, see below.`],

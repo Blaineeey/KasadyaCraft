@@ -19,11 +19,12 @@ import type { WikiPage } from '@/lib/content'
  * - GSit poses are rank perks since the GAMEPLAY FIXER round 2 (CHANGELOG 06:17-06:48, LP export 07:25): default has
  *   gsit.sit/lay/layback/bellyflop/spin/crawl = false; VIP gsit.sit, VIP+ gsit.lay/layback/bellyflop/spin, MVP gsit.crawl
  *   (matches the Ranks.yml lore). Still free: click-sitting on stairs/slabs/carpets (GSit.SitClick) and /sit toggle.
- * /store is NOT listed: since 2026-11-28 it only links to the web store (opening soon while it waits for Tebex
- * approval). /purchase is the Tokens menu (crate keys) plus the rank showcase; ranks are sold only on the web store.
+ * Shops since 2026-12-06 (DeluxeMenus PURCHASE/): /buy = /store = /donate (Store.yml: web store only), /purchase = hub,
+ * /tokenshop = /keys (Keys.yml, Token Shop), /pointshop (Points.yml). Ranks are sold only on the web store.
  * 2026-11-27: InfiniteFishing replaced CustomFishing (/sellfish, /fishshop, /fishingbag are gone); /ae (AdvancedEnchantments menu);
  * chat is LPC Pro (/msg aliases via /commands.yml, /ignore, /report, /color; /msgtoggle disabled; /unignore /emoji /toggle untested);
- * /chatcolor is the DeluxeMenus colour shop, /glowshop the glow shop; /fly + /tempfly = vote fly time on own or trusted plots.
+ * 2026-12-06: /colors (also /color, /chatcolor) and /glow (also /glowshop) are one menu each: unlock with points + pick.
+ * /fly + /tempfly = vote fly time on own or trusted plots.
  * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
  */
 export const commands: WikiPage = {
@@ -33,7 +34,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -102,16 +103,19 @@ export const commands: WikiPage = {
         { command: '/sellgui', description: 'A window to drop items in and sell them.' },
         { command: '/sellall inventory', description: 'Sell everything sellable in your inventory. Careful!' },
         { command: '/sellall hand', description: 'Sell the stack in your hand.' },
+        { command: '/season', description: 'This season: the items the shop pays 50% more for, and when it ends. See [Economy](/wiki/economy).' },
         { command: '/fishmarket', description: 'Sell your fish. Pays far more than `/sell`. See [Fishing](/wiki/fishing).' },
         { command: '/trade <player>', description: 'Safe trade window. Stand within 10 blocks.' },
         { command: '/coinflip <amount> <heads|tails>', description: 'Bet money against another player. Minimum $1,000. `/cf` for short.' },
         { command: '/points', description: 'Your points.' },
         { command: '/tokens', description: 'Your Tokens.' },
-        { command: '/purchase', description: 'The Tokens menu: crate keys, and the list of ranks.' },
-        { command: '/pointshop', description: 'Spend points: Tokens (25 points each) or crate keys.' },
+        { command: '/buy', description: 'The web store: premium ranks and store crate keys. `/store` works too.' },
+        { command: '/purchase', description: 'All shops in one menu: Ranks, Token Shop, Point Shop and the web store.' },
+        { command: '/tokenshop', description: 'Token Shop: spend Tokens on every crate key, also the Spawner key. `/keys` works too.' },
+        { command: '/pointshop', description: 'Point Shop: spend points on Tokens (25 points each), Vote and Resource keys, chat and glow colours.' },
         { command: '/ranks', description: 'Pick In-game Ranks (unlocked with money) or Premium Ranks (VIP to MVP++, sold on the web store).' },
         { command: '/rankup', description: 'The in-game ranks: unlock the next one with the money you earn.' },
-        { command: '/keys', description: 'Buy crate keys with Tokens.' },
+        { command: '/keys', description: 'Same as `/tokenshop`: buy crate keys with Tokens.' },
       ],
     },
     { type: 'h2', text: 'Plots' },
@@ -177,9 +181,8 @@ export const commands: WikiPage = {
         { command: '/kit starter', description: 'The starter kit, once a day.' },
         { command: '/tags', description: 'Buy and wear picture tags.' },
         { command: '/cosmetics', description: 'Chat colours, glow and tags.' },
-        { command: '/chatcolor', description: 'Buy chat colours with points.' },
-        { command: '/color', description: 'Pick which chat colour you write in.' },
-        { command: '/glowshop', description: 'Buy a glow colour with points.' },
+        { command: '/colors', description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.' },
+        { command: '/glow', description: 'Glow outline: unlock colours with points, turn one on or off. /glowshop opens the same menu.' },
         { command: '/paint', description: 'Draw pixel art, look at your paintings and show them to friends. See [Painting](/wiki/painting).' },
       ],
     },

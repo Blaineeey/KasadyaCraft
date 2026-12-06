@@ -8,9 +8,12 @@ import { HEXTECH_TAG, LOCKSMITH } from './locksmith'
  *   Plus `hextech` (Permission kasadya.tag.hextech, Price 0 = not for sale), unlocked only at the Lab of Horrors
  *   Locksmith (3 Hextech Crystals, or deciphering a Fabled book). See ./locksmith.ts. The tags are picture tags
  *   (resource pack glyphs), shown by TAB in the tab list and above the head, and in chat.
- * - DeluxeMenus CHATCOLOR/Minecraft.yml (/chatcolor): 16 colours, 250 or 500 PlayerPoints each (white too); buying gives
- *   chatcolor.color.<code>, which LPC Pro's /color menu reads, "select" opens /color.
- * - DeluxeMenus COSMETICS/Glow.yml (/glow): 16 colours 500 or 750 points, Flashing 2000, Rainbow 3000.
+ * - 2026-12-06 one menu each (MC SERVER tmp cosm_gen.py): DeluxeMenus CHATCOLOR/Minecraft.yml opens with /colors, /color,
+ *   /chatcolor, /namecolor: 16 colours, 250 or 500 PlayerPoints each (white too), unlock + pick in the same menu, for messages
+ *   or for the name (Editing button), Reset button. Buying gives chatcolor.color.<code>; LPC Pro's /color chat|name only takes
+ *   owned colours (Skript colorguard.sk), LPC Pro's own colour menu is closed off.
+ * - DeluxeMenus COSMETICS/Glow.yml opens with /glow, /glowshop, /fancyglow: 16 colours 500 or 750 points, Flashing 2000,
+ *   Rainbow 3000; unlock, pick, click again or Turn Glow Off to stop. FancyGlow's own menu is off (Open_Glow_Menu false).
  * Tag names are written in plain caps here.
  */
 const tag = (name: string, price: string, rarity: 'uncommon' | 'rare' | 'legendary') => ({
@@ -40,7 +43,7 @@ export const tags: WikiPage = {
   icon: 'tag',
   category: 'features',
   order: 2,
-  updated: '2026-11-27',
+  updated: '2026-12-06',
   keywords: [
     '/tags',
     'tag',
@@ -53,7 +56,10 @@ export const tags: WikiPage = {
     'chat colour',
     'chat color',
     '/chatcolor',
+    '/colors',
+    'name colour',
     'glow',
+    '/glow',
     '/fancyglow',
     '/color',
     '/glowshop',
@@ -117,12 +123,12 @@ export const tags: WikiPage = {
     { type: 'h2', text: 'Chat colours' },
     {
       type: 'p',
-      text: 'Write in red, gold, aqua and more. Type `/chatcolor` (or open `/cosmetics` and pick Chat Color) and buy a colour with points: the darker colours (dark red, dark green, dark aqua, dark blue, purple, white, gray, dark gray, black) cost **✪250 points**, the bright ones (red, gold, yellow, green, aqua, blue, light purple) **✪500 points**. A colour is yours for good. Click a colour you own, or type `/color`, to choose which one you write in.',
+      text: 'Write in red, gold, aqua and more. Everything happens in one menu: type `/colors` (or open `/cosmetics` and pick Chat Colors, or the Point Shop). Unlock a colour with points: the darker colours (dark red, dark green, dark aqua, dark blue, purple, white, gray, dark gray, black) cost **✪250 points**, the bright ones (red, gold, yellow, green, aqua, blue, pink) **✪500 points**. A colour is yours for good, and you start writing in it right away. Click any colour you own to switch. The Editing button switches between your **message** colour and your **name** colour, and Reset puts both back to normal.',
     },
     { type: 'h2', text: 'Glow' },
     {
       type: 'p',
-      text: 'A coloured glow outline around your character, bought once with points in `/glowshop` (or `/cosmetics`, Glow). Dark colours cost **✪500 points**, bright ones **✪750**, the Flashing glow **✪2,000** and the Rainbow glow **✪3,000**.',
+      text: 'A coloured glow outline around your character. Type `/glow` (or open `/cosmetics`, Glow, or the Point Shop): the same menu unlocks a glow with points and turns it on. Dark colours cost **✪500 points**, bright ones **✪750**, the Flashing glow **✪2,000** and the Rainbow glow **✪3,000**. Click a glow you own to use it, click it again (or Turn Glow Off) to stop. Flashing and Rainbow work on top of a colour.',
     },
     {
       type: 'callout',

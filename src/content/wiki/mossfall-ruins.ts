@@ -1,5 +1,5 @@
 import type { WikiPage } from '@/lib/content'
-import { PET_EGG_LINE } from '@/content/facts'
+import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
 
 /*
  * Sources (read-only, 2026-12-02): KasadyaDelves 1.1.0, mossfall.yml defaults and the code in dev.kasadya.delve.open.
@@ -14,6 +14,9 @@ import { PET_EGG_LINE } from '@/content/facts'
  * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 15/30/50/80 since the 2026-12-02 tuning), fragment-chance
  *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 3000, fragments 16, max 8 each,
  *   min-share 2 %, rolls 1 + share x 6, top damage +1), safe spots (The Heart + 6 camps)
+ * - 2026-12-03: the bosses are MythicMobs bosses (Reaper, the Necromancer, Argos; DungeonTrader MF_BOSSES) in Tier V arenas.
+ * - 2026-12-06 (owner: "the boss fight drop is too low"): max-fragments-each 16, own drops silver 2-4 always / gold 35 % / relic 15 %,
+ *   boss-loot with more coins, hextech, books, soulsteel and scrap; boss-egg (KasadyaDelves 1.10.0); the Dungeon Merchant buys the materials.
  */
 export const mossfallRuins: WikiPage = {
   slug: 'mossfall-ruins',
@@ -23,7 +26,7 @@ export const mossfallRuins: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 6,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: [
     'mossfall',
     'mossfall ruins',
@@ -33,9 +36,10 @@ export const mossfallRuins: WikiPage = {
     'key fragment',
     'key fragments',
     'boss',
-    'rotmaw',
-    'hollow king',
-    'mossback',
+    'reaper',
+    'necromancer',
+    'argos',
+    'pet egg',
     'safe spot',
     '/dungeon mossfall',
     '/dungeon leave',
@@ -88,7 +92,7 @@ export const mossfallRuins: WikiPage = {
     },
     {
       type: 'p',
-      text: 'Monsters drop dungeon materials (Infected Flesh, Lab Samples, Cobalt, Mithril and Soulsteel Ingots, Undeciphered Books), plus ores, food, XP bottles and pearls. Higher tiers drop more and rarer items. Only monsters killed by a player drop anything.',
+      text: 'Monsters drop dungeon materials (Infected Flesh, Lab Samples, Cobalt, Mithril and Soulsteel Ingots, Undeciphered Books), plus ores, food, XP bottles and pearls. Higher tiers drop more and rarer items. Sell the Infected Flesh, Lab Samples and ingots to the [Dungeon Merchant](/wiki/dungeon-merchant) for coins. Only monsters killed by a player drop anything.',
     },
     {
       type: 'callout',
@@ -118,20 +122,22 @@ export const mossfallRuins: WikiPage = {
     {
       type: 'table',
       caption: 'They come back 25 minutes after they die',
-      head: ['Boss', 'Where', 'Watch out for'],
+      head: ['Boss', 'Where', 'Strength'],
       rows: [
-        ['Rotmaw the Colossus', 'The factory in the north-west', 'A giant zombie that leaps onto players and slams the ground'],
-        ['The Hollow King', 'The Southern Crypt', 'A giant wither skeleton that fires wither skulls'],
-        ['Mossback', 'The East Ward', 'A ravager that charges through the crowd'],
+        ['Reaper, the Souls Collector', 'The Northwest Factory', '2,600 health'],
+        ['The Necromancer', 'The Southern Crypt', '2,000 health, calls its own guards'],
+        ['Argos the Colossus', 'The East Ward', '2,400 health'],
       ],
     },
     {
       type: 'list',
       items: [
         'A boss appears when a player comes near its spot. Its floating sign shows when it is back.',
-        'Every boss slams the ground: a red ring warns you a second before. Below 75%, 50% and 25% health it calls monsters for help, and below 30% it gets angry and faster.',
-        'Everybody who does at least **2% of the damage** gets a reward, by their share: XP, Key Fragments (up to 8 each) and boss loot rolls. The player with the most damage gets one extra roll.',
-        'Boss loot: more and rarer dungeon materials, Raw Hextech, Rare, Legendary and Fabled books, diamonds, emeralds, netherite scrap and golden apples. It goes straight into your inventory.',
+        'Each boss fights in its own **boss arena** (a purple ring): no other monsters come in, only what the boss calls itself. Each has its own model, attacks and phases.',
+        'Everybody who does at least **2% of the damage** gets a reward, by their share: XP, Key Fragments (up to 16 each, so a solo kill gets all 16) and boss loot rolls (a solo kill rolls 7 times). The player with the most damage gets one extra roll.',
+        'Its own drops for every helper: **2 to 4 Silver Dungeon Coins** for sure, a Gold Dungeon Coin (35%) and its boss relic (15%), at full chance from 25% of the damage.',
+        `A **Pet Egg** for every helper with 25% of the damage or more, and always for the top damage: ${eggOdds(BOSS_EGG)}.`,
+        'Boss loot: Silver and Gold Dungeon Coins, Lab materials, Raw Hextech, Rare, Legendary and Fabled books, diamonds, emeralds, netherite scrap and golden apples. It goes straight into your inventory.',
       ],
     },
     { type: 'h2', text: 'Rules inside' },

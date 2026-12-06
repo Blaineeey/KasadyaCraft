@@ -22,7 +22,19 @@ export function money(n: number): string {
  * killed in the dungeon worlds (eggs.worlds: delves, mossfall, dungeons), 1 in eggs.chance.damage kills; mining/farming/fishing 0.
  */
 export const PET_EGG_CHANCE = 250
-export const PET_EGG_LINE = `Every mob you kill in a dungeon, bosses too, has a 1 in ${PET_EGG_CHANCE} chance to drop a **Pet Egg**. Dungeons are the only place eggs drop. Right-click an egg to hatch a pet, then manage it with \`/pets\`.`
+/**
+ * 2026-12-06 (KasadyaDelves 1.10.0, KasadyaDungeon 1.5.0; DungeonTrader EGG / EGG_HARD): one guaranteed egg every paid clear of every
+ * dungeon and every Mossfall boss kill (helpers with 25%+ of the damage, and the top damage). Rarity -> % (weights add up to 100).
+ */
+export const BOSS_EGG = { common: 50, uncommon: 30, rare: 14, epic: 5, legendary: 1 } as const
+export const BOSS_EGG_HARD = { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 } as const
+/** "Common 50%, Uncommon 30%, Rare 14%, Epic 5%, Legendary 1%" */
+export const eggOdds = (w: Record<string, number>) =>
+  Object.entries(w)
+    .map(([r, n]) => `${r[0].toUpperCase()}${r.slice(1)} ${n}%`)
+    .join(', ')
+
+export const PET_EGG_LINE = `Every mob you kill in a dungeon, bosses too, has a 1 in ${PET_EGG_CHANCE} chance to drop a **Pet Egg**. On top of that, **every paid clear of a dungeon and every Mossfall boss kill gives one egg for sure** (${eggOdds(BOSS_EGG)}; The Rootbound Foundry gives better odds). Dungeons are the only place eggs drop. Right-click an egg to hatch a pet, then manage it with \`/pets\`.`
 
 /** Plain count with thousands separators: 2000 -> "2,000". */
 export const count = (n: number) => n.toLocaleString('en-US')
@@ -93,33 +105,48 @@ interface PriceEntry {
 }
 
 /**
- * <srv>/plugins/EconomyShopGUI/shops/*.yml, buy / sell per item (re-read after the round 3 reprice,
- * files dated 2026-11-25 07:22). Raw materials sell for 25% of the buy price.
+ * <srv>/plugins/EconomyShopGUI/shops/*.yml, buy / sell per item, re-read after the 2026-12-06 rebalance
+ * (/root/econ/rebalance.py; owner: farming "wayy to cheap", cactus "feels right", mob drops "little bit good",
+ * only farmable items sellable). Selling pays far less than buying (about 1/20 for most raw materials).
  * Raw iron, raw gold, netherite scrap and chests are only listed in Z_EverythingElse (golden apples are
  * buy-only in the Food section since 2026-11-28),
  * which is switched off (see SHOP_SECTIONS), so check `inShop` before quoting them to players.
  * Do NOT tell players to sell iron or gold raw while that section is off: the shop will not take them.
+ * KasadyaSeasons can raise some sell prices by 50% for a season: these are the base prices.
  */
 const SHOP = {
-  Diamond: { buy: 400, sell: 100, section: 'Ores' },
-  'Gold Ingot': { buy: 10, sell: 2.5, section: 'Ores' },
-  'Raw Gold': { buy: 15.2, sell: 3.8, section: 'Z_EverythingElse' },
-  'Iron Ingot': { buy: 6, sell: 1.5, section: 'Ores' },
-  'Raw Iron': { buy: 11.2, sell: 2.8, section: 'Z_EverythingElse' },
-  Coal: { buy: 8, sell: 2, section: 'Ores' },
-  'Lapis Lazuli': { buy: 8, sell: 2, section: 'Ores' },
-  'Oak Log': { buy: 4, sell: 1, section: 'Foraging' },
-  Cod: { buy: 4, sell: 1, section: 'Mobdrops' },
-  'Sugar Cane': { buy: 1, sell: 0.25, section: 'Farming' },
-  Bone: { buy: 0.6, sell: 0.15, section: 'Mobdrops' },
-  Cobblestone: { buy: 0.4, sell: 0.1, section: 'Blocks' },
+  Diamond: { buy: 2000, sell: 100, section: 'Ores' },
+  'Gold Ingot': { buy: 50, sell: 2.5, section: 'Ores' },
+  'Raw Gold': { buy: 76, sell: 3.8, section: 'Z_EverythingElse' },
+  'Iron Ingot': { buy: 30, sell: 1.5, section: 'Ores' },
+  'Raw Iron': { buy: 56, sell: 2.8, section: 'Z_EverythingElse' },
+  Coal: { buy: 40, sell: 2, section: 'Ores' },
+  'Lapis Lazuli': { buy: 40, sell: 2, section: 'Ores' },
+  'Oak Log': { buy: 20, sell: 1, section: 'Foraging' },
+  Cod: { buy: 20, sell: 1, section: 'Mobdrops' },
+  Cactus: { buy: 20, sell: 1, section: 'Farming' },
+  'Sugar Cane': { buy: 17, sell: 1, section: 'Farming' },
+  Pumpkin: { buy: 20, sell: 1, section: 'Farming' },
+  Wheat: { buy: 40, sell: 2, section: 'Farming' },
+  Beetroot: { buy: 20, sell: 2, section: 'Farming' },
+  Potato: { buy: 8, sell: 0.8, section: 'Farming' },
+  Carrot: { buy: 8, sell: 0.8, section: 'Farming' },
+  'Nether Wart': { buy: 6, sell: 1, section: 'Farming' },
+  'Wheat Seeds': { buy: 2.6, sell: null, section: 'Farming', note: 'Seeds are not bought back' },
+  'Rotten Flesh': { buy: 2.6, sell: 0.25, section: 'Mobdrops' },
+  Bone: { buy: 3.4, sell: 0.35, section: 'Mobdrops' },
+  String: { buy: 3.4, sell: 0.35, section: 'Mobdrops' },
+  Gunpowder: { buy: 10, sell: 1, section: 'Mobdrops' },
+  'Ender Pearl': { buy: 15, sell: 1, section: 'Mobdrops' },
+  'Blaze Rod': { buy: 10, sell: 1.5, section: 'Mobdrops' },
+  Cobblestone: { buy: 2.6, sell: 0.1, section: 'Blocks' },
   'Netherite Scrap': { buy: 320, sell: 80, section: 'Z_EverythingElse' },
-  Emerald: { buy: 24, sell: null, section: 'Ores', note: 'Not on the sell list' },
+  Emerald: { buy: 120, sell: null, section: 'Ores', note: 'Not on the sell list' },
   'Netherite Ingot': { buy: 1386, sell: null, section: 'Ores' },
   'Totem of Undying': { buy: 3500, sell: 20, section: 'Tools' },
-  Glass: { buy: 1.6, sell: null, section: 'Blocks', note: 'Crafted' },
-  Chest: { buy: 6.62, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
-  'Golden Apple': { buy: 86.1, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
+  Glass: { buy: 8, sell: null, section: 'Blocks', note: 'Crafted' },
+  Chest: { buy: 33, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
+  'Golden Apple': { buy: 430, sell: null, section: 'Z_EverythingElse', note: 'Crafted' },
 } satisfies Record<string, PriceEntry>
 
 export type ShopItem = keyof typeof SHOP

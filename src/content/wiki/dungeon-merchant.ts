@@ -11,6 +11,10 @@ import type { WikiPage } from '@/lib/content'
  * - 2026-12-05 KasadyaDelves 1.8.0, The Rootbound Foundry: only dungeon items (loot.yml common_C / uncommon_C / rare_C, extra_C instead
  *   of extra, mob-drops.C), RF_CLEAR silver 4-6 / gold 1-2 55% / crest 25%, vault 2-3 silver; numbers in ./delve-facts.ts FOUNDRY_LOOT.
  * - In game: the villager at /warp dungeon (datapack kasadya_merchant), /dungeontrader, /dungeondrops, the Codex and /dungeon buttons.
+ * - 2026-12-06 (owner: "make sure everything is used", "the boss fight drop is too low", "only one player can view it"): MATERIAL_EXCHANGE
+ *   (the five Lab materials for coins, one way), LOH_CLEAR gold 35 / serum 15, GH_CLEAR gold 40 / crest 20, RF_CLEAR gold 65 / crest 30,
+ *   MF_BOSS silver 2-4 always / gold 35 / relic 15, boss-loot coins 14 / 5 of about 128; EGG (KasadyaDelves 1.10.0 / KasadyaDungeon 1.5.0);
+ *   KasadyaDelves 1.10.0 MerchantListener: every player gets their own copy of the trades, so many can trade at once.
  * Change the numbers here when the generator changes.
  */
 
@@ -18,11 +22,11 @@ export const dungeonMerchant: WikiPage = {
   slug: 'dungeon-merchant',
   title: 'Dungeon Merchant and drops',
   summary:
-    'Dungeon Coins and boss relics from every dungeon, where they drop, and what the Dungeon Merchant trades for them: Chamber Keys, Tavern weapons and the Cleric Helmet.',
+    'Dungeon Coins and boss relics from every dungeon, where they drop, and what the Dungeon Merchant trades for them: Chamber Keys, Tavern weapons and the Cleric Helmet. It also buys your Lab materials for coins.',
   icon: 'trade',
   category: 'dungeon',
   order: 7,
-  updated: '2026-12-04',
+  updated: '2026-12-06',
   keywords: [
     'dungeon merchant',
     'merchant',
@@ -43,12 +47,18 @@ export const dungeonMerchant: WikiPage = {
     'cleric helmet',
     'chamber key',
     'key fragment',
+    'material exchange',
+    'infected flesh',
+    'lab sample',
+    'cobalt ingot',
+    'mithril ingot',
+    'soulsteel ingot',
   ],
   related: ['dungeon-items', 'dungeon', 'delves', 'mossfall-ruins'],
   body: [
     {
       type: 'p',
-      text: 'Every dungeon drops **Dungeon Coins**, and every boss has a **relic**. Bring them to the **Dungeon Merchant** at `/warp dungeon` and trade them for Chamber Keys, netherite Tavern weapons and the Cleric Helmet. It is a real villager trade screen: put the items in, take the reward.',
+      text: 'Every dungeon drops **Dungeon Coins**, and every boss has a **relic**. Bring them to the **Dungeon Merchant** at `/warp dungeon` and trade them for Chamber Keys, netherite Tavern weapons and the Cleric Helmet. It also buys the Lab materials you have left over. It is a real villager trade screen: put the items in, take the reward. Any number of players can trade with it at the same time.',
     },
     {
       type: 'table',
@@ -82,11 +92,11 @@ export const dungeonMerchant: WikiPage = {
       caption: 'Epic items, one for each boss',
       head: ['Relic', 'Drops from', 'Needed for'],
       rows: [
-        ["Draedon's Serum", 'Draedon, Lab of Horrors (paid clears, 10%)', 'Baruka, Kirly'],
-        ["Regent's Crest", 'Gloomhold Keep (paid clears, 15%) and The Rootbound Foundry (paid clears 25%, rare chests 6%)', 'Celestial Staff, Cleric Helmet V'],
-        ["Reaper's Skull Pendant", 'The Reaper, Mossfall Ruins (4%)', 'Bloodmoon'],
-        ["Necromancer's Phylactery", 'The Necromancer, Mossfall Ruins (4%)', 'Twilight Grandstaff, Cleric Helmet IV'],
-        ['Eye of Argos', 'Argos, Mossfall Ruins (4%)', 'Axe, Kuzans Wrath'],
+        ["Draedon's Serum", 'Draedon, Lab of Horrors (paid clears, 15%)', 'Baruka, Kirly'],
+        ["Regent's Crest", 'Gloomhold Keep (paid clears, 20%) and The Rootbound Foundry (paid clears 30%, rare chests 6%)', 'Celestial Staff, Cleric Helmet V'],
+        ["Reaper's Skull Pendant", 'The Reaper, Mossfall Ruins (15%)', 'Bloodmoon'],
+        ["Necromancer's Phylactery", 'The Necromancer, Mossfall Ruins (15%)', 'Twilight Grandstaff, Cleric Helmet IV'],
+        ['Eye of Argos', 'Argos, Mossfall Ruins (15%)', 'Axe, Kuzans Wrath'],
       ],
     },
     {
@@ -108,6 +118,23 @@ export const dungeonMerchant: WikiPage = {
     {
       type: 'p',
       text: 'Key Fragments come from the Lab of Horrors supply chests and from the monsters and bosses of Mossfall Ruins, with no daily limit there. The Locksmith no longer makes keys. What the raid chests hold: [Lab of Horrors](/wiki/dungeon).',
+    },
+    { type: 'h3', text: 'Material Exchange' },
+    {
+      type: 'table',
+      caption: 'The Lab materials, one way into coins',
+      head: ['You give', 'You get', 'Where they drop'],
+      rows: [
+        ['16 Infected Flesh', '1 Bronze Dungeon Coin', 'Lab monsters, Mossfall monsters and bosses'],
+        ['12 Lab Samples', '1 Silver Dungeon Coin', 'Raid chests, Mossfall monsters and bosses'],
+        ['12 Cobalt Ingots', '1 Silver Dungeon Coin', 'Lab supply and raid chests, Mossfall'],
+        ['4 Mithril Ingots', '1 Silver Dungeon Coin', 'Lab supply and raid chests, Mossfall'],
+        ['8 Soulsteel Ingots', '1 Gold Dungeon Coin', 'Star raid chests, Mossfall tier IV and bosses'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Undeciphered Books, Raw Hextech, Warden Ingots and Hextech Crystals go to the [Locksmith](/wiki/locksmith) instead. Every dungeon drop now has a use: see [Dungeon items](/wiki/dungeon-items).',
     },
     { type: 'h3', text: 'Tavern weapons' },
     {
@@ -151,25 +178,25 @@ export const dungeonMerchant: WikiPage = {
           '[Lab of Horrors](/wiki/dungeon)',
           'Supply chests: 1 to 3 Bronze (50%), 1 Silver (5%)',
           'Bronze 5 to 30% a kill. Draedon Disciple: 1 to 2 Bronze (60%), 1 Silver (8%)',
-          "1 to 3 Silver, 1 Gold (20%), Draedon's Serum (10%)",
+          "1 to 3 Silver, 1 Gold (35%), Draedon's Serum (15%), a Pet Egg",
         ],
         [
           '[Gloomhold Keep](/wiki/gloomhold-keep)',
           'Every chest and mimic: 1 to 3 Bronze (50%), 1 Silver (6%)',
           'None',
-          "2 to 4 Silver, 1 Gold (30%), Regent's Crest (15%)",
+          "2 to 4 Silver, 1 Gold (40%), Regent's Crest (20%), a Pet Egg",
         ],
         [
           '[The Rootbound Foundry](/wiki/rootbound-foundry)',
           'Only dungeon items. Every chest and mimic: 1 or 2 Bronze (60%), 1 Silver (8%) on top; rare rolls: 1 Gold (22%), Regent’s Crest (6%)',
           'Troops: 1 or 2 Bronze (12%), 1 Silver (1.5%). Elites: 2 to 4 Bronze (50%), 1 Silver (15%). Wardens: 1 Silver (60%), 1 Gold (4%)',
-          "4 to 6 Silver, 1 or 2 Gold (55%), Regent's Crest (25%), and 2 or 3 Silver in the vault",
+          "4 to 6 Silver, 1 or 2 Gold (65%), Regent's Crest (30%), a Pet Egg, and 2 or 3 Silver in the vault",
         ],
         [
           '[Mossfall Ruins](/wiki/mossfall-ruins)',
           'None',
           'Bronze 6 to 12% a kill (more in the outer rings), Silver up to 1.5% from ring II on',
-          'Each boss: 1 to 2 Silver (60%), 1 Gold (8%), its relic (4%)',
+          'Each boss: 2 to 4 Silver (always), 1 Gold (35%), its relic (15%), a Pet Egg, plus boss loot rolls with more Silver and Gold',
         ],
       ],
     },

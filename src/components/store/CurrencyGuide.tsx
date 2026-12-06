@@ -15,7 +15,7 @@ interface Currency {
 /* Sources: FlareTokens (tokenSources in src/lib/store.ts: playtime levels and /pointshop; /rewards and the daily
    quests stopped paying Tokens on 2026-12-05),
    PlayerPoints (AFK pool 10 per 20 min, chat games 5, Lab of Horrors 40-60 per clear, delve clears, Playtime L5 500,
-   weekly reward 50, monthly 100; spent in /chatcolor, /glowshop and /pointshop: 25 points = 1 Token, never the other way),
+   weekly reward 50, monthly 100; spent in /colors, /glow and /pointshop: 25 points = 1 Token, never the other way),
    Vault money ($250 start). CHANGELOG economy audit + ECONOMY FIXER 2026-11-25, re-checked 2026-11-27.
    2026-11-28: Tokens no longer buy ranks (ranks are sold only on the web store), only crate keys. */
 const currencies: Currency[] = [
@@ -47,7 +47,7 @@ const currencies: Currency[] = [
     ),
     spend: (
       <>
-        Chat colours in <code>/chatcolor</code>, glow in <code>/glowshop</code>, and Tokens or crate keys in <code>/pointshop</code> (25 Points = 1 Token).
+        Chat colours in <code>/colors</code>, glow in <code>/glow</code>, and Tokens or crate keys in <code>/pointshop</code> (25 Points = 1 Token).
       </>
     ),
   },

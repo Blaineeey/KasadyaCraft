@@ -11,7 +11,7 @@ import {
   livesFor,
   vaultText,
 } from './delve-facts'
-import { PET_EGG_LINE } from '@/content/facts'
+import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
 
 /*
  * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts. 2026-12-05 (1.8.0): the chests,
@@ -265,14 +265,14 @@ export const delves: WikiPage = {
         ['Vault', vaultText(G), vaultText(C)],
         ['Crate key (one roll, at most one key)', keyChanceText(G), keyChanceText(C)],
         ['Special gear', `${G.specialChance}% chance`, `${C.specialChance}% chance`],
-        ['Pet Egg', 'None', `Always one: Rare ${FOUNDRY_LOOT.petEgg.rare}%, Epic ${FOUNDRY_LOOT.petEgg.epic}%, Legendary ${FOUNDRY_LOOT.petEgg.legendary}%`],
+        ['Pet Egg', `Always one: ${eggOdds(BOSS_EGG)}`, `Always one: ${eggOdds(FOUNDRY_LOOT.petEgg)}`],
       ],
     },
     {
       type: 'p',
       text: 'The first-clear-of-the-day bonus counts once per delve per day. Days end at midnight Philippine time. Rewards that do not fit in your inventory wait for you: type `/dungeon claim`.',
     },
-    { type: 'p', text: `${PET_EGG_LINE} A paid clear of ${C.name} always gives one more, rare or better.` },
+    { type: 'p', text: PET_EGG_LINE },
     {
       type: 'p',
       text: `In ${C.name} every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks and dungeon items to the one who kills it, and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,

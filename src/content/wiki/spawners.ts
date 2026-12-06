@@ -8,7 +8,7 @@ import type { WikiPage } from '@/lib/content'
  * - config/paper-world-defaults.yml disable-mob-spawner-spawn-egg-transformation true (zSpawner integrator log)
  * - spigot.yml nerf-spawner-mobs true (zSpawner integrator log)
  * - PlotSquared worlds.yml mob_spawner_spawning false; WorldGuard shoppingmall mob-spawning DENY; spawn region denies build
- * - EconomyShopGUI: spawners not sold; spawner-provider DISABLED; sell prices (bone/string 0.30, rotten flesh 0.10)
+ * - EconomyShopGUI: spawners not sold; spawner-provider DISABLED; sell prices (bone/string 0.35, rotten flesh 0.25, gunpowder 1, since 2026-12-06)
  * - ExcellentCrates spawner_crate.yml (placed at /warp crates; keys from PURCHASE/Keys.yml for 150 Tokens since 2026-12-05 and playtime L27)
  */
 export const spawners: WikiPage = {
@@ -18,7 +18,7 @@ export const spawners: WikiPage = {
   icon: 'spawner',
   category: 'features',
   order: 6,
-  updated: '2026-11-25',
+  updated: '2026-12-06',
   keywords: ['spawner', 'silk touch', 'zspawner', 'mob spawner', 'grinder', 'mob farm', 'chunk limit', 'xp farm'],
   related: ['crates', 'plots', 'world-and-warps', 'economy'],
   body: [
@@ -88,7 +88,7 @@ export const spawners: WikiPage = {
     { type: 'h2', text: 'Are spawners worth it?' },
     {
       type: 'p',
-      text: 'Honest answer: they are not a money printer. Mob drops sell for little in `/shop` (bones and string $0.30, rotten flesh $0.10). Spawners shine for XP and for supplies like bones, string and arrows.',
+      text: 'Honest answer: they are not a money printer. Mob drops sell for a little in `/shop` (bones and string $0.35, rotten flesh $0.25, gunpowder $1). Spawners shine for XP and for supplies like bones, string and arrows.',
     },
   ],
 }
