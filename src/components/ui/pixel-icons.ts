@@ -1,6 +1,7 @@
 /**
  * Original 16x16 pixel icons, drawn by hand for KasadyaCraft.
- * NEVER paste Mojang/Minecraft textures here (copyright). Draw new ones.
+ * NEVER paste Mojang/Minecraft textures here (copyright). Draw new ones. Real game ITEM pictures are the one
+ * exception and live elsewhere: public/items + <ItemIcon> (docs/SITE_PLAN.md).
  *
  * Owner: PIXEL UI DESIGNER. Anyone may USE any name in `PixelIconName`.
  * A name in the union without a drawing renders the "missing" tile.

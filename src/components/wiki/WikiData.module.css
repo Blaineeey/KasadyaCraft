@@ -139,3 +139,11 @@
 .inlineList li::marker {
   color: var(--kc-gold);
 }
+
+/* RankKits: the kit's items as their real pictures, under the card text */
+.kitItems {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: var(--s-2, 8px);
+}

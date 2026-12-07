@@ -10,6 +10,7 @@ import {
   type ShopItem,
 } from '@/content/facts'
 import type { ContentBlock, WikiPage } from '@/lib/content'
+import { withItemPicture } from '@/lib/item-icons'
 
 /*
  * Sources (read-only, 2026-11-25):
@@ -65,7 +66,7 @@ const priceRows = shopPrices([
 ])
   // Raw ores sit in the switched-off Everything Else section: no row until it is back on.
   .filter((p) => p.inShop)
-  .map((p) => [p.item, money(p.buy), p.sell === null ? 'Buy only' : money(p.sell)])
+  .map((p) => [withItemPicture(p.item), money(p.buy), p.sell === null ? 'Buy only' : money(p.sell)])
 
 /** True when the item is in a live section AND the shop buys it back. */
 const shopBuys = (item: ShopItem) => {

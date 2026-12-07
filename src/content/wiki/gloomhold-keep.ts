@@ -226,10 +226,10 @@ export const gloomholdKeep: WikiPage = {
       head: ['Reward', 'Details'],
       rows: [
         ['Points', `${D.points} at rank B (S ${clearPoints(D.points, 'S')}, A ${clearPoints(D.points, 'A')}, C ${clearPoints(D.points, 'C')}), plus ${DELVE_REWARDS.firstOfDay} for your first clear of the day`],
-        ['First clear ever', `${D.firstClear.points} points, ${D.firstClear.keys} and **${D.firstClear.trophy}** (${D.firstClear.trophyItem})`],
+        ['First clear ever', `${D.firstClear.points} points, ${D.firstClear.keys} and {{${D.firstClear.trophyPicture}}} **${D.firstClear.trophy}** (${D.firstClear.trophyItem})`],
         ['Vault', vaultText(D)],
         ['Crate key', `${keyChanceText(D)}. At most one key per clear.`],
-        ['Special gear', `${D.specialChance}% chance: ${D.special.map((s) => `**${s.name}** (${s.item})`).join('; ')}`],
+        ['Special gear', `${D.specialChance}% chance: ${D.special.map((s) => `{{${s.picture}}} **${s.name}** (${s.item})`).join('; ')}`],
         ['Chests', `${D.chestsPerFloor.join(', ')} per floor, plus a secret chest, a dark chest and a chest from each of the two mini bosses (where they fall). Rare rolls can give an enchanted book: ${D.books}.`],
       ],
     },

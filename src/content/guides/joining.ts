@@ -74,6 +74,14 @@ export const joining: Guide = {
       text: `In Minecraft open **Play**, then **Servers**, then **Add Server**. Address \`${site.address}\`, port \`${site.bedrockPort}\`. The first time, Minecraft may ask if you trust the server. Consoles need a helper app such as BedrockConnect. The first time you join, Minecraft downloads our Bedrock resource packs (about 9 MB): accept them and you get our custom items (3D weapons in your hand too), armor, rank tags, sounds, dungeon monsters and pets. On Bedrock, some monsters use simpler look-alike models and some items look like their plain Minecraft item.`,
     },
     {
+      type: 'p',
+      text: 'On Bedrock, menus (the server selector, shop, quests, pets, warps and more) open as **Bedrock menus made for touch**: just tap. In Survival every menu has **tabs along the top** (Menu, Teleport, Shop, Dungeons, Pets, Rewards, Store) to jump straight to another menu, the pages of that tab on the **left** (shop categories, warps, quests...), and your balance in the bottom left. The shop shows its items as **cards**. In the hub, the server selector shows the servers on the **right** and Discord, Website, Rules and Back to Spawn on the **left**. When an item can do more than one thing, like Buy, Sell or Sell all in the shop, you get those choices after tapping it. Menus where you put items in or take them out, like the sell menu, stay chests. Prefer the chest view? Tap **Show as chest menu** at the bottom, or type `/bedrockmenus chest` (back with `/bedrockmenus forms`).',
+    },
+    {
+      type: 'p',
+      text: 'Bedrock chat has a **command panel** down the right side with the main commands (Menu, Spawn, Warps, Random TP, Shop, Sell, Dungeons, Pets, Rewards, Store): tap one to put it in the chat, then press **Enter** to run it.',
+    },
+    {
       type: 'callout',
       tone: 'tip',
       text: 'Want pictures and fixes for common errors? The full walkthrough is on the [How to join](/play) page.',

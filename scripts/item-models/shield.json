@@ -1,0 +1,163 @@
+{
+ "$comment": "Shield as the inventory shows it (the game draws it with a special renderer): ShieldModel's plate (12x22x1) and handle (2x6x6) with the plain shield texture. Texture UVs in pixels / 4 (64x64 texture). The inventory view looks at the north face here, so the front is north and the handle behind it.",
+ "textures": {
+  "s": "entity/shield_base_nopattern"
+ },
+ "display": {
+  "gui": {
+   "rotation": [
+    15,
+    -25,
+    -5
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.65,
+    0.65,
+    0.65
+   ]
+  }
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    -3,
+    7.5
+   ],
+   "to": [
+    14,
+    19,
+    8.5
+   ],
+   "faces": {
+    "south": {
+     "uv": [
+      3.5,
+      0.25,
+      6.5,
+      5.75
+     ],
+     "texture": "#s"
+    },
+    "north": {
+     "uv": [
+      0.25,
+      0.25,
+      3.25,
+      5.75
+     ],
+     "texture": "#s"
+    },
+    "up": {
+     "uv": [
+      0.25,
+      0.0,
+      3.25,
+      0.25
+     ],
+     "texture": "#s"
+    },
+    "down": {
+     "uv": [
+      3.25,
+      0.0,
+      6.25,
+      0.25
+     ],
+     "texture": "#s"
+    },
+    "west": {
+     "uv": [
+      0.0,
+      0.25,
+      0.25,
+      5.75
+     ],
+     "texture": "#s"
+    },
+    "east": {
+     "uv": [
+      3.25,
+      0.25,
+      3.5,
+      5.75
+     ],
+     "texture": "#s"
+    }
+   }
+  },
+  {
+   "from": [
+    7,
+    5,
+    8.5
+   ],
+   "to": [
+    9,
+    11,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      8.0,
+      1.5,
+      8.5,
+      3.0
+     ],
+     "texture": "#s"
+    },
+    "south": {
+     "uv": [
+      10.0,
+      1.5,
+      10.5,
+      3.0
+     ],
+     "texture": "#s"
+    },
+    "west": {
+     "uv": [
+      6.5,
+      1.5,
+      8.0,
+      3.0
+     ],
+     "texture": "#s"
+    },
+    "east": {
+     "uv": [
+      8.5,
+      1.5,
+      10.0,
+      3.0
+     ],
+     "texture": "#s"
+    },
+    "up": {
+     "uv": [
+      8.0,
+      0.0,
+      8.5,
+      1.5
+     ],
+     "texture": "#s"
+    },
+    "down": {
+     "uv": [
+      8.5,
+      0.0,
+      9.0,
+      1.5
+     ],
+     "texture": "#s"
+    }
+   }
+  }
+ ]
+}

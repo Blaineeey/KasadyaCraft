@@ -11,7 +11,7 @@ export interface SlotProps {
   /** Item name. Tooltip title and accessible name. Required even for icon-only slots. */
   label: string
   icon?: PixelIconName
-  /** Custom artwork instead of a PixelIcon (original art only, never Mojang textures). */
+  /** Custom artwork instead of a PixelIcon: a real item picture (<ItemIcon>) or drawn art. */
   art?: ReactNode
   count?: number
   rarity?: Rarity

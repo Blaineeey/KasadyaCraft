@@ -1,6 +1,8 @@
 import TableFrame from '@/components/content/TableFrame'
 import Callout from '@/components/ui/Callout'
+import ItemIcon from '@/components/ui/ItemIcon'
 import { LOCKSMITH } from '@/content/wiki/locksmith'
+import { isItemKey } from '@/lib/item-icons'
 import { CHECKOUT_MODE, formatPrice, listPrice, priceLabel, storeItems } from '@/lib/store'
 import s from './WikiData.module.css'
 
@@ -72,6 +74,7 @@ export default function CrateKeyPrices() {
               return (
                 <tr key={k.id} role="row">
                   <th scope="row" role="rowheader">
+                    {isItemKey(k.id) ? <ItemIcon item={k.id} size={24} inline /> : null}
                     {k.name}
                   </th>
                   <td role="cell" data-label={COL_PRICE}>

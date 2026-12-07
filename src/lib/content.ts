@@ -10,11 +10,13 @@
  *   `/plot auto`          -> command chip in the terminal font
  *   **bold**              -> strong
  *   [label](/wiki/ranks)  -> link (internal = next/link, http = new tab)
+ *   {{coin-gold}}         -> real item picture (src/content/item-icons.json); write the name next to it
  * Nothing else is parsed. No raw HTML.
  */
 import type { PixelIconName } from '@/components/ui/pixel-icons'
 import type { GuideArtName } from '@/components/guides/guide-art'
 import type { CalloutTone } from '@/components/ui/Callout'
+import { stripItemTokens, type ItemKey } from '@/lib/item-icons'
 import type { Rarity, TooltipLine } from '@/components/ui/TooltipCard'
 
 export type { Rarity, CalloutTone }
@@ -32,8 +34,10 @@ export interface CommandRow {
 export interface SlotItem {
   label: string
   icon?: PixelIconName
-  /** Detailed item art from src/components/guides/guide-art.ts (wins over `icon`). Original art only. */
+  /** Drawn item art from src/components/guides/guide-art.ts (wins over `icon`). */
   art?: GuideArtName
+  /** The real in-game picture (src/content/item-icons.json). Wins over `art` and `icon`. */
+  item?: ItemKey
   count?: number
   rarity?: Rarity
   lines?: TooltipLine[]
@@ -118,7 +122,7 @@ export interface WikiPage {
 
 /** Stable heading ids: "Selling to /shop" -> "selling-to-shop". */
 export function slugify(text: string): string {
-  return text
+  return stripItemTokens(text)
     .toLowerCase()
     .replace(/`|\*\*/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -137,7 +141,7 @@ export function tocFromBlocks(blocks: ContentBlock[]): TocEntry[] {
   const out: TocEntry[] = []
   for (const b of blocks) {
     if (b.type === 'h2' || b.type === 'h3') {
-      out.push({ id: b.id ?? slugify(b.text), text: b.text.replace(/`|\*\*/g, ''), level: b.type === 'h2' ? 2 : 3 })
+      out.push({ id: b.id ?? slugify(b.text), text: stripItemTokens(b.text).replace(/`|\*\*/g, ''), level: b.type === 'h2' ? 2 : 3 })
     }
   }
   return out

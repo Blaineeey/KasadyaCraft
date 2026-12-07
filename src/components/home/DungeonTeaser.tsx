@@ -1,5 +1,5 @@
 import { DELVE_LIST, DELVE_REWARDS, DELVE_RULES, livesFor } from '@/content/wiki/delve-facts'
-import { PixelButton, Slot, SlotGrid } from '@/components/ui'
+import { ItemIcon, PixelButton, Slot, SlotGrid } from '@/components/ui'
 import BossFight from './BossFight'
 import s from './DungeonTeaser.module.css'
 
@@ -71,9 +71,9 @@ export default function DungeonTeaser() {
 
         <div className={s.keys}>
           <SlotGrid label="Chamber keys" title="Chamber keys" columns={3}>
-            <Slot label="Diamond Chamber Key" icon="key" rarity="rare" lines={['Opens a Diamond Raid Chest (2 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
-            <Slot label="Emerald Chamber Key" icon="key" rarity="rare" lines={['Opens an Emerald Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
-            <Slot label="Star Chamber Key" icon="key" rarity="rare" lines={['Opens a Star Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            <Slot label="Diamond Chamber Key" art={<ItemIcon item="key-diamond" size={32} />} rarity="rare" lines={['Opens a Diamond Raid Chest (2 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            <Slot label="Emerald Chamber Key" art={<ItemIcon item="key-emerald" size={32} />} rarity="rare" lines={['Opens an Emerald Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            <Slot label="Star Chamber Key" art={<ItemIcon item="key-star" size={32} />} rarity="rare" lines={['Opens a Star Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
           </SlotGrid>
         </div>
 
