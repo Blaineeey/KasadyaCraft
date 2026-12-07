@@ -7,6 +7,7 @@
  * Owner: STARTER-GUIDE WRITER. Change a number here and every guide follows.
  */
 import type { GuideArtName } from '@/components/guides/guide-art'
+import type { ItemKey } from '@/lib/item-icons'
 import { PLAYTIME_LADDER, playtimeReward, roman, shopPrice, shopPrices } from '@/content/facts'
 import type { RankId } from '@/lib/content'
 
@@ -249,28 +250,33 @@ export interface Ingredient {
   item: string
   count: number
   art: GuideArtName
+  /** The real in-game picture (src/content/item-icons.json). */
+  picture: ItemKey
 }
 
-export const CHAMBER_KEYS: { name: string; art: GuideArtName; opens: string; items: number; recipe: Ingredient[] }[] = [
+export const CHAMBER_KEYS: { name: string; art: GuideArtName; picture: ItemKey; opens: string; items: number; recipe: Ingredient[] }[] = [
   {
     name: 'Diamond Chamber Key',
     art: 'key-diamond',
+    picture: 'key-diamond',
     opens: 'Diamond Raid Chest',
     items: 2,
-    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
   },
   {
     name: 'Emerald Chamber Key',
     art: 'key-emerald',
+    picture: 'key-emerald',
     opens: 'Emerald Raid Chest',
     items: 3,
-    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
   },
   {
     name: 'Star Chamber Key',
     art: 'key-star',
+    picture: 'key-star',
     opens: 'Star Raid Chest',
     items: 3,
-    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment' }],
+    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
   },
 ]

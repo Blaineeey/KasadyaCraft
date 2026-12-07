@@ -259,13 +259,13 @@ export const delves: WikiPage = {
         ['First clear of the day', `+${R.firstOfDay} points`, `+${R.firstOfDay} points`],
         [
           'First clear ever',
-          `${G.firstClear.points} points, ${G.firstClear.keys} and the trophy **${G.firstClear.trophy}**`,
-          `${C.firstClear.points} points, ${C.firstClear.keys} and the trophy **${C.firstClear.trophy}**`,
+          `${G.firstClear.points} points, ${G.firstClear.keys} and the trophy {{${G.firstClear.trophyPicture}}} **${G.firstClear.trophy}**`,
+          `${C.firstClear.points} points, ${C.firstClear.keys} and the trophy {{${C.firstClear.trophyPicture}}} **${C.firstClear.trophy}**`,
         ],
         ['Vault', vaultText(G), vaultText(C)],
         ['Crate key (one roll, at most one key)', keyChanceText(G), keyChanceText(C)],
         ['Special gear', `${G.specialChance}% chance`, `${C.specialChance}% chance`],
-        ['Pet Egg', `Always one: ${eggOdds(BOSS_EGG)}`, `Always one: ${eggOdds(FOUNDRY_LOOT.petEgg)}`],
+        ['{{pet-egg}} Pet Egg', `Always one: ${eggOdds(BOSS_EGG)}`, `Always one: ${eggOdds(FOUNDRY_LOOT.petEgg)}`],
       ],
     },
     {
@@ -311,14 +311,14 @@ export const delves: WikiPage = {
         ...DELVE_LIST.flatMap((d) =>
           d.special.map((s) => ({
             label: s.name,
-            icon: s.icon,
+            item: s.picture,
             rarity: 'epic' as const,
             lines: [s.item, { text: 'Cannot be sold to the shop', color: 'dark-gray' as const }, { text: d.name, color: 'dark-gray' as const }],
           })),
         ),
         ...DELVE_LIST.map((d) => ({
           label: d.firstClear.trophy,
-          icon: 'trophy' as const,
+          item: d.firstClear.trophyPicture,
           rarity: 'legendary' as const,
           lines: [`Trophy: ${d.firstClear.trophyItem}`, `First clear of ${d.name}`, { text: 'Cannot be sold to the shop', color: 'dark-gray' as const }],
         })),
@@ -327,7 +327,7 @@ export const delves: WikiPage = {
     {
       type: 'table',
       head: ['Item', 'Delve', 'What it is'],
-      rows: DELVE_LIST.flatMap((d) => d.special.map((s) => [`**${s.name}**`, d.name, s.item])),
+      rows: DELVE_LIST.flatMap((d) => d.special.map((s) => [`{{${s.picture}}} **${s.name}**`, d.name, s.item])),
     },
     {
       type: 'list',

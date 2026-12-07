@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react'
+import ItemIcon from './ItemIcon'
 import PixelIcon from './PixelIcon'
 import type { PixelIconName } from './pixel-icons'
+import type { ItemKey } from '@/lib/item-icons'
 
 export type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary'
 export type ChatColor = 'gray' | 'dark-gray' | 'green' | 'aqua' | 'red' | 'gold' | 'yellow' | 'pink' | 'white'
@@ -21,8 +23,10 @@ export interface TooltipCardProps {
   as?: 'div' | 'article' | 'section' | 'span'
   /** Render the title as a real heading (store cards, loot lists with an outline). Default: plain text. */
   titleAs?: 'h2' | 'h3' | 'h4'
-  /** Item art shown left of the title (original pixel icons only). */
+  /** Item art shown left of the title (a drawn pixel icon). */
   icon?: PixelIconName
+  /** The real in-game picture shown left of the title (wins over `icon`). */
+  item?: ItemKey
   className?: string
 }
 
@@ -40,6 +44,7 @@ export default function TooltipCard({
   as: Tag = 'div',
   titleAs,
   icon,
+  item,
   className,
 }: TooltipCardProps) {
   const phrasing = Tag === 'span'
@@ -50,7 +55,11 @@ export default function TooltipCard({
   return (
     <Tag className={['kc-tooltip', className].filter(Boolean).join(' ')} data-rarity={rarity}>
       <Title className="kc-tooltip__title">
-        {icon ? <PixelIcon name={icon} size={32} className="kc-tooltip__icon" /> : null}
+        {item ? (
+          <ItemIcon item={item} size={32} className="kc-tooltip__icon" />
+        ) : icon ? (
+          <PixelIcon name={icon} size={32} className="kc-tooltip__icon" />
+        ) : null}
         <span className="kc-tooltip__name">{title}</span>
       </Title>
       {items.length > 0 ? (

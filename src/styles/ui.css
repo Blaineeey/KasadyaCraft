@@ -637,6 +637,27 @@
   place-items: center;
 }
 
+/* real item pictures (public/items, 64x64 PNGs of 16px game art): keep the game's hard pixel edges */
+.kc-item {
+  display: inline-block;
+  flex: none;
+  image-rendering: pixelated;
+  user-select: none;
+}
+
+/* inside running text: a 24px item that does not stretch the line */
+.kc-item--inline {
+  width: 24px;
+  height: 24px;
+  margin: -6px 0.15em -6px 0;
+  vertical-align: middle;
+}
+
+.kc-slot--lg .kc-item {
+  width: 48px;
+  height: 48px;
+}
+
 /* the white hover wash */
 .kc-slot::after {
   content: '';

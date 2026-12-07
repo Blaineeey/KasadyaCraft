@@ -6,7 +6,7 @@ import styles from './GameStack.module.css'
 
 /*
  * Each game gets one of our own pixel icons by genre. We deliberately do NOT
- * show the games' official logos here: no Mojang art anywhere on the site, and
+ * show the games' official logos here: no publisher logos on the site, and
  * a shelf of mixed corporate logos fought the hand-made look.
  */
 const genreIcon: Record<string, PixelIconName> = {

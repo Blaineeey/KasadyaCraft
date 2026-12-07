@@ -4,6 +4,7 @@ Website for KasadyaCraft, a Minecraft Java survival server (`play.kasadyacraft.c
 
 Built with Next.js 15 (App Router), React 19 and plain CSS. No Tailwind, no component library. The look is
 hand-made pixel art: original textures in `public/textures`, original icons in `src/components/ui/pixel-icons.ts`,
+real in-game item pictures in `public/items` (made by `scripts/make-item-icons.py`, see docs/SITE_PLAN.md),
 pixel fonts (Pixelify Sans, Silkscreen, VT323) plus Atkinson Hyperlegible Next for body text, all via `next/font`.
 
 ## Develop

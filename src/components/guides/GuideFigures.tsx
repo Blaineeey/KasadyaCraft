@@ -1,15 +1,16 @@
 import type { ComponentType, ReactNode } from 'react'
+import ItemIcon from '@/components/ui/ItemIcon'
 import PixelIcon from '@/components/ui/PixelIcon'
 import Slot from '@/components/ui/Slot'
 import SlotGrid from '@/components/ui/SlotGrid'
 import TooltipCard, { type Rarity, type TooltipLine } from '@/components/ui/TooltipCard'
 import { CHAMBER_KEYS, CHECKED, DUNGEON, KITS, PLOT, RAW_ORES_SELL, SHOP_PRICES, money } from '@/content/guides/facts'
-import GuideArt from './GuideArt'
-import type { GuideArtName } from './guide-art'
+import { findItemKey, type ItemKey } from '@/lib/item-icons'
 import s from './figures.module.css'
 
 /*
- * Illustrated pixel callouts for the starter guides, built from the UI kit and original art.
+ * Illustrated pixel callouts for the starter guides, built from the UI kit and the real item pictures
+ * (src/content/item-icons.json).
  * Every figure repeats its key facts in visible text (caption or list): tooltips are a bonus,
  * never the only place a fact lives. Owner: STARTER-GUIDE WRITER.
  */
@@ -29,7 +30,7 @@ export function HubHotbar({ onDark = false }: { onDark?: boolean }) {
             <Slot
               key={i}
               label="Server Selector"
-              icon="compass"
+              art={<ItemIcon item="compass" size={32} />}
               rarity="rare"
               selected
               lines={['Right-click to open', { text: 'Pick Survival to play', color: 'aqua' }]}
@@ -46,17 +47,17 @@ export function HubHotbar({ onDark = false }: { onDark?: boolean }) {
 
 /* --------------------------------------------------------------- starter kit */
 
-const starterKit: { label: string; art: GuideArtName; count?: number; lines: TooltipLine[]; rarity?: Rarity }[] = [
-  { label: 'Starter Sword', art: 'wooden-sword', lines: ['Sharpness I', 'Unbreaking I'] },
-  { label: 'Starter Pickaxe', art: 'wooden-pickaxe', lines: ['Efficiency II', 'Unbreaking I'] },
-  { label: 'Starter Axe', art: 'wooden-axe', lines: ['Efficiency II', 'Unbreaking I'] },
-  { label: 'Starter Shovel', art: 'wooden-shovel', lines: ['Efficiency II', 'Unbreaking I'] },
-  { label: 'Starter Hoe', art: 'wooden-hoe', lines: ['Efficiency II', 'Unbreaking I'] },
-  { label: 'Bread', art: 'bread', count: 16, lines: [{ text: 'Food for the first night', color: 'gray' }], rarity: 'common' },
-  { label: 'Starter Helmet', art: 'leather-helmet', lines: ['Protection I', 'Unbreaking I'] },
-  { label: 'Starter Chestplate', art: 'leather-chestplate', lines: ['Protection I', 'Unbreaking I'] },
-  { label: 'Starter Leggings', art: 'leather-leggings', lines: ['Protection I', 'Unbreaking I'] },
-  { label: 'Starter Boots', art: 'leather-boots', lines: ['Protection I', 'Unbreaking I'] },
+const starterKit: { label: string; item: ItemKey; count?: number; lines: TooltipLine[]; rarity?: Rarity }[] = [
+  { label: 'Starter Sword', item: 'wooden-sword', lines: ['Sharpness I', 'Unbreaking I'] },
+  { label: 'Starter Pickaxe', item: 'wooden-pickaxe', lines: ['Efficiency II', 'Unbreaking I'] },
+  { label: 'Starter Axe', item: 'wooden-axe', lines: ['Efficiency II', 'Unbreaking I'] },
+  { label: 'Starter Shovel', item: 'wooden-shovel', lines: ['Efficiency II', 'Unbreaking I'] },
+  { label: 'Starter Hoe', item: 'wooden-hoe', lines: ['Efficiency II', 'Unbreaking I'] },
+  { label: 'Bread', item: 'bread', count: 16, lines: [{ text: 'Food for the first night', color: 'gray' }], rarity: 'common' },
+  { label: 'Starter Helmet', item: 'leather-helmet', lines: ['Protection I', 'Unbreaking I'] },
+  { label: 'Starter Chestplate', item: 'leather-chestplate', lines: ['Protection I', 'Unbreaking I'] },
+  { label: 'Starter Leggings', item: 'leather-leggings', lines: ['Protection I', 'Unbreaking I'] },
+  { label: 'Starter Boots', item: 'leather-boots', lines: ['Protection I', 'Unbreaking I'] },
 ]
 
 export function StarterKit() {
@@ -70,7 +71,7 @@ export function StarterKit() {
             count={it.count}
             rarity={it.rarity ?? 'uncommon'}
             lines={it.lines}
-            art={<GuideArt name={it.art} size={32} />}
+            art={<ItemIcon item={it.item} size={32} />}
           />
         ))}
       </SlotGrid>
@@ -94,7 +95,7 @@ export function PriceTooltips() {
           else lines.push({ text: `Shop pays: ${money(p.sell)}`, color: 'green' })
           if (p.note) lines.push({ text: p.note === 'Crafted' ? 'Crafted, so sell it to players' : p.note, color: 'gold' })
           const rare = p.item === 'Diamond' || p.item === 'Emerald'
-          return <TooltipCard key={p.item} title={p.item} rarity={rare ? 'rare' : 'common'} lines={lines} />
+          return <TooltipCard key={p.item} title={p.item} item={findItemKey(p.item)} rarity={rare ? 'rare' : 'common'} lines={lines} />
         })}
       </div>
       <Caption>
@@ -141,7 +142,10 @@ export function ShopChat() {
   return (
     <figure className={s.figure}>
       <div className={s.chat}>
-        <p className={s.chatNote}>You hold a Diamond and left-click your chest</p>
+        <p className={s.chatNote}>
+          <ItemIcon item="diamond" size={24} inline />
+          You hold a Diamond and left-click your chest
+        </p>
         <p className={s.chatGreen}>
           Enter in chat, how much you wish to trade <span className={s.chatYellow}>1x Diamond</span> for.
         </p>
@@ -237,7 +241,7 @@ export function ChamberKeyTrades() {
                     label={i.item}
                     count={i.count}
                     lines={[{ text: `${i.count} needed`, color: 'gray' }]}
-                    art={<GuideArt name={i.art} size={32} />}
+                    art={<ItemIcon item={i.picture} size={32} />}
                   />
                 ))}
               </SlotGrid>
@@ -247,7 +251,7 @@ export function ChamberKeyTrades() {
                   label={k.name}
                   rarity="rare"
                   lines={[`Opens ${/^[aeiou]/i.test(k.opens) ? 'an' : 'a'} ${k.opens}`, { text: `${k.items} items inside`, color: 'gray' }]}
-                  art={<GuideArt name={k.art} size={32} />}
+                  art={<ItemIcon item={k.picture} size={32} />}
                 />
               </SlotGrid>
             </div>

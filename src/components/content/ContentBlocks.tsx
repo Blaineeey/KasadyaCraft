@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import { Badge, Callout, Command, Slot, SlotGrid } from '@/components/ui'
 import GuideArt from '@/components/guides/GuideArt'
+import ItemIcon from '@/components/ui/ItemIcon'
+import { stripItemTokens } from '@/lib/item-icons'
 import { slugify, type ContentBlock, type RankId } from '@/lib/content'
 import { renderInline } from './RichText'
 import TableFrame from './TableFrame'
@@ -31,7 +33,7 @@ type TableBlock = Extract<ContentBlock, { type: 'table' }>
 
 /** Inline markup stripped to plain text, for data-labels and aria-labels. */
 function plainText(text: string): string {
-  return text
+  return stripItemTokens(text)
     .replace(/\[([^\]]+)\]\([^)\s]+\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
@@ -182,8 +184,14 @@ export default function ContentBlocks({ blocks, tone = 'dark', className }: Cont
                   <Slot
                     key={`${it.label}-${j}`}
                     label={it.label}
-                    icon={it.art ? undefined : it.icon}
-                    art={it.art ? <GuideArt name={it.art} size={32} /> : undefined}
+                    icon={it.item || it.art ? undefined : it.icon}
+                    art={
+                      it.item ? (
+                        <ItemIcon item={it.item} size={32} />
+                      ) : it.art ? (
+                        <GuideArt name={it.art} size={32} />
+                      ) : undefined
+                    }
                     count={it.count}
                     rarity={it.rarity}
                     lines={it.lines}

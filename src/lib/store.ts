@@ -55,6 +55,7 @@
  * "Web store: soon" button with the reason next to it (how to get it in game + Discord).
  */
 import type { SpriteRef } from '@/components/store/sprites'
+import { findItemKey, type ItemKey } from '@/lib/item-icons'
 import type { PixelIconName } from '@/components/ui/pixel-icons'
 import type { RankId, Rarity } from '@/lib/content'
 import { voteRewards } from '@/lib/vote'
@@ -151,6 +152,8 @@ export interface KitItem {
   /** Enchantments etc., shown as tooltip lore. */
   lore?: string[]
   sprite: SpriteRef
+  /** The real in-game picture (src/content/item-icons.json), found from `name` when left out. */
+  item?: ItemKey
 }
 
 export interface Rank {
@@ -337,7 +340,11 @@ function buildRank(input: RankInput, below?: Rank): Rank {
   return {
     ...input,
     perks,
-    kit: { ...input.kit, items: input.kit.contents.map(kitLine) },
+    kit: {
+      ...input.kit,
+      items: input.kit.contents.map(kitLine),
+      contents: input.kit.contents.map((c) => ({ ...c, item: c.item ?? findItemKey(c.name) })),
+    },
   }
 }
 

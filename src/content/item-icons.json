@@ -1,0 +1,1092 @@
+{
+ "$comment": "Item icons for the website: public/items/<key>.png, made by scripts/make-item-icons.py. 'pack:' = KasadyaCraft pack icon (Bedrock build), 'vanilla:' = Minecraft 1.21.10 (owner 2026-12-07: real in-game pictures). Use with {{key}} in content text or item: '<key>' on slots.",
+ "infected-flesh": {
+  "name": "Infected Flesh",
+  "from": "pack:cmd_white_dye_4"
+ },
+ "key-fragment": {
+  "name": "Key Fragment",
+  "from": "pack:cmd_white_dye_1"
+ },
+ "lab-sample": {
+  "name": "Lab Sample",
+  "from": "pack:cmd_white_dye_2"
+ },
+ "hextech-crystal": {
+  "name": "Hextech Crystal",
+  "from": "pack:cmd_white_dye_3"
+ },
+ "cobalt-ingot": {
+  "name": "Cobalt Ingot",
+  "from": "pack:cmd_raw_iron_2"
+ },
+ "mithril-ingot": {
+  "name": "Mithril Ingot",
+  "from": "pack:cmd_raw_iron_4"
+ },
+ "soulsteel-ingot": {
+  "name": "Soulsteel Ingot",
+  "from": "pack:cmd_raw_iron_8"
+ },
+ "warden-ingot": {
+  "name": "Warden Ingot",
+  "from": "pack:cmd_raw_iron_11"
+ },
+ "raw-hextech": {
+  "name": "Raw Hextech",
+  "from": "pack:cmd_raw_iron_13"
+ },
+ "book-common": {
+  "name": "Undeciphered Book (Common)",
+  "from": "pack:cmd_lapis_lazuli_1"
+ },
+ "book-rare": {
+  "name": "Undeciphered Book (Rare)",
+  "from": "pack:cmd_lapis_lazuli_2"
+ },
+ "book-legendary": {
+  "name": "Undeciphered Book (Legendary)",
+  "from": "pack:cmd_lapis_lazuli_3"
+ },
+ "book-fabled": {
+  "name": "Undeciphered Book (Fabled)",
+  "from": "pack:cmd_lapis_lazuli_4"
+ },
+ "key-diamond": {
+  "name": "Diamond Chamber Key",
+  "from": "pack:cmd_tripwire_hook_1"
+ },
+ "key-emerald": {
+  "name": "Emerald Chamber Key",
+  "from": "pack:cmd_tripwire_hook_2"
+ },
+ "key-star": {
+  "name": "Star Chamber Key",
+  "from": "pack:cmd_tripwire_hook_3"
+ },
+ "coin-bronze": {
+  "name": "Bronze Dungeon Coin",
+  "from": "pack:ancient_coin_bronze"
+ },
+ "coin-silver": {
+  "name": "Silver Dungeon Coin",
+  "from": "pack:ancient_coin_silver"
+ },
+ "coin-gold": {
+  "name": "Gold Dungeon Coin",
+  "from": "pack:ancient_coin_gold"
+ },
+ "draedons-serum": {
+  "name": "Draedon's Serum",
+  "from": "pack:rpgbundle_vol3_item10"
+ },
+ "regents-crest": {
+  "name": "Regent's Crest",
+  "from": "pack:rpgbundle_vol3_item13"
+ },
+ "reapers-pendant": {
+  "name": "Reaper's Skull Pendant",
+  "from": "pack:rpgbundle_vol1_necklace5"
+ },
+ "necromancers-phylactery": {
+  "name": "Necromancer's Phylactery",
+  "from": "pack:rpgbundle_vol1_necklace1"
+ },
+ "eye-of-argos": {
+  "name": "Eye of Argos",
+  "from": "pack:rpgbundle_vol1_gem16"
+ },
+ "key-vote": {
+  "name": "Vote crate key",
+  "from": "vanilla:gray_candle"
+ },
+ "key-resource": {
+  "name": "Resource crate key",
+  "from": "vanilla:brown_candle"
+ },
+ "key-trim": {
+  "name": "Trim crate key",
+  "from": "vanilla:orange_candle"
+ },
+ "key-epic": {
+  "name": "Epic crate key",
+  "from": "vanilla:red_candle"
+ },
+ "key-spawner": {
+  "name": "Spawner crate key",
+  "from": "vanilla:purple_candle"
+ },
+ "key-cardael": {
+  "name": "Cardael crate key",
+  "from": "pack:plny_cardael_set_key"
+ },
+ "fly-voucher": {
+  "name": "Fly Voucher",
+  "from": "vanilla:paper"
+ },
+ "bloodlust": {
+  "name": "Bloodlust",
+  "from": "pack:altar_bloodlust"
+ },
+ "knightfall": {
+  "name": "Knightfall",
+  "from": "pack:altar_knightfall_mace_lv1"
+ },
+ "hyperion": {
+  "name": "Hyperion",
+  "from": "pack:altar_hyperion"
+ },
+ "eclipse": {
+  "name": "Eclipse",
+  "from": "pack:altar_eclipse"
+ },
+ "nightpiercer": {
+  "name": "Nightpiercer",
+  "from": "pack:altar_nightpiercer"
+ },
+ "shadow-blade": {
+  "name": "Shadow Blade",
+  "from": "pack:altar_shadowblade"
+ },
+ "pure-blade": {
+  "name": "Pure Blade",
+  "from": "pack:altar_pureblade"
+ },
+ "cutlass": {
+  "name": "Cutlass",
+  "from": "pack:altar_cutlass"
+ },
+ "paladin-axe": {
+  "name": "Paladin Axe",
+  "from": "pack:altar_paladinaxe"
+ },
+ "windweaver": {
+  "name": "Windweaver",
+  "from": "pack:altar_windweaver"
+ },
+ "earth-gauntlet": {
+  "name": "Earth Gauntlet",
+  "from": "pack:altar_earthgauntlet"
+ },
+ "withered-bone-blade": {
+  "name": "Withered Bone Blade",
+  "from": "pack:altar_witheredbone"
+ },
+ "bone-blade": {
+  "name": "Bone Blade",
+  "from": "pack:altar_boneblade"
+ },
+ "frost-scythe": {
+  "name": "Frost Scythe",
+  "from": "pack:altar_frostscythe"
+ },
+ "vulcans-crossbow": {
+  "name": "Vulcan's Crossbow",
+  "from": "pack:altar_vulcans_crossbow"
+ },
+ "striker": {
+  "name": "Striker",
+  "from": "pack:altar_striker"
+ },
+ "echo": {
+  "name": "Echo",
+  "from": "pack:altar_echo"
+ },
+ "weapon-handle": {
+  "name": "Weapon Handle",
+  "from": "pack:altar_weapon_handle"
+ },
+ "vulcans-skull": {
+  "name": "Vulcan's Skull",
+  "from": "pack:altar_vulcans_skull"
+ },
+ "rod-apprentice": {
+  "name": "Apprentice Angler's Rod",
+  "from": "pack:cmd_fishing_rod_50081"
+ },
+ "rod-silverscale": {
+  "name": "Silverscale Rod",
+  "from": "pack:cmd_fishing_rod_50082"
+ },
+ "rod-midas": {
+  "name": "Midas Touch Fishing Rod",
+  "from": "pack:cmd_fishing_rod_50083"
+ },
+ "rod-celestial": {
+  "name": "Celestial Angler",
+  "from": "pack:cmd_fishing_rod_50084"
+ },
+ "bait-simple": {
+  "name": "Simple Bait",
+  "from": "pack:cmd_paper_50070"
+ },
+ "bait-magnetic": {
+  "name": "Magnetic Bait",
+  "from": "pack:cmd_paper_50071"
+ },
+ "bait-wild": {
+  "name": "Wild Bait",
+  "from": "pack:cmd_paper_50072"
+ },
+ "bait-nice": {
+  "name": "Nice Bait",
+  "from": "pack:cmd_paper_50073"
+ },
+ "bait-worm": {
+  "name": "Glowing Worm Bait",
+  "from": "pack:cmd_paper_50074"
+ },
+ "fish-finder": {
+  "name": "Fish Finder",
+  "from": "pack:cmd_paper_50080"
+ },
+ "fish-common": {
+  "name": "Common fish (Tuna)",
+  "from": "pack:cmd_cod_50001"
+ },
+ "fish-uncommon": {
+  "name": "Uncommon fish (Pike)",
+  "from": "pack:cmd_cod_50004"
+ },
+ "fish-rare": {
+  "name": "Rare fish (Pike, Silver Star)",
+  "from": "pack:cmd_cod_50005"
+ },
+ "fish-epic": {
+  "name": "Epic fish (Pike, Gold Star)",
+  "from": "pack:cmd_cod_50006"
+ },
+ "fish-legendary": {
+  "name": "Legendary fish (Pike, Amethyst Star)",
+  "from": "pack:cmd_cod_50057"
+ },
+ "golden-tuna": {
+  "name": "Golden Tuna (Tuna, Gold Star)",
+  "from": "pack:cmd_cod_50003"
+ },
+ "rainbow-fish": {
+  "name": "Rainbow Fish",
+  "from": "pack:cmd_cod_50100"
+ },
+ "radioactive-fish": {
+  "name": "Radioactive Fish",
+  "from": "pack:cmd_cod_50000"
+ },
+ "golden-fish": {
+  "name": "Golden Fish",
+  "from": "pack:cmd_cod_50066"
+ },
+ "bait-generic": {
+  "name": "Generic Bait",
+  "from": "vanilla:carrot"
+ },
+ "fishing-tome": {
+  "name": "Enchanted Fishing Tome",
+  "from": "vanilla:enchanted_book"
+ },
+ "mystic-name-tag": {
+  "name": "Mystic Name Tag",
+  "from": "vanilla:name_tag"
+ },
+ "enchanter-book": {
+  "name": "Enchanter book",
+  "from": "vanilla:book"
+ },
+ "magic-dust": {
+  "name": "Magic Dust",
+  "from": "vanilla:sugar"
+ },
+ "white-scroll": {
+  "name": "White Scroll",
+  "from": "vanilla:map"
+ },
+ "holy-white-scroll": {
+  "name": "Holy White Scroll",
+  "from": "vanilla:paper"
+ },
+ "black-scroll": {
+  "name": "Black Scroll",
+  "from": "vanilla:ink_sac"
+ },
+ "randomization-scroll": {
+  "name": "Randomization Scroll",
+  "from": "vanilla:paper"
+ },
+ "transmog-scroll": {
+  "name": "Transmog Scroll",
+  "from": "vanilla:paper"
+ },
+ "slot-increaser": {
+  "name": "Slot Increaser",
+  "from": "vanilla:ender_eye"
+ },
+ "enchant-orb": {
+  "name": "Enchantment Orb",
+  "from": "vanilla:ender_eye"
+ },
+ "item-nametag": {
+  "name": "Item NameTag",
+  "from": "vanilla:name_tag"
+ },
+ "soul-tracker": {
+  "name": "Soul Tracker",
+  "from": "vanilla:paper"
+ },
+ "lanternwarden-blade": {
+  "name": "Lanternwarden Blade",
+  "from": "vanilla:netherite_sword"
+ },
+ "gloamstep-boots": {
+  "name": "Gloamstep Boots",
+  "from": "vanilla:netherite_boots"
+ },
+ "cryptwatch-crossbow": {
+  "name": "Cryptwatch Crossbow",
+  "from": "vanilla:crossbow"
+ },
+ "foundry-cleaver": {
+  "name": "Foundry Cleaver",
+  "from": "vanilla:netherite_axe"
+ },
+ "rootwarden-plate": {
+  "name": "Rootwarden Plate",
+  "from": "vanilla:netherite_chestplate"
+ },
+ "mechbreaker-bow": {
+  "name": "Mechbreaker Bow",
+  "from": "vanilla:bow"
+ },
+ "regent-snuffer": {
+  "name": "The Regent Snuffer",
+  "from": "vanilla:soul_lantern"
+ },
+ "mech-heart": {
+  "name": "The Mech Heart",
+  "from": "vanilla:heavy_core"
+ },
+ "pet-egg": {
+  "name": "Pet Egg",
+  "from": "vanilla:egg"
+ },
+ "pet-treat": {
+  "name": "Pet Treat",
+  "from": "vanilla:golden_carrot"
+ },
+ "diamond": {
+  "name": "Diamond",
+  "from": "vanilla:diamond"
+ },
+ "iron-ingot": {
+  "name": "Iron ingot",
+  "from": "vanilla:iron_ingot"
+ },
+ "gold-ingot": {
+  "name": "Gold ingot",
+  "from": "vanilla:gold_ingot"
+ },
+ "copper-ingot": {
+  "name": "Copper ingot",
+  "from": "vanilla:copper_ingot"
+ },
+ "emerald": {
+  "name": "Emerald",
+  "from": "vanilla:emerald"
+ },
+ "netherite-ingot": {
+  "name": "Netherite ingot",
+  "from": "vanilla:netherite_ingot"
+ },
+ "netherite-scrap": {
+  "name": "Netherite scrap",
+  "from": "vanilla:netherite_scrap"
+ },
+ "coal": {
+  "name": "Coal",
+  "from": "vanilla:coal"
+ },
+ "lapis-lazuli": {
+  "name": "Lapis lazuli",
+  "from": "vanilla:lapis_lazuli"
+ },
+ "redstone": {
+  "name": "Redstone",
+  "from": "vanilla:redstone"
+ },
+ "quartz": {
+  "name": "Quartz",
+  "from": "vanilla:quartz"
+ },
+ "amethyst-shard": {
+  "name": "Amethyst shard",
+  "from": "vanilla:amethyst_shard"
+ },
+ "oak-log": {
+  "name": "Oak log",
+  "from": "vanilla:oak_log"
+ },
+ "cactus": {
+  "name": "Cactus",
+  "from": "vanilla:cactus"
+ },
+ "sugar-cane": {
+  "name": "Sugar cane",
+  "from": "vanilla:sugar_cane"
+ },
+ "wheat": {
+  "name": "Wheat",
+  "from": "vanilla:wheat"
+ },
+ "wheat-seeds": {
+  "name": "Wheat seeds",
+  "from": "vanilla:wheat_seeds"
+ },
+ "potato": {
+  "name": "Potato",
+  "from": "vanilla:potato"
+ },
+ "carrot": {
+  "name": "Carrot",
+  "from": "vanilla:carrot"
+ },
+ "beetroot": {
+  "name": "Beetroot",
+  "from": "vanilla:beetroot"
+ },
+ "pumpkin": {
+  "name": "Pumpkin",
+  "from": "vanilla:pumpkin"
+ },
+ "nether-wart": {
+  "name": "Nether wart",
+  "from": "vanilla:nether_wart"
+ },
+ "sweet-berries": {
+  "name": "Sweet berries",
+  "from": "vanilla:sweet_berries"
+ },
+ "glow-berries": {
+  "name": "Glow berries",
+  "from": "vanilla:glow_berries"
+ },
+ "rotten-flesh": {
+  "name": "Rotten flesh",
+  "from": "vanilla:rotten_flesh"
+ },
+ "bone": {
+  "name": "Bone",
+  "from": "vanilla:bone"
+ },
+ "string": {
+  "name": "String",
+  "from": "vanilla:string"
+ },
+ "gunpowder": {
+  "name": "Gunpowder",
+  "from": "vanilla:gunpowder"
+ },
+ "ender-pearl": {
+  "name": "Ender pearl",
+  "from": "vanilla:ender_pearl"
+ },
+ "spider-eye": {
+  "name": "Spider eye",
+  "from": "vanilla:spider_eye"
+ },
+ "blaze-powder": {
+  "name": "Blaze powder",
+  "from": "vanilla:blaze_powder"
+ },
+ "glowstone-dust": {
+  "name": "Glowstone dust",
+  "from": "vanilla:glowstone_dust"
+ },
+ "sugar": {
+  "name": "Sugar",
+  "from": "vanilla:sugar"
+ },
+ "cod": {
+  "name": "Cod",
+  "from": "vanilla:cod"
+ },
+ "cobblestone": {
+  "name": "Cobblestone",
+  "from": "vanilla:cobblestone"
+ },
+ "stone": {
+  "name": "Stone",
+  "from": "vanilla:stone"
+ },
+ "glass": {
+  "name": "Glass",
+  "from": "vanilla:glass"
+ },
+ "bricks": {
+  "name": "Bricks",
+  "from": "vanilla:bricks"
+ },
+ "stone-bricks": {
+  "name": "Stone bricks",
+  "from": "vanilla:stone_bricks"
+ },
+ "obsidian": {
+  "name": "Obsidian",
+  "from": "vanilla:obsidian"
+ },
+ "totem-of-undying": {
+  "name": "Totem of undying",
+  "from": "vanilla:totem_of_undying"
+ },
+ "raw-iron": {
+  "name": "Raw iron",
+  "from": "vanilla:raw_iron"
+ },
+ "raw-gold": {
+  "name": "Raw gold",
+  "from": "vanilla:raw_gold"
+ },
+ "diamond-block": {
+  "name": "Diamond block",
+  "from": "vanilla:diamond_block"
+ },
+ "bread": {
+  "name": "Bread",
+  "from": "vanilla:bread"
+ },
+ "cooked-beef": {
+  "name": "Cooked beef",
+  "from": "vanilla:cooked_beef"
+ },
+ "golden-carrot": {
+  "name": "Golden carrot",
+  "from": "vanilla:golden_carrot"
+ },
+ "golden-apple": {
+  "name": "Golden apple",
+  "from": "vanilla:golden_apple"
+ },
+ "enchanted-golden-apple": {
+  "name": "Enchanted golden apple",
+  "from": "vanilla:enchanted_golden_apple"
+ },
+ "arrow": {
+  "name": "Arrow",
+  "from": "vanilla:arrow"
+ },
+ "spectral-arrow": {
+  "name": "Spectral arrow",
+  "from": "vanilla:spectral_arrow"
+ },
+ "experience-bottle": {
+  "name": "Experience bottle",
+  "from": "vanilla:experience_bottle"
+ },
+ "name-tag": {
+  "name": "Name tag",
+  "from": "vanilla:name_tag"
+ },
+ "enchanted-book": {
+  "name": "Enchanted book",
+  "from": "vanilla:enchanted_book"
+ },
+ "book": {
+  "name": "Book",
+  "from": "vanilla:book"
+ },
+ "spawner": {
+  "name": "Spawner",
+  "from": "vanilla:spawner"
+ },
+ "tnt": {
+  "name": "Tnt",
+  "from": "vanilla:tnt"
+ },
+ "elytra": {
+  "name": "Elytra",
+  "from": "vanilla:elytra"
+ },
+ "mace": {
+  "name": "Mace",
+  "from": "vanilla:mace"
+ },
+ "trident": {
+  "name": "Trident",
+  "from": "vanilla:trident"
+ },
+ "bow": {
+  "name": "Bow",
+  "from": "vanilla:bow"
+ },
+ "crossbow": {
+  "name": "Crossbow",
+  "from": "vanilla:crossbow"
+ },
+ "fishing-rod": {
+  "name": "Fishing rod",
+  "from": "vanilla:fishing_rod"
+ },
+ "shears": {
+  "name": "Shears",
+  "from": "vanilla:shears"
+ },
+ "brush": {
+  "name": "Brush",
+  "from": "vanilla:brush"
+ },
+ "flint-and-steel": {
+  "name": "Flint and steel",
+  "from": "vanilla:flint_and_steel"
+ },
+ "torch": {
+  "name": "Torch",
+  "from": "vanilla:torch"
+ },
+ "heart-of-the-sea": {
+  "name": "Heart of the sea",
+  "from": "vanilla:heart_of_the_sea"
+ },
+ "echo-shard": {
+  "name": "Echo shard",
+  "from": "vanilla:echo_shard"
+ },
+ "prismarine-crystals": {
+  "name": "Prismarine crystals",
+  "from": "vanilla:prismarine_crystals"
+ },
+ "nautilus-shell": {
+  "name": "Nautilus shell",
+  "from": "vanilla:nautilus_shell"
+ },
+ "nether-star": {
+  "name": "Nether star",
+  "from": "vanilla:nether_star"
+ },
+ "heavy-core": {
+  "name": "Heavy core",
+  "from": "vanilla:heavy_core"
+ },
+ "soul-lantern": {
+  "name": "Soul lantern",
+  "from": "vanilla:soul_lantern"
+ },
+ "compass": {
+  "name": "Compass",
+  "from": "vanilla:compass"
+ },
+ "map": {
+  "name": "Map",
+  "from": "vanilla:map"
+ },
+ "item-frame": {
+  "name": "Item frame",
+  "from": "vanilla:item_frame"
+ },
+ "oak-sign": {
+  "name": "Oak sign",
+  "from": "vanilla:oak_sign"
+ },
+ "barrel": {
+  "name": "Barrel",
+  "from": "vanilla:barrel"
+ },
+ "ancient-debris": {
+  "name": "Ancient debris",
+  "from": "vanilla:ancient_debris"
+ },
+ "end-crystal": {
+  "name": "End crystal",
+  "from": "vanilla:end_crystal"
+ },
+ "respawn-anchor": {
+  "name": "Respawn anchor",
+  "from": "vanilla:respawn_anchor"
+ },
+ "wind-charge": {
+  "name": "Wind charge",
+  "from": "vanilla:wind_charge"
+ },
+ "chorus-fruit": {
+  "name": "Chorus fruit",
+  "from": "vanilla:chorus_fruit"
+ },
+ "firework-rocket": {
+  "name": "Firework rocket",
+  "from": "vanilla:firework_rocket"
+ },
+ "fire-charge": {
+  "name": "Fire charge",
+  "from": "vanilla:fire_charge"
+ },
+ "oak-boat": {
+  "name": "Oak boat",
+  "from": "vanilla:oak_boat"
+ },
+ "minecart": {
+  "name": "Minecart",
+  "from": "vanilla:minecart"
+ },
+ "bucket": {
+  "name": "Bucket",
+  "from": "vanilla:bucket"
+ },
+ "water-bucket": {
+  "name": "Water bucket",
+  "from": "vanilla:water_bucket"
+ },
+ "paper": {
+  "name": "Paper",
+  "from": "vanilla:paper"
+ },
+ "egg": {
+  "name": "Egg",
+  "from": "vanilla:egg"
+ },
+ "cauldron": {
+  "name": "Cauldron",
+  "from": "vanilla:cauldron"
+ },
+ "furnace": {
+  "name": "Furnace",
+  "from": "vanilla:furnace"
+ },
+ "crafting-table": {
+  "name": "Crafting table",
+  "from": "vanilla:crafting_table"
+ },
+ "anvil": {
+  "name": "Anvil",
+  "from": "vanilla:anvil"
+ },
+ "grindstone": {
+  "name": "Grindstone",
+  "from": "vanilla:grindstone"
+ },
+ "diamond-sword": {
+  "name": "Diamond sword",
+  "from": "vanilla:diamond_sword"
+ },
+ "diamond-pickaxe": {
+  "name": "Diamond pickaxe",
+  "from": "vanilla:diamond_pickaxe"
+ },
+ "diamond-axe": {
+  "name": "Diamond axe",
+  "from": "vanilla:diamond_axe"
+ },
+ "diamond-shovel": {
+  "name": "Diamond shovel",
+  "from": "vanilla:diamond_shovel"
+ },
+ "diamond-hoe": {
+  "name": "Diamond hoe",
+  "from": "vanilla:diamond_hoe"
+ },
+ "diamond-helmet": {
+  "name": "Diamond helmet",
+  "from": "vanilla:diamond_helmet"
+ },
+ "diamond-chestplate": {
+  "name": "Diamond chestplate",
+  "from": "vanilla:diamond_chestplate"
+ },
+ "diamond-leggings": {
+  "name": "Diamond leggings",
+  "from": "vanilla:diamond_leggings"
+ },
+ "diamond-boots": {
+  "name": "Diamond boots",
+  "from": "vanilla:diamond_boots"
+ },
+ "netherite-sword": {
+  "name": "Netherite sword",
+  "from": "vanilla:netherite_sword"
+ },
+ "netherite-pickaxe": {
+  "name": "Netherite pickaxe",
+  "from": "vanilla:netherite_pickaxe"
+ },
+ "netherite-axe": {
+  "name": "Netherite axe",
+  "from": "vanilla:netherite_axe"
+ },
+ "netherite-helmet": {
+  "name": "Netherite helmet",
+  "from": "vanilla:netherite_helmet"
+ },
+ "netherite-chestplate": {
+  "name": "Netherite chestplate",
+  "from": "vanilla:netherite_chestplate"
+ },
+ "netherite-leggings": {
+  "name": "Netherite leggings",
+  "from": "vanilla:netherite_leggings"
+ },
+ "netherite-boots": {
+  "name": "Netherite boots",
+  "from": "vanilla:netherite_boots"
+ },
+ "iron-pickaxe": {
+  "name": "Iron pickaxe",
+  "from": "vanilla:iron_pickaxe"
+ },
+ "golden-pickaxe": {
+  "name": "Golden pickaxe",
+  "from": "vanilla:golden_pickaxe"
+ },
+ "wooden-sword": {
+  "name": "Wooden sword",
+  "from": "vanilla:wooden_sword"
+ },
+ "wooden-pickaxe": {
+  "name": "Wooden pickaxe",
+  "from": "vanilla:wooden_pickaxe"
+ },
+ "wooden-axe": {
+  "name": "Wooden axe",
+  "from": "vanilla:wooden_axe"
+ },
+ "wooden-shovel": {
+  "name": "Wooden shovel",
+  "from": "vanilla:wooden_shovel"
+ },
+ "wooden-hoe": {
+  "name": "Wooden hoe",
+  "from": "vanilla:wooden_hoe"
+ },
+ "leather-helmet": {
+  "name": "Leather helmet",
+  "from": "vanilla:leather_helmet"
+ },
+ "leather-chestplate": {
+  "name": "Leather chestplate",
+  "from": "vanilla:leather_chestplate"
+ },
+ "leather-leggings": {
+  "name": "Leather leggings",
+  "from": "vanilla:leather_leggings"
+ },
+ "leather-boots": {
+  "name": "Leather boots",
+  "from": "vanilla:leather_boots"
+ },
+ "chainmail-chestplate": {
+  "name": "Chainmail chestplate",
+  "from": "vanilla:chainmail_chestplate"
+ },
+ "iron-chestplate": {
+  "name": "Iron chestplate",
+  "from": "vanilla:iron_chestplate"
+ },
+ "oak-sapling": {
+  "name": "Oak sapling",
+  "from": "vanilla:oak_sapling"
+ },
+ "spruce-sapling": {
+  "name": "Spruce sapling",
+  "from": "vanilla:spruce_sapling"
+ },
+ "birch-sapling": {
+  "name": "Birch sapling",
+  "from": "vanilla:birch_sapling"
+ },
+ "jungle-sapling": {
+  "name": "Jungle sapling",
+  "from": "vanilla:jungle_sapling"
+ },
+ "acacia-sapling": {
+  "name": "Acacia sapling",
+  "from": "vanilla:acacia_sapling"
+ },
+ "dark-oak-sapling": {
+  "name": "Dark oak sapling",
+  "from": "vanilla:dark_oak_sapling"
+ },
+ "cherry-sapling": {
+  "name": "Cherry sapling",
+  "from": "vanilla:cherry_sapling"
+ },
+ "netherite-upgrade-smithing-template": {
+  "name": "Netherite upgrade smithing template",
+  "from": "vanilla:netherite_upgrade_smithing_template"
+ },
+ "trim-flow": {
+  "name": "Flow armor trim",
+  "from": "vanilla:flow_armor_trim_smithing_template"
+ },
+ "trim-bolt": {
+  "name": "Bolt armor trim",
+  "from": "vanilla:bolt_armor_trim_smithing_template"
+ },
+ "trim-silence": {
+  "name": "Silence armor trim",
+  "from": "vanilla:silence_armor_trim_smithing_template"
+ },
+ "trim-wayfinder": {
+  "name": "Wayfinder armor trim",
+  "from": "vanilla:wayfinder_armor_trim_smithing_template"
+ },
+ "trim-raiser": {
+  "name": "Raiser armor trim",
+  "from": "vanilla:raiser_armor_trim_smithing_template"
+ },
+ "trim-shaper": {
+  "name": "Shaper armor trim",
+  "from": "vanilla:shaper_armor_trim_smithing_template"
+ },
+ "trim-host": {
+  "name": "Host armor trim",
+  "from": "vanilla:host_armor_trim_smithing_template"
+ },
+ "trim-sentry": {
+  "name": "Sentry armor trim",
+  "from": "vanilla:sentry_armor_trim_smithing_template"
+ },
+ "trim-vex": {
+  "name": "Vex armor trim",
+  "from": "vanilla:vex_armor_trim_smithing_template"
+ },
+ "trim-wild": {
+  "name": "Wild armor trim",
+  "from": "vanilla:wild_armor_trim_smithing_template"
+ },
+ "trim-coast": {
+  "name": "Coast armor trim",
+  "from": "vanilla:coast_armor_trim_smithing_template"
+ },
+ "trim-dune": {
+  "name": "Dune armor trim",
+  "from": "vanilla:dune_armor_trim_smithing_template"
+ },
+ "trim-ward": {
+  "name": "Ward armor trim",
+  "from": "vanilla:ward_armor_trim_smithing_template"
+ },
+ "trim-tide": {
+  "name": "Tide armor trim",
+  "from": "vanilla:tide_armor_trim_smithing_template"
+ },
+ "trim-snout": {
+  "name": "Snout armor trim",
+  "from": "vanilla:snout_armor_trim_smithing_template"
+ },
+ "trim-rib": {
+  "name": "Rib armor trim",
+  "from": "vanilla:rib_armor_trim_smithing_template"
+ },
+ "trim-eye": {
+  "name": "Eye armor trim",
+  "from": "vanilla:eye_armor_trim_smithing_template"
+ },
+ "trim-spire": {
+  "name": "Spire armor trim",
+  "from": "vanilla:spire_armor_trim_smithing_template"
+ },
+ "potion-healing": {
+  "name": "Potion of Healing",
+  "from": "vanilla:potion",
+  "tint": [
+   248,
+   36,
+   35
+  ]
+ },
+ "shield": {
+  "name": "Shield",
+  "from": "model:shield"
+ },
+ "shulker-box": {
+  "name": "Shulker box",
+  "from": "model:shulker-box"
+ },
+ "pale-cannon": {
+  "name": "Pale Cannon",
+  "from": "pack:altar_pale"
+ },
+ "pig-spawn-egg": {
+  "name": "Pig spawn egg",
+  "from": "vanilla:pig_spawn_egg"
+ },
+ "chicken-spawn-egg": {
+  "name": "Chicken spawn egg",
+  "from": "vanilla:chicken_spawn_egg"
+ },
+ "sheep-spawn-egg": {
+  "name": "Sheep spawn egg",
+  "from": "vanilla:sheep_spawn_egg"
+ },
+ "zombie-spawn-egg": {
+  "name": "Zombie spawn egg",
+  "from": "vanilla:zombie_spawn_egg"
+ },
+ "skeleton-spawn-egg": {
+  "name": "Skeleton spawn egg",
+  "from": "vanilla:skeleton_spawn_egg"
+ },
+ "spider-spawn-egg": {
+  "name": "Spider spawn egg",
+  "from": "vanilla:spider_spawn_egg"
+ },
+ "cow-spawn-egg": {
+  "name": "Cow spawn egg",
+  "from": "vanilla:cow_spawn_egg"
+ },
+ "cave-spider-spawn-egg": {
+  "name": "Cave spider spawn egg",
+  "from": "vanilla:cave_spider_spawn_egg"
+ },
+ "blaze-spawn-egg": {
+  "name": "Blaze spawn egg",
+  "from": "vanilla:blaze_spawn_egg"
+ },
+ "creeper-spawn-egg": {
+  "name": "Creeper spawn egg",
+  "from": "vanilla:creeper_spawn_egg"
+ },
+ "iron-golem-spawn-egg": {
+  "name": "Iron golem spawn egg",
+  "from": "vanilla:iron_golem_spawn_egg"
+ },
+ "witch-spawn-egg": {
+  "name": "Witch spawn egg",
+  "from": "vanilla:witch_spawn_egg"
+ },
+ "magma-cube-spawn-egg": {
+  "name": "Magma cube spawn egg",
+  "from": "vanilla:magma_cube_spawn_egg"
+ },
+ "slime-spawn-egg": {
+  "name": "Slime spawn egg",
+  "from": "vanilla:slime_spawn_egg"
+ },
+ "enderman-spawn-egg": {
+  "name": "Enderman spawn egg",
+  "from": "vanilla:enderman_spawn_egg"
+ },
+ "squid-spawn-egg": {
+  "name": "Squid spawn egg",
+  "from": "vanilla:squid_spawn_egg"
+ },
+ "rabbit-spawn-egg": {
+  "name": "Rabbit spawn egg",
+  "from": "vanilla:rabbit_spawn_egg"
+ },
+ "mooshroom-spawn-egg": {
+  "name": "Mooshroom spawn egg",
+  "from": "vanilla:mooshroom_spawn_egg"
+ },
+ "zombified-piglin-spawn-egg": {
+  "name": "Zombified piglin spawn egg",
+  "from": "vanilla:zombified_piglin_spawn_egg"
+ },
+ "wither-skeleton-spawn-egg": {
+  "name": "Wither skeleton spawn egg",
+  "from": "vanilla:wither_skeleton_spawn_egg"
+ },
+ "guardian-spawn-egg": {
+  "name": "Guardian spawn egg",
+  "from": "vanilla:guardian_spawn_egg"
+ },
+ "tropical-fish": {
+  "name": "Tropical fish",
+  "from": "vanilla:tropical_fish"
+ }
+}

@@ -18,6 +18,13 @@ conflicts with your instinct, follow this file and raise it in your report.
   needs none: content is typed TS data, icons are hand-drawn SVG, fonts come from `next/font`.
 - Never use Mojang/Minecraft assets, logos, textures, sounds or the Minecraft font. Draw originals.
   Colours and the general "blocky" look are fine; copied art is not.
+  ONE EXCEPTION (owner decision 2026-12-07: "use the icon image I see in minecraft ... so its easier to understand";
+  answer: our pack + vanilla items): ITEM PICTURES. `public/items/<key>.png` shows game items as the inventory does,
+  vanilla items from Minecraft 1.21.10 and KasadyaCraft custom items from our own server pack. Only
+  `scripts/make-item-icons.py` writes them, from the registry `src/content/item-icons.json`; use them through
+  `<ItemIcon>`, `item:` on slots or `{{key}}` in content text, and run `node scripts/check-item-icons.mjs`.
+  Never use art from the declined asset bundle (Tavern weapons, Cleric Helmet). Logos, sounds, the font, UI and
+  every other texture stay original.
 - Server access is READ ONLY (see section 9). Another team is changing the servers right now.
 - Copy is honest. If a feature is not live (web checkout), the site says so plainly.
 
@@ -356,7 +363,7 @@ Checked by the architect on 2026-11-25:
    then merge requests to frozen files, `npm run build`, commit on the branch.
 3. QA checks: every route in section 1 returns 200 (404 page for unknown slugs), every contracted slug exists,
    every redirect lands on a real page, no console errors, keyboard-only walkthrough, 360px phone walkthrough,
-   reduced-motion on, contrast spot checks, Lighthouse a11y 95+, no Mojang assets, no fake prices/numbers,
+   reduced-motion on, contrast spot checks, Lighthouse a11y 95+, no Mojang assets outside public/items, no fake prices/numbers,
    copy passes the "not AI template" list in section 3, facts match the configs.
 
 ## 11. Known scaffold gaps (owners please close)

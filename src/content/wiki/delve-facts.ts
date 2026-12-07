@@ -1,4 +1,5 @@
 import type { PixelIconName } from '@/components/ui/pixel-icons'
+import type { ItemKey } from '@/lib/item-icons'
 
 /**
  * The delves (plugin KasadyaDelves 1.8.0, 2026-12-05: Rootbound loot is only dungeon items, troops hunt, kill quota, warden chests, a Pet Egg every
@@ -105,8 +106,10 @@ export interface SpecialItem {
   name: string
   /** What the item is, with its enchantments (rewards.yml unique.items). */
   item: string
-  /** Site icon only (no axe, boot or bow art in pixel-icons.ts). */
+  /** Drawn site icon (fallback). */
   icon: PixelIconName
+  /** The real in-game picture: the vanilla item it is (src/content/item-icons.json). */
+  picture: ItemKey
 }
 
 export interface DelveInfo {
@@ -126,7 +129,7 @@ export interface DelveInfo {
   par: { solo: number; party: number }
   /** rewards.yml points.base */
   points: number
-  firstClear: { points: number; keys: string; trophy: string; trophyItem: string }
+  firstClear: { points: number; keys: string; trophy: string; trophyItem: string; trophyPicture: ItemKey }
   /** rewards.yml keys: one roll per paid clear, at most one key. Percent. */
   keyChances: { vote: number; resource: number; trim: number; epic: number }
   /** rewards.yml unique.chance, percent */
@@ -155,13 +158,13 @@ export const DELVES: Record<DelveId, DelveInfo> = {
     boss: 'Tiberius, Regent of Gloom',
     par: { solo: 25, party: 23 },
     points: 30,
-    firstClear: { points: 50, keys: '1 Trim crate key', trophy: 'The Regent Snuffer', trophyItem: 'a soul lantern' },
+    firstClear: { points: 50, keys: '1 Trim crate key', trophy: 'The Regent Snuffer', trophyItem: 'a soul lantern', trophyPicture: 'regent-snuffer' },
     keyChances: { vote: 10, resource: 5, trim: 4, epic: 0.8 },
     specialChance: 8,
     special: [
-      { name: 'Lanternwarden Blade', item: 'Netherite sword: Sharpness III, Looting II, Unbreaking II', icon: 'sword' },
-      { name: 'Gloamstep Boots', item: 'Netherite boots: Protection III, Feather Falling III, Depth Strider II, Unbreaking II', icon: 'shield' },
-      { name: 'Cryptwatch Crossbow', item: 'Crossbow: Quick Charge II, Piercing II, Unbreaking II', icon: 'crosshair' },
+      { name: 'Lanternwarden Blade', item: 'Netherite sword: Sharpness III, Looting II, Unbreaking II', icon: 'sword', picture: 'lanternwarden-blade' },
+      { name: 'Gloamstep Boots', item: 'Netherite boots: Protection III, Feather Falling III, Depth Strider II, Unbreaking II', icon: 'shield', picture: 'gloamstep-boots' },
+      { name: 'Cryptwatch Crossbow', item: 'Crossbow: Quick Charge II, Piercing II, Unbreaking II', icon: 'crosshair', picture: 'cryptwatch-crossbow' },
     ],
     vault: { diamonds: 1, bottles: '8 to 12' },
     chestsPerFloor: [2, 2, 2, 2, 2],
@@ -180,13 +183,13 @@ export const DELVES: Record<DelveId, DelveInfo> = {
     boss: 'Ergeox, the Old Foundry Mech',
     par: { solo: 40, party: 35 },
     points: 60,
-    firstClear: { points: 100, keys: '1 Trim and 1 Resource crate key', trophy: 'The Mech Heart', trophyItem: 'a heavy core' },
+    firstClear: { points: 100, keys: '1 Trim and 1 Resource crate key', trophy: 'The Mech Heart', trophyItem: 'a heavy core', trophyPicture: 'mech-heart' },
     keyChances: { vote: 12, resource: 8, trim: 6, epic: 1.5 },
     specialChance: 10,
     special: [
-      { name: 'Foundry Cleaver', item: 'Netherite axe: Sharpness IV, Efficiency III, Unbreaking III', icon: 'sword' },
-      { name: 'Rootwarden Plate', item: 'Netherite chestplate: Protection III, Thorns II, Unbreaking III', icon: 'shield' },
-      { name: 'Mechbreaker Bow', item: 'Bow: Power IV, Punch I, Unbreaking III', icon: 'crosshair' },
+      { name: 'Foundry Cleaver', item: 'Netherite axe: Sharpness IV, Efficiency III, Unbreaking III', icon: 'sword', picture: 'foundry-cleaver' },
+      { name: 'Rootwarden Plate', item: 'Netherite chestplate: Protection III, Thorns II, Unbreaking III', icon: 'shield', picture: 'rootwarden-plate' },
+      { name: 'Mechbreaker Bow', item: 'Bow: Power IV, Punch I, Unbreaking III', icon: 'crosshair', picture: 'mechbreaker-bow' },
     ],
     vault: { items: '2 or 3 Silver Dungeon Coins and 8 to 12 Key Fragments' },
     chestsPerFloor: [3, 2, 3, 3, 0],

@@ -23,6 +23,7 @@ import {
 import { itemTooltipLines, statusLabel } from './itemLines'
 import PriceTag from './PriceTag'
 import StoreSprite from './StoreSprite'
+import ItemIcon from '@/components/ui/ItemIcon'
 import { useStore } from './StoreProvider'
 import s from './StoreDialog.module.css'
 
@@ -158,7 +159,7 @@ function ItemDetail({ item, onClose }: { item: StoreItem; onClose: () => void })
                   <Slot
                     key={k.name}
                     label={k.name}
-                    art={<StoreSprite shape={k.sprite.shape} tone={k.sprite.tone} size={32} />}
+                    art={k.item ? <ItemIcon item={k.item} size={32} /> : <StoreSprite shape={k.sprite.shape} tone={k.sprite.tone} size={32} />}
                     count={k.count}
                     rarity={k.lore?.length ? 'rare' : 'common'}
                     lines={k.lore}

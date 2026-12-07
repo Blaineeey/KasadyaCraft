@@ -191,7 +191,7 @@ export const activities = [
 ]
 
 /*
- * No logo field on purpose: the site never ships publishers' logos (no Mojang art at all,
+ * No logo field on purpose: the site never ships publishers' logos (only game item pictures in public/items,
  * and the repo is public). GameStack draws its own pixel icons, picked by genre.
  */
 export interface ShowcaseGame {

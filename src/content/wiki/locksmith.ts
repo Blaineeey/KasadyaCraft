@@ -63,8 +63,8 @@ export const DECIPHER: DecipherRow[] = [
 
 /** Trade row, in menu order. */
 export const LOCKSMITH_TRADES: [give: string, get: string][] = [
-  [`${LOCKSMITH.rawHextechPerEpicKey} Raw Hextech`, '1 Epic crate key'],
-  [`${LOCKSMITH.wardenIngotsPerSpawnerKey} Warden Ingots`, '1 Spawner crate key'],
-  ['1 Hextech Crystal', `${LOCKSMITH.spawnerKeysPerCrystal} Spawner crate keys`],
-  [`${LOCKSMITH.crystalsForTag} Hextech Crystals`, `The ${HEXTECH_TAG} chat tag (one time)`],
+  [`{{raw-hextech}} ${LOCKSMITH.rawHextechPerEpicKey} Raw Hextech`, '{{key-epic}} 1 Epic crate key'],
+  [`{{warden-ingot}} ${LOCKSMITH.wardenIngotsPerSpawnerKey} Warden Ingots`, '{{key-spawner}} 1 Spawner crate key'],
+  ['{{hextech-crystal}} 1 Hextech Crystal', `{{key-spawner}} ${LOCKSMITH.spawnerKeysPerCrystal} Spawner crate keys`],
+  [`{{hextech-crystal}} ${LOCKSMITH.crystalsForTag} Hextech Crystals`, `The ${HEXTECH_TAG} chat tag (one time)`],
 ]

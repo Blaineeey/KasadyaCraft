@@ -8,12 +8,12 @@ import {
   PLAYTIME_TOKENS,
   TOKEN_SOURCES,
   count,
-  dailyRewardText,
   joinAnd,
   playtimeReward,
   roman,
 } from '@/content/facts'
 import type { WikiPage } from '@/lib/content'
+import { findItemKey, withItemPicture } from '@/lib/item-icons'
 import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib/vote'
 
 /*
@@ -29,6 +29,12 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - Skript commanddixes.sk: /rewards -> dailyrewards, /quests -> dailyquests
  * - Voting: KasadyaVote config.yml (numbers from src/lib/vote.ts)
  */
+/** The crate key's picture in front of a playtime reward that has one. */
+const keyPicture = (key?: string) => {
+  const k = key ? findItemKey(`${key} crate key`) : undefined
+  return k ? `{{${k}}} ` : ''
+}
+
 const keyLevels = joinAnd(PLAYTIME_KEY_LEVELS.map((l) => `level ${roman(l.level)} (${l.key})`))
 const tokenLevels = joinAnd(PLAYTIME_TOKEN_LEVELS.map((l) => roman(l.level)))
 export const rewards: WikiPage = {
@@ -72,7 +78,7 @@ export const rewards: WikiPage = {
     {
       type: 'table',
       head: ['Reward', 'Every', 'You get'],
-      rows: DAILY_REWARDS.map((r) => [r.name, r.every, dailyRewardText(r)]),
+      rows: DAILY_REWARDS.map((r) => [r.name, r.every, joinAnd(r.items.map(withItemPicture))]),
     },
     {
       type: 'callout',
@@ -111,7 +117,7 @@ export const rewards: WikiPage = {
       type: 'table',
       caption: 'Playtime levels',
       head: ['Level', 'Total playtime', 'Reward'],
-      rows: PLAYTIME_LADDER.map((l) => [roman(l.level), l.after, playtimeReward(l)]),
+      rows: PLAYTIME_LADDER.map((l) => [roman(l.level), l.after, keyPicture(l.key) + playtimeReward(l)]),
     },
     {
       type: 'callout',
