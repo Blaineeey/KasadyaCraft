@@ -7,6 +7,11 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
 
 /*
  * Answers summarise facts verified for the other wiki pages (see their source notes) plus:
+ * - 2026-12-06: KasadyaForms 1.0.0: Bedrock players get Bedrock forms for the menus (survival + hub), /bedrockmenus chest|forms
+ * - 2026-12-07: KasadyaForms 1.1.1 + KasadyaLook pack 1.0.11 (Geyser extension): survival forms get tabs, side pages, shop
+ *   cards, balance; chat command panel (tap types the command, Enter runs it: a pack cannot send chat by itself)
+ * - 2026-12-07 07:57: KasadyaForms 1.2.0 on the hub: selector with the servers on the right, Discord/Website/Rules/Spawn on
+ *   the left; pack 1.0.13: chat panel one column top to bottom (no scrolling: it crashed Bedrock), logo after the tabs
  * - Velocity proxy online-mode true, no Geyser (CHANGELOG infra + cutover entries)
  * - ViaVersion/ViaBackwards 5.12.3 live on hub + survival since the 2026-11-25 05:13-05:19 restarts: 1.21.11 and
  *   26.x clients connect (VERSIONS in src/content/guides/facts.ts); the pack is made for site.recommendedVersion
@@ -45,7 +50,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play on Bedrock (phone, console, Windows Bedrock)?' },
     {
       type: 'p',
-      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom items (3D weapons too), armor, rank tags, sounds, dungeon monsters and pets. On Bedrock, some monsters use simpler look-alike models.`,
+      text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom items (3D weapons too), armor, rank tags, sounds, dungeon monsters and pets. On Bedrock, some monsters use simpler look-alike models. Menus open as Bedrock menus made for touch, with tabs along the top to jump between menus and the shop items as cards (\`/bedrockmenus chest\` gives you the chest view instead). The chat has a panel with the main commands: tap one, then press Enter.`,
     },
     { type: 'h3', text: 'Do I need a paid Minecraft account?' },
     {

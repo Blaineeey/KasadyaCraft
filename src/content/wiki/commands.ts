@@ -28,6 +28,10 @@ import type { WikiPage } from '@/lib/content'
  * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
  * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
  *   click / tap (Menus.java), so it works the same on Bedrock and phones.
+ * 2026-12-06: KasadyaForms 1.0.0 (own plugin, survival + hub, bridge on the proxy): /bedrockmenus [forms|chest] (alias /bmenus,
+ *   default true) picks Bedrock forms or chest menus for yourself. Java players are not affected.
+ * 2026-12-06: KasadyaLocation 1.0.0 (own plugin, survival): /location (alias /loc, default true) = own place + coordinates;
+ *   /loc <player> is op only (kasadyalocation.others).
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -37,7 +41,7 @@ export const commands: WikiPage = {
   category: 'basics',
   order: 4,
   updated: '2026-12-06',
-  keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets'],
+  keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
     {
@@ -70,6 +74,7 @@ export const commands: WikiPage = {
         { command: '/links', description: 'Discord and website links.' },
         { command: '/discord', description: 'Get the Discord invite in chat.' },
         { command: '/vote', description: 'The vote menu. Click a site to get its link in chat.' },
+        { command: '/bedrockmenus chest', description: 'Bedrock only: menus open as the normal chest view instead of Bedrock menus with big buttons. `/bedrockmenus forms` switches back. Also `/bmenus`.' },
       ],
     },
     { type: 'h2', text: 'Getting around' },
@@ -77,6 +82,7 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/spawn', description: 'Go to the Survival spawn.' },
+        { command: '/loc', description: 'Where you are: the world, dungeon or plot (plot number and owner) and your X, Y, Z. Also `/location`.' },
         { command: '/warp <name>', description: 'Warps: spawn, shop, mall, crates, afk, dungeon, pvp, duel.' },
         { command: '/sethome <name>', description: 'Save a home where you stand.' },
         { command: '/home <name>', description: 'Go to a home. With just one home, `/home` is enough.' },
