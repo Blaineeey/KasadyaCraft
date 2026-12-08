@@ -25,8 +25,9 @@
  *   and the Cardael crate key (the first key sold for real money). Then: US dollars, VIP $2.99, Cardael
  *   key $0.99 each (owner); VIP+ $4.99, MVP $6.99, MVP+ $9.99, MVP++ $12.99 (Claude, same line).
  *   Tebex packages created 2026-11-28 with these prices (ids below, checked through the Headless API).
- *   The checkout only works once NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN is set (docs/TEBEX_SETUP.md); until
- *   then CHECKOUT_MODE is 'off' and every text must say the web store is opening soon.
+ *   The checkout only works with a Tebex public token (docs/TEBEX_SETUP.md); without one CHECKOUT_MODE is 'off' and
+ *   every text must say the web store is opening soon. Since 2026-12-09 the live token is built in (see
+ *   TEBEX_PUBLIC_TOKEN), so the checkout is always open.
  *   listPrice() shows a decided price (ranks, Cardael key) with "on our web store" wording in both
  *   modes; webPrice() only returns it while the checkout is open (buy buttons, totals).
  * - 2026-12-09 (owner): the Eagle Ascendant and Aurion crate keys joined the Cardael key on the web store at the same
@@ -52,7 +53,7 @@
  * ENVIRONMENT (all optional, read at build time):
  *   NEXT_PUBLIC_TEBEX_STORE_URL     e.g. https://kasadyacraft.tebex.io
  *                                   Set it and Buy buttons link to the Tebex store.
- *   NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN  Tebex Headless API public token. With it (and
+ *   NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN  Tebex Headless API public token (default: the live store's). With it (and
  *                                   web.tebexPackageId filled in) the shopping list
  *                                   builds a real Tebex basket and sends the player
  *                                   to Tebex's own checkout.
@@ -85,8 +86,14 @@ function httpsUrl(value: string | undefined): string | null {
 /** Tebex webstore URL. null = no web store yet (today). */
 export const STORE_CHECKOUT_URL: string | null = httpsUrl(process.env.NEXT_PUBLIC_TEBEX_STORE_URL)
 
-/** Tebex Headless public token (safe to expose: it is a public, read/basket-only key). */
-export const TEBEX_PUBLIC_TOKEN: string | null = process.env.NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN?.trim() || null
+/**
+ * Tebex Headless public token (safe to expose: it is a public, read/basket-only key, and it ships in the browser bundle
+ * anyway). Owner 2026-12-09: "tebex is already done and setup so make all transaction goes to tebex", so the live
+ * store's token is the default: every build (Vercel, previews, local) checks out on Tebex. The env value still wins.
+ * Direct payments through staff in Discord stay allowed (owner, same day); the store page and FAQ say so.
+ */
+const TEBEX_LIVE_PUBLIC_TOKEN = '15fmr-ebbd77a1b266e0b5ef612dc23e61bab29b150304'
+export const TEBEX_PUBLIC_TOKEN: string | null = process.env.NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN?.trim() || TEBEX_LIVE_PUBLIC_TOKEN
 
 export type WebCurrency = 'PHP' | 'USD'
 export const STORE_CURRENCY: WebCurrency = process.env.NEXT_PUBLIC_STORE_CURRENCY === 'PHP' ? 'PHP' : 'USD'
@@ -263,7 +270,8 @@ export const storeCategories: StoreCategory[] = [
     id: 'keys',
     name: 'Crate keys',
     short: 'Keys',
-    blurb: 'Keys for the crates at /warp crates. The Cardael, Eagle Ascendant and Aurion keys are sold on our web store.',
+    // /store shows only the web store keys (saleItemsIn); the Token keys are on /wiki/crates.
+    blurb: 'Keys for the Cardael, Eagle Ascendant and Aurion crates at /warp crates. Every reward is a piece of that set.',
     icon: 'key',
     sprite: { shape: 'key', tone: 'epic' },
   },
@@ -1134,6 +1142,23 @@ export function itemsIn(category: StoreCategoryId): StoreItem[] {
 export function getStoreItem(id: string): StoreItem | undefined {
   return storeItems.find((i) => i.id === id)
 }
+
+/*
+ * What /store shows (owner 2026-12-09: "only include the things that are for sale, dont include the in game items"):
+ * only real-money web store items, i.e. status 'web' with a decided price. Everything bought in game (Token keys, tags,
+ * colours, glow, the point shop) stays in storeItems because the wiki and /vote read it, but /store and its shopping
+ * list leave it out.
+ */
+export function isForSale(item: StoreItem): boolean {
+  return item.status === 'web' && !!item.web && !item.web.placeholder
+}
+
+export function saleItemsIn(category: StoreCategoryId): StoreItem[] {
+  return itemsIn(category).filter(isForSale)
+}
+
+/** The /store tabs: only categories with something for sale (ranks, crate keys, set bundles). */
+export const saleCategories: StoreCategory[] = storeCategories.filter((c) => saleItemsIn(c.id).length > 0)
 
 /* ------------------------------------------------------------------------ */
 /* Prices                                                                   */

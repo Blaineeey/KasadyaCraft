@@ -15,9 +15,10 @@ import { listTotals, webTotal } from './totals'
 import s from './StoreDialog.module.css'
 
 /**
- * The mini cart, called "your list" because today it is a planner: it adds up
- * what you want in Tokens, Points and money and tells you where to buy it.
- * When a Tebex store is configured it hands the list to Tebex's checkout.
+ * The mini cart, called "your list": it adds up what you want and, when a Tebex
+ * store is configured, hands the list to Tebex's checkout.
+ * Since 2026-12-09 it only ever holds web store items (StoreProvider drops the rest), so the in-game branches
+ * below only matter if an in-game item is ever offered on /store again.
  * Owner: STORE ENGINEER.
  */
 export default function ShoppingList() {
@@ -95,7 +96,7 @@ export default function ShoppingList() {
           {lines.length === 0 ? (
             <div className={s.empty}>
               <p>Nothing here yet.</p>
-              <p className={s.small}>Press &ldquo;+ List&rdquo; on anything in the store to plan what to save up for.</p>
+              <p className={s.small}>Press &ldquo;+ List&rdquo; on anything in the store to add it here.</p>
             </div>
           ) : (
             <>
@@ -211,7 +212,7 @@ function CheckoutPanel({ lines }: { lines: ListLine[] }) {
         <PixelButton variant="gold" icon="coin" href={STORE_CHECKOUT_URL} external block>
           Continue on the web store
         </PixelButton>
-        <p className={s.small}>Pick the same items there. Anything marked &ldquo;in game only&rdquo; is bought with /purchase.</p>
+        <p className={s.small}>Pick the same items there.</p>
       </div>
     )
   }
@@ -300,7 +301,13 @@ function HeadlessCheckout({ lines }: { lines: ListLine[] }) {
       <PixelButton type="submit" variant="gold" icon="coin" block disabled={busy || sellable.length === 0}>
         {busy ? 'Opening checkout...' : 'Checkout on Tebex'}
       </PixelButton>
-      <p className={s.small}>Payment happens on Tebex, our payment partner. We never see your card details.</p>
+      <p className={s.small}>
+        Payment happens on Tebex, our payment partner. We never see your card details. Rather pay a staff member directly?{' '}
+        <a href={site.discord} target="_blank" rel="noopener noreferrer">
+          Ask in Discord
+        </a>
+        .
+      </p>
       <div role="alert" className={s.alert}>
         {error ? (
           <>

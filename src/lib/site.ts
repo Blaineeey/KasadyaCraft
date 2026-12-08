@@ -120,7 +120,7 @@ export const hotbar: HotbarItem[] = [
   { label: 'Play', href: '/play', icon: 'grass', hint: 'How to join in 3 steps' },
   { label: 'Guides', href: '/guides', icon: 'book', hint: 'Starter guides for new players' },
   { label: 'Wiki', href: '/wiki', icon: 'map', hint: 'Every feature, rank and command' },
-  { label: 'Store', href: '/store', icon: 'chest', hint: 'Ranks, keys and cosmetics' },
+  { label: 'Store', href: '/store', icon: 'chest', hint: 'Ranks, keys and set bundles' },
   {
     label: 'Vote',
     href: '/vote',

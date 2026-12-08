@@ -168,14 +168,15 @@ export default function VotePage() {
                 <p className={s.price}>
                   <span aria-hidden="true">{formatPrice(voteKey.price)}</span>
                   <span className="kc-sr-only">Price: {priceLabel(voteKey.price)}</span>
-                  <span className={s.priceNote}> per key in the store, free when you vote</span>
+                  <span className={s.priceNote}> per key in /keys in game, free when you vote</span>
                 </p>
               </TooltipCard>
               <div className={s.crateCmds}>
                 <Command command="/warp crates" description="Open your keys here" />
                 <Command command={voteKey.commands?.[0] ?? '/keys'} description="Opens the key shop. Vote keys cost Tokens." />
-                <PixelButton href="/store" variant="wood" icon="key">
-                  Keys in the store
+                {/* /store only lists web store items since 2026-12-09; the Vote key's odds and price are on the wiki. */}
+                <PixelButton href="/wiki/crates" variant="wood" icon="key">
+                  What is in the crate
                 </PixelButton>
               </div>
             </div>
