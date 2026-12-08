@@ -152,6 +152,7 @@ export const footerLinks: { heading: string; links: { label: string; href: strin
       { label: 'Wiki', href: '/wiki' },
       { label: 'Store', href: '/store' },
       { label: 'Vote', href: '/vote' },
+      { label: 'Patch notes', href: '/patch-notes' },
       { label: 'Lab of Horrors', href: '/wiki/dungeon' },
       { label: 'Delves', href: '/wiki/delves' },
     ],

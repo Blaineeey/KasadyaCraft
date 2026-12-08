@@ -26,6 +26,8 @@ import { faq } from './faq'
 import { features } from './features'
 import { fishing } from './fishing'
 import { gloomholdKeep } from './gloomhold-keep'
+import { graves } from './graves'
+import { guilds } from './guilds'
 import { mossfallRuins } from './mossfall-ruins'
 import { legendaryWeapons } from './legendary-weapons'
 import { painting } from './painting'
@@ -43,6 +45,7 @@ export const wikiPages: WikiPage[] = [
   // basics
   features,
   worldAndWarps,
+  graves,
   plots,
   commands,
   chat,
@@ -60,6 +63,7 @@ export const wikiPages: WikiPage[] = [
   spawners,
   legendaryWeapons,
   painting,
+  guilds,
   // dungeon
   dungeon,
   dungeonItems,

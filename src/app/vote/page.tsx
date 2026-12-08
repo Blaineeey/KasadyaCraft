@@ -39,8 +39,9 @@ const paceText = [
 const STEPS: { icon: PixelIconName; title: string; text: ReactNode }[] = [
   {
     icon: 'player',
-    title: 'Enter your exact name',
-    text: 'Open a site and type your Minecraft name, spelled exactly like in game.',
+    title: 'Enter your name',
+    // KasadyaVote 1.1.0 (2026-12-08): Bedrock names count with or without the leading dot (any capitals).
+    text: 'Open a site and type your Minecraft name, spelled like in game. On Bedrock the dot in front is optional.',
   },
   { icon: 'star', title: 'Vote', text: `Do it on as many of the ${total} as you like. ${paceText}` },
   {

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { latestDate } from '@/components/wiki/format'
 import { guides } from '@/content/guides'
+import { patchNotes } from '@/content/patch-notes'
 import { wikiPages } from '@/content/wiki'
 import { site } from '@/lib/site'
 
@@ -31,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...wikiPages.map((p) => entry(`/wiki/${p.slug}`, p.updated, 0.6, 'monthly')),
     entry('/store', siteChecked, 0.7, 'monthly'),
     entry('/vote', siteChecked, 0.8, 'monthly'),
+    entry('/patch-notes', patchNotes[0]?.date ?? siteChecked, 0.6, 'weekly'),
     entry('/community', siteChecked, 0.5, 'monthly'),
     entry('/games', siteChecked, 0.5, 'monthly'),
     entry('/games/minecraft', siteChecked, 0.7, 'monthly'),

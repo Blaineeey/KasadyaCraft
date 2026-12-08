@@ -15,11 +15,14 @@ export const metadata: Metadata = pageMetadata({
 /* One original icon per notice on the board, in the order of `activities`. */
 const activityIcons: PixelIconName[] = ['controller', 'firework', 'chat', 'flower']
 
-/* Short tag shown over each staff member, coloured like an in-game rank prefix. */
+/* Short tag shown over each staff member, coloured like an in-game rank prefix.
+   In-game staff ladder (2026-12-08): owner > senioradmin > admin > seniormod > mod > seniorhelper > helper. */
 const roleTag: Record<string, { prefix: string; tone: ChatColor }> = {
   'Head Administrator': { prefix: 'Admin', tone: 'red' },
+  'Senior Administrator': { prefix: 'Sr. Admin', tone: 'red' },
   'Senior Moderator': { prefix: 'Sr. Mod', tone: 'gold' },
   Moderator: { prefix: 'Mod', tone: 'aqua' },
+  'Senior Helper': { prefix: 'Sr. Helper', tone: 'green' },
   Helper: { prefix: 'Helper', tone: 'green' },
 }
 

@@ -103,7 +103,7 @@ export const plots: WikiPage = {
       type: 'table',
       head: ['Thing', 'On your plot?'],
       rows: [
-        ['Building, crops, redstone', 'Yes. Piston clocks and auto farms work. Only a clock that fires many times a second pauses for a few seconds (more often when the server is lagging).'],
+        ['Building, crops, redstone', 'Yes. Auto farms, hopper lines, observer clocks and piston clocks run nonstop. Only a very fast clock (like a 1-tick clock) gets switched off, sooner when the server is lagging: you see smoke on it. Build it slower and start it again.'],
         ['Chest shops', 'Yes. See [Player shops](/wiki/player-shops).'],
         ['Iron golems and snow golems you build', 'Yes'],
         ['Natural mob spawning', 'No'],

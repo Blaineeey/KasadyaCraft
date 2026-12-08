@@ -37,9 +37,9 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-04',
-  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction'],
-  related: ['features', 'commands', 'rules', 'world-and-warps'],
+  updated: '2026-12-08',
+  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction'],
+  related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
     { type: 'h2', text: 'Joining' },
     { type: 'h3', text: 'What is the IP and version?' },
@@ -73,12 +73,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'How do I protect my stuff?' },
     {
       type: 'p',
-      text: 'Claim a plot with `/plot auto`. Everything on it is protected. The Wild has no land claims at all. See [Plots](/wiki/plots).',
+      text: 'Claim a plot with `/plot auto`. Everything on it is protected. In the Wild the only protected land is a guild lot: a guild can claim a 51 × 51 lot there for $3,000,000 from its guild bank. See [Plots](/wiki/plots) and [Guilds](/wiki/guilds).',
     },
     { type: 'h3', text: 'Do I keep my items when I die?' },
     {
       type: 'p',
-      text: 'Only at spawn (including the PvP field, but not the duel pit), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether, End, on plots and in Mossfall Ruins your items drop, and there are no graves.',
+      text: 'You keep them at spawn (including the PvP field, but not the duel pit), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether and End your items go into a grave for 2 hours, and `/grave` shows where it is. Anyone can loot a grave, so hurry. On plots, in the duel pit and in Mossfall Ruins your items drop on the spot. See [Graves](/wiki/graves).',
     },
     { type: 'h3', text: 'Is there PvP?' },
     {

@@ -6,22 +6,26 @@ import type { WikiPage } from '@/lib/content'
  *   shop.cost 100, refund false, price-change-requires-fee true / fee 50, tax 0.05 (seller pays), tax-account "" (sink)
  * - QuickShop interaction.yml: left-click shop block or sign = trade, right-click sign = control panel
  * - LuckPerms default: quickshop.create.sell/buy/changeprice, quickshop.find (plugin default)
- * - AdvancedRegionMarket regions.yml (shoppingmall): 30 rent regions: 20 x $5,000 per 7 days (max 30 days ahead;
- *   vent-1 is misconfigured), 10 x $10,000 per 7 days (max 60 days ahead), payback 0, autorestore true;
- *   config.yml Limits default 1; DeluxeMenus BASIC/Guide.yml (5x5 fixed / 10x10 editable tents)
+ * - AdvancedRegionMarket regions.yml (shoppingmall), new mall 2026-12-08 (/root/ping/golive-mall.sh): 40 rent regions,
+ *   all 7x7 (floor + 7 blocks up): vent-1..20 ground floor $5,000 per 7 days (max 30 days ahead), vent-21..40 upstairs
+ *   $10,000 per 7 days (max 60 days ahead), payback 0, autorestore true (schematics taken 2026-12-08);
+ *   signs on the pillar beside each stall, toward the fountain hall; config.yml Limits default 1
  * - shoppingmall gamerule keepInventory true; WorldGuard mall region denies pvp + mob-spawning (QA / zSpawner logs)
  * - 2026-11-27 KasadyaMall 1.0.0 (/ah): lists QuickShop SELLING shops in world shoppingmall with stock (not buying, frozen
  *   or sold-out shops), buys through QuickShop's own actionSelling (same price, 5% tax, owner message); amounts 1/8/16/32/64/max;
  *   'Visit the stall' runs /warp mall. Plot shops are never listed. Sandbox test t/ahtest.js 31/31.
+ * - 2026-12-08 (phone players could not find the buy button): amount buttons say 'Amount: 8' (not 'Buy 8'), a blocked buy
+ *   button says why ('Cannot buy: You cannot afford that.'); KasadyaMall 1.0.1 (live from the next restart) puts the buy
+ *   button right after the item for Bedrock players (their menus are forms: buttons in slot order).
  */
 export const playerShops: WikiPage = {
   slug: 'player-shops',
   title: 'Player shops and the Shopping Mall',
-  summary: 'Sell to other players with chest shops on your plot, or rent a tent stall in the Shopping Mall, where everyone can buy from you with /ah.',
+  summary: 'Sell to other players with chest shops on your plot, or rent a stall in the Shopping Mall, where everyone can buy from you with /ah.',
   icon: 'shop',
   category: 'economy',
   order: 2,
-  updated: '2026-11-27',
+  updated: '2026-12-08',
   keywords: ['quickshop', '/qs', 'chest shop', 'mall', 'stall', 'tent', 'rent', '/warp mall', '/arm', 'tax', 'sell to players', '/ah', 'auction', 'auction house', 'buy from anywhere'],
   related: ['economy', 'plots', 'ranks'],
   body: [
@@ -73,22 +77,26 @@ export const playerShops: WikiPage = {
     { type: 'h2', text: 'The Shopping Mall' },
     {
       type: 'p',
-      text: '`/warp mall` takes you to the Mall. It has 30 tent stalls you rent with in-game money. It is a safe zone with keep inventory on, so it is also the best place to meet up and trade.',
+      text: '`/warp mall` takes you to the fountain in the middle of the Mall. It has 40 stalls on two floors that you rent with in-game money. It is a safe zone with keep inventory on, so it is also the best place to meet up and trade.',
     },
     {
       type: 'table',
       caption: 'Mall stalls',
-      head: ['Stall', 'How many', 'Rent', 'Pay ahead up to', 'Building'],
+      head: ['Stall', 'How many', 'Size', 'Rent', 'Pay ahead up to'],
       rows: [
-        ['Small tent (5 x 5)', '20', '$5,000 per 7 days', '30 days', 'Walls and floor are fixed'],
-        ['Large tent (10 x 10)', '10', '$10,000 per 7 days', '60 days', 'Fully editable'],
+        ['Ground floor', '20', '7 x 7', '$5,000 per 7 days', '30 days'],
+        ['Upstairs', '20', '7 x 7', '$10,000 per 7 days', '60 days'],
       ],
+    },
+    {
+      type: 'p',
+      text: 'You can build anything inside your stall, floor included. The walls between stalls and the ceiling stay as they are.',
     },
     {
       type: 'steps',
       items: [
-        { title: 'Pick a free stall', text: 'Walk around the Mall and find a stall that is for rent.' },
-        { title: 'Rent it', text: 'Use the sign at the stall to rent it for 7 days.' },
+        { title: 'Pick a free stall', text: 'Walk around the Mall and find a sign that says **For Rent**. Each stall has its sign on the pillar beside it, on the side toward the fountain.' },
+        { title: 'Rent it', text: 'Right-click the sign to rent the stall for 7 days.' },
         { title: 'Set up shop', text: 'Place your chest shops inside the stall.' },
         { title: 'Keep it', text: 'Use the sign again to pay ahead before the time runs out.' },
       ],
@@ -112,8 +120,8 @@ export const playerShops: WikiPage = {
       type: 'steps',
       items: [
         { title: 'Open the list', text: 'Every item for sale in a mall stall, with its price, stock and seller. Sort by newest, price or name. Search with `/ah <name>`, for example `/ah diamond`.', command: '/ah' },
-        { title: 'Pick an item', text: 'Choose how many: 1, 8, 16, 32, 64 or the most you can afford and carry. The total is shown before you buy.' },
-        { title: 'Confirm', text: 'You pay the same price as at the chest and the items go into your inventory. The owner gets the money (minus the 5% tax) and a message.' },
+        { title: 'Pick an item', text: 'Click (or tap) the item. The **Amount** buttons choose how many: 1, 8, 16, 32, 64 or the most you can afford and carry. They do not buy anything yet.' },
+        { title: 'Buy', text: 'Press **Buy 1 for $…** (the emerald block; on Bedrock the button right under the item). You pay the same price as at the chest and the items go into your inventory. The owner gets the money (minus the 5% tax) and a message.' },
       ],
     },
     {
@@ -121,6 +129,7 @@ export const playerShops: WikiPage = {
       items: [
         'Only shops in the Mall are listed. Chest shops on plots are not: to buy from those, visit the plot.',
         'Shops that buy items from players, frozen shops and sold-out shops do not show up.',
+        'If you cannot buy, the buy button says why: not enough money, not enough in stock, or no room in your inventory.',
         '**Visit the stall** in the buy menu takes you to `/warp mall` and tells you where that stall is.',
         'If the owner changes the price while you look, the purchase stops and the menu shows the new price.',
       ],
