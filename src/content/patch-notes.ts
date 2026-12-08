@@ -22,6 +22,8 @@ export interface PatchNote {
 export const patchNotes: PatchNote[] = [
   {
     // 2026-12-09 ~06:54 VPS time, no restart: Tebex packages 7865698-7865710 + survival PURCHASE/Store.yml (dm reload).
+    // ~07:15-07:35: bundles became one shulker (setbundle.sk, Tebex givesetbundle) and the crate reward commands were
+    // fixed (this Nexo build wants `nexo give <item> <amount> <player>`; the old order failed, e.g. 2 rewards on 12-07).
     slug: 'store-update',
     title: 'Store Update',
     date: '2026-12-09',
@@ -33,14 +35,17 @@ export const patchNotes: PatchNote[] = [
         items: [
           'Eagle Ascendant and Aurion crate keys, $0.99 each, the same as the Cardael key. Open them at `/warp crates`.',
           'Set bundles, $9.99 each: every piece of the Cardael (21), Eagle Ascendant (23) or Aurion (22) set at once, wings and set chest included.',
-          'A bundle arrives in Survival while you are online. Keep enough inventory slots free; whatever does not fit waits until you make space.',
+          'A bundle arrives in Survival while you are online as one shulker box with every piece inside. Keep one inventory slot free, then place the box and open it to unpack.',
           'All set gear is exactly as strong as netherite, never stronger.',
         ],
       },
       { type: 'h3', text: 'In game' },
       {
         type: 'list',
-        items: ['`/buy` and `/store` now list all three cosmetic keys and the set bundles, with the web store link.'],
+        items: [
+          '`/buy` and `/store` now list all three cosmetic keys and the set bundles, with the web store link.',
+          'Fixed: Cardael, Eagle Ascendant and Aurion crate rewards could fail to arrive after opening a crate. They arrive again.',
+        ],
       },
     ],
   },

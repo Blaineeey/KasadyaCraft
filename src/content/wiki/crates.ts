@@ -189,7 +189,7 @@ export const crates: WikiPage = {
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces) or {{aurion-chestplate}} Aurion (22 pieces). Keep that many inventory slots free when it arrives.',
+      text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces) or {{aurion-chestplate}} Aurion (22 pieces). It arrives as one shulker box with every piece inside, so you only need one free inventory slot.',
     },
     { type: 'h2', text: 'How the odds work' },
     {

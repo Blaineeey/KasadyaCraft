@@ -32,9 +32,10 @@
  *   modes; webPrice() only returns it while the checkout is open (buy buttons, totals).
  * - 2026-12-09 (owner): the Eagle Ascendant and Aurion crate keys joined the Cardael key on the web store at the same
  *   $0.99 (Tebex 7865698 / 7865702, `crate key give {username} <key> 1`), and every cosmetic set got a whole-set bundle
- *   for $9.99 (Tebex category "Cosmetic Bundles": Cardael 7865706, Eagle Ascendant 7865708, Aurion 7865710). A bundle is
- *   one `nexo give {username} <item> 1` per crate reward, player online, required free slots counting down from the
- *   set size to 1 so a full inventory never drops items: whatever does not fit waits until the player makes space.
+ *   for $9.99 (Tebex category "Cosmetic Bundles": Cardael 7865706, Eagle Ascendant 7865708, Aurion 7865710). Same day
+ *   (owner: "they get a shulker with the items in it instead of individual") a bundle became ONE Tebex command,
+ *   `givesetbundle {username} <cardael|eagle_ascendant|aurion>` (survival Skript setbundle.sk, player online, 1 free
+ *   slot), which gives a named shulker box holding every piece of the set.
  *   The Muertos and Soul Skull sets have no crate, key or bundle: their files match the declined asset bundle.
  *
  * FACTS CHECKED 2026-11-25 (read-only) on the Survival server:
@@ -921,11 +922,11 @@ const keyItems: StoreItem[] = [
 
 /*
  * Set bundles (owner 2026-12-09: "a whole bundle for each cosmetics which is 9.99 USD"). Each one is every reward of that
- * set's crate, delivered by Tebex (package ids below, category "Cosmetic Bundles"). See the header for the slot rule.
+ * set's crate, delivered by Tebex as one shulker box (package ids below, category "Cosmetic Bundles"; see the header).
  * Muertos and Soul Skull are not sold: their files match the declined asset bundle.
  */
 const bundleHow = (set: string, n: number) =>
-  `On the web store. All ${n} pieces arrive in Survival while you are online: keep ${n} inventory slots free. If your inventory is too full, the rest waits until you make space. Want just one piece? Try the ${set} crate at /warp crates.`
+  `On the web store. All ${n} pieces arrive in Survival in one ${set} Set Bundle shulker box while you are online: keep one inventory slot free, then place the box and open it to unpack. Want just one piece? Try the ${set} crate at /warp crates.`
 
 const bundleItems: StoreItem[] = [
   {
