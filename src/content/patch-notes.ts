@@ -53,6 +53,13 @@ export const patchNotes: PatchNote[] = [
           'The Eagle Ascendant and Aurion sets now look right on Bedrock and phones: weapons, tools, shields, bows, armor and wings, instead of plain netherite.',
         ],
       },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          'The Eagle Ascendant Chest is now one block big and stands on the floor. Before, it was five blocks wide. Chests already placed changed too.',
+        ],
+      },
       {
         type: 'p',
         text: 'Everything about guilds is on [Guilds](/wiki/guilds). Report bugs on [Discord](https://discord.gg/8DY3eXHnAg) in #bug-reports.',
