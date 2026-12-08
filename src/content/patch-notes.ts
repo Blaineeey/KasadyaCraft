@@ -7,7 +7,8 @@ import type { ContentBlock } from '@/lib/content'
  * 2026-12-09 (survival restart ~02:54 VPS time): KasadyaGuild 1.0.0, KasadyaGrave 1.0.0, KasadyaMall 1.0.1,
  * KasadyaVote 1.1.0, senior staff ranks (badges pack v2). Facts: ./wiki/guilds.ts, ./wiki/graves.ts, /root/launch/CHANGELOG.md.
  * 2026-12-09 "guild-update": the guild on the TAB sidebar / nametag / chat (live 03:22, no restart) + KasadyaGuild 1.1.0
- * (chunk land, land titles, new /guild menu; staged 03:47, live at the next survival restart). Facts: ./wiki/guilds.ts.
+ * (chunk land, land titles, new /guild menu) + Bedrock add-on pack KasadyaSets (Eagle Ascendant + Aurion sets), live with the network
+ * restart ~04:25 VPS time (/root/bedrock/sets/golive-sets.sh). Facts: ./wiki/guilds.ts, /root/launch/CHANGELOG.md.
  */
 export interface PatchNote {
   slug: string
@@ -23,7 +24,7 @@ export const patchNotes: PatchNote[] = [
     slug: 'guild-update',
     title: 'Guild Update',
     date: '2026-12-09',
-    summary: 'Guild land is now claimed in chunks around one base, a new /guild menu shows every member, and your guild shows next to your name.',
+    summary: 'Guild land is now claimed in chunks around one base, a new /guild menu shows every member, your guild shows next to your name, and Bedrock gets the Eagle Ascendant and Aurion sets.',
     body: [
       { type: 'h3', text: 'Guild land is now in chunks' },
       {
@@ -43,6 +44,13 @@ export const patchNotes: PatchNote[] = [
           'Walk into a guild\'s land and its name shows on your screen.',
           'A new `/guild` menu: your guild at the top, every button in one row, and all members with their heads, role and when they were last online. Officers can invite online players with one tap.',
           'Your guild\'s name is now on the scoreboard, after your name above your head, and in chat.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          'The Eagle Ascendant and Aurion sets now look right on Bedrock and phones: weapons, tools, shields, bows, armor and wings, instead of plain netherite.',
         ],
       },
       {
