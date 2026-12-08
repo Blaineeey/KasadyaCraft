@@ -51,12 +51,14 @@ export const patchNotes: PatchNote[] = [
         type: 'list',
         items: [
           'The Eagle Ascendant and Aurion sets now look right on Bedrock and phones: weapons, tools, shields, bows, armor and wings, instead of plain netherite.',
+          'Their armor is now animated on Bedrock too, the same as on Java.',
         ],
       },
       { type: 'h3', text: 'Fixes' },
       {
         type: 'list',
         items: [
+          'Everyone on Java now sees the Eagle Ascendant and Aurion sets. Before, most players got an old resource pack without them and saw plain items. Your game downloads the new pack once when you join.',
           'The Eagle Ascendant Chest is now one block big and stands on the floor. Before, it was five blocks wide. Chests already placed changed too.',
           'The Cardael Chest now breaks when you hit it, and you can no longer walk through it or build inside it.',
           'Cardael, Aurion and Eagle Ascendant gear is now exactly as strong as netherite: armour, weapons and tools. Their wings and 3D helmets protect like a netherite helmet and never break.',
