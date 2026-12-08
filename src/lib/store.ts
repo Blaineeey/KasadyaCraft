@@ -59,6 +59,7 @@
  *                                   builds a real Tebex basket and sends the player
  *                                   to Tebex's own checkout.
  *   NEXT_PUBLIC_STORE_CURRENCY      'USD' (default, the owner's choice 2026-11-28) or 'PHP'.
+ *   TEBEX_PLUGIN_SECRET             server only: "Latest purchases" on /store (src/lib/recent-purchases.ts).
  * With none of them set there is no Buy button: the package window shows a disabled
  * "Web store: soon" button with the reason next to it (how to get it in game + Discord).
  */

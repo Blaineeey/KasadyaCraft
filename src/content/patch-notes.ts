@@ -45,6 +45,7 @@ export const patchNotes: PatchNote[] = [
         items: [
           '`/buy` and `/store` now list all three cosmetic keys and the set bundles, with the web store link.',
           'Fixed: Cardael, Eagle Ascendant and Aurion crate rewards could fail to arrive after opening a crate. They arrive again.',
+          'Cardael and Aurion item names now shine in their set colours, like Eagle Ascendant.',
         ],
       },
     ],
