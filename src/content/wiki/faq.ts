@@ -73,7 +73,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'How do I protect my stuff?' },
     {
       type: 'p',
-      text: 'Claim a plot with `/plot auto`. Everything on it is protected. In the Wild the only protected land is a guild lot: a guild can claim a 51 × 51 lot there for $3,000,000 from its guild bank. See [Plots](/wiki/plots) and [Guilds](/wiki/guilds).',
+      text: 'Claim a plot with `/plot auto`. Everything on it is protected. In the Wild the only protected land is guild land: a guild claims 3 × 3 chunks there for $3,000,000 from its guild bank, and can grow it one chunk at a time. See [Plots](/wiki/plots) and [Guilds](/wiki/guilds).',
     },
     { type: 'h3', text: 'Do I keep my items when I die?' },
     {

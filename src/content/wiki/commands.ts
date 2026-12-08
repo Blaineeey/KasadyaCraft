@@ -150,11 +150,12 @@ export const commands: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/guild', description: 'The guild menu: start or join a guild, level, members, bank, lots and home.' },
+        { command: '/guild', description: 'The guild menu: every member with their head, level, bank, land, home and invites.' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
         { command: '/guild invite <player>', description: 'Invite a player to your guild.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank.' },
-        { command: '/guild claim', description: 'Claim a 51 × 51 lot in the Wild for the guild ($3,000,000 from the guild bank).' },
+        { command: '/guild claim', description: 'Claim land in the Wild: first 3 × 3 chunks around you ($3,000,000), then one chunk next to it ($333,333).' },
+        { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds and where you can claim.' },
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
         { command: '/gchat <message>', description: 'Talk in guild chat.' },
       ],

@@ -1,10 +1,10 @@
 import type { WikiPage } from '@/lib/content'
 
 /*
- * Sources (2026-12-09): KasadyaGuild 1.0.0 (own plugin, Desktop\MC SERVER\KasadyaGuild), config.yml:
+ * Sources (2026-12-09): KasadyaGuild 1.1.0 (own plugin, Desktop\MC SERVER\KasadyaGuild), config.yml:
  *   create-cost 10000; names 3-16 letters/numbers; invite-minutes 5; bank.withdraw leader.
- *   levels: 1 = 5 members / 1 lot / no home / +0% XP; 2 = 8 / 1 / home / +5% for $25,000; 3 = 12 / 2 / home / +10% for $75,000;
- *     4 = 16 / 2 / home / +15% for $200,000; 5 = 20 / 3 / home / +25% for $500,000.
+ *   levels: 1 = 5 members / 9 claims / no home / +0% XP; 2 = 8 / 9 / home / +5% for $25,000; 3 = 12 / 18 / home / +10% for $75,000;
+ *     4 = 16 / 18 / home / +15% for $200,000; 5 = 20 / 27 / home / +25% for $500,000.
  *   objective targets (wild-mobs / dungeon-mobs / ores / crops / fish / votes):
  *     L2 300/150/600/1500/50/15, L3 1000/400/2000/5000/150/40, L4 3000/1200/6000/12000/400/100, L5 8000/3000/15000/30000/1000/250.
  *   daily cap PER PLAYER: wild-mobs 1500, ores 3000, crops 4000, fish 200 (dungeon mobs and votes no cap).
@@ -12,13 +12,18 @@ import type { WikiPage } from '@/lib/content'
  *   dungeon mobs = any mob in delves/dungeons/mossfall; ores = natural ores (placed ones do not count) in the Wild;
  *   crops = fully grown crops, melons/pumpkins, sugar cane/cactus above the bottom block (Wild + plot world); fish = every catch (CAUGHT_FISH);
  *   votes = KasadyaVote vote-reward command 'guild admin vote %player%'.
- *   lots: worlds [world], size 51 (the plot size), price 3,000,000 from the guild bank (owner 2026-12-08: one-time, the lot stays
- *     until unclaimed or the guild is disbanded, no refund), min-distance-from-spawn 150, min-gap 10 to other guilds' lots,
- *     no WorldGuard regions, a claim is refused if chests/spawners in it were placed by non-members (CoreProtect).
+ *   claims (1.1.0, owner 2026-12-09 "per chunks ... first claim is automatic 3x3 chunks ... centered ... 1 lot = 9 claims ... can't claim
+ *     a chunk that is not next to the existing chunks"): worlds [world]; first claim 3x3 chunks around the leader's chunk for 3,000,000;
+ *     every later claim = the chunk the leader stands in, 333,333, must touch the guild's land (side by side); one-time, no refund;
+ *     min-distance-from-spawn 150; gap-chunks 1 to other guilds' land; no WorldGuard regions; refused if chests/spawners in it were
+ *     placed by non-members (CoreProtect). /guild unclaim = the chunk you stand in, refused if it cuts the land in two; unclaim all.
+ *   titles: entering land shows the guild name + "Guild land - level N - only members can build" (own: "Your guild's land"),
+ *     leaving shows "Wilderness". TAB (live 2026-12-09 03:22): sidebar GUILD line "Name (Lv N)" / none; " [Name]" after the name
+ *     above the head and in chat (tagsuffix, LPC-Pro prints %tab_tagsuffix%); NOT in the TAB list.
  *   protection (owner 2026-12-08 "Overworld, full protection"): non-members cannot build, break, open, use, hurt animals,
- *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm a lot; graves stay lootable;
+ *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm guild land; graves stay lootable;
  *     PvP is the same as in the rest of the Wild.
- *   home: level 2+, set by officers inside one of the guild's lots, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
+ *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
  *   /gchat (alias /guildchat) because EssentialsX owns /gc. Bedrock: the menus are forms (KasadyaForms).
  */
@@ -30,12 +35,12 @@ export const guilds: WikiPage = {
   category: 'features',
   order: 9,
   updated: '2026-12-09',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild lot', 'claim', 'land', 'wild', 'xp boost', 'objectives'],
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy'],
   body: [
     {
       type: 'p',
-      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild home, an XP boost and land of your own in the Wild. Type `/guild` to open the guild menu.',
+      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild home, an XP boost and more land of your own in the Wild. Type `/guild` to open the guild menu: it shows your guild, what you can do, and every member with their head.',
     },
     {
       type: 'steps',
@@ -49,15 +54,15 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Levels and perks' },
     {
       type: 'table',
-      head: ['Level', 'Members', 'Lots', 'Guild home', 'XP boost', 'Cost (guild bank)'],
+      head: ['Level', 'Members', 'Land (chunks)', 'Guild home', 'XP boost', 'Cost (guild bank)'],
       rows: [
-        ['1', '5', '1', 'No', '+0%', 'Free (starting level)'],
-        ['2', '8', '1', 'Yes', '+5%', '$25,000'],
-        ['3', '12', '2', 'Yes', '+10%', '$75,000'],
-        ['4', '16', '2', 'Yes', '+15%', '$200,000'],
-        ['5', '20', '3', 'Yes', '+25%', '$500,000'],
+        ['1', '5', '9', 'No', '+0%', 'Free (starting level)'],
+        ['2', '8', '9', 'Yes', '+5%', '$25,000'],
+        ['3', '12', '18', 'Yes', '+10%', '$75,000'],
+        ['4', '16', '18', 'Yes', '+15%', '$200,000'],
+        ['5', '20', '27', 'Yes', '+25%', '$500,000'],
       ],
-      caption: 'The XP boost adds to all the XP orbs every member picks up.',
+      caption: 'Land is the most chunks the guild can claim. The XP boost adds to all the XP orbs every member picks up.',
     },
     { type: 'h2', text: 'Objectives' },
     {
@@ -82,72 +87,80 @@ export const guilds: WikiPage = {
       title: 'Daily limit per player',
       text: 'Each player can add at most 1,500 Wild mob kills, 3,000 ores, 4,000 crops and 200 fish a day to the guild. Dungeon kills and votes have no limit. The more members help, the faster you level.',
     },
-    { type: 'h2', text: 'Guild lots: land in the Wild' },
+    { type: 'h2', text: 'Guild land: chunks in the Wild' },
     {
       type: 'p',
-      text: 'A guild can claim a **lot**: a 51 × 51 square in the Wild (the same size as a plot), from the ground up to the sky. A lot costs **$3,000,000** from the guild bank, paid once. It stays until the leader unclaims it or the guild is disbanded. You get no money back.',
+      text: 'A guild claims land in the Wild in **chunks** (16 × 16 blocks, from the ground up to the sky). The first claim is **3 × 3 chunks** (48 × 48 blocks) around the chunk you stand in and costs **$3,000,000** from the guild bank. After that the leader adds **one chunk at a time** for **$333,333**, and every new chunk has to touch your land: a guild has one base, not land all over the map. You pay once and get no money back when you give land up.',
     },
     {
       type: 'steps',
       items: [
-        { title: 'Stand in the middle', text: 'Go to the spot in the Wild (the overworld) that should be the centre of your lot.' },
-        { title: 'Claim it', text: 'The leader types `/guild claim`. A yellow border shows the 51 × 51 square first. Confirm, and the money is taken from the guild bank.', command: '/guild claim' },
-        { title: 'See the border', text: '`/guild border` shows the edges of the lot you stand in for a few seconds: green for yours, red for another guild\'s.', command: '/guild border' },
+        { title: 'Stand in the middle', text: 'Go to the spot in the Wild (the overworld) that should be the middle of your base.' },
+        { title: 'Claim your land', text: 'The leader types `/guild claim`. A yellow border shows the 3 × 3 chunks first. Confirm, and $3,000,000 is taken from the guild bank.', command: '/guild claim' },
+        { title: 'Grow it', text: 'Stand in a chunk right next to your land and type `/guild claim` again ($333,333). `/guild map` shows where you can claim.', command: '/guild map' },
+        { title: 'See the border', text: '`/guild border` shows the edges of the guild land near you for a few seconds: green for yours, red for other guilds\'.', command: '/guild border' },
       ],
     },
     {
       type: 'list',
       items: [
-        'Lots are only in the Wild overworld, at least 150 blocks from the middle of the world, and at least 10 blocks away from another guild\'s lot.',
-        'A lot cannot overlap a protected area, such as the PvP field.',
-        'You cannot claim land where someone outside your guild has placed chests or spawners.',
-        'How many lots you can have depends on the guild level: 1 lot at level 1 and 2, 2 at level 3 and 4, 3 at level 5.',
+        'How much land you can have depends on the guild level: 9 chunks at level 1 and 2, 18 at level 3 and 4, 27 at level 5.',
+        'Guild land is only in the Wild overworld, at least 150 blocks from the middle of the world, with at least 1 free chunk between your land and another guild\'s.',
+        'Land cannot be in a protected area, such as the PvP field, or where someone outside your guild has placed chests or spawners.',
+        '`/guild unclaim` gives up the chunk you stand in. It is refused if it would cut your land in two, so give up chunks at the edge first. `/guild unclaim all` gives up all of it.',
+        'When you walk into a guild\'s land, its name shows on your screen. Your own land says "Your guild\'s land", and leaving says "Wilderness".',
       ],
     },
     {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'Only guild members can build, break, open chests and doors, use things, and hurt animals in a lot. TNT, creepers, fire, and lava or water flowing in from outside cannot damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+      text: 'Only guild members can build, break, open chests and doors, use things, and hurt animals on guild land. TNT, creepers, fire, and lava or water flowing in from outside cannot damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+    },
+    { type: 'h2', text: 'Your guild\'s name on the server' },
+    {
+      type: 'p',
+      text: 'Everyone in a guild has it in three places: a **Guild** line on the scoreboard on the right (name and level), **[Guild]** after your name above your head, and the same tag in chat. The tab list does not show it.',
     },
     { type: 'h2', text: 'Guild home' },
     {
       type: 'p',
-      text: 'From level 2, an officer or the leader can stand inside one of the guild\'s lots and type `/guild sethome`. Then every member can use `/guild home`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins.',
+      text: 'From level 2, an officer or the leader can stand on the guild\'s land and type `/guild sethome`. Then every member can use `/guild home`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins.',
     },
     { type: 'h2', text: 'Roles' },
     {
       type: 'table',
       head: ['Role', 'Can do'],
       rows: [
-        ['Member', 'Guild chat, put money in the bank, use the guild home, build in the guild\'s lots, leave the guild'],
+        ['Member', 'Guild chat, put money in the bank, use the guild home, build on the guild\'s land, leave the guild'],
         ['Officer', 'Everything a member can do, plus invite players, kick members, level the guild up and set the guild home'],
-        ['Leader', 'Everything, plus promote and demote officers, take money out of the bank, claim and unclaim lots, hand over leadership and disband the guild'],
+        ['Leader', 'Everything, plus promote and demote officers, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
       ],
     },
     {
       type: 'p',
-      text: 'If the leader disbands the guild, all its lots are released and the money in the guild bank goes to the leader.',
+      text: 'If the leader disbands the guild, its land is released and the money in the guild bank goes to the leader.',
     },
     { type: 'h2', text: 'Commands' },
     {
       type: 'commands',
       items: [
-        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): info, level, members, bank, lots and home.' },
+        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): your guild, level, bank, land, home, invites and every member with their head.' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
         { command: '/guild invite <player>', description: 'Invite a player (officers and the leader).' },
         { command: '/guild accept [guild]', description: 'Join a guild that invited you. `/guild deny` says no.' },
-        { command: '/guild info [guild]', description: 'Level, members, bank, lots and objectives of your guild or another one.' },
+        { command: '/guild info [guild]', description: 'Level, members, bank, land and objectives of your guild or another one.' },
         { command: '/guild top', description: 'The guilds on the server, highest level first.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank. `/guild bank` shows the balance and the latest deposits.' },
         { command: '/guild withdraw <amount>', description: 'Take money out of the guild bank (leader only).' },
         { command: '/guild level', description: 'The objectives for the next level and how far the guild is.' },
         { command: '/guild levelup', description: 'Level up when every objective is done (officers and the leader).' },
-        { command: '/guild claim', description: 'Claim the 51 × 51 lot around you for $3,000,000 (leader only).' },
-        { command: '/guild unclaim', description: 'Give up the lot you stand in (leader only, no refund).' },
-        { command: '/guild lots', description: 'Your guild\'s lots and where they are.' },
-        { command: '/guild border', description: 'Show the border of the lot you stand in.' },
-        { command: '/guild sethome', description: 'Set the guild home inside your lot (level 2+, officers and the leader).' },
+        { command: '/guild claim', description: 'Leader only. First claim: 3 × 3 chunks around you for $3,000,000. After that: the chunk you stand in, next to your land, for $333,333.' },
+        { command: '/guild unclaim [all]', description: 'Give up the chunk you stand in, or all your land (leader only, no refund).' },
+        { command: '/guild land', description: 'The land menu: how much land you have, claim, map and border.' },
+        { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds\' land and where you can claim.' },
+        { command: '/guild border', description: 'Show the edges of the guild land near you for a few seconds.' },
+        { command: '/guild sethome', description: 'Set the guild home on your guild\'s land (level 2+, officers and the leader).' },
         { command: '/guild home', description: 'Teleport to the guild home.' },
         { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
         { command: '/guild promote <player>', description: 'Make a member an officer. `/guild demote` makes an officer a member again (leader only).' },
