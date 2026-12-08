@@ -124,7 +124,7 @@ function ItemDetail({ item, onClose }: { item: StoreItem; onClose: () => void })
         <div className={s.cols}>
           <section className={s.block} aria-labelledby="store-item-what">
             <h3 id="store-item-what" className={s.blockTitle}>
-              {rank ? 'What you get' : item.contents ? 'What can drop' : 'What it is'}
+              {rank || item.category === 'bundles' ? 'What you get' : item.contents ? 'What can drop' : 'What it is'}
             </h3>
             <TooltipCard title={<span className={s.tipTitle}>{item.name}</span>} rarity={item.rarity} lines={lines} />
             {item.chips?.length ? (
@@ -145,6 +145,12 @@ function ItemDetail({ item, onClose }: { item: StoreItem; onClose: () => void })
             {item.category === 'keys' ? (
               <p className={s.small}>
                 The odds for every reward in every crate are on the wiki: <Link href="/wiki/crates">Crates and keys</Link>.
+              </p>
+            ) : null}
+            {item.category === 'bundles' ? (
+              <p className={s.small}>
+                One of each piece, the same items the crate gives. Every set and its crate are on the wiki:{' '}
+                <Link href="/wiki/crates#cosmetic-crates">Cosmetic crates</Link>.
               </p>
             ) : null}
           </section>

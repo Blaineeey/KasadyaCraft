@@ -25,10 +25,17 @@
  *   and the Cardael crate key (the first key sold for real money). Then: US dollars, VIP $2.99, Cardael
  *   key $0.99 each (owner); VIP+ $4.99, MVP $6.99, MVP+ $9.99, MVP++ $12.99 (Claude, same line).
  *   Tebex packages created 2026-11-28 with these prices (ids below, checked through the Headless API).
- *   The checkout only works once NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN is set (docs/TEBEX_SETUP.md); until
- *   then CHECKOUT_MODE is 'off' and every text must say the web store is opening soon.
+ *   The checkout only works with a Tebex public token (docs/TEBEX_SETUP.md); without one CHECKOUT_MODE is 'off' and
+ *   every text must say the web store is opening soon. Since 2026-12-09 the live token is built in (see
+ *   TEBEX_PUBLIC_TOKEN), so the checkout is always open.
  *   listPrice() shows a decided price (ranks, Cardael key) with "on our web store" wording in both
  *   modes; webPrice() only returns it while the checkout is open (buy buttons, totals).
+ * - 2026-12-09 (owner): the Eagle Ascendant and Aurion crate keys joined the Cardael key on the web store at the same
+ *   $0.99 (Tebex 7865698 / 7865702, `crate key give {username} <key> 1`), and every cosmetic set got a whole-set bundle
+ *   for $9.99 (Tebex category "Cosmetic Bundles": Cardael 7865706, Eagle Ascendant 7865708, Aurion 7865710). A bundle is
+ *   one `nexo give {username} <item> 1` per crate reward, player online, required free slots counting down from the
+ *   set size to 1 so a full inventory never drops items: whatever does not fit waits until the player makes space.
+ *   The Muertos and Soul Skull sets have no crate, key or bundle: their files match the declined asset bundle.
  *
  * FACTS CHECKED 2026-11-25 (read-only) on the Survival server:
  * - plugins/DeluxeMenus/gui_menus/PURCHASE/{Menu,Ranks,Keys,Points}.yml
@@ -46,7 +53,7 @@
  * ENVIRONMENT (all optional, read at build time):
  *   NEXT_PUBLIC_TEBEX_STORE_URL     e.g. https://kasadyacraft.tebex.io
  *                                   Set it and Buy buttons link to the Tebex store.
- *   NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN  Tebex Headless API public token. With it (and
+ *   NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN  Tebex Headless API public token (default: the live store's). With it (and
  *                                   web.tebexPackageId filled in) the shopping list
  *                                   builds a real Tebex basket and sends the player
  *                                   to Tebex's own checkout.
@@ -79,8 +86,14 @@ function httpsUrl(value: string | undefined): string | null {
 /** Tebex webstore URL. null = no web store yet (today). */
 export const STORE_CHECKOUT_URL: string | null = httpsUrl(process.env.NEXT_PUBLIC_TEBEX_STORE_URL)
 
-/** Tebex Headless public token (safe to expose: it is a public, read/basket-only key). */
-export const TEBEX_PUBLIC_TOKEN: string | null = process.env.NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN?.trim() || null
+/**
+ * Tebex Headless public token (safe to expose: it is a public, read/basket-only key, and it ships in the browser bundle
+ * anyway). Owner 2026-12-09: "tebex is already done and setup so make all transaction goes to tebex", so the live
+ * store's token is the default: every build (Vercel, previews, local) checks out on Tebex. The env value still wins.
+ * Direct payments through staff in Discord stay allowed (owner, same day); the store page and FAQ say so.
+ */
+const TEBEX_LIVE_PUBLIC_TOKEN = '15fmr-ebbd77a1b266e0b5ef612dc23e61bab29b150304'
+export const TEBEX_PUBLIC_TOKEN: string | null = process.env.NEXT_PUBLIC_TEBEX_PUBLIC_TOKEN?.trim() || TEBEX_LIVE_PUBLIC_TOKEN
 
 export type WebCurrency = 'PHP' | 'USD'
 export const STORE_CURRENCY: WebCurrency = process.env.NEXT_PUBLIC_STORE_CURRENCY === 'PHP' ? 'PHP' : 'USD'
@@ -97,7 +110,7 @@ export const CHECKOUT_MODE: CheckoutMode = TEBEX_PUBLIC_TOKEN ? 'headless' : STO
 /* Types                                                                    */
 /* ------------------------------------------------------------------------ */
 
-export type StoreCategoryId = 'ranks' | 'keys' | 'cosmetics' | 'support'
+export type StoreCategoryId = 'ranks' | 'keys' | 'bundles' | 'cosmetics' | 'support'
 
 export interface StoreCategory {
   id: StoreCategoryId
@@ -257,9 +270,18 @@ export const storeCategories: StoreCategory[] = [
     id: 'keys',
     name: 'Crate keys',
     short: 'Keys',
-    blurb: 'Keys for the crates at /warp crates.',
+    // /store shows only the web store keys (saleItemsIn); the Token keys are on /wiki/crates.
+    blurb: 'Keys for the Cardael, Eagle Ascendant and Aurion crates at /warp crates. Every reward is a piece of that set.',
     icon: 'key',
     sprite: { shape: 'key', tone: 'epic' },
+  },
+  {
+    id: 'bundles',
+    name: 'Set bundles',
+    short: 'Bundles',
+    blurb: 'Every piece of one cosmetic set at once, on our web store. No crate luck needed.',
+    icon: 'chest',
+    sprite: { shape: 'chestplate', tone: 'cardael' },
   },
   {
     id: 'cosmetics',
@@ -840,6 +862,138 @@ const keyItems: StoreItem[] = [
     maxQuantity: 64,
     web: { tebexPackageId: '7839657', price: { PHP: 55, USD: 0.99 }, placeholder: false },
   },
+  {
+    // Eagle Ascendant crate (2026-12-09): ExcellentCrates crates/eagle_ascendant_crate.yml + keys/eagle_ascendant.yml,
+    // 23 COMMAND rewards `nexo give %player_name% eagle_ascendant_<item> 1`, weight 10 each. Rarities: 5 common (tools),
+    // 5 uncommon (armour + shield), 7 rare (bow, crossbow, sword, staff, spear, dagger, rapier), 6 legendary (hammer,
+    // scythe, trident, wings, hat, chest). Odds: 70/145/5 = 9.7 %, 40/145/5 = 5.5 %, 25/145/7 = 2.5 %, 10/145/6 = 1.1 %.
+    // Web store only (Tebex 7865698, owner 2026-12-09: same price as the Cardael key). The owner links the crate block.
+    id: 'key-eagle-ascendant',
+    category: 'keys',
+    name: 'Eagle Ascendant crate key',
+    summary: 'Animated Eagle Ascendant weapons, tools and armour, with a dagger and a rapier. Every reward is an Eagle Ascendant item.',
+    icon: 'key',
+    rarity: 'epic',
+    price: null,
+    howToGet: 'On the web store. Open the Eagle Ascendant crate at /warp crates.',
+    status: 'web',
+    sprite: { shape: 'key', tone: 'eagle' },
+    commands: ['/warp crates'],
+    contents: [
+      'Eagle Ascendant pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
+      'Eagle Ascendant helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
+      'Eagle Ascendant bow, crossbow, sword, staff, spear, dagger or rapier (weapons as strong as netherite)',
+      'Eagle Ascendant hammer, scythe, trident, wings, hat or chest (the wings and hat protect like a netherite helmet)',
+    ],
+    odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, staff, spear, dagger or rapier about 2.5%, each hammer, scythe, trident, wings, hat or chest about 1.1%.',
+    packSizes: [1],
+    maxQuantity: 64,
+    web: { tebexPackageId: '7865698', price: { PHP: 55, USD: 0.99 }, placeholder: false },
+  },
+  {
+    // Aurion crate (2026-12-09): crates/aurion_crate.yml + keys/aurion.yml, 22 COMMAND rewards `nexo give %player_name%
+    // aurion_<item> 1`, weight 10 each. Rarities: 5 common (tools), 5 uncommon (armour + shield), 5 rare (bow, crossbow,
+    // sword, staff, spear), 7 legendary (hammer, mace, scythe, trident, wings, crown helmet, chest).
+    // Odds: 9.7 %, 5.5 %, 25/145/5 = 3.4 %, 10/145/7 = 1 %. Web store only (Tebex 7865702).
+    id: 'key-aurion',
+    category: 'keys',
+    name: 'Aurion crate key',
+    summary: 'Golden, animated Aurion weapons, tools and armour, with a crown helmet. Every reward is an Aurion item.',
+    icon: 'key',
+    rarity: 'epic',
+    price: null,
+    howToGet: 'On the web store. Open the Aurion crate at /warp crates.',
+    status: 'web',
+    sprite: { shape: 'key', tone: 'aurion' },
+    commands: ['/warp crates'],
+    contents: [
+      'Aurion pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
+      'Aurion helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
+      'Aurion bow, crossbow, sword, staff or spear (weapons as strong as netherite)',
+      'Aurion hammer, mace, scythe, trident, wings, crown helmet or chest (the wings and crown protect like a netherite helmet)',
+    ],
+    odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, staff or spear about 3.4%, each hammer, mace, scythe, trident, wings, crown helmet or chest about 1%.',
+    packSizes: [1],
+    maxQuantity: 64,
+    web: { tebexPackageId: '7865702', price: { PHP: 55, USD: 0.99 }, placeholder: false },
+  },
+]
+
+/*
+ * Set bundles (owner 2026-12-09: "a whole bundle for each cosmetics which is 9.99 USD"). Each one is every reward of that
+ * set's crate, delivered by Tebex (package ids below, category "Cosmetic Bundles"). See the header for the slot rule.
+ * Muertos and Soul Skull are not sold: their files match the declined asset bundle.
+ */
+const bundleHow = (set: string, n: number) =>
+  `On the web store. All ${n} pieces arrive in Survival while you are online: keep ${n} inventory slots free. If your inventory is too full, the rest waits until you make space. Want just one piece? Try the ${set} crate at /warp crates.`
+
+const bundleItems: StoreItem[] = [
+  {
+    id: 'bundle-cardael',
+    category: 'bundles',
+    name: 'Cardael set bundle',
+    summary: 'All 21 animated Cardael pieces at once: every tool, armour piece and weapon, the wings and the Cardael Chest.',
+    icon: 'chest',
+    rarity: 'legendary',
+    price: null,
+    howToGet: bundleHow('Cardael', 21),
+    status: 'web',
+    sprite: { shape: 'chestplate', tone: 'cardael' },
+    commands: ['/warp crates'],
+    contents: [
+      'Cardael pickaxe, axe, shovel, hoe and fishing rod',
+      'Cardael helmet, chestplate, leggings, boots and shield',
+      'Cardael bow, crossbow, sword, staff and spear',
+      'Cardael hammer, scythe, mace, trident, wings and chest',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the wings protect like a netherite helmet',
+    ],
+    maxQuantity: 1,
+    web: { tebexPackageId: '7865706', price: { PHP: 579, USD: 9.99 }, placeholder: false },
+  },
+  {
+    id: 'bundle-eagle-ascendant',
+    category: 'bundles',
+    name: 'Eagle Ascendant set bundle',
+    summary: 'All 23 animated Eagle Ascendant pieces at once: every tool, armour piece and weapon, the wings, the hat and the chest.',
+    icon: 'chest',
+    rarity: 'legendary',
+    price: null,
+    howToGet: bundleHow('Eagle Ascendant', 23),
+    status: 'web',
+    sprite: { shape: 'chestplate', tone: 'eagle' },
+    commands: ['/warp crates'],
+    contents: [
+      'Eagle Ascendant pickaxe, axe, shovel, hoe and fishing rod',
+      'Eagle Ascendant helmet, chestplate, leggings, boots and shield',
+      'Eagle Ascendant bow, crossbow, sword, staff, spear, dagger and rapier',
+      'Eagle Ascendant hammer, scythe, trident, wings, hat and chest',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and hat protect like a netherite helmet',
+    ],
+    maxQuantity: 1,
+    web: { tebexPackageId: '7865708', price: { PHP: 579, USD: 9.99 }, placeholder: false },
+  },
+  {
+    id: 'bundle-aurion',
+    category: 'bundles',
+    name: 'Aurion set bundle',
+    summary: 'All 22 golden, animated Aurion pieces at once: every tool, armour piece and weapon, the wings, the crown helmet and the chest.',
+    icon: 'chest',
+    rarity: 'legendary',
+    price: null,
+    howToGet: bundleHow('Aurion', 22),
+    status: 'web',
+    sprite: { shape: 'chestplate', tone: 'aurion' },
+    commands: ['/warp crates'],
+    contents: [
+      'Aurion pickaxe, axe, shovel, hoe and fishing rod',
+      'Aurion helmet, chestplate, leggings, boots and shield',
+      'Aurion bow, crossbow, sword, staff and spear',
+      'Aurion hammer, mace, scythe, trident, wings, crown helmet and chest',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and crown protect like a netherite helmet',
+    ],
+    maxQuantity: 1,
+    web: { tebexPackageId: '7865710', price: { PHP: 579, USD: 9.99 }, placeholder: false },
+  },
 ]
 
 /*
@@ -979,7 +1133,7 @@ const cosmeticItems: StoreItem[] = [
 ]
 
 /** Every item on /store, by category. Keys use category 'keys' (the wiki crates page reads them). */
-export const storeItems: StoreItem[] = [...rankItems, ...keyItems, ...cosmeticItems]
+export const storeItems: StoreItem[] = [...rankItems, ...keyItems, ...bundleItems, ...cosmeticItems]
 
 export function itemsIn(category: StoreCategoryId): StoreItem[] {
   return storeItems.filter((i) => i.category === category)
@@ -988,6 +1142,23 @@ export function itemsIn(category: StoreCategoryId): StoreItem[] {
 export function getStoreItem(id: string): StoreItem | undefined {
   return storeItems.find((i) => i.id === id)
 }
+
+/*
+ * What /store shows (owner 2026-12-09: "only include the things that are for sale, dont include the in game items"):
+ * only real-money web store items, i.e. status 'web' with a decided price. Everything bought in game (Token keys, tags,
+ * colours, glow, the point shop) stays in storeItems because the wiki and /vote read it, but /store and its shopping
+ * list leave it out.
+ */
+export function isForSale(item: StoreItem): boolean {
+  return item.status === 'web' && !!item.web && !item.web.placeholder
+}
+
+export function saleItemsIn(category: StoreCategoryId): StoreItem[] {
+  return itemsIn(category).filter(isForSale)
+}
+
+/** The /store tabs: only categories with something for sale (ranks, crate keys, set bundles). */
+export const saleCategories: StoreCategory[] = storeCategories.filter((c) => saleItemsIn(c.id).length > 0)
 
 /* ------------------------------------------------------------------------ */
 /* Prices                                                                   */

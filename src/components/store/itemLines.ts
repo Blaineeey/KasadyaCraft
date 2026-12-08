@@ -18,7 +18,8 @@ export function itemTooltipLines(item: StoreItem): TooltipLine[] {
     lines.push({ text: item.summary, color: 'gray' })
     lines.push({ text: item.chips.map((c) => c.label).join(' '), color: 'white' })
   } else if (item.contents?.length) {
-    lines.push({ text: 'Can contain:', color: 'gray' })
+    // Bundles give every line; crates give one reward.
+    lines.push({ text: item.category === 'bundles' ? 'Everything in it:' : 'Can contain:', color: 'gray' })
     for (const c of item.contents) lines.push({ text: `• ${c}`, color: 'gray' })
   } else {
     lines.push({ text: item.summary, color: 'gray' })

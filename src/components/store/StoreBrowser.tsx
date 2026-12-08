@@ -1,14 +1,14 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
-import { formatPrice, itemsIn, storeCategories, type StoreCategoryId } from '@/lib/store'
+import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from 'react'
+import { formatPrice, saleCategories, saleItemsIn, type StoreCategoryId } from '@/lib/store'
 import PackageTile from './PackageTile'
 import StoreSprite from './StoreSprite'
 import { useStore } from './StoreProvider'
 import { listTotals } from './totals'
 import s from './StoreBrowser.module.css'
 
-const ids = storeCategories.map((c) => c.id)
+const ids = saleCategories.map((c) => c.id)
 
 function isCategory(value: string): value is StoreCategoryId {
   return (ids as string[]).includes(value)
@@ -17,10 +17,11 @@ function isCategory(value: string): value is StoreCategoryId {
 /**
  * The store as a creative-inventory window: category tabs along the top,
  * items as slots inside a grey container, and a sticky shopping-list bar.
- * Deep links: /store#keys, /store#cosmetics, /store#support.
+ * Only what is for sale on the web store (owner 2026-12-09): ranks, crate keys, set bundles. In-game items are left out.
+ * Deep links: /store#ranks, /store#keys, /store#bundles.
  * Owner: STORE ENGINEER.
  */
-export default function StoreBrowser({ support }: { support: ReactNode }) {
+export default function StoreBrowser() {
   const [active, setActive] = useState<StoreCategoryId>('ranks')
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
   const { count, lines, setListOpen } = useStore()
@@ -98,7 +99,7 @@ export default function StoreBrowser({ support }: { support: ReactNode }) {
 
       <div className={s.windowWrap}>
         <div role="tablist" aria-label="Store sections" className={s.tabs}>
-          {storeCategories.map((c) => {
+          {saleCategories.map((c) => {
             const selected = c.id === active
             return (
               <button
@@ -131,8 +132,8 @@ export default function StoreBrowser({ support }: { support: ReactNode }) {
         </div>
 
         <div className={s.window}>
-          {storeCategories.map((c) => {
-            const items = itemsIn(c.id)
+          {saleCategories.map((c) => {
+            const items = saleItemsIn(c.id)
             return (
               <section
                 key={c.id}
@@ -154,7 +155,6 @@ export default function StoreBrowser({ support }: { support: ReactNode }) {
                     ))}
                   </ul>
                 ) : null}
-                {c.id === 'support' ? support : null}
               </section>
             )
           })}

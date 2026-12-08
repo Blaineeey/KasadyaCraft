@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import { PixelButton } from '@/components/ui'
-import { CHECKOUT_MODE, PLAYTIME_MENU, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, ranks, tokensFromPlaytime } from '@/lib/store'
+import { CHECKOUT_MODE, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, ranks } from '@/lib/store'
 import s from './StoreTeaser.module.css'
 
 /**
@@ -18,7 +18,7 @@ export default function StoreTeaser() {
     <div className={s.chest}>
       <p className={s.eyebrow}>Store</p>
       <h2 id="home-store" className={s.title}>
-        Ranks, keys and looks
+        Ranks, keys and set bundles
       </h2>
 
       {ranks.length > 0 ? (
@@ -42,18 +42,17 @@ export default function StoreTeaser() {
         </ul>
       ) : null}
 
+      {/* Matches /store, which lists only web store items since 2026-12-09 (owner). */}
       <p className={s.text}>
-        Ranks are sold on our web store{webOpen ? '' : ', which is opening soon'}. The crate keys in{' '}
-        <code className="kc-cmd-inline">/keys</code> cost Tokens, which you earn by playing: playtime levels in{' '}
-        <code className="kc-cmd-inline">{PLAYTIME_MENU}</code> give {formatPrice({ currency: 'tokens', amount: tokensFromPlaytime })}, and{' '}
-        <code className="kc-cmd-inline">/pointshop</code> turns Points into Tokens.
+        Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and full set bundles are sold on our web store
+        {webOpen ? '' : ', which is opening soon'}.
       </p>
 
-      <p className={s.fine}>Cosmetics are looks only. They never win fights.</p>
+      <p className={s.fine}>Set gear is exactly as strong as netherite, never stronger.</p>
 
       <div className={s.ctas}>
         <PixelButton href="/store" variant="gold" icon="chest">
-          See everything in the store
+          See the store
         </PixelButton>
         {webStore ? (
           <PixelButton href={webStore} variant="stone" external>

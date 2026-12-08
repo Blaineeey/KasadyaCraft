@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/shell/PageHero'
-import CurrencyGuide from '@/components/store/CurrencyGuide'
 import PackageDialog from '@/components/store/PackageDialog'
 import RankCompare from '@/components/store/RankCompare'
 import ShoppingList from '@/components/store/ShoppingList'
@@ -8,8 +7,6 @@ import StoreBrowser from '@/components/store/StoreBrowser'
 import StoreFaq from '@/components/store/StoreFaq'
 import StoreProvider from '@/components/store/StoreProvider'
 import StoreSprite from '@/components/store/StoreSprite'
-import SupportPanel from '@/components/store/SupportPanel'
-import TokenLadder from '@/components/store/TokenLadder'
 import s from '@/components/store/StorePage.module.css'
 import Panel from '@/components/ui/Panel'
 import PixelButton from '@/components/ui/PixelButton'
@@ -21,12 +18,16 @@ import { pageMetadata } from '@/lib/seo'
 /*
  * /store. Owner: STORE ENGINEER. Data: src/lib/store.ts (single source of truth).
  * Contract and content rules: docs/SITE_PLAN.md
+ * Since 2026-12-09 (owner: "only include the things that are for sale, dont include the in game items") the page lists
+ * only what the web store sells: ranks, the Cardael / Eagle Ascendant / Aurion crate keys and the set bundles. The
+ * currency guide, the Tokens ladder and the Support tab are gone; in-game prices live on the wiki (/wiki/crates etc.).
+ * Payments (owner 2026-12-09): every web purchase goes through Tebex; paying staff directly in Discord is still allowed.
  */
 export const metadata: Metadata = pageMetadata({
   title: 'Store',
-  description: `What every rank, crate key and cosmetic on KasadyaCraft really gives you. Ranks are sold on our web store${
+  description: `Ranks, cosmetic crate keys and full set bundles for KasadyaCraft, sold on our web store${
     CHECKOUT_MODE === 'off' ? ', opening soon' : ''
-  }. Most keys and all cosmetics cost Tokens, Points or money in game.`,
+  }. See exactly what each one gives you before you buy.`,
   path: '/store',
 })
 
@@ -37,14 +38,14 @@ export default function StorePage() {
     <>
       <PageHero
         scene="market"
-        eyebrow="Ranks, keys and cosmetics"
+        eyebrow="Ranks, crate keys and set bundles"
         title="The Store"
         icon="chest"
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Store' }]}
         lead={
           webOpen
-            ? 'Ranks and the Cardael crate key are sold on our web store. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you.'
-            : 'Ranks and the Cardael crate key are sold on our web store, which is opening soon. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you and where to get it.'
+            ? 'Everything here is sold on our web store: ranks, the Cardael, Eagle Ascendant and Aurion crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
+            : 'Everything here will be sold on our web store, which is opening soon: ranks, the Cardael, Eagle Ascendant and Aurion crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
         }
       >
         <PixelButton href="#browse" variant="gold" icon="chest">
@@ -67,30 +68,32 @@ export default function StorePage() {
                 <PixelIcon name="lantern" size={24} />
                 {webOpen ? (
                   <span>
-                    <strong>Web store: open.</strong> Buy ranks and the Cardael crate key right here
+                    <strong>Web store: open.</strong> Add what you want to your list and check out
                     {STORE_CHECKOUT_URL ? (
                       <>
                         {' '}
-                        or on{' '}
+                        here or on{' '}
                         <a href={STORE_CHECKOUT_URL} target="_blank" rel="noopener noreferrer">
                           our Tebex store
                         </a>
                       </>
                     ) : null}
-                    . Crate keys for Tokens are in <code>/keys</code> in game.
+                    . Every purchase goes through Tebex, in US dollars. Prefer to pay a staff member directly?
+                    Ask in{' '}
+                    <a href={site.discord} target="_blank" rel="noopener noreferrer">
+                      our Discord
+                    </a>
+                    .
                   </span>
                 ) : (
                   <span>
-                    <strong>Web store: opening soon.</strong> Ranks and the Cardael crate key are sold there. Crate keys for
-                    Tokens are in <code>/keys</code> in game, also inside <code>/purchase</code>.
+                    <strong>Web store: opening soon.</strong> Everything on this page will be sold there, in US dollars.
                   </span>
                 )}
               </div>
             </Panel>
 
-            <CurrencyGuide />
-
-            <StoreBrowser support={<SupportPanel />} />
+            <StoreBrowser />
           </section>
         </div>
 
@@ -105,15 +108,6 @@ export default function StorePage() {
           </h2>
           <Panel material="deepslate" padding="sm">
             <RankCompare />
-          </Panel>
-        </section>
-
-        <section id="tokens" className={s.section} aria-labelledby="tokens-title">
-          <h2 id="tokens-title" className={s.sectionTitle}>
-            <StoreSprite shape="tokens" size={32} /> Where Tokens come from
-          </h2>
-          <Panel material="obsidian" padding="md">
-            <TokenLadder />
           </Panel>
         </section>
 
@@ -133,10 +127,7 @@ export default function StorePage() {
                 <h2 id="store-help-title" className={s.ctaTitle}>
                   Not sure what to get?
                 </h2>
-                <p>
-                  Ask in Discord. Tell us how you like to play and someone will point you to the right thing, or tell you to save
-                  your Tokens.
-                </p>
+                <p>Ask in Discord. Tell us how you like to play and someone will point you to the right thing.</p>
               </div>
               <PixelButton variant="discord" icon="chat" href={site.discord}>
                 Ask in Discord

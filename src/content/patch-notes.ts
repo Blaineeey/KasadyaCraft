@@ -21,6 +21,30 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-09 ~06:54 VPS time, no restart: Tebex packages 7865698-7865710 + survival PURCHASE/Store.yml (dm reload).
+    slug: 'store-update',
+    title: 'Store Update',
+    date: '2026-12-09',
+    summary: 'The Eagle Ascendant and Aurion crate keys are on the web store next to the Cardael key, and every set can now be bought whole as a set bundle.',
+    body: [
+      { type: 'h3', text: 'New on the web store' },
+      {
+        type: 'list',
+        items: [
+          'Eagle Ascendant and Aurion crate keys, $0.99 each, the same as the Cardael key. Open them at `/warp crates`.',
+          'Set bundles, $9.99 each: every piece of the Cardael (21), Eagle Ascendant (23) or Aurion (22) set at once, wings and set chest included.',
+          'A bundle arrives in Survival while you are online. Keep enough inventory slots free; whatever does not fit waits until you make space.',
+          'All set gear is exactly as strong as netherite, never stronger.',
+        ],
+      },
+      { type: 'h3', text: 'In game' },
+      {
+        type: 'list',
+        items: ['`/buy` and `/store` now list all three cosmetic keys and the set bundles, with the web store link.'],
+      },
+    ],
+  },
+  {
     slug: 'guild-update',
     title: 'Guild Update',
     date: '2026-12-09',

@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { useToast } from '@/components/interactive'
-import { getStoreItem, type StoreItem } from '@/lib/store'
+import { getStoreItem, isForSale, type StoreItem } from '@/lib/store'
 
 /**
  * Shopping-list state for /store: which items are on the list, which item's
@@ -50,7 +50,8 @@ type Action =
 
 function clampQty(id: string, quantity: number): number {
   const item = getStoreItem(id)
-  if (!item || item.maxQuantity <= 0) return 0
+  // Only web store items (2026-12-09): this also drops in-game items from lists saved before /store left them out.
+  if (!item || item.maxQuantity <= 0 || !isForSale(item)) return 0
   return Math.max(0, Math.min(item.maxQuantity, Math.floor(quantity)))
 }
 
@@ -117,7 +118,7 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
   const add = useCallback(
     (id: string, quantity = 1) => {
       const item = getStoreItem(id)
-      if (!item || item.maxQuantity <= 0) return
+      if (!item || item.maxQuantity <= 0 || !isForSale(item)) return
       const isNew = (state[id] ?? 0) === 0
       dispatch({ type: 'add', id, quantity })
       // Toast only when something first lands on the list, so fast "+1" taps do not pile toasts over the page.
