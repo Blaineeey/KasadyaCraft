@@ -810,11 +810,14 @@ const keyItems: StoreItem[] = [
     maxQuantity: 64,
   },
   {
-    // Cardael crate (2026-11-28): ExcellentCrates crates/cardael_crate.yml + keys/cardael.yml, 20 COMMAND rewards
+    // Cardael crate (2026-11-28): ExcellentCrates crates/cardael_crate.yml + keys/cardael.yml, 21 COMMAND rewards
     // `nexo give %player_name% plny_cardael_set_<item> 1`, weight 10 each. Rarities: 5 common, 5 uncommon, 5 rare,
-    // 5 legendary. The crate is a barrier at spawn -47,69,43 inside a vanilla item_display (tag kc_cardael_crate) with the chest model. Web store only (Tebex command `crate key give {username} cardael 1`); not in /keys.
-    // Stats from Nexo items/cardael/plny_cardael_set.yml: armour ARMOR 2/6/5/2 (iron values), weapons and tools
-    // keep their netherite base. No pack textures on the site: the sprite is our own key in a Cardael blue.
+    // 6 legendary (hammer, scythe, mace, trident, wings, chest): 10/145/6 = 1.1 % each. Crate block: the owner links it
+    // (2026-12-09: display chest cardael_crate_display + a barrier; the old -47,69,43 / -57,71,42 spots are gone).
+    // Web store only (Tebex command `crate key give {username} cardael 1`); not in /keys.
+    // Stats (owner 2026-12-09, every cosmetic set): netherite. Armour, weapons and tools use the netherite base item's
+    // own stats; wings and 3D helmets protect like a netherite helmet. No pack textures on the site: the sprite is our
+    // own key in a Cardael blue.
     id: 'key-cardael',
     category: 'keys',
     name: 'Cardael crate key',
@@ -828,11 +831,11 @@ const keyItems: StoreItem[] = [
     commands: ['/warp crates'],
     contents: [
       'Cardael pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
-      'Cardael helmet, chestplate, leggings, boots or shield (armour as strong as iron)',
-      'Cardael bow, crossbow, sword, staff or spear',
-      'Cardael hammer, scythe, mace, trident or wings',
+      'Cardael helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
+      'Cardael bow, crossbow, sword, staff or spear (weapons as strong as netherite)',
+      'Cardael hammer, scythe, mace, trident, wings or chest (the wings protect like a netherite helmet)',
     ],
-    odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, staff or spear about 3.4%, each hammer, scythe, mace, trident or wings about 1.4%.',
+    odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, staff or spear about 3.4%, each hammer, scythe, mace, trident, wings or chest about 1.1%.',
     packSizes: [1],
     maxQuantity: 64,
     web: { tebexPackageId: '7839657', price: { PHP: 55, USD: 0.99 }, placeholder: false },
