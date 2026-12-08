@@ -45,7 +45,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'The Wild' },
     {
       type: 'p',
-      text: '`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and the only protected land is guild lots, so mine and explore in the Wild but keep your main base on your plot (or your [guild](/wiki/guilds)\'s lot). See [Worlds and warps](/wiki/world-and-warps).',
+      text: '`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and the only protected land is guild land, so mine and explore in the Wild but keep your main base on your plot (or on your [guild](/wiki/guilds)\'s land). See [Worlds and warps](/wiki/world-and-warps).',
     },
     { type: 'h2', text: 'Money and trading' },
     {

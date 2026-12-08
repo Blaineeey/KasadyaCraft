@@ -12,7 +12,7 @@ import type { WikiPage } from '@/lib/content'
  * - Delves row (2026-11-26): KasadyaDelves 1.0.0, world delves with gamerule keepInventory true (DelveWorld.java), started
  *   from /dungeon (Engine.refusal only blocks combat, the Lab of Horrors, legendary weapons and the daily limits)
  * - Graves (2026-12-08): KasadyaGrave 1.0.0, worlds world/world_nether/world_the_end only, 2 h, not protected (see ./graves.ts)
- * - Guild lots (2026-12-09): KasadyaGuild 1.0.0, 51x51 in world only, $3,000,000 from the guild bank (see ./guilds.ts)
+ * - Guild land (2026-12-09): KasadyaGuild 1.1.0, chunks in world only: first 3x3 chunks $3,000,000, then 1 chunk next to it $333,333 (see ./guilds.ts)
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -71,7 +71,7 @@ export const worldAndWarps: WikiPage = {
         ['Spawn', '`/spawn`', '250 blocks across', 'On', 'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.'],
         ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
         ['Duel pit', '`/warp duel`', 'At spawn', 'Off', 'A pit with no way out. The loser drops everything.'],
-        ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild lots are protected.'],
+        ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild land is protected.'],
         ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite and blazes.'],
         ['The End', '`/endtp` or a portal', '5,000 blocks across', 'Off', 'Endermen, shulkers and elytra hunting.'],
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
@@ -154,7 +154,7 @@ export const worldAndWarps: WikiPage = {
     {
       type: 'list',
       items: [
-        'In the Wild only guild lots are protected. Anything else you build there can be broken, so keep your main base on your plot or in your [guild](/wiki/guilds)\'s lot.',
+        'In the Wild only guild land is protected. Anything else you build there can be broken, so keep your main base on your plot or on your [guild](/wiki/guilds)\'s land.',
         'Hitting a player or being hit by one puts you in combat for 10 seconds. While in combat you cannot use commands (messages still work), fly, use an elytra or run into a safe zone, and logging out kills you.',
         'You are never kicked for being AFK. After 5 minutes you are just marked as AFK.',
         'The Wild is big. Note your coordinates (F3) before you leave a good spot, or set a home there.',

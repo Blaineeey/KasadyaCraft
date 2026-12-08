@@ -52,7 +52,7 @@ export const safetyAndRules: Guide = {
       type: 'callout',
       tone: 'warn',
       title: 'The wild is not protected',
-      text: 'In the wild only guild lots are protected (see [Guilds](/wiki/guilds)). Anything else you build or leave there can be broken or taken by other players. If you die there, your grave is not protected either: anyone who finds it can take your items. Keep your valuables on your plot. See [Graves](/wiki/graves).',
+      text: 'In the wild only guild land is protected (see [Guilds](/wiki/guilds)). Anything else you build or leave there can be broken or taken by other players. If you die there, your grave is not protected either: anyone who finds it can take your items. Keep your valuables on your plot. See [Graves](/wiki/graves).',
     },
     { type: 'h2', text: 'Combat logging' },
     {

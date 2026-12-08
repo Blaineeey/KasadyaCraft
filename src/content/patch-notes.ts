@@ -6,6 +6,9 @@ import type { ContentBlock } from '@/lib/content'
  *
  * 2026-12-09 (survival restart ~02:54 VPS time): KasadyaGuild 1.0.0, KasadyaGrave 1.0.0, KasadyaMall 1.0.1,
  * KasadyaVote 1.1.0, senior staff ranks (badges pack v2). Facts: ./wiki/guilds.ts, ./wiki/graves.ts, /root/launch/CHANGELOG.md.
+ * 2026-12-09 "guild-update": the guild on the TAB sidebar / nametag / chat (live 03:22, no restart) + KasadyaGuild 1.1.0
+ * (chunk land, land titles, new /guild menu) + Bedrock add-on pack KasadyaSets (Eagle Ascendant + Aurion sets), live with the network
+ * restart ~04:25 VPS time (/root/bedrock/sets/golive-sets.sh). Facts: ./wiki/guilds.ts, /root/launch/CHANGELOG.md.
  */
 export interface PatchNote {
   slug: string
@@ -17,6 +20,52 @@ export interface PatchNote {
 }
 
 export const patchNotes: PatchNote[] = [
+  {
+    slug: 'guild-update',
+    title: 'Guild Update',
+    date: '2026-12-09',
+    summary: 'Guild land is now claimed in chunks around one base, a new /guild menu shows every member, your guild shows next to your name, and Bedrock gets the Eagle Ascendant and Aurion sets.',
+    body: [
+      { type: 'h3', text: 'Guild land is now in chunks' },
+      {
+        type: 'list',
+        items: [
+          'Your first `/guild claim` takes the 3 × 3 chunks around you (48 × 48 blocks) for $3,000,000 from the guild bank.',
+          'After that, grow your land one chunk at a time for $333,333. Every new chunk has to touch your land, so each guild has one base.',
+          'Guild levels give land in chunks: 9 at level 1 and 2, 18 at level 3 and 4, 27 at level 5.',
+          '`/guild map` shows the chunks around you and where you can claim. `/guild border` shows the edges of the land near you.',
+          '`/guild unclaim` gives up the chunk you stand in. `/guild unclaim all` gives up all of it.',
+        ],
+      },
+      { type: 'h3', text: 'Also new' },
+      {
+        type: 'list',
+        items: [
+          'Walk into a guild\'s land and its name shows on your screen.',
+          'A new `/guild` menu: your guild at the top, every button in one row, and all members with their heads, role and when they were last online. Officers can invite online players with one tap.',
+          'Your guild\'s name is now on the scoreboard, after your name above your head, and in chat.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          'The Eagle Ascendant and Aurion sets now look right on Bedrock and phones: weapons, tools, shields, bows, armor and wings, instead of plain netherite.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          'The Eagle Ascendant Chest is now one block big and stands on the floor. Before, it was five blocks wide. Chests already placed changed too.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Everything about guilds is on [Guilds](/wiki/guilds). Report bugs on [Discord](https://discord.gg/8DY3eXHnAg) in #bug-reports.',
+      },
+    ],
+  },
   {
     slug: 'guilds-and-graves',
     title: 'Guilds & Graves Update',
