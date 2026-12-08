@@ -62,6 +62,7 @@ export const patchNotes: PatchNote[] = [
           'The Eagle Ascendant Chest is now one block big and stands on the floor. Before, it was five blocks wide. Chests already placed changed too.',
           'The Cardael Chest now breaks when you hit it, and you can no longer walk through it or build inside it.',
           'Cardael, Aurion and Eagle Ascendant gear is now exactly as strong as netherite: armour, weapons and tools. Their wings and 3D helmets protect like a netherite helmet and never break.',
+          'The dots on the XP bar that showed where other players are (the locator bar) are gone, so players are harder to find in the wild.',
         ],
       },
       {
