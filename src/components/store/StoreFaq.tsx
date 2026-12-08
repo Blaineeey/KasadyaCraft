@@ -20,13 +20,15 @@ const faqs: { q: string; a: ReactNode }[] = [
     q: 'Can I pay with real money?',
     a: webOpen ? (
       <>
-        Yes. Ranks and the Cardael crate key are sold on our web store, in US dollars. Add them to your list, type your
+        Yes. Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and the full set bundles are sold on our web store,
+        in US dollars. Add them to your list, type your
         username and press <strong>Checkout on Tebex</strong>. Tebex is our payment partner: you pay on their page and we
         never see your card details. Everything else is bought in game with Tokens, Points or money you earn by playing.
       </>
     ) : (
       <>
-        Soon. Ranks and the Cardael crate key are sold on our web store, which is opening soon. Prices are in US dollars.
+        Soon. Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and the full set bundles are sold on our web store,
+        which is opening soon. Prices are in US dollars.
         Everything else is bought in game with Tokens, Points or money you earn by playing. When the web store opens we will
         say so in{' '}
         <a href={site.discord} target="_blank" rel="noopener noreferrer">
@@ -54,8 +56,9 @@ const faqs: { q: string; a: ReactNode }[] = [
         Ranks are bought with real money on our web store{webOpen ? '' : ', which is opening soon'}. Tokens no longer buy
         them. A rank gives real perks: more plots, homes and stalls, extra commands and a rank kit. Every perk is listed on
         this page, so you can see exactly what you get before you buy. Crate keys can still be earned: the Tokens you get
-        from playing buy every key in <code>/keys</code>. The Cardael crate key is the exception: it is sold only on the web
-        store. Cosmetics like tags, chat colours and glow are looks only.
+        from playing buy every key in <code>/keys</code>. The Cardael, Eagle Ascendant and Aurion crate keys and the set
+        bundles are the exception: they are sold only on the web store. Their gear is exactly as strong as netherite, which
+        you can also make in game, never stronger. Cosmetics like tags, chat colours and glow are looks only.
       </>
     ),
   },

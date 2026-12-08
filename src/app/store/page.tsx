@@ -43,8 +43,8 @@ export default function StorePage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Store' }]}
         lead={
           webOpen
-            ? 'Ranks and the Cardael crate key are sold on our web store. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you.'
-            : 'Ranks and the Cardael crate key are sold on our web store, which is opening soon. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you and where to get it.'
+            ? 'Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and the full set bundles are sold on our web store. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you.'
+            : 'Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and the full set bundles are sold on our web store, which is opening soon. Everything else is bought in game with Tokens, Points or money you earn by playing. Tap any item to see exactly what it gives you and where to get it.'
         }
       >
         <PixelButton href="#browse" variant="gold" icon="chest">
@@ -67,7 +67,7 @@ export default function StorePage() {
                 <PixelIcon name="lantern" size={24} />
                 {webOpen ? (
                   <span>
-                    <strong>Web store: open.</strong> Buy ranks and the Cardael crate key right here
+                    <strong>Web store: open.</strong> Buy ranks, cosmetic crate keys and set bundles right here
                     {STORE_CHECKOUT_URL ? (
                       <>
                         {' '}
@@ -81,7 +81,7 @@ export default function StorePage() {
                   </span>
                 ) : (
                   <span>
-                    <strong>Web store: opening soon.</strong> Ranks and the Cardael crate key are sold there. Crate keys for
+                    <strong>Web store: opening soon.</strong> Ranks, cosmetic crate keys and set bundles are sold there. Crate keys for
                     Tokens are in <code>/keys</code> in game, also inside <code>/purchase</code>.
                   </span>
                 )}

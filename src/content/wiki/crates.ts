@@ -18,6 +18,9 @@ import { voteRewards } from '@/lib/vote'
  *   Fly Vouchers added (COMMAND rewards -> Skript flyvoucher.sk): 15 min uncommon w30, 30 min uncommon w20, 1 hour legendary w25.
  *   Odds now: common 70/120 over 10 rewards = 5.8 % each; uncommon 40/120: keys 8.3 % each, 15 min 10 %, 30 min 6.7 %;
  *   legendary 10/120: totem, EGA, 1 hour voucher 2.8 % each.
+ * - 2026-12-09 cosmetic crates (cardael_crate, eagle_ascendant_crate, aurion_crate .yml): weight 10 per reward, rarities
+ *   70/40/25/10 out of 145. Common 5 tools 9.7 %, uncommon 4 armour + shield 5.5 %. Rare: Cardael and Aurion 5 (3.4 %),
+ *   Eagle 7 (2.5 %). Legendary: Cardael 6 and Eagle 6 (1.1 %), Aurion 7 (1 %). Keys and bundles: src/lib/store.ts.
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -26,7 +29,7 @@ export const crates: WikiPage = {
   icon: 'key',
   category: 'features',
   order: 5,
-  updated: '2026-12-02',
+  updated: '2026-12-09',
   keywords: [
     '/warp crates',
     '/keys',
@@ -44,6 +47,11 @@ export const crates: WikiPage = {
     'mace',
     'elytra',
     'fly voucher',
+    'cardael',
+    'eagle ascendant',
+    'aurion',
+    'cosmetic crate',
+    'set bundle',
   ],
   related: ['economy', 'rewards', 'spawners', 'ranks'],
   body: [
@@ -157,6 +165,31 @@ export const crates: WikiPage = {
         ['{{spider-spawn-egg}} Spider', 'Rare', 'about 10.5%'],
         ['{{cow-spawn-egg}} Cow', 'Rare', 'about 5%'],
       ],
+    },
+    { type: 'h2', text: 'Cosmetic crates' },
+    {
+      type: 'p',
+      text: 'Three crates hold a full set of animated gear each: **Cardael**, **Eagle Ascendant** and **Aurion**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, and the wings, hats and crown protect like a netherite helmet.',
+    },
+    {
+      type: 'table',
+      caption: 'Cosmetic crate rewards',
+      head: ['Rewards', 'Rarity', 'Chance'],
+      rows: [
+        ['Pickaxe, axe, shovel, hoe or fishing rod (every set)', 'Common', 'about 9.7% each'],
+        ['Helmet, chestplate, leggings, boots or shield (every set)', 'Uncommon', 'about 5.5% each'],
+        ['{{key-cardael}} Cardael: bow, crossbow, sword, staff or spear', 'Rare', 'about 3.4% each'],
+        ['{{key-cardael}} Cardael: hammer, scythe, mace, trident, wings or chest', 'Legendary', 'about 1.1% each'],
+        ['{{key-eagle-ascendant}} Eagle Ascendant: bow, crossbow, sword, staff, spear, dagger or rapier', 'Rare', 'about 2.5% each'],
+        ['{{key-eagle-ascendant}} Eagle Ascendant: hammer, scythe, trident, wings, hat or chest', 'Legendary', 'about 1.1% each'],
+        ['{{key-aurion}} Aurion: bow, crossbow, sword, staff or spear', 'Rare', 'about 3.4% each'],
+        ['{{key-aurion}} Aurion: hammer, mace, scythe, trident, wings, crown helmet or chest', 'Legendary', 'about 1% each'],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'tip',
+      text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces) or {{aurion-chestplate}} Aurion (22 pieces). Keep that many inventory slots free when it arrives.',
     },
     { type: 'h2', text: 'How the odds work' },
     {

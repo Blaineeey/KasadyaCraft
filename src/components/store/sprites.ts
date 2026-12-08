@@ -26,6 +26,8 @@ export type SpriteTone =
   | 'epic'
   | 'spawner'
   | 'cardael'
+  | 'eagle'
+  | 'aurion'
   | 'vip'
   | 'mvp'
   | 'mvpgold'
@@ -49,6 +51,9 @@ export const spriteTones: Record<SpriteTone, Abc> = {
   epic: { a: '#e8203a', b: '#8a1426', c: '#ff8a9a' },
   spawner: { a: '#9b4a8f', b: '#5e2457', c: '#d79ad0' },
   cardael: { a: '#5ad1ff', b: '#1f7fb8', c: '#d2f3ff' },
+  // the key name colours in game (keys/eagle_ascendant.yml #E8912D, keys/aurion.yml #F7D774)
+  eagle: { a: '#e8912d', b: '#9c5a14', c: '#ffd09a' },
+  aurion: { a: '#f7d774', b: '#b8902a', c: '#fff4c8' },
   // rank banners use the in-game prefix colours (&a green, &b aqua, &6 gold)
   vip: { a: '#55ff55', b: '#24a83a', c: '#c4ffc4' },
   mvp: { a: '#55ffff', b: '#1fa2b0', c: '#d0ffff' },

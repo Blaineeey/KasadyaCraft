@@ -120,6 +120,26 @@
   "name": "Cardael crate key",
   "from": "pack:plny_cardael_set_key"
  },
+ "key-eagle-ascendant": {
+  "name": "Eagle Ascendant crate key",
+  "from": "pack:eagle_ascendant_key"
+ },
+ "key-aurion": {
+  "name": "Aurion crate key",
+  "from": "pack:aurion_key"
+ },
+ "cardael-chestplate": {
+  "name": "Cardael Chestplate",
+  "from": "pack:plny_cardael_set_chestplate"
+ },
+ "eagle-ascendant-chestplate": {
+  "name": "Eagle Ascendant Chestplate",
+  "from": "pack:eagle_ascendant_chestplate"
+ },
+ "aurion-chestplate": {
+  "name": "Aurion Chestplate",
+  "from": "pack:aurion_chestplate"
+ },
  "fly-voucher": {
   "name": "Fly Voucher",
   "from": "vanilla:paper"
