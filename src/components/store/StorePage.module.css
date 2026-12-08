@@ -852,3 +852,69 @@
 .faqA a {
   color: var(--link);
 }
+
+/* ---------- Latest purchases (RecentPurchases.tsx) --------------------------- */
+.recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recentRow {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-3);
+  color: var(--text);
+  background: var(--surface-1);
+  border: var(--bw-thin) solid var(--edge);
+  box-shadow: var(--bevel-up);
+}
+
+.recentSlot {
+  display: inline-flex;
+  padding: var(--s-1);
+  background: var(--mat-stone);
+  box-shadow: var(--bevel-slot);
+}
+
+.recentText {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  overflow-wrap: anywhere;
+}
+
+.recentName {
+  color: var(--chat-yellow);
+}
+
+.recentItem {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.recentTime {
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.recentEmpty {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+@media (max-width: 30rem) {
+  .recentRow {
+    grid-template-columns: auto 1fr;
+  }
+
+  .recentTime {
+    grid-column: 2;
+  }
+}

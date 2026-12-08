@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import PageHero from '@/components/shell/PageHero'
 import PackageDialog from '@/components/store/PackageDialog'
 import RankCompare from '@/components/store/RankCompare'
+import RecentPurchases from '@/components/store/RecentPurchases'
 import ShoppingList from '@/components/store/ShoppingList'
 import StoreBrowser from '@/components/store/StoreBrowser'
 import StoreFaq from '@/components/store/StoreFaq'
@@ -102,6 +103,9 @@ export default function StorePage() {
       </StoreProvider>
 
       <div className="kc-container">
+        {/* Newest Tebex payments (web + direct payments recorded in Tebex). Hidden without TEBEX_PLUGIN_SECRET. */}
+        <RecentPurchases />
+
         <section id="compare" className={s.section} aria-labelledby="compare-title">
           <h2 id="compare-title" className={s.sectionTitle}>
             <StoreSprite shape="banner5" size={32} /> Compare the ranks
