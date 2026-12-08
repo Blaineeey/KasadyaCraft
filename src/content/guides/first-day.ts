@@ -98,7 +98,7 @@ export const firstDay: Guide = {
       type: 'callout',
       tone: 'warn',
       title: 'Before you go',
-      text: 'The wild has no protection. PvP is on and you drop your items when you die. Read [Staying safe](/guides/safety-and-rules) before you carry diamonds around.',
+      text: 'Outside guild lots, the wild has no protection. PvP is on, and when you die your items go into a [grave](/wiki/graves) that anyone can loot. Read [Staying safe](/guides/safety-and-rules) before you carry diamonds around.',
     },
     { type: 'h2', text: 'Gather and sell' },
     {

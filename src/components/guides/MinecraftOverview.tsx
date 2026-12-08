@@ -28,7 +28,7 @@ const features: { icon: PixelIconName; title: string; body: string; href: string
   {
     icon: 'shop',
     title: 'Player shops',
-    body: `Chest shops on your plot, or a stall in the Shopping Mall from ${money(MALL.small.price)} a week.`,
+    body: `Chest shops on your plot, or a stall in the Shopping Mall from ${money(MALL.ground.price)} a week.`,
     href: '/wiki/player-shops',
   },
   {

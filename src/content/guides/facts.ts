@@ -50,14 +50,16 @@ export const QUICKSHOP = { createCost: 100, priceChangeFee: 50, taxPercent: 5 } 
 export const AFK_POOL = { points: 10, minutes: 20 } as const
 
 /**
- * AdvancedRegionMarket regions.yml (shoppingmall) + WorldGuard region sizes.
- * vent-2..20 = 5x5 at $5,000 / 7 days (max 30 days ahead); vent-21..30 = 11x12 at $10,000 / 7 days (max 60).
+ * AdvancedRegionMarket regions.yml (shoppingmall) + WorldGuard region sizes. New mall since 2026-12-08
+ * (/root/ping/golive-mall.sh): vent-1..20 ground floor, vent-21..40 upstairs, every stall 7x7 (floor + 7 high).
+ * Ground $5,000 / 7 days (max 30 days ahead); upstairs $10,000 / 7 days (max 60). Signs on the pillar beside
+ * each stall, on the side toward the fountain hall.
  * Sign clicks from config.yml SignClickActions; warning from RentRegionExpirationWarningTime '2d'.
  */
 export const MALL = {
-  stalls: 30,
-  small: { count: 20, size: '5 x 5 blocks', price: 5000, days: 7, maxDays: 30 },
-  big: { count: 10, size: 'about 11 x 12 blocks', price: 10000, days: 7, maxDays: 60 },
+  stalls: 40,
+  ground: { count: 20, size: '7 x 7 blocks', price: 5000, days: 7, maxDays: 30 },
+  upper: { count: 20, size: '7 x 7 blocks', price: 10000, days: 7, maxDays: 60 },
   warningDays: 2,
 } as const
 
@@ -93,7 +95,7 @@ export const RANK_LADDER: RankStep[] = [
  */
 export const RANK_COMMANDS: { rank: string; commands: string }[] = [
   { rank: 'VIP', commands: '`/nv` night vision, `/sit`, `/craft` (a crafting table anywhere), `/kittycannon`' },
-  { rank: 'VIP+', commands: '`/back`, `/tpahere`, `/lay` (plus `/layback`, `/bellyflop` and `/spin`), `/anvil`, `/grindstone`, `/carttable`' },
+  { rank: 'VIP+', commands: '`/back`, `/grave tp` (once an hour), `/tpahere`, `/lay` (plus `/layback`, `/bellyflop` and `/spin`), `/anvil`, `/grindstone`, `/carttable`' },
   { rank: 'MVP', commands: '`/repair`, `/feed`, `/condense`, `/seen`, `/loom`, `/crawl`' },
   { rank: 'MVP+', commands: '`/fly` (plot world and Shopping Mall only), `/heal`, `/hat`, `/echest`, `/stonecutter`, `/beezooka`' },
   { rank: 'MVP++', commands: '`/pweather`, `/bigtree`, `/smite`, `/smithtable`, `/clear` (empties your own inventory)' },

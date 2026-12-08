@@ -74,7 +74,7 @@ export const makingMoney: Guide = {
       type: 'list',
       items: [
         `**On your plot:** a chest shop costs ${money(QUICKSHOP.createCost)} to set up. Players come to you.`,
-        `**In the Shopping Mall:** rent a stall at \`/warp mall\` from ${money(MALL.small.price)} a week, right where everyone shops.`,
+        `**In the Shopping Mall:** rent a stall at \`/warp mall\` from ${money(MALL.ground.price)} a week, right where everyone shops.`,
       ],
     },
     { type: 'callout', tone: 'tip', text: 'Step by step, with prices and mall rent: [Open your own shop](/guides/open-a-shop).' },

@@ -76,7 +76,7 @@ export const legendaryWeapons: WikiPage = {
     {
       type: 'callout',
       tone: 'warn',
-      text: 'The Wild has no land claims, so a legendary can wreck a build there. Keep your base on your plot.',
+      text: 'Most of the Wild has no land claims, so a legendary can wreck a build there. Keep your base on your plot.',
     },
     { type: 'h2', text: 'Using abilities' },
     {

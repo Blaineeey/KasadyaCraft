@@ -26,6 +26,8 @@ import type { WikiPage } from '@/lib/content'
  * 2026-12-06: /colors (also /color, /chatcolor) and /glow (also /glowshop) are one menu each: unlock with points + pick.
  * /fly + /tempfly = vote fly time on own or trusted plots.
  * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
+ * 2026-12-08: KasadyaGrave 1.0.0: /grave (alias /graves) lists your graves; /grave tp [n] needs kasadyagrave.tp (LP vip+).
+ * 2026-12-09: KasadyaGuild 1.0.0: /guild (alias /guilds) + subcommands, /gchat (alias /guildchat; EssentialsX owns /gc). See ./guilds.ts.
  * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
  *   click / tap (Menus.java), so it works the same on Bedrock and phones.
  * 2026-12-06: KasadyaForms 1.0.0 (own plugin, survival + hub, bridge on the proxy): /bedrockmenus [forms|chest] (alias /bmenus,
@@ -40,7 +42,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-06',
+  updated: '2026-12-08',
   keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -97,6 +99,8 @@ export const commands: WikiPage = {
         { command: '/tptoggle', description: 'Block or allow teleport requests.' },
         { command: '/tpahere <player>', description: 'Ask someone to teleport to you.', rank: 'vip-plus' },
         { command: '/back', description: 'Back to your last spot, including where you died.', rank: 'vip-plus' },
+        { command: '/grave', description: 'Your graves: where they are and when they are cleared. See [Graves](/wiki/graves).' },
+        { command: '/grave tp [number]', description: 'Teleport to your grave, once an hour.', rank: 'vip-plus' },
       ],
     },
     { type: 'h2', text: 'Money and trading' },
@@ -142,6 +146,20 @@ export const commands: WikiPage = {
       ],
     },
     { type: 'p', text: 'All plot commands, and how fly time works, are on [Plots](/wiki/plots).' },
+    { type: 'h2', text: 'Guilds' },
+    {
+      type: 'commands',
+      items: [
+        { command: '/guild', description: 'The guild menu: start or join a guild, level, members, bank, lots and home.' },
+        { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
+        { command: '/guild invite <player>', description: 'Invite a player to your guild.' },
+        { command: '/guild deposit <amount>', description: 'Put money in the guild bank.' },
+        { command: '/guild claim', description: 'Claim a 51 × 51 lot in the Wild for the guild ($3,000,000 from the guild bank).' },
+        { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
+        { command: '/gchat <message>', description: 'Talk in guild chat.' },
+      ],
+    },
+    { type: 'p', text: 'Every guild command, the levels and the objectives are on [Guilds](/wiki/guilds).' },
     { type: 'h2', text: 'Fishing' },
     {
       type: 'commands',

@@ -11,6 +11,8 @@ import type { WikiPage } from '@/lib/content'
  * - Hub: KasadyaLobby + Velocity (/survival /smp /server smp, /hub /lobby, failover to hub) per /root/launch/CHANGELOG.md
  * - Delves row (2026-11-26): KasadyaDelves 1.0.0, world delves with gamerule keepInventory true (DelveWorld.java), started
  *   from /dungeon (Engine.refusal only blocks combat, the Lab of Horrors, legendary weapons and the daily limits)
+ * - Graves (2026-12-08): KasadyaGrave 1.0.0, worlds world/world_nether/world_the_end only, 2 h, not protected (see ./graves.ts)
+ * - Guild lots (2026-12-09): KasadyaGuild 1.0.0, 51x51 in world only, $3,000,000 from the guild bank (see ./guilds.ts)
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -19,7 +21,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-04',
+  updated: '2026-12-08',
   keywords: [
     '/warp',
     '/warps',
@@ -40,7 +42,7 @@ export const worldAndWarps: WikiPage = {
     'explosions',
     'tnt',
   ],
-  related: ['plots', 'commands', 'legendary-weapons', 'faq'],
+  related: ['plots', 'guilds', 'commands', 'legendary-weapons', 'faq'],
   body: [
     { type: 'h2', text: 'The hub' },
     {
@@ -69,11 +71,11 @@ export const worldAndWarps: WikiPage = {
         ['Spawn', '`/spawn`', '250 blocks across', 'On', 'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.'],
         ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
         ['Duel pit', '`/warp duel`', 'At spawn', 'Off', 'A pit with no way out. The loser drops everything.'],
-        ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. No land claims.'],
+        ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild lots are protected.'],
         ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite and blazes.'],
         ['The End', '`/endtp` or a portal', '5,000 blocks across', 'Off', 'Endermen, shulkers and elytra hunting.'],
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
-        ['Shopping Mall', '`/warp mall`', '30 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
+        ['Shopping Mall', '`/warp mall`', '40 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
         ['Lab of Horrors', '`/warp dungeon`', 'Instanced', 'On during a run', 'Our first dungeon. See [Lab of Horrors](/wiki/dungeon).'],
         ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and The Rootbound Foundry. You start them from the menu, from anywhere in Survival. See [Delves](/wiki/delves).'],
         ['Mossfall Ruins', '`/dungeon mossfall`', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
@@ -86,8 +88,8 @@ export const worldAndWarps: WikiPage = {
     {
       type: 'callout',
       tone: 'warn',
-      title: 'No graves',
-      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world, duel pit and Mossfall Ruins, and there are no graves. If you die out there, your items drop on the spot. Run back fast.',
+      title: 'Graves in the Wild, Nether and End',
+      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world, duel pit and Mossfall Ruins. In the Wild, Nether and End your items go into a grave that stays for 2 hours, but anyone can loot it, so run back fast. See [Graves](/wiki/graves). On plots, in the duel pit and in Mossfall Ruins your items drop on the spot.',
     },
     {
       type: 'callout',
@@ -141,6 +143,7 @@ export const worldAndWarps: WikiPage = {
         { command: '/tptoggle', description: 'Stop people from sending you requests.' },
         { command: '/tpahere <player>', description: 'Ask a player to come to you.', rank: 'vip-plus' },
         { command: '/back', description: 'Go back to where you were before your last teleport or death.', rank: 'vip-plus' },
+        { command: '/grave tp', description: 'Teleport to your grave, once an hour. See [Graves](/wiki/graves).', rank: 'vip-plus' },
       ],
     },
     {
@@ -151,7 +154,7 @@ export const worldAndWarps: WikiPage = {
     {
       type: 'list',
       items: [
-        'The Wild has no land claims. Anything you build there is unprotected, so keep your main base on your plot.',
+        'In the Wild only guild lots are protected. Anything else you build there can be broken, so keep your main base on your plot or in your [guild](/wiki/guilds)\'s lot.',
         'Hitting a player or being hit by one puts you in combat for 10 seconds. While in combat you cannot use commands (messages still work), fly, use an elytra or run into a safe zone, and logging out kills you.',
         'You are never kicked for being AFK. After 5 minutes you are just marked as AFK.',
         'The Wild is big. Note your coordinates (F3) before you leave a good spot, or set a home there.',

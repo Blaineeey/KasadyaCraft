@@ -8,6 +8,10 @@ import type { WikiPage } from '@/lib/content'
  * - DeluxeMenus ENCHANTS/CustomEnchants.yml (/ae, /enchants): player buttons Enchanter, Tinkerer, Alchemist, Enchant Guide,
  *   Build Ideas, /apply, /withdrawsouls, /ae about; /ae list and /ae info are "not open for players yet"; GKits are preview only
  *   (Build Ideas). ENCHANTS/guide/*.yml: enchants per item type.
+ * - 2026-12-07 (owner: "allow ae plugin effects in /warp pvp"): WorldGuard region "arena" in world spawn now has
+ *   lightning, mob-spawning and mob-damage ALLOW, and spawn has doMobSpawning false (no natural mobs). Elsewhere at spawn
+ *   (region "spawn", also the duel pit) lightning, mob-spawning and mob-damage stay denied. KasadyaDelves refuses entities
+ *   it did not spawn (AE guards) in the delves and caps Strength at I (delves.ts).
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -27,7 +31,7 @@ export const customEnchants: WikiPage = {
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-11-27',
+  updated: '2026-12-07',
   keywords: [
     '/ae',
     '/enchants',
@@ -121,6 +125,11 @@ export const customEnchants: WikiPage = {
       ],
     },
     { type: 'p', text: 'Drop scrolls and dust onto the book or the item, the same way as a book.' },
+    { type: 'h2', text: 'Where they work' },
+    {
+      type: 'p',
+      text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. The safe zones of spawn and the duel pit have no lightning and no guards. In the delves, guards do not appear and Strength is capped at Strength I.',
+    },
     { type: 'h2', text: 'Tinkerer and Alchemist' },
     {
       type: 'list',

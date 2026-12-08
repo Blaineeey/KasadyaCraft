@@ -359,6 +359,7 @@ function buildRank(input: RankInput, below?: Rank): Rank {
  * "multiple claims", "Minecraft codes", /trash.
  * GSit poses ARE rank perks (GAMEPLAY FIXER round 2, LP export 07:25; Ranks.yml lore):
  * VIP gsit.sit, VIP+ gsit.lay + layback + bellyflop + spin, MVP gsit.crawl.
+ * KasadyaGrave (2026-12-08): VIP+ kasadyagrave.tp = /grave tp (1 h cooldown), MVP and up inherit it.
  *
  * WEB PRICES BELOW ARE THE OWNER'S (2026-11-28, placeholder: false), see the header.
  */
@@ -416,6 +417,11 @@ const vipPlus = buildRank(
         command: '/back',
         description: 'Go back to your last spot, even where you died',
         review: 'Returning to your death point is a gameplay edge (recovering gear fast).',
+      },
+      {
+        command: '/grave tp',
+        description: 'Teleport to your grave, once an hour',
+        review: 'Getting to your grave before other players can loot it is a gameplay edge (recovering gear fast).',
       },
       { command: '/lay', description: 'Lie down anywhere' },
       { command: '/layback', description: 'Lie on your back' },

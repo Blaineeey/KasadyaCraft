@@ -22,7 +22,7 @@ export const features: WikiPage = {
   order: 1,
   updated: '2026-12-06',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
-  related: ['world-and-warps', 'plots', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
+  related: ['world-and-warps', 'plots', 'guilds', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
   body: [
     {
       type: 'p',
@@ -45,7 +45,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'The Wild' },
     {
       type: 'p',
-      text: '`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and there are no land claims, so mine and explore in the Wild but keep your main base on your plot. See [Worlds and warps](/wiki/world-and-warps).',
+      text: '`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and the only protected land is guild lots, so mine and explore in the Wild but keep your main base on your plot (or your [guild](/wiki/guilds)\'s lot). See [Worlds and warps](/wiki/world-and-warps).',
     },
     { type: 'h2', text: 'Money and trading' },
     {

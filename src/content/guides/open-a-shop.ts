@@ -91,7 +91,7 @@ export const openAShop: Guide = {
     { type: 'h2', text: 'Rent a stall in the Shopping Mall' },
     {
       type: 'p',
-      text: `The mall is where everyone goes to shop: \`/warp mall\`. It has ${MALL.stalls} stalls you rent with in-game money.`,
+      text: `The mall is where everyone goes to shop: \`/warp mall\`. It has ${MALL.stalls} stalls on two floors that you rent with in-game money.`,
     },
     {
       type: 'callout',
@@ -104,15 +104,15 @@ export const openAShop: Guide = {
       caption: 'Mall stalls',
       head: ['Stall', 'Size', 'Rent', 'Pay ahead up to'],
       rows: [
-        [`Small (${MALL.small.count})`, MALL.small.size, `${money(MALL.small.price)} per ${MALL.small.days} days`, `${MALL.small.maxDays} days`],
-        [`Big (${MALL.big.count})`, MALL.big.size, `${money(MALL.big.price)} per ${MALL.big.days} days`, `${MALL.big.maxDays} days`],
+        [`Ground floor (${MALL.ground.count})`, MALL.ground.size, `${money(MALL.ground.price)} per ${MALL.ground.days} days`, `${MALL.ground.maxDays} days`],
+        [`Upstairs (${MALL.upper.count})`, MALL.upper.size, `${money(MALL.upper.price)} per ${MALL.upper.days} days`, `${MALL.upper.maxDays} days`],
       ],
     },
     {
       type: 'steps',
       items: [
-        { title: 'Find a free stall', text: 'Walk the mall and look for a stall sign that is up for rent. **Left-click** a sign to see its price and size.' },
-        { title: 'Rent it', text: `**Right-click** the sign to rent the stall for ${MALL.small.days} days. The rent comes off your balance.` },
+        { title: 'Find a free stall', text: 'Walk the mall and look for a sign that says **For Rent**. Each stall has its sign on the pillar beside it, on the side toward the fountain. **Left-click** a sign to see its price and size.' },
+        { title: 'Rent it', text: `**Right-click** the sign to rent the stall for ${MALL.ground.days} days. The rent comes off your balance.` },
         { title: 'Extend in time', text: `Right-click your sign again to add more days. You get a warning ${MALL.warningDays} days before the rent runs out.` },
         { title: 'Set up shop', text: 'Build inside your stall and place chest shops, the same way as on your plot.' },
       ],

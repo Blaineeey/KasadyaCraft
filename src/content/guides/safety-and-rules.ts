@@ -6,6 +6,7 @@ import { CHECKED, COMBAT_TAG_SECONDS } from './facts'
  * Sources: Survival DeluxeMenus gui_menus/BASIC/Rules.yml (rules 1.0-3.4, opened by /rules),
  * WorldGuard regions (spawn + shoppingmall: pvp deny, build deny outside rented stalls),
  * level.dat gamerules (spawn + shoppingmall keepInventory true; world + PlotWorld false; pvp true),
+ * KasadyaGrave 1.0.0 (2026-12-08): graves in world, world_nether, world_the_end only, 2 h, anyone can loot,
  * no land-claim plugin installed for the wild, CombatLogX config.yml (10 s tag, killed on quit),
  * Hub KasadyaLobby (all damage cancelled), LuckPerms default group (essentials.helpop, essentials.ignore,
  * essentials.pay), AxTrade (/trade), FreeCoinFlip (coinflip NPC at spawn).
@@ -40,7 +41,7 @@ export const safetyAndRules: Guide = {
         ['Duel pit', 'No, you drop everything', 'Nobody'],
         ['Shopping Mall', 'Yes', 'Each renter, inside their own stall'],
         ['Your plot', 'No', 'You and the people you add'],
-        ['The wild, nether and end', 'No, you drop everything', 'Anyone. Nothing there is protected'],
+        ['The wild, nether and end', 'No, they go into a grave for 2 hours that anyone can loot', 'Anyone. Nothing there is protected'],
       ],
     },
     {
@@ -51,7 +52,7 @@ export const safetyAndRules: Guide = {
       type: 'callout',
       tone: 'warn',
       title: 'The wild is not protected',
-      text: 'There are no land claims in the wild. Anything you build or leave there can be broken or taken by other players. Keep your valuables on your plot.',
+      text: 'In the wild only guild lots are protected (see [Guilds](/wiki/guilds)). Anything else you build or leave there can be broken or taken by other players. If you die there, your grave is not protected either: anyone who finds it can take your items. Keep your valuables on your plot. See [Graves](/wiki/graves).',
     },
     { type: 'h2', text: 'Combat logging' },
     {
