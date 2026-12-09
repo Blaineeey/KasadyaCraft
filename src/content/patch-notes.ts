@@ -37,7 +37,7 @@ export const patchNotes: PatchNote[] = [
           'Set bundles, $9.99 each: every piece of the Cardael (21), Eagle Ascendant (23) or Aurion (22) set at once, wings and set chest included.',
           'A bundle arrives in Survival while you are online as one shulker box with every piece inside. Keep one inventory slot free, then place the box and open it to unpack.',
           'All set gear is exactly as strong as netherite, never stronger.',
-          'The store page now shows the latest purchases, and every new rank is announced in Survival chat.',
+          'The store page now shows the latest purchases, and every rank, crate key and set bundle bought is announced in Survival chat.',
         ],
       },
       { type: 'h3', text: 'In game' },
