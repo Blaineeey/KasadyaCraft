@@ -94,7 +94,7 @@ export const RANK_LADDER: RankStep[] = [
  * (/invsort, /chestsort, /heads, anvil colours, chest-shop limits, "multiple claims").
  */
 export const RANK_COMMANDS: { rank: string; commands: string }[] = [
-  { rank: 'VIP', commands: '`/nv` night vision, `/sit`, `/craft` (a crafting table anywhere), `/kittycannon`' },
+  { rank: 'VIP', commands: '`/nv` night vision, `/sit`, `/craft` (a crafting table anywhere), `/kittycannon`, `/paint send` (send a painting to a friend), `/paint export` (turn a painting into maps)' },
   { rank: 'VIP+', commands: '`/back`, `/grave tp` (once an hour), `/tpahere`, `/lay` (plus `/layback`, `/bellyflop` and `/spin`), `/anvil`, `/grindstone`, `/carttable`' },
   { rank: 'MVP', commands: '`/repair`, `/feed`, `/condense`, `/seen`, `/loom`, `/crawl`' },
   { rank: 'MVP+', commands: '`/fly` (plot world and Shopping Mall only), `/heal`, `/hat`, `/echest`, `/stonecutter`, `/beezooka`' },

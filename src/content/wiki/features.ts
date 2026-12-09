@@ -116,7 +116,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'Painting' },
     {
       type: 'p',
-      text: 'Draw your own pixel art with `/paint`, hang it on your plot as a map, or show it to your friends from My Paintings. See [Painting](/wiki/painting).',
+      text: 'Draw your own pixel art with `/paint` and show it to everyone nearby from My Paintings. VIP and up can also hang it on your plot as a map or send it to a friend. See [Painting](/wiki/painting).',
     },
     {
       type: 'callout',
