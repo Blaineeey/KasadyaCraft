@@ -35,11 +35,14 @@ re-run both and `sk reload setbundle.sk`.
 Owner: direct payments through Discord stay allowed, the server should announce purchases, and /store should show
 the latest ones. Tebex is the one place every purchase goes through:
 1. **Direct payment:** staff record it in Tebex as a manual payment (Payments > Create Payment: username, packages,
-   price). Tebex then runs the package commands like a web purchase.
+   price). Tebex then runs the package commands like a web purchase (tested 2026-12-09 with a Cardael bundle: the
+   shulker arrived and the payment showed on /store).
 2. **Announcement:** survival Skript `storeannounce.sk`, console only:
    `storeannounce {username} <vip, vip+, mvp, mvp+, mvp++, cardael_key, eagle_ascendant_key, aurion_key,
-   cardael_bundle, eagle_ascendant_bundle, aurion_bundle>`. Add it to a package as a second command (when purchased,
-   player online, 0 slots). Test without broadcasting: `storeannounce <name> <key> preview`.
+   cardael_bundle, eagle_ascendant_bundle, aurion_bundle>`. It is the second command on ALL 11 packages (when
+   purchased, player online, 0 slots): ranks since 07:55, keys and bundles since 09:40 (a manual Cardael bundle
+   payment delivered but stayed silent before that). Test without broadcasting: `storeannounce <name> <key> preview`.
+   A new package needs its own key in the script and this second command.
 3. **Latest purchases on /store:** `src/components/store/RecentPurchases.tsx` reads Tebex's Plugin API
    (`GET /payments`) on the server, cached 60 s. It needs the Vercel env value **`TEBEX_PLUGIN_SECRET`** (the game
    server's secret key; server side only, never `NEXT_PUBLIC_`). The owner sets it; without it the section is hidden.
