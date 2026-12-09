@@ -17,6 +17,7 @@ import { chatGames } from './chat-games'
 import { commands } from './commands'
 import { crates } from './crates'
 import { customEnchants } from './custom-enchants'
+import { enchantList } from './enchant-list'
 import { delves } from './delves'
 import { dungeon } from './dungeon'
 import { dungeonItems } from './dungeon-items'
@@ -57,6 +58,7 @@ export const wikiPages: WikiPage[] = [
   tags,
   fishing,
   customEnchants,
+  enchantList,
   afkPool,
   chatGames,
   crates,

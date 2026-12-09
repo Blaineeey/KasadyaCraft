@@ -63,6 +63,12 @@ export const customEnchants: WikiPage = {
       tone: 'info',
       text: 'The enchanting table and anvil only give normal enchants. Custom enchants come from books.',
     },
+    {
+      type: 'callout',
+      tone: 'tip',
+      title: 'Every enchant, explained',
+      text: 'The [Enchant list](/wiki/enchant-list) shows all custom enchants with what they do, their max level and what they go on. Handy on Bedrock and mobile, where you cannot right-click a book.',
+    },
     { type: 'h2', text: 'Rarities and the Enchanter' },
     {
       type: 'p',
