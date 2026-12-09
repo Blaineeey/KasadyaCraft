@@ -19,7 +19,8 @@ import type { WikiPage } from '@/lib/content'
  *     placed by non-members (CoreProtect). /guild unclaim = the chunk you stand in, refused if it cuts the land in two; unclaim all.
  *   titles: entering land shows the guild name + "Guild land - level N - only members can build" (own: "Your guild's land"),
  *     leaving shows "Wilderness". TAB (live 2026-12-09 03:22): sidebar GUILD line "Name (Lv N)" / none; " [Name]" after the name
- *     above the head and in chat (tagsuffix, LPC-Pro prints %tab_tagsuffix%); NOT in the TAB list.
+ *     in chat (tagsuffix, LPC-Pro prints %tab_tagsuffix%); NOT in the TAB list. Above the head (owner 2026-12-09 11:13):
+ *     "[Name]" on its own line ABOVE the name (UnlimitedNameTags first line = TAB condition guildline; no line without a guild).
  *   protection (owner 2026-12-08 "Overworld, full protection"): non-members cannot build, break, open, use, hurt animals,
  *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm guild land; graves stay lootable;
  *     PvP is the same as in the rest of the Wild.
@@ -120,7 +121,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Your guild\'s name on the server' },
     {
       type: 'p',
-      text: 'Everyone in a guild has it in three places: a **Guild** line on the scoreboard on the right (name and level), **[Guild]** after your name above your head, and the same tag in chat. The tab list does not show it.',
+      text: 'Everyone in a guild has it in three places: a **Guild** line on the scoreboard on the right (name and level), **[Guild]** on its own line above your name over your head, and the same tag after your name in chat. The tab list does not show it.',
     },
     { type: 'h2', text: 'Guild home' },
     {
