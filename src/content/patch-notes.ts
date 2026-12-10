@@ -21,11 +21,11 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
-    // 2026-12-10 05:33-05:41 VPS time, no restart: EconomyShopGUI shops (ores repriced, nuggets/glowstone/shulker shell/arrow/
+    // All live since the survival restart 2026-12-10 07:52-07:54 VPS time. 05:33-05:41, no restart: EconomyShopGUI shops (ores repriced, nuggets/glowstone/shulker shell/arrow/
     // wither skull/creeper head added, sreload) + UpgradeableSpawners entities.yml drops for the 22 buyable mobs (admin reload;
-    // drops are certain from the next survival restart). Script /root/econ/r1210/rework.py, facts ./wiki/spawners.ts.
-    // Command fixes: Pl-Hide-Pro tab list (live 07:14 + 07:22, plhide reload); the map fix is KasadyaGuild 1.1.1, loads at the next survival
-    // restart (/root/guild/r111).
+    // confirmed after the restart). Script /root/econ/r1210/rework.py, facts ./wiki/spawners.ts.
+    // Command fixes: Pl-Hide-Pro tab list (live 07:14 + 07:22, plhide reload); the map fix is KasadyaGuild 1.1.1, live with
+    // the restart (/root/guild/r111). The Discord post also has the painting perks (below, voice-chat-update).
     slug: 'shop-and-spawner-update',
     title: 'Shop and Spawner Update',
     date: '2026-12-10',
@@ -35,16 +35,16 @@ export const patchNotes: PatchNote[] = [
       {
         type: 'list',
         items: [
-          'Ore prices were reworked so they make sense next to crops: coal $3, iron ingots $5, gold ingots $6, copper ingots $1.50, redstone $1.20, lapis $1.50 and quartz $2. Diamonds stay at $100.',
-          'Iron and gold nuggets now sell in `/shop` for a ninth of an ingot, and glowstone dust can be bought and sold.',
+          'Ore prices were reworked so they make sense next to crops: coal $3, iron ingots $5, gold ingots $6, copper ingots $1.50, redstone $1.20, lapis $1.50 and quartz $2. Diamonds stay at $100. Season boosts come on top.',
+          'Iron and gold nuggets now sell in `/shop` for about a ninth of an ingot, and glowstone dust can be bought and sold.',
         ],
       },
       { type: 'h3', text: 'Spawners' },
       {
         type: 'list',
         items: [
-          'Every spawner mob now drops loot that matches its rarity: the more a mob costs in the spawner menu, the more its drops are worth. Fully upgraded, a Common spawner makes about $1,700 an hour, an Epic one about $3,600 and the Iron Golem about $6,000.',
-          'Everything spawners drop now sells in `/shop`, shulker shells, arrows, wither skeleton skulls and creeper heads included.',
+          'Every spawner mob you can buy now drops loot that matches its rarity: the more a mob costs in the spawner menu, the more its drops are worth. Fully upgraded, a Common spawner makes about $1,700 an hour, an Epic one about $3,600 and the Iron Golem about $6,000.',
+          'Everything those spawners drop now sells in `/shop`, shulker shells, arrows, wither skeleton skulls and creeper heads included.',
           'Every mob, its drops and all upgrades are on the new [Spawners](/wiki/spawners) page.',
         ],
       },
