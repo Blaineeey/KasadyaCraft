@@ -384,6 +384,8 @@ function buildRank(input: RankInput, below?: Rank): Rank {
  * GSit poses ARE rank perks (GAMEPLAY FIXER round 2, LP export 07:25; Ranks.yml lore):
  * VIP gsit.sit, VIP+ gsit.lay + layback + bellyflop + spin, MVP gsit.crawl.
  * KasadyaGrave (2026-12-08): VIP+ kasadyagrave.tp = /grave tp (1 h cooldown), MVP and up inherit it.
+ * KasadyaPaint (2026-12-09, owner): VIP kasadyapaint.send = /paint send, daub.export = /paint export and the menu's
+ * "Get as a map"; everyone else lost both.
  *
  * WEB PRICES BELOW ARE THE OWNER'S (2026-11-28, placeholder: false), see the header.
  */
@@ -403,6 +405,8 @@ const vip = buildRank({
     { command: '/craft', description: 'Crafting table anywhere' },
     { command: '/sit', description: 'Sit down anywhere' },
     { command: '/kittycannon', description: 'Fire a kitten cannon, just for laughs' },
+    { command: '/paint send', description: 'Send one of your paintings to a friend' },
+    { command: '/paint export', description: 'Turn a painting into maps you can hang on your plot' },
   ],
   kit: {
     name: 'VIP',

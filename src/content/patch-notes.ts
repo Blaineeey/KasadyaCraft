@@ -21,6 +21,100 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-10 05:33-05:41 VPS time, no restart: EconomyShopGUI shops (ores repriced, nuggets/glowstone/shulker shell/arrow/
+    // wither skull/creeper head added, sreload) + UpgradeableSpawners entities.yml drops for the 22 buyable mobs (admin reload;
+    // drops are certain from the next survival restart). Script /root/econ/r1210/rework.py, facts ./wiki/spawners.ts.
+    // Command fixes: Pl-Hide-Pro tab list (live 07:14 + 07:22, plhide reload); the map fix is KasadyaGuild 1.1.1, loads at the next survival
+    // restart (/root/guild/r111).
+    slug: 'shop-and-spawner-update',
+    title: 'Shop and Spawner Update',
+    date: '2026-12-10',
+    summary: 'Ores now pay what they are worth next to crops, and every spawner mob drops loot that matches its rarity and sells in /shop.',
+    body: [
+      { type: 'h3', text: 'Ores' },
+      {
+        type: 'list',
+        items: [
+          'Ore prices were reworked so they make sense next to crops: coal $3, iron ingots $5, gold ingots $6, copper ingots $1.50, redstone $1.20, lapis $1.50 and quartz $2. Diamonds stay at $100.',
+          'Iron and gold nuggets now sell in `/shop` for a ninth of an ingot, and glowstone dust can be bought and sold.',
+        ],
+      },
+      { type: 'h3', text: 'Spawners' },
+      {
+        type: 'list',
+        items: [
+          'Every spawner mob now drops loot that matches its rarity: the more a mob costs in the spawner menu, the more its drops are worth. Fully upgraded, a Common spawner makes about $1,700 an hour, an Epic one about $3,600 and the Iron Golem about $6,000.',
+          'Everything spawners drop now sells in `/shop`, shulker shells, arrows, wither skeleton skulls and creeper heads included.',
+          'Every mob, its drops and all upgrades are on the new [Spawners](/wiki/spawners) page.',
+        ],
+      },
+      { type: 'h3', text: 'Command fixes' },
+      {
+        type: 'list',
+        items: [
+          'Typing `/guild` now suggests every guild command as you type, and `/gchat` shows up too.',
+          'These commands now show up as you type as well: `/pets`, `/loc`, `/store`, `/buyspawner`, `/enchants`, `/dungeontrader`, `/dungeondrops`, `/fishguide` and `/bedrockmenus`.',
+          '`/guild map` no longer shows broken text around your land. Hover over a square to see what it is.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-09: guild line above the name live 11:13 (no restart: TAB condition guildline + UnlimitedNameTags first line);
+    // locator bar: hub gamerule locatorBar false 13:13 (survival already off); Bedrock 26.10+ shows it only with server waypoints,
+    // KasadyaLook 1.1.0 (forces Bedrock locatorBar=false) staged for the next proxy restart (owner: wait).
+    // Simple Voice Chat (survival 2.6.27 + Velocity 2.6.26) live with the network restart (/root/newbosses/golive-newbosses.sh).
+    // Same restart: new bosses (staff only, no drops) + Thunderbolt/Christmas sets loaded but NOT handed out: not in this note.
+    // Argos 19:56 (mm reload, no restart): MythicMobs ErocavonticArgos ero_argos_state_2_skill_attack_3 (the grab, heals 5% max
+    // health) Cooldown 8 -> 60; same mob in Mossfall (argos) and Rootbound (warden_argos).
+    // Painting 22:26 (owner): /paint send + get as a map for LuckPerms vip and up only (lp + Skript stopgap live; KasadyaPaint
+    // 1.1.0 with the menu locks loads at the next survival restart).
+    slug: 'voice-chat-update',
+    title: 'Voice Chat Update',
+    date: '2026-12-09',
+    summary: 'Java players can now talk to each other in Survival with the Simple Voice Chat mod, and your guild now shows on its own line above your name.',
+    body: [
+      { type: 'h3', text: 'Voice chat' },
+      {
+        type: 'list',
+        items: [
+          'Survival now has proximity voice chat: you hear the players near you, quieter the farther away they are.',
+          'Install the free **Simple Voice Chat** mod for your Minecraft version (Fabric, NeoForge, Forge or Quilt, from Modrinth or CurseForge), then join as usual.',
+          'Press **V** for the voice chat menu: pick your microphone, test it, and make or join a group to talk with friends anywhere in Survival.',
+          'Without the mod nothing changes, you just do not hear anyone. Bedrock players cannot use it: Minecraft Bedrock has no voice chat mods.',
+        ],
+      },
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          'Your guild\'s name now shows on its own line above your name, instead of after it. In chat it stays after your name.',
+        ],
+      },
+      { type: 'h3', text: 'Locator bar' },
+      {
+        type: 'list',
+        items: [
+          'The locator bar dots that show where other players are are now gone in the hub too, and for Bedrock players everywhere.',
+        ],
+      },
+      { type: 'h3', text: 'Argos' },
+      {
+        type: 'list',
+        items: [
+          'In his second form, Argos used his grab, the attack that heals him, almost nonstop. Now he can grab only once a minute, in [Mossfall Ruins](/wiki/mossfall-ruins) and in [The Rootbound Foundry](/wiki/rootbound-foundry).',
+        ],
+      },
+      { type: 'h3', text: 'Painting' },
+      {
+        type: 'list',
+        items: [
+          'Sending a painting to a friend and turning a painting into a map are now [Premium Rank](/store) perks (VIP and up). Everyone can still paint, keep, view and show paintings. See [Painting](/wiki/painting).',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-09 ~06:54 VPS time, no restart: Tebex packages 7865698-7865710 + survival PURCHASE/Store.yml (dm reload).
     // ~07:15-07:35: bundles became one shulker (setbundle.sk, Tebex givesetbundle) and the crate reward commands were
     // fixed (this Nexo build wants `nexo give <item> <amount> <player>`; the old order failed, e.g. 2 rewards on 12-07).

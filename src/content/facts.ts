@@ -115,15 +115,22 @@ interface PriceEntry {
  * which is switched off (see SHOP_SECTIONS), so check `inShop` before quoting them to players.
  * Do NOT tell players to sell iron or gold raw while that section is off: the shop will not take them.
  * KasadyaSeasons can raise some sell prices by 50% for a season: these are the base prices.
+ * 2026-12-10 ore rework (owner: "it makes no sense the cactus is 1 and iron is 1.5", /root/econ/r1210/rework.py): ores
+ * priced by items per ore block and rarity next to cactus $1: coal 3, copper 1.5, iron 5, gold 6, redstone 1.2, lapis 1.5,
+ * quartz 2, diamond 100 (raw ores, nuggets x1/9 and netherite scrap repriced too, but raw ores and scrap stay in the
+ * switched-off section). Iron and gold nuggets and every spawner drop are now sellable from a section that is on.
  */
 const SHOP = {
   Diamond: { buy: 2000, sell: 100, section: 'Ores' },
-  'Gold Ingot': { buy: 50, sell: 2.5, section: 'Ores' },
-  'Raw Gold': { buy: 76, sell: 3.8, section: 'Z_EverythingElse' },
-  'Iron Ingot': { buy: 30, sell: 1.5, section: 'Ores' },
-  'Raw Iron': { buy: 56, sell: 2.8, section: 'Z_EverythingElse' },
-  Coal: { buy: 40, sell: 2, section: 'Ores' },
-  'Lapis Lazuli': { buy: 40, sell: 2, section: 'Ores' },
+  'Gold Ingot': { buy: 50, sell: 6, section: 'Ores' },
+  'Raw Gold': { buy: 76, sell: 9, section: 'Z_EverythingElse' },
+  'Iron Ingot': { buy: 30, sell: 5, section: 'Ores' },
+  'Raw Iron': { buy: 56, sell: 7, section: 'Z_EverythingElse' },
+  Coal: { buy: 40, sell: 3, section: 'Ores' },
+  'Copper Ingot': { buy: 20, sell: 1.5, section: 'Ores' },
+  'Redstone Dust': { buy: 22, sell: 1.2, section: 'Redstone' },
+  Quartz: { buy: 30, sell: 2, section: 'Ores' },
+  'Lapis Lazuli': { buy: 40, sell: 1.5, section: 'Ores' },
   'Oak Log': { buy: 20, sell: 1, section: 'Foraging' },
   Cod: { buy: 20, sell: 1, section: 'Mobdrops' },
   Cactus: { buy: 20, sell: 1, section: 'Farming' },
@@ -142,7 +149,7 @@ const SHOP = {
   'Ender Pearl': { buy: 15, sell: 1, section: 'Mobdrops' },
   'Blaze Rod': { buy: 10, sell: 1.5, section: 'Mobdrops' },
   Cobblestone: { buy: 2.6, sell: 0.1, section: 'Blocks' },
-  'Netherite Scrap': { buy: 320, sell: 80, section: 'Z_EverythingElse' },
+  'Netherite Scrap': { buy: 320, sell: 150, section: 'Z_EverythingElse' },
   Emerald: { buy: 120, sell: null, section: 'Ores', note: 'Not on the sell list' },
   'Netherite Ingot': { buy: 1386, sell: null, section: 'Ores' },
   'Totem of Undying': { buy: 3500, sell: 20, section: 'Tools' },

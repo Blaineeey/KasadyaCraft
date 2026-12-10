@@ -26,6 +26,9 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  *   delve run cooldown 5 minutes (./delve-facts.ts)
  * - 2026-11-28: ranks are sold only on the web store, in US dollars, any rank directly, upgrades cost the difference;
  *   /ranks is a showcase; Tokens no longer buy ranks (src/lib/store.ts header). "Opening soon" while CHECKOUT_MODE is off.
+ * - 2026-12-09: Simple Voice Chat (owner chose it): voicechat-bukkit 2.6.27 on survival + voicechat-velocity 2.6.26 on the proxy
+ *   (proxy UDP 25565 -> survival). Proximity voice + groups; force_voice_chat off (playing without the mod is fine); the hub has
+ *   no voice chat; Bedrock cannot use it. Default key V opens the voice chat menu.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -37,8 +40,8 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-08',
-  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction'],
+  updated: '2026-12-09',
+  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat'],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
     { type: 'h2', text: 'Joining' },
@@ -51,6 +54,11 @@ export const faq: WikiPage = {
     {
       type: 'p',
       text: `Yes, on phones, tablets and Windows: address \`${site.address}\`, port \`${site.bedrockPort}\`. No password needed, and your name gets a dot in front. Consoles need a helper app such as BedrockConnect. Bedrock gets its own resource packs with our custom items (3D weapons too), armor, rank tags, sounds, dungeon monsters and pets. On Bedrock, some monsters use simpler look-alike models. Menus open as Bedrock menus made for touch, with tabs along the top to jump between menus and the shop items as cards (\`/bedrockmenus chest\` gives you the chest view instead). The chat has a panel with the main commands: tap one, then press Enter.`,
+    },
+    { type: 'h3', text: 'Is there voice chat?' },
+    {
+      type: 'p',
+      text: 'Yes, in Survival on Java Edition, with the free **Simple Voice Chat** mod. Install it for your Minecraft version (Fabric, NeoForge, Forge or Quilt; it is on Modrinth and CurseForge), then join as usual: you hear the players near you. Press **V** for its menu, where you set your microphone and can make or join a group to talk with friends anywhere. Bedrock cannot use it, because Minecraft Bedrock has no voice chat mods. Without the mod you play normally, you just do not hear anyone.',
     },
     { type: 'h3', text: 'Do I need a paid Minecraft account?' },
     {

@@ -23,6 +23,9 @@ import { withItemPicture } from '@/lib/item-icons'
  *   `inShop` is false; the section list comes from LIVE_SHOP_SECTIONS. Prices re-read after the 2026-12-06
  *   rebalance (/root/econ/rebalance.py: crops up, mob drops 2-3x, only farmable items sellable, Wheat/Hay/meats added;
  *   Farming page 2 = flowers). Economy log in /root/launch/CHANGELOG.md.
+ * - 2026-12-10 shop + spawner rework (/root/econ/r1210/rework.py): ores repriced next to cactus $1 (coal 3, iron 5, gold 6,
+ *   copper 1.5, redstone 1.2, lapis 1.5, quartz 2); Ores gained iron/gold nuggets (sell-only) and glowstone dust, Mob Drops gained
+ *   shulker shell, arrow, wither skeleton skull, creeper head (sell-only). Spawner drops by rarity: ./spawners.ts
  * - KasadyaSeasons 1.0.0 (2026-12-06, owner: "make 4 season that last 2 weeks long each and each season boosts the prices in the shop to
  *   50% ... make it random. but makesure the boosted prices are farmable"): Winter, Spring, Summer, Autumn, 14 days each from
  *   2026-12-06 00:00 Manila; each season raises the SELL price of 3 crops, 2 ores and 3 mob drops by 50% (picked at random from the
@@ -47,6 +50,9 @@ const priceRows = shopPrices([
   'Raw Iron',
   'Iron Ingot',
   'Coal',
+  'Copper Ingot',
+  'Redstone Dust',
+  'Quartz',
   'Lapis Lazuli',
   'Oak Log',
   'Cactus',
@@ -116,7 +122,7 @@ export const economy: WikiPage = {
   icon: 'coin',
   category: 'economy',
   order: 1,
-  updated: '2026-12-06',
+  updated: '2026-12-10',
   keywords: [
     '/shop',
     '/season',
@@ -176,10 +182,12 @@ export const economy: WikiPage = {
         'Crops pay the most per item when you harvest and replant them by hand: wheat and beetroot $2, potatoes and carrots $0.80. Cactus, sugar cane and pumpkins pay $1 and can run on their own.',
         'Seeds, crafted items, gear (tools, armour, weapons), rank kit items, crate gear, dungeon loot and loot-only treasure (like the Heart of the Sea or Echo Shards) cannot be sold to the shop.',
         'Some things are buy-only, like emeralds, stone and netherite ingots.',
+        `Ores pay by how rare they are: coal ${money(sells('Coal'))}, iron ingots ${money(sells('Iron Ingot'))}, gold ingots ${money(sells('Gold Ingot'))}, diamonds ${money(sells('Diamond'))}. Iron and gold nuggets sell for a ninth of an ingot.`,
+        'Everything a bought spawner drops sells here, shulker shells, arrows and mob heads too. See [Spawners](/wiki/spawners) for what each spawner drops and earns.',
         ...(everythingElseLive
           ? []
           : [
-              'Some things are not in the shop at all right now: raw iron and gold, nuggets, netherite scrap, chests and torches. Craft them, or buy them from other players.',
+              'Some things are not in the shop at all right now: raw iron and gold, netherite scrap, chests and torches. Craft them, or buy them from other players.',
             ]),
       ],
     },
