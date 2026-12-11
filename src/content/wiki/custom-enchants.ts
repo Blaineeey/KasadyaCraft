@@ -6,12 +6,17 @@ import type { WikiPage } from '@/lib/content'
  * - plugins/AdvancedEnchantments/config.yml: slots max 9, max-increase-of-slots 13, grindstones-remove-custom-enchants true,
  *   open-enchanter-by-right-clicking-enchantment-table false; the enchanting table gives no custom enchants (turned off on request)
  * - DeluxeMenus ENCHANTS/CustomEnchants.yml (/ae, /enchants): player buttons Enchanter, Tinkerer, Alchemist, Enchant Guide,
- *   Build Ideas, /apply, /withdrawsouls, /ae about; /ae list and /ae info are "not open for players yet"; GKits are preview only
+ *   /ae info, Build Ideas, /apply, /withdrawsouls, /ae about; GKits are preview only
  *   (Build Ideas). ENCHANTS/guide/*.yml: enchants per item type.
  * - 2026-12-07 (owner: "allow ae plugin effects in /warp pvp"): WorldGuard region "arena" in world spawn now has
  *   lightning, mob-spawning and mob-damage ALLOW, and spawn has doMobSpawning false (no natural mobs). Elsewhere at spawn
  *   (region "spawn", also the duel pit) lightning, mob-spawning and mob-damage stay denied. KasadyaDelves refuses entities
  *   it did not spawn (AE guards) in the delves and caps Strength at I (delves.ts).
+ * - 2026-12-10: KasadyaEnchant 1.0.0 (/usebook, "Use your books" in /ce and /ae; using a book in the hand opens it on Bedrock),
+ *   live with the next survival restart (/root/enchant/golive-enchant.sh).
+ * - 2026-12-10: KasadyaEnchant 1.1.0: Bedrock menus for the Tinkerer and the Alchemist (their chests misfire on phones); /ae and
+ *   /ce with words (aegui.sk: guide, list, info, builds, use, tinkerer ...), /ae info open for players; /enchanter: left click
+ *   buys, right click lists the enchants.
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -27,11 +32,11 @@ export const ENCHANTER_PRICES = [
 export const customEnchants: WikiPage = {
   slug: 'custom-enchants',
   title: 'Custom enchants',
-  summary: 'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items, and use the Enchant Guide in /ae to see what goes on each item.',
+  summary: 'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items (or use /usebook on a phone), and use the Enchant Guide in /ae to see what goes on each item.',
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-12-07',
+  updated: '2026-12-10',
   keywords: [
     '/ae',
     '/enchants',
@@ -40,6 +45,10 @@ export const customEnchants: WikiPage = {
     '/ce',
     '/tinkerer',
     '/alchemist',
+    '/usebook',
+    'bedrock',
+    'mobile',
+    'phone',
     '/apply',
     '/withdrawsouls',
     'custom enchants',
@@ -90,13 +99,30 @@ export const customEnchants: WikiPage = {
       type: 'steps',
       items: [
         { title: 'Open the book', text: 'Right-click it. It shows the enchant, its **success** chance and its **destroy** chance.' },
-        { title: 'Drop it onto your item', text: 'In your inventory, pick up the book and drop it onto the item. Books do not work in an anvil.' },
+        { title: 'Drop it onto your item', text: 'In your inventory, pick up the book and drop it onto the item. On a phone or console use `/usebook` instead. Books do not work in an anvil.' },
         { title: 'Success or not', text: 'On success the enchant goes on. On a fail the destroy chance decides whether your item breaks. A White Scroll on the item stops that.' },
       ],
     },
     {
       type: 'p',
       text: 'An item holds up to **9 custom enchants**, or **13** with Slot Increasers and Orbs. A grindstone takes custom enchants off again and gives back a little XP.',
+    },
+    { type: 'h2', text: 'On a phone or console' },
+    {
+      type: 'p',
+      text: 'Bedrock players can do everything by tapping. Type `/usebook`, or tap **Use your books** in `/ce` or `/ae`. Using a book in your hand opens the menu too.',
+    },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Pick a book', text: 'The list shows every book, scroll and dust you carry, with the success chance. Pick an unopened book to open it.' },
+        { title: 'Pick an item', text: 'Only items the book fits are listed, the armor you wear included.' },
+        { title: 'Confirm', text: 'You see the chance one more time, then the enchant goes on.' },
+      ],
+    },
+    {
+      type: 'p',
+      text: 'The Tinkerer and the Alchemist have tap menus too: pick what you trade or combine, see what you get and what it costs, and confirm. Java players can use `/usebook` as well.',
     },
     { type: 'h2', text: 'Scrolls and dust' },
     {
@@ -124,7 +150,7 @@ export const customEnchants: WikiPage = {
         ['{{item-nametag}} Item NameTag', 'Renames an enchanted item.'],
       ],
     },
-    { type: 'p', text: 'Drop scrolls and dust onto the book or the item, the same way as a book.' },
+    { type: 'p', text: 'Drop scrolls and dust onto the book or the item, the same way as a book, or use `/usebook`.' },
     { type: 'h2', text: 'Where they work' },
     {
       type: 'p',
@@ -134,7 +160,7 @@ export const customEnchants: WikiPage = {
     {
       type: 'list',
       items: [
-        '`/tinkerer`: trade enchant books you do not need for Magic Dust and XP.',
+        '`/tinkerer`: trade enchant books you do not need for Secret Dust (open it, it may hold Magic Dust), and enchanted gear for an XP bottle. The gear is gone then.',
         '`/alchemist`: two books of the same enchant and level make one book a level higher. Two Magic Dusts of the same rarity make one with a better bonus.',
       ],
     },
@@ -149,8 +175,11 @@ export const customEnchants: WikiPage = {
       type: 'commands',
       items: [
         { command: '/ae', description: 'The custom enchants menu (also `/enchants`).' },
-        { command: '/enchanter', description: 'Buy enchant books with XP (also `/e`, `/ce`).' },
-        { command: '/tinkerer', description: 'Trade books for Magic Dust and XP.' },
+        { command: '/ae guide', description: 'The Enchant Guide: every enchant per item.' },
+        { command: '/ae info <enchantment>', description: 'What one enchant does, its levels and which items it goes on.' },
+        { command: '/enchanter', description: 'Buy enchant books with XP (also `/e`, `/ce`). Left-click a book to buy, right-click to see what it can hold.' },
+        { command: '/usebook', description: 'Put a book, scroll or dust on an item by tapping.' },
+        { command: '/tinkerer', description: 'Trade books for dust, enchanted gear for XP.' },
         { command: '/alchemist', description: 'Combine books and dust.' },
         { command: '/apply', description: 'Puts the effects of your armour set back on.' },
         { command: '/withdrawsouls', description: 'Takes souls off the weapon in your hand (Soul Tracker).' },

@@ -1,7 +1,7 @@
 import type { WikiPage } from '@/lib/content'
 
 /*
- * Sources (2026-12-09): KasadyaGuild 1.1.0 (own plugin, Desktop\MC SERVER\KasadyaGuild), config.yml:
+ * Sources (2026-12-09, /guilds menu + fishing 2026-12-12 = 1.1.2): KasadyaGuild 1.1.0 (own plugin, Desktop\MC SERVER\KasadyaGuild), config.yml:
  *   create-cost 10000; names 3-16 letters/numbers; invite-minutes 5; bank.withdraw leader.
  *   levels: 1 = 5 members / 9 claims / no home / +0% XP; 2 = 8 / 9 / home / +5% for $25,000; 3 = 12 / 18 / home / +10% for $75,000;
  *     4 = 16 / 18 / home / +15% for $200,000; 5 = 20 / 27 / home / +25% for $500,000.
@@ -10,7 +10,7 @@ import type { WikiPage } from '@/lib/content'
  *   daily cap PER PLAYER: wild-mobs 1500, ores 3000, crops 4000, fish 200 (dungeon mobs and votes no cap).
  *   wild mobs = hostile mobs in world/world_nether/world_the_end, not from spawners, spawn eggs or commands;
  *   dungeon mobs = any mob in delves/dungeons/mossfall; ores = natural ores (placed ones do not count) in the Wild;
- *   crops = fully grown crops, melons/pumpkins, sugar cane/cactus above the bottom block (Wild + plot world); fish = every catch (CAUGHT_FISH);
+ *   crops = fully grown crops, melons/pumpkins, sugar cane/cactus above the bottom block (Wild + plot world); fish = every catch (CAUGHT_FISH; since 1.1.2, 2026-12-12, also every InfiniteFishing catch = won minigame, once per cast);
  *   votes = KasadyaVote vote-reward command 'guild admin vote %player%'.
  *   claims (1.1.0, owner 2026-12-09 "per chunks ... first claim is automatic 3x3 chunks ... centered ... 1 lot = 9 claims ... can't claim
  *     a chunk that is not next to the existing chunks"): worlds [world]; first claim 3x3 chunks around the leader's chunk for 3,000,000;
@@ -27,6 +27,15 @@ import type { WikiPage } from '@/lib/content'
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
  *   /gchat (alias /guildchat) because EssentialsX owns /gc. Bedrock: the menus are forms (KasadyaForms).
+ *   guild boss (KasadyaGuild 1.2.0, owner 2026-12-12, guildboss.yml): nights FRIDAY/SATURDAY/SUNDAY 20:00 Asia/Manila, boss "aloc"
+ *     (MythicMobs alocTheDemonicMech, arena schematic arenaAlocBoss in the void world guildboss); announce 30/10/5/1 min; arena opens
+ *     10 min before; members-only; no despawn, no time limit ("stays until they decided to do it"), survives restarts with its health
+ *     and damage; no new boss while one lives; health 40,000 + 8,000 per guild member who enters (max 1,000,000); no PvP, no building,
+ *     no flying, keepInventory false (owner: "item can be dropped so as exp"), no graves there; winner = guild with the most damage;
+ *     fighters = its members with >= 0.5% of the boss's health in damage ("Only fighters"); each: $50,000, excellentcrates key epic,
+ *     5 XP levels, 50 PlayerPoints, 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
+ *     ANCIENT_DEBRIS 1-2, ENCHANTED_GOLDEN_APPLE 1 rare); guild bank $250,000; arena closes 60 s after the kill (spawn), then rewards;
+ *     offline fighters get them at their next join.
  */
 export const guilds: WikiPage = {
   slug: 'guilds',
@@ -35,8 +44,8 @@ export const guilds: WikiPage = {
   icon: 'flag',
   category: 'features',
   order: 9,
-  updated: '2026-12-09',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
+  updated: '2026-12-12',
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy'],
   body: [
     {
@@ -78,7 +87,7 @@ export const guilds: WikiPage = {
         ['Dungeon mob kills', 'Mobs in the Lab of Horrors, the delves and Mossfall Ruins', '150', '400', '1,200', '3,000'],
         ['Ores mined', 'Natural ores in the Wild, Nether and End. Ores someone placed do not count.', '600', '2,000', '6,000', '15,000'],
         ['Crops harvested', 'Fully grown crops, melons, pumpkins, sugar cane and cactus, in the Wild and on plots', '1,500', '5,000', '12,000', '30,000'],
-        ['Fishing', 'Every catch with a fishing rod (fish, treasure or junk)', '50', '150', '400', '1,000'],
+        ['Fishing', 'Every catch with a fishing rod, including the fishing minigame (fish, treasure or junk)', '50', '150', '400', '1,000'],
         ['Votes', 'Each `/vote` by a member', '15', '40', '100', '250'],
       ],
     },
@@ -128,6 +137,43 @@ export const guilds: WikiPage = {
       type: 'p',
       text: 'From level 2, an officer or the leader can stand on the guild\'s land and type `/guild sethome`. Then every member can use `/guild home`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins.',
     },
+    { type: 'h2', text: 'Guild Boss' },
+    {
+      type: 'p',
+      text: 'Every **Friday, Saturday and Sunday at 8 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. Guilds fight it together, and the guild that does the **most damage** wins the rewards. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
+    },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Get ready', text: 'Chat announces the boss 30, 10, 5 and 1 minutes before it comes. The arena opens 10 minutes before. Bring your best gear, food and a bow.' },
+        { title: 'Join the fight', text: 'Type `/guild boss` and tap **Join the fight**, or type `/guild boss join`. Only guild members can go in.', command: '/guild boss join' },
+        { title: 'Hit it hard', text: 'Every bit of damage counts for your guild: swords, axes, arrows, tridents, tamed wolves and your pet\'s damage boost. The action bar shows the boss\'s health and where your guild ranks.' },
+        { title: 'Win', text: 'When the boss dies, the guild with the most damage wins. You have 60 seconds to pick up anything you dropped, then everyone goes back to spawn and the rewards arrive.' },
+      ],
+    },
+    {
+      type: 'list',
+      items: [
+        'The boss **stays until it is killed**. Nobody has to beat it in one night: if it lives, it is still there the next time, even after a server restart, with the health it had left. No new boss comes while one is alive.',
+        'The boss gets tougher with every guild member who joins the fight (40,000 health plus 8,000 for each member who comes in).',
+        '**No PvP** in the arena, and you cannot build or fly there.',
+        'If you die in the arena you **drop your items and XP**. There is no grave, and anything that falls in the lava burns. Go back in with `/guild boss join` and pick it up.',
+        '`/guild boss leave` takes you back to spawn.',
+      ],
+    },
+    {
+      type: 'table',
+      head: ['Reward', 'Who gets it'],
+      rows: [
+        ['$50,000', 'Each fighter of the winning guild'],
+        ['An Epic crate key', 'Each fighter of the winning guild'],
+        ['5 XP levels', 'Each fighter of the winning guild'],
+        ['50 points', 'Each fighter of the winning guild'],
+        ['2 boss loot items (diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris, or, rarely, an enchanted golden apple)', 'Each fighter of the winning guild'],
+        ['$250,000', 'The winning guild\'s bank'],
+      ],
+      caption: 'A fighter is a member of the winning guild who did at least 0.5% of the boss\'s health in damage. If you are offline when the boss dies, you get your rewards the next time you join.',
+    },
     { type: 'h2', text: 'Roles' },
     {
       type: 'table',
@@ -151,7 +197,7 @@ export const guilds: WikiPage = {
         { command: '/guild invite <player>', description: 'Invite a player (officers and the leader).' },
         { command: '/guild accept [guild]', description: 'Join a guild that invited you. `/guild deny` says no.' },
         { command: '/guild info [guild]', description: 'Level, members, bank, land and objectives of your guild or another one.' },
-        { command: '/guild top', description: 'The guilds on the server, highest level first.' },
+        { command: '/guilds', description: 'Every guild on the server, highest level first (a menu: tap a guild for its info). `/guild top` opens it too.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank. `/guild bank` shows the balance and the latest deposits.' },
         { command: '/guild withdraw <amount>', description: 'Take money out of the guild bank (leader only).' },
         { command: '/guild level', description: 'The objectives for the next level and how far the guild is.' },
@@ -164,6 +210,8 @@ export const guilds: WikiPage = {
         { command: '/guild sethome', description: 'Set the guild home on your guild\'s land (level 2+, officers and the leader).' },
         { command: '/guild home', description: 'Teleport to the guild home.' },
         { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
+        { command: '/guild boss', description: 'The Guild Boss menu: when the next boss comes, its health, the damage by guild, the rewards and the Join button.' },
+        { command: '/guild boss join', description: 'Go to the Guild Boss Arena (guild members, from 10 minutes before the boss until it dies). `/guild boss leave` takes you back to spawn.' },
         { command: '/guild promote <player>', description: 'Make a member an officer. `/guild demote` makes an officer a member again (leader only).' },
         { command: '/guild kick <player>', description: 'Kick a player from the guild. Officers can only kick members.' },
         { command: '/guild transfer <player>', description: 'Make another member the leader (leader only).' },
