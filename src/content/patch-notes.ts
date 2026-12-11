@@ -9,6 +9,7 @@ import type { ContentBlock } from '@/lib/content'
  * 2026-12-09 "guild-update": the guild on the TAB sidebar / nametag / chat (live 03:22, no restart) + KasadyaGuild 1.1.0
  * (chunk land, land titles, new /guild menu) + Bedrock add-on pack KasadyaSets (Eagle Ascendant + Aurion sets), live with the network
  * restart ~04:25 VPS time (/root/bedrock/sets/golive-sets.sh). Facts: ./wiki/guilds.ts, /root/launch/CHANGELOG.md.
+ * 2026-12-12 "guild-boss-update": see the comment on that entry.
  */
 export interface PatchNote {
   slug: string
@@ -20,6 +21,47 @@ export interface PatchNote {
 }
 
 export const patchNotes: PatchNote[] = [
+  {
+    // Live since the survival restart 2026-12-12 05:43-05:49 PH time (/root/launch/restart-1212b/go.sh): KasadyaGuild 1.2.0
+    // (guild boss, guildboss.yml: Fri/Sat/Sun 20:00 Asia/Manila, boss aloc, rewards money 50000, epic key, xp 5, points 50,
+    // loot-rolls 2, guild-bank 250000, min 0.5%) incl. 1.1.2 (InfiniteFishing catches count, /guilds all-guilds menu),
+    // KasadyaHealthCap (mob health limit). Facts: ./wiki/guilds.ts, /root/launch/CHANGELOG.md.
+    // Enchants: KasadyaEnchant 1.0.0 (/usebook) live 2026-12-10 12:19, 1.1.0 (Tinkerer/Alchemist tap menus) live with the
+    // restart 2026-12-12 03:04; never in a note before. Facts: ./wiki/custom-enchants.ts.
+    slug: 'guild-boss-update',
+    title: 'Guild Boss Update',
+    date: '2026-12-12',
+    summary: 'Every Friday, Saturday and Sunday at 8 PM (PH time) a guild boss appears, and the guild that does the most damage wins the rewards.',
+    body: [
+      { type: 'h3', text: 'Guild Boss' },
+      {
+        type: 'list',
+        items: [
+          'Every **Friday, Saturday and Sunday at 8 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
+          'Type `/guild boss`, or tap **Guild Boss** in `/guild`, to see when the next boss comes, its health and the damage by guild. Join with `/guild boss join`, from 10 minutes before the boss appears.',
+          'Only guild members can fight. There is no PvP in the arena. If you die there, you drop your items and XP.',
+          'The boss does not leave: it stays until a guild takes it down, even through a restart. The more guild members join the fight, the more health it has.',
+          'The guild that does the **most damage** wins. Every member of that guild who did at least 0.5% of the boss\'s health gets **$50,000, an Epic crate key, 5 XP levels, 50 points and 2 boss loot items**. The guild bank gets **$250,000**.',
+          'Offline when the boss dies? Your rewards wait for your next join. Everything is on the [Guilds](/wiki/guilds#guild-boss) page.',
+        ],
+      },
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          'Fish you catch now count for your guild\'s fishing objective. Before, they did not count at all.',
+          '`/guilds` now shows every guild on the server. `/guild` is still your own guild\'s menu.',
+        ],
+      },
+      { type: 'h3', text: 'Enchants on a phone' },
+      {
+        type: 'list',
+        items: [
+          'Bedrock players can now put enchant books on their items by tapping: type `/usebook`, or tap **Use your books** in `/ce` or `/ae`. The Tinkerer and the Alchemist have tap menus too. See [Custom Enchants](/wiki/custom-enchants#on-a-phone-or-console).',
+        ],
+      },
+    ],
+  },
   {
     // All live since the survival restart 2026-12-10 07:52-07:54 VPS time. 05:33-05:41, no restart: EconomyShopGUI shops (ores repriced, nuggets/glowstone/shulker shell/arrow/
     // wither skull/creeper head added, sreload) + UpgradeableSpawners entities.yml drops for the 22 buyable mobs (admin reload;

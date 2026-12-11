@@ -27,7 +27,7 @@ import type { WikiPage } from '@/lib/content'
  * /fly + /tempfly = vote fly time on own or trusted plots.
  * 2026-12-02: /flyvoucher use (Skript flyvoucher.sk) uses the Fly Voucher in the main hand, same as right-clicking it.
  * 2026-12-08: KasadyaGrave 1.0.0: /grave (alias /graves) lists your graves; /grave tp [n] needs kasadyagrave.tp (LP vip+).
- * 2026-12-09: KasadyaGuild 1.0.0: /guild (alias /guilds) + subcommands, /gchat (alias /guildchat; EssentialsX owns /gc). See ./guilds.ts.
+ * 2026-12-09: KasadyaGuild 1.0.0: /guild + subcommands (/guilds = every guild since 1.1.2, 2026-12-12; /guild boss since 1.2.0, 2026-12-12), /gchat (alias /guildchat; EssentialsX owns /gc). See ./guilds.ts.
  * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
  *   click / tap (Menus.java), so it works the same on Bedrock and phones.
  * 2026-12-06: KasadyaForms 1.0.0 (own plugin, survival + hub, bridge on the proxy): /bedrockmenus [forms|chest] (alias /bmenus,
@@ -151,12 +151,14 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/guild', description: 'The guild menu: every member with their head, level, bank, land, home and invites.' },
+        { command: '/guilds', description: 'Every guild on the server, highest level first.' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
         { command: '/guild invite <player>', description: 'Invite a player to your guild.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank.' },
         { command: '/guild claim', description: 'Claim land in the Wild: first 3 × 3 chunks around you ($3,000,000), then one chunk next to it ($333,333).' },
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds and where you can claim.' },
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
+        { command: '/guild boss', description: 'The Guild Boss: Friday, Saturday and Sunday 8 PM (PH time). Join with `/guild boss join`.' },
         { command: '/gchat <message>', description: 'Talk in guild chat.' },
       ],
     },
@@ -179,8 +181,11 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/ae', description: 'The custom enchants menu with the Enchant Guide and Build Ideas. `/enchants` works too.' },
+        { command: '/ae guide', description: 'Every custom enchant per item.' },
+        { command: '/ae info <enchantment>', description: 'What one enchant does and which items it goes on.' },
         { command: '/enchanter', description: 'Buy enchant books with XP. `/e` and `/ce` work too.' },
-        { command: '/tinkerer', description: 'Trade books for Magic Dust and XP.' },
+        { command: '/usebook', description: 'Put a book, scroll or dust on an item by tapping. Made for phones.' },
+        { command: '/tinkerer', description: 'Trade books for dust, enchanted gear for XP.' },
         { command: '/alchemist', description: 'Combine books and dust.' },
       ],
     },
