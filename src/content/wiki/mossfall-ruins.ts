@@ -11,8 +11,8 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  * - Guard: teleports in/out only at safe spots, commands outside safe spots only msg/tell/w/whisper/m/t/pm/r/reply/mail/helpop/
  *   report/dungeon/list/ping/rules/discord/ignore, combat-seconds 12 (no safe spot after a PvP hit), no elytra/fly, blocks and
  *   containers protected, keep-inventory false on death, respawn at /spawn
- * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 15/30/50/80 since the 2026-12-02 tuning), fragment-chance
- *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 3000, fragments 16, max 8 each,
+ * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 23/54/115/240 since 2026-12-12 (owner: x1.5/x1.8/x2.3/x3 of the 2026-12-02 15/30/50/80)), fragment-chance
+ *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 4500 (2026-12-12, was 3000), fragments 16, max 8 each,
  *   min-share 2 %, rolls 1 + share x 6, top damage +1), safe spots (The Heart + 6 camps)
  * - 2026-12-03: the bosses are MythicMobs bosses (Reaper, the Necromancer, Argos; DungeonTrader MF_BOSSES) in Tier V arenas.
  * - 2026-12-06 (owner: "the boss fight drop is too low"): max-fragments-each 16, own drops silver 2-4 always / gold 35 % / relic 15 %,
@@ -26,7 +26,7 @@ export const mossfallRuins: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 6,
-  updated: '2026-12-06',
+  updated: '2026-12-12',
   keywords: [
     'mossfall',
     'mossfall ruins',
@@ -84,10 +84,10 @@ export const mossfallRuins: WikiPage = {
       caption: 'Further from The Heart = stronger monsters and better loot',
       head: ['Tier', 'Where', 'Monsters', 'XP a kill', 'Key Fragment chance'],
       rows: [
-        ['I Mossy Streets', 'Up to 50 blocks from the center', 'Zombies, skeletons, spiders, husks (normal strength)', '15', '3%'],
-        ['II Old Quarter', '50 to 85 blocks', 'Adds strays, creepers and witches. 1.6 x health, chainmail', '30', '6%'],
-        ['III Broken Wards', '85 to 115 blocks', 'Wither skeletons, vindicators, pillagers and more. 2.3 x health, iron gear', '50', '10%'],
-        ['IV The Thornwall', 'Past 115 blocks, along the walls', 'Wither skeletons, vindicators, piglin brutes, blazes, evokers. 3.2 x health, diamond gear', '80', '15%'],
+        ['I Mossy Streets', 'Up to 50 blocks from the center', 'Zombies, skeletons, spiders, husks (normal strength)', '23', '3%'],
+        ['II Old Quarter', '50 to 85 blocks', 'Adds strays, creepers and witches. 1.6 x health, chainmail', '54', '6%'],
+        ['III Broken Wards', '85 to 115 blocks', 'Wither skeletons, vindicators, pillagers and more. 2.3 x health, iron gear', '115', '10%'],
+        ['IV The Thornwall', 'Past 115 blocks, along the walls', 'Wither skeletons, vindicators, piglin brutes, blazes, evokers. 3.2 x health, diamond gear', '240', '15%'],
       ],
     },
     {

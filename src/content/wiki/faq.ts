@@ -29,6 +29,12 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - 2026-12-09: Simple Voice Chat (owner chose it): voicechat-bukkit 2.6.27 on survival + voicechat-velocity 2.6.26 on the proxy
  *   (proxy UDP 25565 -> survival). Proximity voice + groups; force_voice_chat off (playing without the mod is fine); the hub has
  *   no voice chat; Bedrock cannot use it. Default key V opens the voice chat menu.
+ * - 2026-12-12 (TPS set, live after the survival restart): RoseStacker 1.5.42 (/root/stack/rsconfig.py): enabled-worlds world,
+ *   world_nether, world_the_end, PlotWorld; mythicmobs-allow-stacking false; dont-stack-custom-named true; tamed + different owners
+ *   never; off for VILLAGER ZOMBIE_VILLAGER IRON_GOLEM ARMADILLO BEE PIGLIN FROG TURTLE (+ bosses/rare mobs); kill-entire-stack-on-death
+ *   false, whole stack on FALL LAVA FIRE FIRE_TICK HOT_FLOOR DROWNING SUFFOCATION CONTACT VOID; drop-accurate-items/exp true;
+ *   CHICKEN multiply-egg-drops, SHEEP shear-all-sheep-in-stack; no item/block/spawner stacking (UpgradeableSpawners keeps its own
+ *   "Skeleton - 3x" stacks). ClearLag mob-breeding-limiter: 40 mobs within 16 blocks. Tested in a throwaway server 2026-12-12.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -40,8 +46,8 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-09',
-  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat'],
+  updated: '2026-12-12',
+  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag'],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
     { type: 'h2', text: 'Joining' },
@@ -98,6 +104,11 @@ export const faq: WikiPage = {
       type: 'p',
       text: 'The plot world blocks breeding, spawn eggs, natural mob spawning and spawner mobs. Build animal and mob farms in the Wild.',
     },
+    { type: 'h3', text: 'Why does a mob have a number over its head, like 12x?' },
+    {
+      type: 'p',
+      text: 'To keep the server fast, mobs of the same kind standing close together in the Wild, the Nether, the End and on plots merge into one mob with a number. You kill them one at a time, and each one drops its own loot and XP. A fall, lava, fire, magma or drowning kills the whole stack at once, so mob farms still work. A chicken stack lays eggs for every chicken, and shearing a sheep stack shears every sheep. These never merge: mobs with a name tag, tamed pets, villagers, zombie villagers, iron golems, armadillos, bees, piglins, frogs, turtles, bosses, and every monster in the dungeons, the delves and Mossfall Ruins. Spawner mobs keep their own stacks. Animals stop breeding when 40 mobs already stand within 16 blocks.',
+    },
     { type: 'h3', text: 'Why did my TNT or creeper not break anything?' },
     {
       type: 'p',
@@ -126,7 +137,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. All three take 1 to 5 players. In the Lab of Horrors click Play Solo. For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
+      text: `Yes. All three take 1 to 5 players. For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

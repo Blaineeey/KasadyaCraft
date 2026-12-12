@@ -22,6 +22,60 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // STAGED for the survival restart (/root/launch/restart-1212e/go.sh, owner OK pending): KasadyaDelves 1.11.0 (Lab of Horrors
+    // inside KasadyaDelves, 12 copies L1..L12 in world dungeons, MythicDungeons + KasadyaDungeon removed, lab-data.yml taken over from
+    // KasadyaDungeon/data.yml; delve copies slots-per-map 12, map-copies B 3; Rootbound room doors script-C.json; /dchat party chat);
+    // delve + Lab XP buff (/root/dxp; Mossfall part live 2026-12-12 08:22 without a restart, never in a note before); TPS set
+    // (/root/stack: RoseStacker vanilla only, simulation-distance 4, ClearLag breeding 40 within 16). The guild 1.2.1 arena sidebar of the
+    // same restart is the last line of the Guild Boss entry. Facts: ./wiki/dungeon.ts, ./wiki/delves.ts, ./wiki/delve-facts.ts,
+    // ./wiki/rootbound-foundry.ts, ./wiki/mossfall-ruins.ts, ./wiki/faq.ts, ./wiki/plots.ts. Set the date to the day of the restart.
+    slug: 'dungeon-update',
+    title: 'Dungeon Update',
+    date: '2026-12-12',
+    summary: 'Every party now gets its own copy of the Lab of Horrors and of the delves, 12 of each, and all dungeons give more XP.',
+    body: [
+      { type: 'h3', text: 'Lab of Horrors' },
+      {
+        type: 'list',
+        items: [
+          'Every party now plays in **its own copy** of the lab. There are 12 copies, so up to 12 groups can play at the same time, and you never see other runs. When all 12 are in use, your party waits in a short queue and starts by itself.',
+          'The lab now runs on the same dungeon system as the delves. The rooms, monsters, Draedon, supply and raid chests, points and the 5 paid clears a day are the same, and your clears so far carry over.',
+          'Open the Lab page with `/dungeon lab`, or with `/dungeon` and a click on **Lab of Horrors**. Use **Play solo**, **Party**, **Quick join** or **Open parties** there. Invite friends with `/dungeon invite <name>`; they click **Accept an invite**.',
+          'Inside, the whole party stands at the lab gate together to open it, and each door opens when its room is cleared. Everything is on the [Lab of Horrors](/wiki/dungeon) page.',
+          '`/dchat <message>` still talks to just your party, now in the delves too. The old commands `/mr`, `/md` and `/room` are gone.',
+        ],
+      },
+      { type: 'h3', text: 'Delves' },
+      {
+        type: 'list',
+        items: [
+          'Gloomhold Keep and The Rootbound Foundry now have **12 copies each** (3 before), so 12 groups can play each delve at the same time, each in its own copy.',
+          'In The Rootbound Foundry the way on now stays shut until you win the room on floors 1 and 4: after the Root Mound, the Necromancer, the escort of Hesk, the Pilgrim Road and the Reaper. Optional rooms stay open. See [The Rootbound Foundry](/wiki/rootbound-foundry).',
+        ],
+      },
+      { type: 'h3', text: 'More XP in every dungeon' },
+      {
+        type: 'list',
+        items: [
+          '**Mossfall Ruins**: monsters give 1.5 to 3 times more XP, the deeper the more: 23, 54, 115 and 240 XP from the outer streets to the Thornwall. Bosses give 4,500 XP (3,000 before). See [Mossfall Ruins](/wiki/mossfall-ruins).',
+          '**Lab of Horrors**: monsters now give XP (they gave none before), the Draedon Disciple 375, and Draedon gives **1,500 XP** to everyone in the boss room.',
+          '**Gloomhold Keep** now gives XP for every kill too: 18 for a monster, 60 for an elite or mini boss and 1,500 from the boss.',
+          '**The Rootbound Foundry**: 1.5 times more XP: 18 for a troop, 60 for an elite, 300 for a warden and 1,500 from the boss.',
+        ],
+      },
+      { type: 'h3', text: 'Less lag' },
+      {
+        type: 'list',
+        items: [
+          'Mobs of the same kind standing close together in the Wild, the Nether, the End and on plots now merge into one mob with a number over its head. You still kill them one at a time and each drops its own loot and XP; falls, lava, fire and drowning kill the whole stack, so mob farms keep working. Dungeon monsters never stack. More in the [FAQ](/wiki/faq).',
+          'Villagers, iron golems, bees, armadillos, frogs, turtles and piglins never stack, so their farms work as before.',
+          'Animals no longer breed when 40 or more mobs are within 16 blocks.',
+          'Farms and redstone now run while a player is within about 64 blocks (4 chunks); further away they pause until someone comes back.',
+        ],
+      },
+    ],
+  },
+  {
     // Live since the survival restart 2026-12-12 05:43-05:49 PH time (/root/launch/restart-1212b/go.sh): KasadyaGuild 1.2.0
     // (guild boss, guildboss.yml: Fri/Sat/Sun 20:00 Asia/Manila, boss aloc, rewards money 50000, epic key, xp 5, points 50,
     // loot-rolls 2, guild-bank 250000, min 0.5%) incl. 1.1.2 (InfiniteFishing catches count, /guilds all-guilds menu),
@@ -42,6 +96,7 @@ export const patchNotes: PatchNote[] = [
           'Only guild members can fight. There is no PvP in the arena. If you die there, you drop your items and XP.',
           'The boss does not leave: it stays until a guild takes it down, even through a restart. The more guild members join the fight, the more health it has.',
           'The guild that does the **most damage** wins. Every member of that guild who did at least 0.5% of the boss\'s health gets **$50,000, an Epic crate key, 5 XP levels, 50 points and 2 boss loot items**. The guild bank gets **$250,000**.',
+          'In the arena your sidebar shows the boss\'s health, your guild\'s damage, your own damage and the top 5 guilds.',
           'Offline when the boss dies? Your rewards wait for your next join. Everything is on the [Guilds](/wiki/guilds#guild-boss) page.',
         ],
       },

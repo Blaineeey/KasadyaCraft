@@ -14,6 +14,7 @@ import { voteRewards } from '@/lib/vote'
  *   KasadyaPlotFly (kasadya.plotfly.here: plot owner or trusted, checked 5x a second; leaving the plot = fly off at once).
  * - Fly Vouchers (2026-12-02): Skript flyvoucher.sk, paper items from the vote crate (15 min / 30 min / 1 hour); right-click or
  *   /flyvoucher use adds the time (not used if it would go over the 8 hour cap); tradeable, the server shop refuses lore items.
+ * - 2026-12-12 (TPS set, live after the survival restart): server.properties simulation-distance 4 (was 5; 6 before 2026-12-12).
  */
 export const plots: WikiPage = {
   slug: 'plots',
@@ -22,7 +23,7 @@ export const plots: WikiPage = {
   icon: 'plot',
   category: 'basics',
   order: 3,
-  updated: '2026-12-02',
+  updated: '2026-12-12',
   keywords: ['/plot auto', '/plot home', '/plot add', '/plot trust', '/plot visit', '/fly', '/tempfly', 'fly time', 'fly voucher', '/flyvoucher', 'plotsquared', 'claim', 'base', 'land', 'protect', 'build'],
   related: ['player-shops', 'world-and-warps', 'spawners', 'ranks'],
   body: [
@@ -103,7 +104,7 @@ export const plots: WikiPage = {
       type: 'table',
       head: ['Thing', 'On your plot?'],
       rows: [
-        ['Building, crops, redstone', 'Yes. Auto farms, hopper lines, observer clocks and piston clocks keep running while a player is within about 80 blocks (5 chunks); further away they pause until someone comes back. Only a very fast clock (like a 1-tick clock) gets switched off, sooner when the server is lagging: you see smoke on it. Build it slower and start it again.'],
+        ['Building, crops, redstone', 'Yes. Auto farms, hopper lines, observer clocks and piston clocks keep running while a player is within about 64 blocks (4 chunks); further away they pause until someone comes back. Only a very fast clock (like a 1-tick clock) gets switched off, sooner when the server is lagging: you see smoke on it. Build it slower and start it again.'],
         ['Chest shops', 'Yes. See [Player shops](/wiki/player-shops).'],
         ['Iron golems and snow golems you build', 'Yes'],
         ['Natural mob spawning', 'No'],

@@ -147,7 +147,7 @@ export const guilds: WikiPage = {
       items: [
         { title: 'Get ready', text: 'Chat announces the boss 30, 10, 5 and 1 minutes before it comes. The arena opens 10 minutes before. Bring your best gear, food and a bow.' },
         { title: 'Join the fight', text: 'Type `/guild boss` and tap **Join the fight**, or type `/guild boss join`. Only guild members can go in.', command: '/guild boss join' },
-        { title: 'Hit it hard', text: 'Every bit of damage counts for your guild: swords, axes, arrows, tridents, tamed wolves and your pet\'s damage boost. The action bar shows the boss\'s health and where your guild ranks.' },
+        { title: 'Hit it hard', text: 'Every bit of damage counts for your guild: swords, axes, arrows, tridents, tamed wolves and your pet\'s damage boost. In the arena your sidebar shows the boss\'s health, your guild and its damage, your own damage and the top 5 guilds.' },
         { title: 'Win', text: 'When the boss dies, the guild with the most damage wins. You have 60 seconds to pick up anything you dropped, then everyone goes back to spawn and the rewards arrive.' },
       ],
     },
