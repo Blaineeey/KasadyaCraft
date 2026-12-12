@@ -13,7 +13,7 @@ import type { ItemKey } from '@/lib/item-icons'
  * - config.yml: max-players 5, respawn-delay-seconds 10, protection-seconds 5, rejoin-seconds 300,
  *   time-limit-seconds 2700, idle warn 360 / end 480, starts-per-day 0 (no limit, live), run-cooldown-seconds 300 (live, since
  *   2026-11-27: wait after a run ends or after leaving one), short-runs limit 3 / cooldown 600,
- *   party-leave seconds 120, start-countdown-seconds 8, slots-per-map 3, bedrock damage-dealt 1.12 / damage-taken 0.92,
+ *   party-leave seconds 120, start-countdown-seconds 8, slots-per-map 3 (12 since 1.11.0, 2026-12-12; map-copies B: 3), bedrock damage-dealt 1.12 / damage-taken 0.92,
  *   max-armor-wear 1, armor-wear-chance 0.5, commands-inside, blocked-items (AltarSMP legendary weapons), dungeon-hub true
  * - balance.json rules: lives base 2 + per_player 3, golden_apple_cooldown_s 30, totems_per_run 1, Strength clamped to I
  * - rewards.yml (= balance.json rewards): points A 30 / B 45, first-of-day 15, paid-clears-per-day 3, rank S 1.2 A 1.1 B 1.0
@@ -33,7 +33,7 @@ import type { ItemKey } from '@/lib/item-icons'
  * The owner can retune config.yml, rewards.yml and loot.yml: re-read them before every release.
  */
 
-export const DELVES_CHECKED = '2026-12-05'
+export const DELVES_CHECKED = '2026-12-12'
 
 export type DelveId = 'gloomhold' | 'rootbound'
 export type DelveRank = 'S' | 'A' | 'B' | 'C'
@@ -58,8 +58,8 @@ export const DELVE_RULES = {
   shortRunCooldownMinutes: 10,
   leaveVoteMinutes: 2,
   startCountdownSeconds: 8,
-  /** slots-per-map: copies of each delve that can run at the same time. */
-  copiesPerDelve: 3,
+  /** slots-per-map: copies of each delve that can run at the same time (12 since KasadyaDelves 1.11.0, 2026-12-12). */
+  copiesPerDelve: 12,
   goldenAppleCooldownSeconds: 30,
   /** KingBoss / RunImpl.telegraphTicks: 30 ticks, 40 with a Bedrock player in the run. */
   floorWarningSeconds: 1.5,
@@ -217,6 +217,9 @@ export function vaultText(d: DelveInfo): string {
  * loot.yml common_C / uncommon_C / rare_C (weights add up to 100, so they are percent), extra_C, odds.warden, mob-drops.C, mob-xp.C;
  * rewards.yml pet-egg.C and clear-drops C; scriptC/build_script.py EXTRA (0.5); reward/DelveRewards.XP_RANGE (24 blocks).
  */
+/** Gloomhold Keep monster XP: loot.yml mob-xp.A, new 2026-12-12 (owner: dungeon XP buff; Gloomhold had none). Same numbers as the Foundry. */
+export const GLOOMHOLD_XP = { monster: 18, elite: 60, minion: 5, boss: 1500, rangeBlocks: 24 } as const
+
 export const FOUNDRY_LOOT = {
   common: '1 to 3 Bronze Dungeon Coins (42%), 1 to 3 Key Fragments (34%), an Undeciphered Book (Common) (16%) or a Silver Dungeon Coin (8%)',
   uncommon: 'A Silver Dungeon Coin (30%), 2 to 4 Key Fragments (30%), 3 to 6 Bronze Dungeon Coins (18%), an Undeciphered Book (Rare) (14%) or a Raw Hextech (8%)',
@@ -224,14 +227,14 @@ export const FOUNDRY_LOOT = {
   onTop: '1 or 2 Bronze Dungeon Coins (60%) and a Silver Dungeon Coin (8%)',
   /** odds.warden: the chest a warden leaves, percent per item */
   wardenOdds: { common: 25, uncommon: 70, rare: 5 },
-  /** mob-drops.C and mob-xp.C: [kind, XP, drops] */
+  /** mob-drops.C and mob-xp.C: [kind, XP, drops]. XP x1.5 since 2026-12-12 (owner: dungeon XP buff; was 12/40/3/200, boss 1000) */
   kills: [
-    ['Troop', 12, '1 or 2 Bronze (12%), a Key Fragment (8%), a Silver (1.5%), an Undeciphered Book (Common) (1%)'],
-    ['Elite troop (glowing)', 40, '2 to 4 Bronze (50%), 1 to 3 Key Fragments (35%), a Silver (15%), an Undeciphered Book (Rare) (2%), a Raw Hextech (1.5%)'],
-    ['Minion of a warden', 3, 'A Bronze (8%)'],
-    ['Warden', 200, '2 to 4 Key Fragments (80%), a Silver (60%), an Undeciphered Book (Rare) (15%), a Raw Hextech (8%), a Gold (4%)'],
+    ['Troop', 18, '1 or 2 Bronze (12%), a Key Fragment (8%), a Silver (1.5%), an Undeciphered Book (Common) (1%)'],
+    ['Elite troop (glowing)', 60, '2 to 4 Bronze (50%), 1 to 3 Key Fragments (35%), a Silver (15%), an Undeciphered Book (Rare) (2%), a Raw Hextech (1.5%)'],
+    ['Minion of a warden', 5, 'A Bronze (8%)'],
+    ['Warden', 300, '2 to 4 Key Fragments (80%), a Silver (60%), an Undeciphered Book (Rare) (15%), a Raw Hextech (8%), a Gold (4%)'],
   ] as [string, number, string][],
-  bossXp: 1000,
+  bossXp: 1500,
   xpRangeBlocks: 24,
   /** 2026-12-06 (1.10.0): all five rarities, the rare ones rarer (was rare 70, epic 25, legendary 5); same numbers as BOSS_EGG_HARD in ../facts.ts */
   petEgg: { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 },

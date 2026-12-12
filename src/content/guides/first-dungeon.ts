@@ -44,9 +44,9 @@ export const firstDungeon: Guide = {
       type: 'steps',
       items: [
         { title: 'Go to the dungeon hall', text: 'It is at spawn. Say hi to the Dungeon Guard on the way in.', command: '/warp dungeon' },
-        { title: 'Open the dungeon menu', text: 'Talk to the Dungeon Master, or type the command and click **Lab of Horrors**. Click **Play Solo** to jump straight in, or **Play with Friends** to make a party.', command: '/dungeon' },
-        { title: 'Bring your friends', text: 'Click **Invite a Friend** and type their name. They can also open the same menu and use **Join a Party** or **Accept an Invite**. No friends online? **Quick Match** teams you up with other players.' },
-        { title: 'Start and meet at the gate', text: 'Click **Start Dungeon**. Inside, the whole party stands at the lab gate together to open it.' },
+        { title: 'Open the Lab page', text: 'Talk to the Dungeon Master, or type `/dungeon` and click **Lab of Horrors**. Click **Play solo** to go in after a short countdown, or **Party** to make a party.', command: '/dungeon lab' },
+        { title: 'Bring your friends', text: 'Type `/dungeon invite <name>`; your friend clicks **Accept an invite** on the Lab page. No friends online? **Quick join** puts you in an open Lab party, or opens one.' },
+        { title: 'Start and meet at the gate', text: 'The leader clicks Start (or types `/dungeon start`). Your party gets its own copy of the lab, so no other run gets in your way. Inside, the whole party stands at the lab gate together to open it.' },
       ],
     },
     {
@@ -117,7 +117,7 @@ export const firstDungeon: Guide = {
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Need to leave a run early? Type `/dungeon` and click **Leave Dungeon**, or type `/dungeon leave`. Alone you leave at once. In a party the others are asked: you all leave together when everyone agrees, or after 2 minutes anyway.',
+      text: 'Need to leave a run early? Type `/dungeon` and click **Leave**, or type `/dungeon leave`. Alone you leave at once. In a party the others are asked: you all leave together when everyone agrees, or after 2 minutes anyway.',
     },
   ],
 }

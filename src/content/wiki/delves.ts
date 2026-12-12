@@ -7,6 +7,7 @@ import {
   DELVES,
   DELVES_CHECKED,
   FOUNDRY_LOOT,
+  GLOOMHOLD_XP,
   keyChanceText,
   livesFor,
   vaultText,
@@ -150,7 +151,7 @@ export const delves: WikiPage = {
       items: [
         'You cannot start while you are in combat or inside the Lab of Horrors.',
         'Legendary weapons are not allowed. The menu tells you which one to store first.',
-        `Each delve runs ${DELVE_RULES.copiesPerDelve} groups at the same time. If all copies are in use, try again in a moment.`,
+        `Each delve has ${DELVE_RULES.copiesPerDelve} copies, so ${DELVE_RULES.copiesPerDelve} groups can play at the same time, each in its own copy where nobody else gets in. If all copies are in use, your party waits in a queue and starts by itself.`,
       ],
     },
     { type: 'h2', text: 'Finding your way' },
@@ -275,7 +276,7 @@ export const delves: WikiPage = {
     { type: 'p', text: PET_EGG_LINE },
     {
       type: 'p',
-      text: `In ${C.name} every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks and dungeon items to the one who kills it, and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,
+      text: `In both delves every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks (${GLOOMHOLD_XP.monster} for a monster, ${GLOOMHOLD_XP.elite} for an elite), and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. In ${C.name} kills also drop dungeon items for the one who kills. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,
     },
     { type: 'h3', text: 'Rank' },
     {

@@ -1,5 +1,5 @@
 import type { WikiPage } from '@/lib/content'
-import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, keyChanceText, livesFor, vaultText } from './delve-facts'
+import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, GLOOMHOLD_XP, keyChanceText, livesFor, vaultText } from './delve-facts'
 
 /*
  * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0, resources/script-A.json (id gloomhold, the live copy):
@@ -236,6 +236,10 @@ export const gloomholdKeep: WikiPage = {
     {
       type: 'p',
       text: `You get ${DELVE_REWARDS.paidClearsPerDay} paid clears a day, both delves together. Ranks, the vault and who gets paid are explained on [Delves](/wiki/delves#rewards).`,
+    },
+    {
+      type: 'p',
+      text: `Every kill gives XP to everyone within ${GLOOMHOLD_XP.rangeBlocks} blocks: ${GLOOMHOLD_XP.monster} for a monster, ${GLOOMHOLD_XP.elite} for an elite or a mini boss, ${GLOOMHOLD_XP.minion} for a summoned minion. ${D.boss} gives ${GLOOMHOLD_XP.boss.toLocaleString('en-US')} XP to everyone alive in the run.`,
     },
     { type: 'h2', text: 'Tips' },
     {

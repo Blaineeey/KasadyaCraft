@@ -4,6 +4,15 @@ import { HEXTECH_TAG } from './locksmith'
 import { PET_EGG_LINE } from '@/content/facts'
 
 /*
+ * - 2026-12-12 KasadyaDelves 1.11.0 (owner: "make the dungeon instance only one ... they cant see each runs", "migrate lab of horror into
+ *   kasadyadelves", "Keep Lab rules"): the Lab runs inside KasadyaDelves; MythicDungeons and KasadyaDungeon are removed. 12 copies of the
+ *   map 512 blocks apart in world dungeons, every party its own copy, a queue when all are in use (party waits, starts by itself).
+ *   Same rooms, monsters, doors, boss, raid and supply chests, points, 5 paid clears, respawns. Lab page: /dungeon lab (Play solo, Party,
+ *   Accept an invite, Quick join, Open parties, Codex, Locksmith). Party start: /dungeon start. Gate: everybody stands at it.
+ *   /dchat = party chat of KasadyaDelves (was MythicDungeons'). /mr, /md and /room are gone.
+ * - 2026-12-12 (owner: dungeon XP buff, live after the survival restart): MythicMobs mobs/LabOfHorrors/loh.yml `- exp N` drop lines
+ *   (the monsters dropped 0 XP before: PreventOtherDrops, no exp line), 1.5x a vanilla monster of the same health (5 XP per 20 health);
+ *   skills/LabOfHorrors/draedon.yml draedon_death: `minecraft:xp add <target.name> 1500 points` @PlayersInRadius{r=64} (once, Cooldown 9999).
  * Sources (read-only, 2026-11-25):
  * - plugins/MythicDungeons/groups/LabOfHorrors/general.yml: MinPlayer 1, MaxPlayer 5, DeathLimit none, AutoRespawn,
  *   TeleportTo CHECKPOINT, KeepInventory/KeepExperience true, BlockBreak/BlockPlace false, BlockPvP true,
@@ -29,7 +38,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-12-06',
+  updated: '2026-12-12',
   keywords: [
     'dungeon',
     'lab of horrors',
@@ -38,8 +47,10 @@ export const dungeon: WikiPage = {
     '/dungeon',
     'play solo',
     'quick match',
-    '/mr',
     'party',
+    'copies',
+    'queue',
+    '/dchat',
     'raid chest',
     'chamber key',
     '/locksmith',
@@ -47,7 +58,6 @@ export const dungeon: WikiPage = {
     'hextech',
     '/dungeoninfo',
     '/codex',
-    'mythicdungeons',
     'disciple',
   ],
   related: ['dungeon-items', 'delves', 'commands', 'economy'],
@@ -64,8 +74,9 @@ export const dungeon: WikiPage = {
         ['Players', '1 to 5 per run'],
         ['Cost to enter', 'Free. No cooldown, no entry fee.'],
         ['Time limit', '2 hours per run'],
+        ['Your own copy', 'Every party plays its own copy of the lab (12 copies), so you never meet other runs. When all 12 are in use, your party waits in a short queue and starts by itself.'],
         ['If you die', 'You respawn at the last door you reached, or inside the boss room during the fight. You keep your items and XP and cannot be hurt for 5 seconds.'],
-        ['Inside', 'Adventure mode: no breaking or placing blocks, no PvP, most commands blocked. `/dungeon`, `/dungeoninfo` and `/locksmith` work.'],
+        ['Inside', 'Adventure mode: no breaking or placing blocks, no PvP, most commands blocked. `/dungeon`, `/dungeoninfo`, `/locksmith`, `/dchat` and private messages work.'],
         [
           'Points',
           `${DUNGEON.pointsPerClear} points per clear, ${DUNGEON.firstClearBonus} more for your first clear of the day. ${DUNGEON.paidClearsPerDay} paid clears a day; later clears still count for the leaderboard.`,
@@ -79,12 +90,12 @@ export const dungeon: WikiPage = {
       items: [
         { title: 'Go to the entrance', text: 'The Dungeon Guard and Dungeon Master NPCs wait there.', command: '/warp dungeon' },
         {
-          title: 'Open the dungeon menu',
-          text: `Talk to the Dungeon Master, or type the command and click **Lab of Horrors**. Its card shows a **Today** block: paid clears used (like ■■□□□ 2/${DUNGEON.paidClearsPerDay}), supply chests looted (out of ${DUNGEON.supplyChestsPerDay}) and the points of your next clear. Play Solo starts a run right away. Play with Friends makes a party.`,
-          command: '/dungeon',
+          title: 'Open the Lab page',
+          text: `Talk to the Dungeon Master, or type \`/dungeon\` and click **Lab of Horrors**. Its card shows a **Today** block: paid clears used (like ■■□□□ 2/${DUNGEON.paidClearsPerDay}), supply chests looted (out of ${DUNGEON.supplyChestsPerDay}) and the points of your next clear. On the Lab page, **Play solo** starts after a short countdown and **Party** makes a party.`,
+          command: '/dungeon lab',
         },
-        { title: 'Fill your party', text: 'Invite a Friend, or let friends use Join a Party or Accept an Invite from the same menu. Quick Match groups you with other players. A run holds up to 5 players.' },
-        { title: 'Start', text: 'Click Start Dungeon and the whole party is teleported in. Each door opens when its room is cleared.' },
+        { title: 'Fill your party', text: 'Invite friends with `/dungeon invite <name>`; they click **Accept an invite** on the Lab page. **Quick join** puts you in an open Lab party, or opens one, and **Open parties** lists them. A run holds up to 5 players.' },
+        { title: 'Start', text: 'The leader clicks Start (or types `/dungeon start`). After a short countdown the whole party is teleported into its own copy. Stand together at the gate to open it; each door opens when its room is cleared.' },
       ],
     },
     {
@@ -97,19 +108,19 @@ export const dungeon: WikiPage = {
     {
       type: 'table',
       caption: 'Health and damage are in hit points (2 points is 1 heart)',
-      head: ['Mob', 'Health', 'Damage', 'Watch out for', 'Drops'],
+      head: ['Mob', 'Health', 'Damage', 'XP', 'Watch out for', 'Drops'],
       rows: [
-        ['Infected Scientist', '40', '4', 'Throws poison, slowness and weakness potions', '{{infected-flesh}} Infected Flesh (10%)'],
-        ['Uncaged Subject', '35', '5', 'Fast. Can leave a poison cloud when it dies', '{{infected-flesh}} Infected Flesh (10%)'],
-        ['Half-Converted Researcher', '65', '10', 'Leaves a strong poison cloud when it dies', '{{infected-flesh}} Infected Flesh (10%)'],
-        ['Converted Undead', '25', '10', 'Can burst into Silver Parasites when killed', '{{infected-flesh}} Infected Flesh (10%)'],
-        ['Silver Parasite', '10', '3', 'Small, armoured and annoying', '{{infected-flesh}} Infected Flesh (10%)'],
-        ['Confused Hextechnologist', '100', 'None in melee', 'Keeps its distance and fires slowing Hex Bolts', '{{infected-flesh}} Infected Flesh (50%)'],
-        ['Draedon Disciple (room 7)', '1,000', '8', 'Hex Bolt and Hex Wave. Guards the portal to the boss', '1 to 3 {{infected-flesh}} Infected Flesh'],
+        ['Infected Scientist', '40', '4', '15', 'Throws poison, slowness and weakness potions', '{{infected-flesh}} Infected Flesh (10%)'],
+        ['Uncaged Subject', '35', '5', '13', 'Fast. Can leave a poison cloud when it dies', '{{infected-flesh}} Infected Flesh (10%)'],
+        ['Half-Converted Researcher', '65', '10', '24', 'Leaves a strong poison cloud when it dies', '{{infected-flesh}} Infected Flesh (10%)'],
+        ['Converted Undead', '25', '10', '9', 'Can burst into Silver Parasites when killed', '{{infected-flesh}} Infected Flesh (10%)'],
+        ['Silver Parasite', '10', '3', '4', 'Small, armoured and annoying', '{{infected-flesh}} Infected Flesh (10%)'],
+        ['Confused Hextechnologist', '100', 'None in melee', '38', 'Keeps its distance and fires slowing Hex Bolts', '{{infected-flesh}} Infected Flesh (50%)'],
+        ['Draedon Disciple (room 7)', '1,000', '8', '375', 'Hex Bolt and Hex Wave. Guards the portal to the boss', '1 to 3 {{infected-flesh}} Infected Flesh'],
       ],
     },
     { type: 'h2', text: 'Boss: Draedon' },
-    { type: 'p', text: 'Draedon has **2,048 health**. Here is what he throws at you:' },
+    { type: 'p', text: 'Draedon has **2,048 health**. Beat him and everyone in the boss room gets **1,500 XP**. Here is what he throws at you:' },
     {
       type: 'list',
       items: [

@@ -19,6 +19,9 @@ import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, FOUNDR
  *   the rest stay), every wave of the crater and Tiberius on the crater floor in the middle, a chest from every warden (reward: chest,
  *   loot.yml odds.warden), XP and dungeon-item drops for kills (mob-xp.C, mob-drops.C), only dungeon items in chests and vault, a Pet Egg
  *   every paid clear (pet-egg.C). Numbers in FOUNDRY_LOOT (./delve-facts.ts).
+ * - 1.11.0 (owner 2026-12-12 "have those walls in ... rootbound"): room doors = step "open" boxes in script-C.json (scriptC/build_script.py
+ *   ROOM_DOORS, checked by scriptC/check_doors.py): F1_S2 Root Mound, F1_S3 Necromancer, F4_S1 Hesk escort, F4_S2 Pilgrim Road, F4_S3 Reaper.
+ *   None on F2/F3/F5 (optional rooms or open pits). 12 copies (slots-per-map 12).
  * - rewards.yml / loot.yml key C and the dungeon drops of a paid clear (clear-drops C), via ./delve-facts.ts and the drops page.
  * - The in-game Dungeon Codex page (DeluxeMenus Dungeon-Codex-Rootbound, made by DungeonTrader/build_dungeon_trader.py) says the same
  *   things: keep them in step.
@@ -122,6 +125,7 @@ export const rootboundFoundry: WikiPage = {
         '**They hunt you.** Troops know where you are on their whole floor and come for the nearest player, however far. One that falls far behind jumps closer. No more running after them.',
         `**More come than you need.** When a step asks you to beat waves, ${F.extraTroopsPercent}% more troops come, but only the number on the goal has to die (the sidebar counts them: "5/8 slain"). The step ends there, and the rest stay to be hunted for XP and drops.`,
         '**Shut gates.** The gate to the next floor closes the whole doorway, up to the top, until the floor is done.',
+        '**Room doors.** On floors 1 and 4 the way on stays shut until that room is won: a door opens when the Root Mound is purged and when the Necromancer falls, and on floor 4 after the escort of Hesk, after his road is cleared and after the Reaper. Optional rooms stay open all the time.',
       ],
     },
     { type: 'h2', text: 'Floor by floor' },

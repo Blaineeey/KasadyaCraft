@@ -13,8 +13,8 @@ import type { WikiPage } from '@/lib/content'
  * - KasadyaDelves 1.0.0 (2026-11-26): /dungeon outside a run opens its Dungeons menu (config dungeon-hub true; the Lab of Horrors
  *   button opens the old menu). Words from core/command/DungeonCommands.java (leave, stay/no, agree/yes, cancel, vote, menu),
  *   ui/party/PartyService.WORDS + help() (solo, create, quick, invite, accept, decline, open, close, list, join, kick, promote,
- *   start, stop, leave, help) and the module commands guide, trail, codex, claim. Inside the Lab of Horrors /dungeon still goes
- *   to MythicDungeons, so the Lab of Horrors section below is unchanged.
+ *   start, stop, leave, help) and the module commands guide, trail, codex, claim. 2026-12-12 (KasadyaDelves 1.11.0): the Lab of
+ *   Horrors runs in KasadyaDelves too (/dungeon lab, invite, accept, start; /dchat = its party chat); /mr and /room are gone.
  * - Hub: KasadyaLobby (/survival /smp), Velocity KasadyaHub (/hub /lobby)
  * - GSit poses are rank perks since the GAMEPLAY FIXER round 2 (CHANGELOG 06:17-06:48, LP export 07:25): default has
  *   gsit.sit/lay/layback/bellyflop/spin/crawl = false; VIP gsit.sit, VIP+ gsit.lay/layback/bellyflop/spin, MVP gsit.crawl
@@ -42,7 +42,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-08',
+  updated: '2026-12-12',
   keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -234,15 +234,16 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/warp dungeon', description: 'Go to the dungeon entrance.' },
-        { command: '/dungeon', description: 'The dungeon menu. Click **Lab of Horrors** for its menu: play solo, make a party, quick match, join or accept an invite, start, or leave a run.' },
-        { command: '/mr invite <player>', description: 'Invite a friend to your party (the menu does this for you too).' },
-        { command: '/room accept <player>', description: 'Accept a party invite.' },
+        { command: '/dungeon lab', description: 'The Lab of Horrors page: play solo, make a party, quick join, open parties, accept an invite. `/dungeon` and a click on **Lab of Horrors** opens it too.' },
+        { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
+        { command: '/dungeon accept', description: 'Accept a party invite.' },
+        { command: '/dungeon start', description: 'Start the run of your party (leader). Your party gets its own copy of the lab.' },
         { command: '/dungeon leave', description: 'Leave a run. In a party the others are asked first, and you leave together.' },
         { command: '/dungeoninfo', description: 'The Dungeon Codex: mobs, boss and loot. `/codex` works too.' },
         { command: '/locksmith', description: 'Decipher dungeon books and trade Lab loot for crate keys.' },
         { command: '/dungeontrader', description: 'Every Dungeon Merchant trade: Chamber Keys, Tavern weapons, the Cleric Helmet, coin exchange. The merchant itself is at `/warp dungeon`.' },
         { command: '/dungeondrops', description: 'Every dungeon coin, boss relic and Lab material: where it drops and what it is for.' },
-        { command: '/dchat <message>', description: 'Talk only to your dungeon party.' },
+        { command: '/dchat <message>', description: 'Talk only to your dungeon party (Lab of Horrors and delves).' },
       ],
     },
     { type: 'h2', text: 'Delves' },
