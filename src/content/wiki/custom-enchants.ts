@@ -154,7 +154,7 @@ export const customEnchants: WikiPage = {
     { type: 'h2', text: 'Where they work' },
     {
       type: 'p',
-      text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. The safe zones of spawn and the duel pit have no lightning and no guards. In the delves, guards do not appear and Strength is capped at Strength I.',
+      text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. The safe zones of spawn and the duel pit have no lightning and no guards. In the delves, guards do not appear and Strength is capped at Strength I. Kill Aura only kills mobs with 100 health or less, so bosses and the big dungeon mobs never die from it in one hit. Snap (fishing rods) pulls a player you hooked towards you when you reel in. It works only on players, and only where PvP is on.',
     },
     { type: 'h2', text: 'Tinkerer and Alchemist' },
     {

@@ -14,6 +14,9 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 23/54/115/240 since 2026-12-12 (owner: x1.5/x1.8/x2.3/x3 of the 2026-12-02 15/30/50/80)), fragment-chance
  *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 4500 (2026-12-12, was 3000), fragments 16, max 8 each,
  *   min-share 2 %, rolls 1 + share x 6, top damage +1), safe spots (The Heart + 6 camps)
+ * - KasadyaDelves 1.11.1 (owner 2026-12-12: "uniform in all dungeon"): TAB sidebar "mossfall": zone (tier + name), PvP (On / Off, safe spot / In
+ *   combat Ns), objective (hunt / beat the boss near you + its status), bosses x/3 ready + next respawn, Key Fragments today, kills, players. STAGED
+ *   for restart-1212f (needs the owner's OK).
  * - 2026-12-03: the bosses are MythicMobs bosses (Reaper, the Necromancer, Argos; DungeonTrader MF_BOSSES) in Tier V arenas.
  * - 2026-12-06 (owner: "the boss fight drop is too low"): max-fragments-each 16, own drops silver 2-4 always / gold 35 % / relic 15 %,
  *   boss-loot with more coins, hextech, books, soulsteel and scrap; boss-egg (KasadyaDelves 1.10.0); the Dungeon Merchant buys the materials.
@@ -71,7 +74,7 @@ export const mossfallRuins: WikiPage = {
     },
     {
       type: 'p',
-      text: 'You arrive at **The Heart**, the safe plaza in the middle of the city. The further you walk from it, the stronger the monsters get.',
+      text: 'You arrive at **The Heart**, the safe plaza in the middle of the city. The further you walk from it, the stronger the monsters get. The sidebar on the right shows the tier you are in, whether PvP is on, the bosses that are ready, your Key Fragments today and your kills. In a boss arena it shows that boss and its health, or when it is back.',
     },
     { type: 'h2', text: 'Party: no friendly fire' },
     {

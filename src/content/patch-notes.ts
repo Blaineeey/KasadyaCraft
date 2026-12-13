@@ -22,13 +22,68 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
-    // STAGED for the survival restart (/root/launch/restart-1212e/go.sh, owner OK pending): KasadyaDelves 1.11.0 (Lab of Horrors
+    // Survival restart 2026-12-13 ~05:13 PH (/root/launch/restart-1212f/go.sh, owner: "make everything live"): KasadyaDelves 1.11.2 (1.11.1
+    // sidebars: TAB boards "lab" + "mossfall" like "delve", golive-1111.sh / tab_boards_1111.py; + the fix of the 2026-12-12 23:09 watchdog
+    // restart: forced respawn inside /dungeon leave), KasadyaFishBedrock 1.0.0 (./wiki/fishing.ts), KasadyaEnchant 1.2.0 (fishing enchants on
+    // InfiniteFishing catches), KasadyaGuild 1.2.2 (arena exit to the EssentialsX /spawn: 2 players suffocated 2026-12-12 20:01; rewards
+    // message + broadcast). Live earlier without a restart and never in a note: guild boss rewards 30 levels + 100 points (2026-12-12 21:10),
+    // stack kills max 20 (RoseStacker multikill, 2026-12-12 12:30), QuickShop Empty unset from group default (2026-12-13 00:47), Kill Aura
+    // max health > 100 stop (03:52), Snap HOOK_ENTITY players only (05:08). Pyro Axe (ExecutableItems, staff-given) left out on purpose.
+    // Facts: ./wiki/dungeon.ts, ./wiki/mossfall-ruins.ts, ./wiki/fishing.ts, ./wiki/guilds.ts, ./wiki/faq.ts, ./wiki/custom-enchants.ts,
+    // /root/launch/CHANGELOG.md. Restart done 05:17:14 PH, all 5 applied. Discord posted 2026-12-13 ~05:18 PH, no ping, message id 1581419746493075581.
+    slug: 'fishing-update',
+    title: 'Fishing Update',
+    date: '2026-12-13',
+    summary: 'Fishing works on Bedrock with games made for touch, the fishing enchants now work with custom fish, and every dungeon has a sidebar.',
+    body: [
+      { type: 'h3', text: 'Fishing' },
+      {
+        type: 'list',
+        items: [
+          '**Bedrock players can fish now.** Phones, tablets and consoles get five games made for touch: tap fast, tap at the right moment, hold sneak, dodge the snags, or one well-timed tap. A tap counts as a click. Java keeps its games.',
+          '**The fishing enchants work with custom fish.** Bait gives you the catch twice, Hook gives extra XP, and Lucky raises your rod luck by 1 while its Luck lasts. Auto Reel catches the fish the moment it bites, without the minigame. They work on rods you fish up too.',
+          '**Snap works.** It pulls a player you hooked towards you when you reel in, only where PvP is on. It never pulls mobs or bosses.',
+          'Everything about fishing is on the [Fishing](/wiki/fishing) page.',
+        ],
+      },
+      { type: 'h3', text: 'Dungeon sidebars' },
+      {
+        type: 'list',
+        items: [
+          '**Lab of Horrors**: the sidebar on the right shows the room you are in (1/7 to 7/7, then the boss and the raid room), what to do next, how many monsters are left or how much health Draedon has, the time and the time limit, your paid clears today, the supply chests you found, your kills and the size of your party.',
+          '**Mossfall Ruins**: the sidebar shows the tier you are in, whether PvP is on (or that you are in a safe spot, or in combat), your goal, how many bosses are ready and when the next one is back, your Key Fragments today, your kills and the players in the ruins. In a boss arena it shows that boss and its health, or when it is back.',
+          'The delves keep their sidebar, so all four dungeons now look the same.',
+        ],
+      },
+      { type: 'h3', text: 'Guild boss' },
+      {
+        type: 'list',
+        items: [
+          'Bigger rewards: each fighter of the winning guild now gets **30 XP levels** and **100 points** (5 levels and 50 points before). The loot rolls and the guild bank reward stay the same.',
+          'After the boss dies, everyone now goes back to the real spawn. Some players landed inside the ground before.',
+          'The winners see their rewards in chat right away, and chat tells everyone who won what.',
+        ],
+      },
+      { type: 'h3', text: 'Changes and fixes' },
+      {
+        type: 'list',
+        items: [
+          'Kill Aura no longer kills bosses in one hit: it only works on mobs with 100 health or less.',
+          'Other players can no longer empty your shop chest from the shop menu.',
+          'Stacked mobs: each kill now takes up to 20 mobs from the stack, whatever kills them, so mob farms keep working.',
+          'Fixed a server freeze that could happen when a player left a dungeon.',
+        ],
+      },
+    ],
+  },
+  {
+    // Live since the survival restart 2026-12-12 10:45-10:49 PH time (/root/launch/restart-1212e/go.sh): KasadyaDelves 1.11.0 (Lab of Horrors
     // inside KasadyaDelves, 12 copies L1..L12 in world dungeons, MythicDungeons + KasadyaDungeon removed, lab-data.yml taken over from
     // KasadyaDungeon/data.yml; delve copies slots-per-map 12, map-copies B 3; Rootbound room doors script-C.json; /dchat party chat);
     // delve + Lab XP buff (/root/dxp; Mossfall part live 2026-12-12 08:22 without a restart, never in a note before); TPS set
     // (/root/stack: RoseStacker vanilla only, simulation-distance 4, ClearLag breeding 40 within 16). The guild 1.2.1 arena sidebar of the
     // same restart is the last line of the Guild Boss entry. Facts: ./wiki/dungeon.ts, ./wiki/delves.ts, ./wiki/delve-facts.ts,
-    // ./wiki/rootbound-foundry.ts, ./wiki/mossfall-ruins.ts, ./wiki/faq.ts, ./wiki/plots.ts. Set the date to the day of the restart.
+    // ./wiki/rootbound-foundry.ts, ./wiki/mossfall-ruins.ts, ./wiki/faq.ts, ./wiki/plots.ts. Discord posted 10:52, message id 1581141127971733525.
     slug: 'dungeon-update',
     title: 'Dungeon Update',
     date: '2026-12-12',

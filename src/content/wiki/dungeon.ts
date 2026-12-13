@@ -10,6 +10,9 @@ import { PET_EGG_LINE } from '@/content/facts'
  *   Same rooms, monsters, doors, boss, raid and supply chests, points, 5 paid clears, respawns. Lab page: /dungeon lab (Play solo, Party,
  *   Accept an invite, Quick join, Open parties, Codex, Locksmith). Party start: /dungeon start. Gate: everybody stands at it.
  *   /dchat = party chat of KasadyaDelves (was MythicDungeons'). /mr, /md and /room are gone.
+ * - KasadyaDelves 1.11.1 (owner 2026-12-12: "have all objectives be in scoreboard so its uniform in all dungeon"): TAB sidebar "lab" like the delve
+ *   one: difficulty Medium, Room x/7 (Gate, Portal, Boss, Raid), objective + monsters left / % health, supply chests found, time / 2:00:00, lives
+ *   Unlimited, paid clears today x/5, kills + party size. STAGED for restart-1212f (needs the owner's OK).
  * - 2026-12-12 (owner: dungeon XP buff, live after the survival restart): MythicMobs mobs/LabOfHorrors/loh.yml `- exp N` drop lines
  *   (the monsters dropped 0 XP before: PreventOtherDrops, no exp line), 1.5x a vanilla monster of the same health (5 XP per 20 health);
  *   skills/LabOfHorrors/draedon.yml draedon_death: `minecraft:xp add <target.name> 1500 points` @PlayersInRadius{r=64} (once, Cooldown 9999).
@@ -95,7 +98,7 @@ export const dungeon: WikiPage = {
           command: '/dungeon lab',
         },
         { title: 'Fill your party', text: 'Invite friends with `/dungeon invite <name>`; they click **Accept an invite** on the Lab page. **Quick join** puts you in an open Lab party, or opens one, and **Open parties** lists them. A run holds up to 5 players.' },
-        { title: 'Start', text: 'The leader clicks Start (or types `/dungeon start`). After a short countdown the whole party is teleported into its own copy. Stand together at the gate to open it; each door opens when its room is cleared.' },
+        { title: 'Start', text: 'The leader clicks Start (or types `/dungeon start`). After a short countdown the whole party is teleported into its own copy. Stand together at the gate to open it; each door opens when its room is cleared. The sidebar on the right shows the room you are in, what to do next, how many monsters are left, the time, your paid clears today, your kills and the supply chests you found.' },
       ],
     },
     {

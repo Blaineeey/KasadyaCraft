@@ -33,7 +33,7 @@ import type { WikiPage } from '@/lib/content'
  *     and damage; no new boss while one lives; health 40,000 + 8,000 per guild member who enters (max 1,000,000); no PvP, no building,
  *     no flying, keepInventory false (owner: "item can be dropped so as exp"), no graves there; winner = guild with the most damage;
  *     fighters = its members with >= 0.5% of the boss's health in damage ("Only fighters"); each: $50,000, excellentcrates key epic,
- *     5 XP levels, 50 PlayerPoints, 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
+ *     30 XP levels, 100 PlayerPoints (owner 2026-12-12 21:10; were 5 + 50), 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
  *     ANCIENT_DEBRIS 1-2, ENCHANTED_GOLDEN_APPLE 1 rare); guild bank $250,000; arena closes 60 s after the kill (spawn), then rewards;
  *     offline fighters get them at their next join.
  */
@@ -167,8 +167,8 @@ export const guilds: WikiPage = {
       rows: [
         ['$50,000', 'Each fighter of the winning guild'],
         ['An Epic crate key', 'Each fighter of the winning guild'],
-        ['5 XP levels', 'Each fighter of the winning guild'],
-        ['50 points', 'Each fighter of the winning guild'],
+        ['30 XP levels', 'Each fighter of the winning guild'],
+        ['100 points', 'Each fighter of the winning guild'],
         ['2 boss loot items (diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris, or, rarely, an enchanted golden apple)', 'Each fighter of the winning guild'],
         ['$250,000', 'The winning guild\'s bank'],
       ],
