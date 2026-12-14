@@ -22,6 +22,52 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-15 survival restart 04:52-04:56 PH (/root/launch/restart-1214c/go.sh, owner: "now lets restart to release all the updates"):
+    // KasadyaGuild 1.4.0 (new /guild menu, ranks Admin + Recruit, ./wiki/guilds.ts); Java pack pin e02c0481 -> c1c6c2fa (the pin was the
+    // 2026-12-10 build, so the 3 pets of 2026-12-13 had no textures; /root/launch/repin-java-pack.sh); Bedrock KasadyaSets 1.7.0 (the
+    // extra first-person swing of 1.6.0 removed on owner request: custom items ride the vanilla arm swing; /pets pictures of the 3 pets);
+    // KasadyaDelves 1.11.3 (Draedon's Lost Souls are bound to the arena middle, glow, and are brought back when they leave the dome;
+    // they used to drift into the void under the Lab: 2 stuck runs 2026-12-14). Discord: not posted yet (needs the webhook from the owner).
+    slug: 'guild-ranks-update',
+    title: 'Guild Ranks Update',
+    date: '2026-12-15',
+    summary: 'Guilds get Admin and Recruit ranks and a cleaner /guild menu, the three newest pets show properly, Bedrock weapons swing like normal Bedrock weapons, and Draedon\'s Lost Souls stay in the arena.',
+    body: [
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          '**Two new ranks: Admin and Recruit.** A guild now has a Leader, Admins, Officers, Members and Recruits. Admins help run the guild: they can kick officers, give ranks up to officer, change the guild settings of the ranks below them and pick the guild icon. Recruits are for new or trial players: at first they cannot open chests on the guild\'s land.',
+          'Change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
+          '**A cleaner `/guild` menu.** The member list has its own **Members** page, and the main menu has a button for everything else: level, bank, land, base, settings, icon, invites, guild chat, the guild boss and all guilds.',
+          '**Guild settings** now have a page for each group: visitors, recruits, members, officers and admins.',
+          'Everything is on the [Guilds](/wiki/guilds) page.',
+        ],
+      },
+      { type: 'h3', text: 'Pets' },
+      {
+        type: 'list',
+        items: [
+          '**The Penguin, Baby Phoenix and Star Whale show properly now.** On Java they were missing their textures, and on Bedrock their buttons in `/pets` showed a piece of paper.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          '**Weapons swing like normal Bedrock weapons.** The extra swing that 3D weapons and tools got in the last update is gone: custom swords, axes and tools now swing exactly like vanilla ones.',
+        ],
+      },
+      { type: 'h3', text: 'Lab of Horrors' },
+      {
+        type: 'list',
+        items: [
+          '**Draedon\'s Lost Souls stay in the arena.** They could fly through the walls into the void under the Lab, where nobody could hit them, and from half health Draedon only takes damage when Lost Souls die. Now they stay in the boss room and glow, so they are easy to find.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-14: chest shops Mall-only LIVE 15:42 (QuickShop blacklist-world + PlotWorld/TEST/guildboss/mossfall), the 18 plot shops
     // (7 players) deleted 16:13 with /qs removeworld PlotWorld (signs gone, chests and items kept; list in
     // /root/launch/backups/before-qs-removeplot-2026-12-14-1613/db/plotshops.txt). Network restart 16:39-16:43 PH

@@ -36,6 +36,14 @@ import type { WikiPage } from '@/lib/content'
  *     guild base = the guild home renamed: /guild base, /guild setbase (old /guild home, /guild sethome still work); level 2+ as before,
  *     now also anywhere in the Wild overworld that is not another guild's land; refuses to teleport into another guild's land.
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
+ *   1.4.0 (LIVE 2026-12-15 04:56 PH, restart-1214c; owner: "rework the /guild gui the members should only be seend if
+ *     members is click and include all needed in guild gui like guild icon" + "only guild officer rank no guild admin or other rank, I need
+ *     it for guild permissions"): ranks Leader > Admin > Officer > Member > Recruit (new players still join as Member).
+ *     Admin = officer + kick officers, set ranks up to officer (/guild setrank, promote/demote one step), settings of the groups below
+ *     admin, guild icon. Leader only: admins, the Admins settings, TNT & explosions, withdraw, claim/unclaim, transfer (old leader -> admin),
+ *     disband. Settings groups: visitors, recruits, members, officers, admins; defaults of the new ones: recruits all but chests, admins all.
+ *     /guild menu: Members, Level, Bank, Land, Base, Settings, Icon / Invite (officers+), Guild chat, Guild boss, All guilds, Commands /
+ *     Leave or Disband; the member heads only on the Members page. Sandbox r140 76/76.
  *   /gchat (alias /guildchat) because EssentialsX owns /gc. Bedrock: the menus are forms (KasadyaForms).
  *   guild boss (KasadyaGuild 1.2.0, owner 2026-12-12, guildboss.yml): nights FRIDAY/SATURDAY/SUNDAY 20:00 Asia/Manila, boss "aloc"
  *     (MythicMobs alocTheDemonicMech, arena schematic arenaAlocBoss in the void world guildboss); announce 30/10/5/1 min; arena opens
@@ -55,7 +63,7 @@ export const guilds: WikiPage = {
   category: 'features',
   order: 9,
   updated: '2026-12-12',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy'],
   body: [
     {
@@ -140,18 +148,18 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Guild settings' },
     {
       type: 'p',
-      text: 'Open `/guild settings` (or **Guild settings** in the `/guild` menu). For each group, **Visitors** (players outside your guild), **Members** and **Officers**, the leader switches each of these on or off for your guild\'s land. Everyone in the guild can look, only the leader can change them, and the leader can always do everything.',
+      text: 'Open `/guild settings` (or **Guild settings** in the `/guild` menu) and tap a group: **Visitors** (players outside your guild), **Recruits**, **Members**, **Officers** or **Admins**. Each group has the six switches below for your guild\'s land. Everyone in the guild can look. Admins change the groups below them, and only the leader changes what admins may do. The leader can always do everything.',
     },
     {
       type: 'table',
       head: ['Setting', 'What it covers', 'At first'],
       rows: [
-        ['Build', 'Place blocks, use buckets, edit signs, use items on blocks', 'Members and officers'],
-        ['Break', 'Break blocks, crops, item frames, boats and minecarts', 'Members and officers'],
-        ['Open chests', 'Chests, barrels, furnaces, shulker boxes, hoppers, item frames, armor stands', 'Members and officers'],
-        ['Doors & switches', 'Doors, trapdoors, gates, buttons, levers, pressure plates', 'Members and officers'],
-        ['Use blocks', 'Beds, anvils, cauldrons, note blocks, repeaters, boats and minecarts to ride', 'Members and officers'],
-        ['Animals & villagers', 'Hurt, feed, shear, leash or ride animals, trade with villagers', 'Members and officers'],
+        ['Build', 'Place blocks, use buckets, edit signs, use items on blocks', 'Everyone in the guild'],
+        ['Break', 'Break blocks, crops, item frames, boats and minecarts', 'Everyone in the guild'],
+        ['Open chests', 'Chests, barrels, furnaces, shulker boxes, hoppers, item frames, armor stands', 'Everyone in the guild except recruits'],
+        ['Doors & switches', 'Doors, trapdoors, gates, buttons, levers, pressure plates', 'Everyone in the guild'],
+        ['Use blocks', 'Beds, anvils, cauldrons, note blocks, repeaters, boats and minecarts to ride', 'Everyone in the guild'],
+        ['Animals & villagers', 'Hurt, feed, shear, leash or ride animals, trade with villagers', 'Everyone in the guild'],
       ],
     },
     {
@@ -173,7 +181,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Guild icon' },
     {
       type: 'p',
-      text: 'The leader picks the guild\'s icon with `/guild icon` (or by tapping the guild at the top of `/guild`): choose one of 45 items, or hold any item and use `/guild icon hand`. Everyone sees the icon next to your guild in `/guilds`.',
+      text: 'The leader or an admin picks the guild\'s icon with `/guild icon` (or **Guild icon** in the `/guild` menu): choose one of 45 items, or hold any item and use `/guild icon hand`. Everyone sees the icon next to your guild in `/guilds`.',
     },
     { type: 'h2', text: 'Guild Boss' },
     {
@@ -212,14 +220,20 @@ export const guilds: WikiPage = {
       ],
       caption: 'A fighter is a member of the winning guild who did at least 0.5% of the boss\'s health in damage. If you are offline when the boss dies, you get your rewards the next time you join.',
     },
-    { type: 'h2', text: 'Roles' },
+    { type: 'h2', text: 'Ranks' },
+    {
+      type: 'p',
+      text: 'A guild has five ranks: **Leader**, **Admin**, **Officer**, **Member** and **Recruit**. New players join as members. The leader and admins change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
+    },
     {
       type: 'table',
-      head: ['Role', 'Can do'],
+      head: ['Rank', 'Can do'],
       rows: [
-        ['Member', 'Guild chat, put money in the bank, go to the guild base, build on the guild\'s land (unless the leader turned it off), leave the guild'],
-        ['Officer', 'Everything a member can do, plus invite players, kick members, level the guild up and set the guild base'],
-        ['Leader', 'Everything, plus the guild settings and icon, promote and demote officers, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
+        ['Recruit', 'The same as a member. Use it for new or trial players: at first recruits cannot open chests on the guild\'s land'],
+        ['Member', 'Guild chat, put money in the bank, go to the guild base, build on the guild\'s land (as the guild settings allow), leave the guild'],
+        ['Officer', 'Everything a member can do, plus invite players, kick members and recruits, level the guild up and set the guild base'],
+        ['Admin', 'Everything an officer can do, plus kick officers, make players officers, members or recruits, change the guild settings (except for admins) and the guild icon'],
+        ['Leader', 'Everything, plus make admins, the admins\' settings, TNT & explosions, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
       ],
     },
     {
@@ -230,31 +244,33 @@ export const guilds: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): your guild, level, bank, land, base, settings, invites and every member with their head.' },
+        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): Members, Level, Bank, Land, Base, Settings, Icon, Invite, Guild chat, Guild Boss, All guilds and Commands.' },
+        { command: '/guild members', description: 'Every member with their head and rank. Tap a player to change their rank or kick them (if your rank allows it).' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
-        { command: '/guild invite <player>', description: 'Invite a player (officers and the leader).' },
+        { command: '/guild invite <player>', description: 'Invite a player (officers, admins and the leader).' },
         { command: '/guild accept [guild]', description: 'Join a guild that invited you. `/guild deny` says no.' },
         { command: '/guild info [guild]', description: 'Level, members, bank, land and objectives of your guild or another one.' },
         { command: '/guilds', description: 'Every guild on the server, highest level first (a menu: tap a guild for its info). `/guild top` opens it too.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank. `/guild bank` shows the balance and the latest deposits.' },
         { command: '/guild withdraw <amount>', description: 'Take money out of the guild bank (leader only).' },
         { command: '/guild level', description: 'The objectives for the next level and how far the guild is.' },
-        { command: '/guild levelup', description: 'Level up when every objective is done (officers and the leader).' },
+        { command: '/guild levelup', description: 'Level up when every objective is done (officers, admins and the leader).' },
         { command: '/guild claim', description: 'Leader only. First claim: 3 × 3 chunks around you for $3,000,000. After that: the chunk you stand in, next to your land, for $333,333.' },
         { command: '/guild unclaim [all]', description: 'Give up the chunk you stand in, or all your land (leader only, no refund).' },
         { command: '/guild land', description: 'The land menu: how much land you have, claim, map and border.' },
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds\' land and where you can claim.' },
         { command: '/guild border', description: 'Show the edges of the guild land near you for a few seconds.' },
-        { command: '/guild setbase', description: 'Set the guild base where you stand: your guild\'s land or the Wild (level 2+, officers and the leader).' },
+        { command: '/guild setbase', description: 'Set the guild base where you stand: your guild\'s land or the Wild (level 2+, officers, admins and the leader).' },
         { command: '/guild base', description: 'Teleport to the guild base.' },
-        { command: '/guild settings', description: 'Who may build, break, open chests, use doors and more on your guild\'s land, and TNT & explosions (the leader changes them).' },
-        { command: '/guild icon', description: 'Pick the guild\'s icon for `/guilds` (leader). `/guild icon hand` uses the item in your hand.' },
+        { command: '/guild settings', description: 'What visitors and each rank may do on your guild\'s land, and TNT & explosions. `/guild settings recruits` opens one group.' },
+        { command: '/guild icon', description: 'Pick the guild\'s icon for `/guilds` (leader and admins). `/guild icon hand` uses the item in your hand.' },
         { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
         { command: '/guild boss', description: 'The Guild Boss menu: when the next boss comes, its health, the damage by guild, the rewards and the Join button.' },
         { command: '/guild boss join', description: 'Go to the Guild Boss Arena (guild members, from 10 minutes before the boss until it dies). `/guild boss leave` takes you back to spawn.' },
-        { command: '/guild promote <player>', description: 'Make a member an officer. `/guild demote` makes an officer a member again (leader only).' },
-        { command: '/guild kick <player>', description: 'Kick a player from the guild. Officers can only kick members.' },
-        { command: '/guild transfer <player>', description: 'Make another member the leader (leader only).' },
+        { command: '/guild setrank <player> <rank>', description: 'Give a player a rank: admin, officer, member or recruit. The leader and admins can, only for players below them, and only the leader makes admins.' },
+        { command: '/guild promote <player>', description: 'One rank up (recruit, member, officer, admin). `/guild demote` is one rank down.' },
+        { command: '/guild kick <player>', description: 'Kick a player with a lower rank than yours from the guild (officers and up).' },
+        { command: '/guild transfer <player>', description: 'Make another member the leader (leader only). You become an admin.' },
         { command: '/guild leave', description: 'Leave the guild. The leader has to hand over leadership or disband first.' },
         { command: '/guild disband', description: 'End the guild (leader only). The bank money goes to the leader.' },
       ],
