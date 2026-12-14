@@ -9,13 +9,16 @@ import { CHECKED, MALL, QUICKSHOP, RANK_LADDER, money } from './facts'
  * lang en-US messages.yml (chat prompts), AdvancedRegionMarket regions.yml + config.yml (Limits,
  * SignClickActions, RentRegionExpirationWarningTime 2d, autorestore), WorldGuard stall regions.
  * KasadyaMall 1.0.0 (2026-11-27): /ah lists and sells the selling shops in world shoppingmall from anywhere; plot shops are not listed.
+ * 2026-12-14 15:42 (owner: "dont allow players to add shops in their plot so all only goes to warp mall"): blacklist-world
+ *   += PlotWorld, TEST, guildboss, mossfall: chest shops only in world shoppingmall;
+ *   the 18 old plot shops deleted 16:13 (/qs removeworld PlotWorld, owner OK): signs gone, chests and items kept.
  */
 const stallLimit = (name: string) => RANK_LADDER.find((r) => r.name === name)!.stalls
 
 export const openAShop: Guide = {
   slug: 'open-a-shop',
   title: 'Open your own shop',
-  summary: 'Set up a chest shop step by step, price it right, and rent a stall in the Shopping Mall.',
+  summary: 'Rent a stall in the Shopping Mall, set up a chest shop step by step and price it right.',
   icon: 'shop',
   stage: 'next-steps',
   order: 2,
@@ -32,9 +35,8 @@ export const openAShop: Guide = {
     {
       type: 'list',
       items: [
-        '**On your own plot.**',
-        '**In a Shopping Mall stall you rent.**',
-        'Not in the wild, at spawn or in the dungeon. The server blocks shops there.',
+        '**Only in the Shopping Mall** (`/warp mall`), inside a stall you rent.',
+        'Not on plots, in the wild, at spawn or in the dungeons. The server blocks shops there.',
       ],
     },
     { type: 'h2', text: 'What it costs' },
@@ -97,7 +99,7 @@ export const openAShop: Guide = {
       type: 'callout',
       tone: 'tip',
       title: 'Mall shops sell while nobody walks by',
-      text: 'Everything a mall stall sells shows up in `/ah`, so players can buy from you from anywhere on the server. A chest shop on your plot only sells to players who come and visit. More on [Player shops](/wiki/player-shops).',
+      text: 'Everything a mall stall sells shows up in `/ah`, so players can buy from you from anywhere on the server. More on [Player shops](/wiki/player-shops).',
     },
     {
       type: 'table',
@@ -114,7 +116,7 @@ export const openAShop: Guide = {
         { title: 'Find a free stall', text: 'Walk the mall and look for a sign that says **For Rent**. Each stall has its sign on the pillar beside it, on the side toward the fountain. **Left-click** a sign to see its price and size.' },
         { title: 'Rent it', text: `**Right-click** the sign to rent the stall for ${MALL.ground.days} days. The rent comes off your balance.` },
         { title: 'Extend in time', text: `Right-click your sign again to add more days. You get a warning ${MALL.warningDays} days before the rent runs out.` },
-        { title: 'Set up shop', text: 'Build inside your stall and place chest shops, the same way as on your plot.' },
+        { title: 'Set up shop', text: 'Build inside your stall and place your chest shops there, as shown above.' },
       ],
     },
     {

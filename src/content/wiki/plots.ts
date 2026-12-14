@@ -9,7 +9,7 @@ import { voteRewards } from '@/lib/vote'
  * - plugins/PlotSquared/config/settings.yml: plot-expiry false
  * - LuckPerms default: plots.plot.1, plots.auto/claim/home/trust/untrust/kick/visit.other, plots.set.home/biome,
  *   plots.permpack.basic (add, remove, deny, delete, clear, merge, info, list...)
- * - QuickShop config: shops allowed in PlotWorld (not blacklisted)
+ * - QuickShop config: PlotWorld in shop.blacklist-world since 2026-12-14 (shops only in shoppingmall)
  * - Fly time (2026-11-27): Skript tempfly.sk (/fly, /tempfly, cap 480 min, counts only in the air, 10 s no fall damage) +
  *   KasadyaPlotFly (kasadya.plotfly.here: plot owner or trusted, checked 5x a second; leaving the plot = fly off at once).
  * - Fly Vouchers (2026-12-02): Skript flyvoucher.sk, paper items from the vote crate (15 min / 30 min / 1 hour); right-click or
@@ -105,7 +105,7 @@ export const plots: WikiPage = {
       head: ['Thing', 'On your plot?'],
       rows: [
         ['Building, crops, redstone', 'Yes. Auto farms, hopper lines, observer clocks and piston clocks keep running while a player is within about 64 blocks (4 chunks); further away they pause until someone comes back. Only a very fast clock (like a 1-tick clock) gets switched off, sooner when the server is lagging: you see smoke on it. Build it slower and start it again.'],
-        ['Chest shops', 'Yes. See [Player shops](/wiki/player-shops).'],
+        ['Chest shops', 'No. Chest shops only work in the Shopping Mall. See [Player shops](/wiki/player-shops).'],
         ['Iron golems and snow golems you build', 'Yes'],
         ['Natural mob spawning', 'No'],
         ['Animal and villager breeding', 'No'],
@@ -118,7 +118,7 @@ export const plots: WikiPage = {
       type: 'callout',
       tone: 'info',
       title: 'Mob farms go in the Wild',
-      text: 'The plot world blocks mob spawning, breeding and spawner mobs. Plots are for builds, crops and shops. Put mob farms, breeders and spawner grinders in the Wild.',
+      text: 'The plot world blocks mob spawning, breeding and spawner mobs. Plots are for builds and crops. Put mob farms, breeders and spawner grinders in the Wild.',
     },
     {
       type: 'callout',

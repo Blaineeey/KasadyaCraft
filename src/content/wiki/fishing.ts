@@ -10,6 +10,10 @@ import type { WikiPage } from '@/lib/content'
  *   configs (prices, rods, baits, recipes). Income estimate from the 2026-11-26 balance pass: about $1.1k an hour with a starter
  *   rod, about $2.8k with the Celestial rod.
  * - /sell (EconomyShopGUI) pays $1 for a fish; /fishmarket pays the size/weight price.
+ * - 2026-12-13 (survival restart, restart-1212f): KasadyaFishBedrock 1.0.0 (InfiniteFishing sees Bedrock players; classic games
+ *   ALLOW_JAVA, experimental reel-progress / timing-chain / hold-zone / drift / snap ALLOW_BEDROCK) and KasadyaEnchant 1.2.0 (AE fishing
+ *   enchants on InfiniteFishing catches: Bait x2, Hook +catch XP, Lucky rod luck +1, Auto Reel = catch without the minigame). Snap =
+ *   HOOK_ENTITY players only (live 05:08, ae reload). Facts: KasadyaEnchant/README.md, /root/launch/CHANGELOG.md.
  */
 const fishLine = { text: 'InfiniteFishing', color: 'dark-gray' } as const
 
@@ -81,6 +85,12 @@ export const fishing: WikiPage = {
       tone: 'tip',
       title: 'Screen hard to read?',
       text: '`/fishui basic` switches to simple text games, `/fishui pack` back to the picture look, and `/fishui` shows which one you use.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'On Bedrock (phone, tablet, console)',
+      text: 'Bedrock players get five games made for touch instead: tap fast to reel in, tap at the right moment, hold sneak to keep the fish in the zone, dodge the snags, and one well-timed tap. Follow the text on screen. A tap counts as a click.',
     },
     { type: 'h2', text: 'Selling fish' },
     {
@@ -174,6 +184,23 @@ export const fishing: WikiPage = {
       tone: 'info',
       title: 'Enchant books and tomes',
       text: 'Got a fishing enchant book (like Quick Reel)? Drop it onto your rod, like bait. The **Enchanted Fishing Tome** you can fish up is only a collectible: it holds no enchant. Normal enchants do not go on the special rods.',
+    },
+    { type: 'h2', text: 'Custom enchants for your rod' },
+    {
+      type: 'p',
+      text: 'The [custom enchants](/wiki/custom-enchants) for fishing rods work on any rod, also the ones you fish up. Each has its own chance to work and a cooldown.',
+    },
+    {
+      type: 'table',
+      head: ['Enchant', 'What it does'],
+      rows: [
+        ['Bait', 'You get the catch twice.'],
+        ['Hook', 'Extra XP for the catch.'],
+        ['Lucky', 'Casting gives you Luck, which raises your rod luck by 1 while it lasts, so a better fish can bite.'],
+        ['Auto Reel', 'When a fish bites you catch it at once, without the minigame. If it does not work that time, you play the minigame as usual.'],
+        ['Snap', 'Pulls a player you hooked towards you when you reel in. Only where PvP is on.'],
+        ['Sharpness Hook, Poisoned Hook, Fire Hook', 'Hurt, poison or burn the mob you hooked. Undead mobs cannot be poisoned.'],
+      ],
     },
     { type: 'h2', text: 'Sea treasure and surprises' },
     {

@@ -2,7 +2,8 @@ import type { WikiPage } from '@/lib/content'
 
 /*
  * Sources (read-only, 2026-11-25):
- * - QuickShop-Hikari config.yml: shop.blacklist-world [spawn, dungeons, world, world_nether, world_the_end],
+ * - QuickShop-Hikari config.yml: shop.blacklist-world [spawn, dungeons, world, world_nether, world_the_end, delves,
+ *   PlotWorld, TEST, guildboss, mossfall] (the last four since 2026-12-14: shops only in shoppingmall),
  *   shop.cost 100, refund false, price-change-requires-fee true / fee 50, tax 0.05 (seller pays), tax-account "" (sink)
  * - QuickShop interaction.yml: left-click shop block or sign = trade, right-click sign = control panel
  * - LuckPerms default: quickshop.create.sell/buy/changeprice, quickshop.find (plugin default)
@@ -21,23 +22,29 @@ import type { WikiPage } from '@/lib/content'
 export const playerShops: WikiPage = {
   slug: 'player-shops',
   title: 'Player shops and the Shopping Mall',
-  summary: 'Sell to other players with chest shops on your plot, or rent a stall in the Shopping Mall, where everyone can buy from you with /ah.',
+  summary: 'Rent a stall in the Shopping Mall and sell to other players with chest shops. Everyone can buy from you with /ah.',
   icon: 'shop',
   category: 'economy',
   order: 2,
-  updated: '2026-12-08',
+  updated: '2026-12-14',
   keywords: ['quickshop', '/qs', 'chest shop', 'mall', 'stall', 'tent', 'rent', '/warp mall', '/arm', 'tax', 'sell to players', '/ah', 'auction', 'auction house', 'buy from anywhere'],
   related: ['economy', 'plots', 'ranks'],
   body: [
     {
       type: 'p',
-      text: 'Player shops are where the real prices are set. You can run chest shops in two places only: **on your plot** and **in the Shopping Mall**. Shops cannot be made at spawn, in the Wild, the Nether, the End or the dungeon.',
+      text: 'Player shops are where the real prices are set. Chest shops work in one place only: **the Shopping Mall** (`/warp mall`), inside a stall you rent. Shops cannot be made on plots, at spawn, in the Wild, the Nether, the End or the dungeons.',
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'Had a shop on your plot?',
+      text: 'Since 14 December 2026 shops only work in the Mall. The old shops on plots were removed, but their chests and the items inside stayed where they were. Empty the chest and open a shop in a Mall stall instead.',
     },
     { type: 'h2', text: 'Make a chest shop' },
     {
       type: 'steps',
       items: [
-        { title: 'Place a chest', text: 'On your plot, or inside a Mall stall you rent.' },
+        { title: 'Place a chest', text: 'Inside a Mall stall you rent.' },
         { title: 'Hold the item', text: 'Hold one of the items you want to sell.' },
         { title: 'Punch the chest', text: 'Left-click the chest while holding the item.' },
         { title: 'Type the price', text: 'Type the price for one item in chat. Making a shop costs $100.' },
@@ -127,7 +134,7 @@ export const playerShops: WikiPage = {
     {
       type: 'list',
       items: [
-        'Only shops in the Mall are listed. Chest shops on plots are not: to buy from those, visit the plot.',
+        'Every chest shop is in the Mall, so every selling shop with stock is listed.',
         'Shops that buy items from players, frozen shops and sold-out shops do not show up.',
         'If you cannot buy, the buy button says why: not enough money, not enough in stock, or no room in your inventory.',
         '**Visit the stall** in the buy menu takes you to `/warp mall` and tells you where that stall is.',

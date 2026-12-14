@@ -22,13 +22,155 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
-    // STAGED for the survival restart (/root/launch/restart-1212e/go.sh, owner OK pending): KasadyaDelves 1.11.0 (Lab of Horrors
+    // 2026-12-15 survival restart 04:52-04:56 PH (/root/launch/restart-1214c/go.sh, owner: "now lets restart to release all the updates"):
+    // KasadyaGuild 1.4.0 (new /guild menu, ranks Admin + Recruit, ./wiki/guilds.ts); Java pack pin e02c0481 -> c1c6c2fa (the pin was the
+    // 2026-12-10 build, so the 3 pets of 2026-12-13 had no textures; /root/launch/repin-java-pack.sh); Bedrock KasadyaSets 1.7.0 (the
+    // extra first-person swing of 1.6.0 removed on owner request: custom items ride the vanilla arm swing; /pets pictures of the 3 pets);
+    // KasadyaDelves 1.11.3 (Draedon's Lost Souls are bound to the arena middle, glow, and are brought back when they leave the dome;
+    // they used to drift into the void under the Lab: 2 stuck runs 2026-12-14). Discord: not posted yet (needs the webhook from the owner).
+    slug: 'guild-ranks-update',
+    title: 'Guild Ranks Update',
+    date: '2026-12-15',
+    summary: 'Guilds get Admin and Recruit ranks and a cleaner /guild menu, the three newest pets show properly, Bedrock weapons swing like normal Bedrock weapons, and Draedon\'s Lost Souls stay in the arena.',
+    body: [
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          '**Two new ranks: Admin and Recruit.** A guild now has a Leader, Admins, Officers, Members and Recruits. Admins help run the guild: they can kick officers, give ranks up to officer, change the guild settings of the ranks below them and pick the guild icon. Recruits are for new or trial players: at first they cannot open chests on the guild\'s land.',
+          'Change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
+          '**A cleaner `/guild` menu.** The member list has its own **Members** page, and the main menu has a button for everything else: level, bank, land, base, settings, icon, invites, guild chat, the guild boss and all guilds.',
+          '**Guild settings** now have a page for each group: visitors, recruits, members, officers and admins.',
+          'Everything is on the [Guilds](/wiki/guilds) page.',
+        ],
+      },
+      { type: 'h3', text: 'Pets' },
+      {
+        type: 'list',
+        items: [
+          '**The Penguin, Baby Phoenix and Star Whale show properly now.** On Java they were missing their textures, and on Bedrock their buttons in `/pets` showed a piece of paper.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          '**Weapons swing like normal Bedrock weapons.** The extra swing that 3D weapons and tools got in the last update is gone: custom swords, axes and tools now swing exactly like vanilla ones.',
+        ],
+      },
+      { type: 'h3', text: 'Lab of Horrors' },
+      {
+        type: 'list',
+        items: [
+          '**Draedon\'s Lost Souls stay in the arena.** They could fly through the walls into the void under the Lab, where nobody could hit them, and from half health Draedon only takes damage when Lost Souls die. Now they stay in the boss room and glow, so they are easy to find.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-14: chest shops Mall-only LIVE 15:42 (QuickShop blacklist-world + PlotWorld/TEST/guildboss/mossfall), the 18 plot shops
+    // (7 players) deleted 16:13 with /qs removeworld PlotWorld (signs gone, chests and items kept; list in
+    // /root/launch/backups/before-qs-removeplot-2026-12-14-1613/db/plotshops.txt). Network restart 16:39-16:43 PH
+    // (/root/launch/restart-1214/go.sh, owner: "... then we restart"): KasadyaGuild 1.3.0 (./wiki/guilds.ts) + Bedrock KasadyaSets 1.6.0
+    // (first-person swing for 3D items, inventory pictures drawn from the front; proxy 1671 items / 295 models). Left out: op log echo
+    // (staff only). Floating shop items NOT fixed (needs a QuickShop update, not approved yet). Discord posted 2026-12-14 18:30 PH, no ping,
+    // message id 1581981591930937397 (owner pasted the webhook).
+    slug: 'guild-settings-update',
+    title: 'Guild Settings Update',
+    date: '2026-12-14',
+    summary: 'Guild leaders choose who may build, break and open chests on their land, TNT raids stop working on protected land, guilds get icons and a base, and Bedrock weapons swing like on Java.',
+    body: [
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          '**Guild settings** (`/guild settings`): the leader chooses what visitors, members and officers may do on the guild\'s land: build, break, open chests, use doors and switches, use blocks, and touch animals and villagers. Everyone in the guild can see the settings.',
+          '**TNT & explosions** is a setting too, and it starts **off**: no explosion breaks blocks on your land, so TNT cannons and TNT raids do nothing there. The leader can turn it on if they want explosions to work like in the Wild.',
+          '**Guild icons**: the leader picks an icon with `/guild icon` (45 to choose from, or the item in your hand with `/guild icon hand`). It shows next to your guild in `/guilds`.',
+          '**Guild base**: the guild home is now the guild base. `/guild setbase` works on your guild\'s land or anywhere in the Wild, and `/guild base` takes every member there. It unlocks at guild level 2, as before.',
+          'Everything is on the [Guilds](/wiki/guilds) page.',
+        ],
+      },
+      { type: 'h3', text: 'Player shops' },
+      {
+        type: 'list',
+        items: [
+          '**Chest shops only work in the Shopping Mall** (`/warp mall`) now. The old shops on plots were removed. Their chests and the items inside stayed where they were, so empty them and rent a stall in the Mall.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          '**Weapons swing like on Java.** Swords, axes and other 3D weapons and tools now swing in first person instead of just moving with your arm.',
+          '**Better item pictures.** The pictures of 3D items in your inventory show the front of the item, lit like on Java.',
+        ],
+      },
+    ],
+  },
+  {
+    // Survival restart 2026-12-13 ~05:13 PH (/root/launch/restart-1212f/go.sh, owner: "make everything live"): KasadyaDelves 1.11.2 (1.11.1
+    // sidebars: TAB boards "lab" + "mossfall" like "delve", golive-1111.sh / tab_boards_1111.py; + the fix of the 2026-12-12 23:09 watchdog
+    // restart: forced respawn inside /dungeon leave), KasadyaFishBedrock 1.0.0 (./wiki/fishing.ts), KasadyaEnchant 1.2.0 (fishing enchants on
+    // InfiniteFishing catches), KasadyaGuild 1.2.2 (arena exit to the EssentialsX /spawn: 2 players suffocated 2026-12-12 20:01; rewards
+    // message + broadcast). Live earlier without a restart and never in a note: guild boss rewards 30 levels + 100 points (2026-12-12 21:10),
+    // stack kills max 20 (RoseStacker multikill, 2026-12-12 12:30), QuickShop Empty unset from group default (2026-12-13 00:47), Kill Aura
+    // max health > 100 stop (03:52), Snap HOOK_ENTITY players only (05:08). Pyro Axe (ExecutableItems, staff-given) left out on purpose.
+    // Facts: ./wiki/dungeon.ts, ./wiki/mossfall-ruins.ts, ./wiki/fishing.ts, ./wiki/guilds.ts, ./wiki/faq.ts, ./wiki/custom-enchants.ts,
+    // /root/launch/CHANGELOG.md. Restart done 05:17:14 PH, all 5 applied. Discord posted 2026-12-13 ~05:18 PH, no ping, message id 1581419746493075581.
+    slug: 'fishing-update',
+    title: 'Fishing Update',
+    date: '2026-12-13',
+    summary: 'Fishing works on Bedrock with games made for touch, the fishing enchants now work with custom fish, and every dungeon has a sidebar.',
+    body: [
+      { type: 'h3', text: 'Fishing' },
+      {
+        type: 'list',
+        items: [
+          '**Bedrock players can fish now.** Phones, tablets and consoles get five games made for touch: tap fast, tap at the right moment, hold sneak, dodge the snags, or one well-timed tap. A tap counts as a click. Java keeps its games.',
+          '**The fishing enchants work with custom fish.** Bait gives you the catch twice, Hook gives extra XP, and Lucky raises your rod luck by 1 while its Luck lasts. Auto Reel catches the fish the moment it bites, without the minigame. They work on rods you fish up too.',
+          '**Snap works.** It pulls a player you hooked towards you when you reel in, only where PvP is on. It never pulls mobs or bosses.',
+          'Everything about fishing is on the [Fishing](/wiki/fishing) page.',
+        ],
+      },
+      { type: 'h3', text: 'Dungeon sidebars' },
+      {
+        type: 'list',
+        items: [
+          '**Lab of Horrors**: the sidebar on the right shows the room you are in (1/7 to 7/7, then the boss and the raid room), what to do next, how many monsters are left or how much health Draedon has, the time and the time limit, your paid clears today, the supply chests you found, your kills and the size of your party.',
+          '**Mossfall Ruins**: the sidebar shows the tier you are in, whether PvP is on (or that you are in a safe spot, or in combat), your goal, how many bosses are ready and when the next one is back, your Key Fragments today, your kills and the players in the ruins. In a boss arena it shows that boss and its health, or when it is back.',
+          'The delves keep their sidebar, so all four dungeons now look the same.',
+        ],
+      },
+      { type: 'h3', text: 'Guild boss' },
+      {
+        type: 'list',
+        items: [
+          'Bigger rewards: each fighter of the winning guild now gets **30 XP levels** and **100 points** (5 levels and 50 points before). The loot rolls and the guild bank reward stay the same.',
+          'After the boss dies, everyone now goes back to the real spawn. Some players landed inside the ground before.',
+          'The winners see their rewards in chat right away, and chat tells everyone who won what.',
+        ],
+      },
+      { type: 'h3', text: 'Changes and fixes' },
+      {
+        type: 'list',
+        items: [
+          'Kill Aura no longer kills bosses in one hit: it only works on mobs with 100 health or less.',
+          'Other players can no longer empty your shop chest from the shop menu.',
+          'Stacked mobs: each kill now takes up to 20 mobs from the stack, whatever kills them, so mob farms keep working.',
+          'Fixed a server freeze that could happen when a player left a dungeon.',
+        ],
+      },
+    ],
+  },
+  {
+    // Live since the survival restart 2026-12-12 10:45-10:49 PH time (/root/launch/restart-1212e/go.sh): KasadyaDelves 1.11.0 (Lab of Horrors
     // inside KasadyaDelves, 12 copies L1..L12 in world dungeons, MythicDungeons + KasadyaDungeon removed, lab-data.yml taken over from
     // KasadyaDungeon/data.yml; delve copies slots-per-map 12, map-copies B 3; Rootbound room doors script-C.json; /dchat party chat);
     // delve + Lab XP buff (/root/dxp; Mossfall part live 2026-12-12 08:22 without a restart, never in a note before); TPS set
     // (/root/stack: RoseStacker vanilla only, simulation-distance 4, ClearLag breeding 40 within 16). The guild 1.2.1 arena sidebar of the
     // same restart is the last line of the Guild Boss entry. Facts: ./wiki/dungeon.ts, ./wiki/delves.ts, ./wiki/delve-facts.ts,
-    // ./wiki/rootbound-foundry.ts, ./wiki/mossfall-ruins.ts, ./wiki/faq.ts, ./wiki/plots.ts. Set the date to the day of the restart.
+    // ./wiki/rootbound-foundry.ts, ./wiki/mossfall-ruins.ts, ./wiki/faq.ts, ./wiki/plots.ts. Discord posted 10:52, message id 1581141127971733525.
     slug: 'dungeon-update',
     title: 'Dungeon Update',
     date: '2026-12-12',

@@ -32,9 +32,12 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - 2026-12-12 (TPS set, live after the survival restart): RoseStacker 1.5.42 (/root/stack/rsconfig.py): enabled-worlds world,
  *   world_nether, world_the_end, PlotWorld; mythicmobs-allow-stacking false; dont-stack-custom-named true; tamed + different owners
  *   never; off for VILLAGER ZOMBIE_VILLAGER IRON_GOLEM ARMADILLO BEE PIGLIN FROG TURTLE (+ bosses/rare mobs); kill-entire-stack-on-death
- *   false, whole stack on FALL LAVA FIRE FIRE_TICK HOT_FLOOR DROWNING SUFFOCATION CONTACT VOID; drop-accurate-items/exp true;
+ *   false, whole stack on FALL LAVA FIRE FIRE_TICK HOT_FLOOR DROWNING SUFFOCATION CONTACT VOID (until 2026-12-12 12:30); drop-accurate-items/exp true;
  *   CHICKEN multiply-egg-drops, SHEEP shear-all-sheep-in-stack; no item/block/spawner stacking (UpgradeableSpawners keeps its own
  *   "Skeleton - 3x" stacks). ClearLag mob-breeding-limiter: 40 mobs within 16 blocks. Tested in a throwaway server 2026-12-12.
+ * - 2026-12-12 12:30 LIVE (owner: "every killed in a stacked mobs will kill maximum of 20 mobs so the vanilla xp farms still works"):
+ *   RoseStacker kill-entire-stack-on-death-conditions [] + multikill-enabled true, multikill-amount 20, player-only false (rs reload, no
+ *   restart; backup /root/launch/backups/before-rs-multikill-2026-12-12-1230). Tested: stack of 50 -> player kill 30 -> fall kill 10.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -107,7 +110,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Why does a mob have a number over its head, like 12x?' },
     {
       type: 'p',
-      text: 'To keep the server fast, mobs of the same kind standing close together in the Wild, the Nether, the End and on plots merge into one mob with a number. You kill them one at a time, and each one drops its own loot and XP. A fall, lava, fire, magma or drowning kills the whole stack at once, so mob farms still work. A chicken stack lays eggs for every chicken, and shearing a sheep stack shears every sheep. These never merge: mobs with a name tag, tamed pets, villagers, zombie villagers, iron golems, armadillos, bees, piglins, frogs, turtles, bosses, and every monster in the dungeons, the delves and Mossfall Ruins. Spawner mobs keep their own stacks. Animals stop breeding when 40 mobs already stand within 16 blocks.',
+      text: 'To keep the server fast, mobs of the same kind standing close together in the Wild, the Nether, the End and on plots merge into one mob with a number. Each kill takes up to 20 mobs from the stack at once, whatever kills them (your sword, a fall, lava, fire, magma or drowning), and each of them drops its own loot and XP, so mob and XP farms still work. A chicken stack lays eggs for every chicken, and shearing a sheep stack shears every sheep. These never merge: mobs with a name tag, tamed pets, villagers, zombie villagers, iron golems, armadillos, bees, piglins, frogs, turtles, bosses, and every monster in the dungeons, the delves and Mossfall Ruins. Spawner mobs keep their own stacks. Animals stop breeding when 40 mobs already stand within 16 blocks.',
     },
     { type: 'h3', text: 'Why did my TNT or creeper not break anything?' },
     {

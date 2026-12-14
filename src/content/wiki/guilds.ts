@@ -25,7 +25,25 @@ import type { WikiPage } from '@/lib/content'
  *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm guild land; graves stay lootable;
  *     PvP is the same as in the rest of the Wild.
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
+ *   1.3.0 (LIVE 2026-12-14 16:43, owner: "guild icon ... in /guilds", "set the guild base", "guild settings where leader can control who can
+ *     build who can break and open chest and etc.", "if TNT is disabled in guild settings the tnt cannon raids should not work"):
+ *     /guild settings: visitors / members / officers x build, break, open chests, doors & switches, use blocks, animals & villagers
+ *     (defaults: members + officers all, visitors none; the leader always all; only the leader changes them; everyone in the guild sees them);
+ *     TNT & explosions default OFF = no explosion breaks blocks/frames/animals in the land, TNT/TNT minecarts/end crystals/beds/anchors
+ *     hurt nobody there (creepers still hurt players); ON = explosions work as in the Wild, also raiders' TNT (asks to confirm).
+ *     Sandbox 35/35 incl. TNT in/at the border of/shot into the land. Fire, outside liquids, pistons, hoppers, griefing mobs: always blocked.
+ *     /guild icon (leader): picker of 45 items, "hand" (item type + item model), or an item name; shown in /guilds, the guild menu, invites.
+ *     guild base = the guild home renamed: /guild base, /guild setbase (old /guild home, /guild sethome still work); level 2+ as before,
+ *     now also anywhere in the Wild overworld that is not another guild's land; refuses to teleport into another guild's land.
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
+ *   1.4.0 (LIVE 2026-12-15 04:56 PH, restart-1214c; owner: "rework the /guild gui the members should only be seend if
+ *     members is click and include all needed in guild gui like guild icon" + "only guild officer rank no guild admin or other rank, I need
+ *     it for guild permissions"): ranks Leader > Admin > Officer > Member > Recruit (new players still join as Member).
+ *     Admin = officer + kick officers, set ranks up to officer (/guild setrank, promote/demote one step), settings of the groups below
+ *     admin, guild icon. Leader only: admins, the Admins settings, TNT & explosions, withdraw, claim/unclaim, transfer (old leader -> admin),
+ *     disband. Settings groups: visitors, recruits, members, officers, admins; defaults of the new ones: recruits all but chests, admins all.
+ *     /guild menu: Members, Level, Bank, Land, Base, Settings, Icon / Invite (officers+), Guild chat, Guild boss, All guilds, Commands /
+ *     Leave or Disband; the member heads only on the Members page. Sandbox r140 76/76.
  *   /gchat (alias /guildchat) because EssentialsX owns /gc. Bedrock: the menus are forms (KasadyaForms).
  *   guild boss (KasadyaGuild 1.2.0, owner 2026-12-12, guildboss.yml): nights FRIDAY/SATURDAY/SUNDAY 20:00 Asia/Manila, boss "aloc"
  *     (MythicMobs alocTheDemonicMech, arena schematic arenaAlocBoss in the void world guildboss); announce 30/10/5/1 min; arena opens
@@ -33,7 +51,7 @@ import type { WikiPage } from '@/lib/content'
  *     and damage; no new boss while one lives; health 40,000 + 8,000 per guild member who enters (max 1,000,000); no PvP, no building,
  *     no flying, keepInventory false (owner: "item can be dropped so as exp"), no graves there; winner = guild with the most damage;
  *     fighters = its members with >= 0.5% of the boss's health in damage ("Only fighters"); each: $50,000, excellentcrates key epic,
- *     5 XP levels, 50 PlayerPoints, 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
+ *     30 XP levels, 100 PlayerPoints (owner 2026-12-12 21:10; were 5 + 50), 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
  *     ANCIENT_DEBRIS 1-2, ENCHANTED_GOLDEN_APPLE 1 rare); guild bank $250,000; arena closes 60 s after the kill (spawn), then rewards;
  *     offline fighters get them at their next join.
  */
@@ -45,12 +63,12 @@ export const guilds: WikiPage = {
   category: 'features',
   order: 9,
   updated: '2026-12-12',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy'],
   body: [
     {
       type: 'p',
-      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild home, an XP boost and more land of your own in the Wild. Type `/guild` to open the guild menu: it shows your guild, what you can do, and every member with their head.',
+      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild base, an XP boost and more land of your own in the Wild. Type `/guild` to open the guild menu: it shows your guild, what you can do, and every member with their head.',
     },
     {
       type: 'steps',
@@ -64,7 +82,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Levels and perks' },
     {
       type: 'table',
-      head: ['Level', 'Members', 'Land (chunks)', 'Guild home', 'XP boost', 'Cost (guild bank)'],
+      head: ['Level', 'Members', 'Land (chunks)', 'Guild base', 'XP boost', 'Cost (guild bank)'],
       rows: [
         ['1', '5', '9', 'No', '+0%', 'Free (starting level)'],
         ['2', '8', '9', 'Yes', '+5%', '$25,000'],
@@ -125,17 +143,45 @@ export const guilds: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'Only guild members can build, break, open chests and doors, use things, and hurt animals on guild land. TNT, creepers, fire, and lava or water flowing in from outside cannot damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+    },
+    { type: 'h2', text: 'Guild settings' },
+    {
+      type: 'p',
+      text: 'Open `/guild settings` (or **Guild settings** in the `/guild` menu) and tap a group: **Visitors** (players outside your guild), **Recruits**, **Members**, **Officers** or **Admins**. Each group has the six switches below for your guild\'s land. Everyone in the guild can look. Admins change the groups below them, and only the leader changes what admins may do. The leader can always do everything.',
+    },
+    {
+      type: 'table',
+      head: ['Setting', 'What it covers', 'At first'],
+      rows: [
+        ['Build', 'Place blocks, use buckets, edit signs, use items on blocks', 'Everyone in the guild'],
+        ['Break', 'Break blocks, crops, item frames, boats and minecarts', 'Everyone in the guild'],
+        ['Open chests', 'Chests, barrels, furnaces, shulker boxes, hoppers, item frames, armor stands', 'Everyone in the guild except recruits'],
+        ['Doors & switches', 'Doors, trapdoors, gates, buttons, levers, pressure plates', 'Everyone in the guild'],
+        ['Use blocks', 'Beds, anvils, cauldrons, note blocks, repeaters, boats and minecarts to ride', 'Everyone in the guild'],
+        ['Animals & villagers', 'Hurt, feed, shear, leash or ride animals, trade with villagers', 'Everyone in the guild'],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'TNT & explosions: off at first',
+      text: 'While **TNT & explosions** is off, no explosion breaks a block in your land: TNT, TNT cannons, creepers and end crystals do nothing to your builds, and TNT and end crystals hurt nobody there. TNT raids on your base do not work. If the leader turns it on (the game asks to confirm), explosions work like in the rest of the Wild, also TNT from other players.',
     },
     { type: 'h2', text: 'Your guild\'s name on the server' },
     {
       type: 'p',
       text: 'Everyone in a guild has it in three places: a **Guild** line on the scoreboard on the right (name and level), **[Guild]** on its own line above your name over your head, and the same tag after your name in chat. The tab list does not show it.',
     },
-    { type: 'h2', text: 'Guild home' },
+    { type: 'h2', text: 'Guild base' },
     {
       type: 'p',
-      text: 'From level 2, an officer or the leader can stand on the guild\'s land and type `/guild sethome`. Then every member can use `/guild home`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins.',
+      text: 'From level 2, an officer or the leader stands where the base should be and types `/guild setbase` (or taps **Guild base** in `/guild`). It can be on your guild\'s land or anywhere in the Wild overworld, just not on another guild\'s land. Then every member can use `/guild base`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins. `/guild sethome` and `/guild home` still work too.',
+    },
+    { type: 'h2', text: 'Guild icon' },
+    {
+      type: 'p',
+      text: 'The leader or an admin picks the guild\'s icon with `/guild icon` (or **Guild icon** in the `/guild` menu): choose one of 45 items, or hold any item and use `/guild icon hand`. Everyone sees the icon next to your guild in `/guilds`.',
     },
     { type: 'h2', text: 'Guild Boss' },
     {
@@ -167,21 +213,27 @@ export const guilds: WikiPage = {
       rows: [
         ['$50,000', 'Each fighter of the winning guild'],
         ['An Epic crate key', 'Each fighter of the winning guild'],
-        ['5 XP levels', 'Each fighter of the winning guild'],
-        ['50 points', 'Each fighter of the winning guild'],
+        ['30 XP levels', 'Each fighter of the winning guild'],
+        ['100 points', 'Each fighter of the winning guild'],
         ['2 boss loot items (diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris, or, rarely, an enchanted golden apple)', 'Each fighter of the winning guild'],
         ['$250,000', 'The winning guild\'s bank'],
       ],
       caption: 'A fighter is a member of the winning guild who did at least 0.5% of the boss\'s health in damage. If you are offline when the boss dies, you get your rewards the next time you join.',
     },
-    { type: 'h2', text: 'Roles' },
+    { type: 'h2', text: 'Ranks' },
+    {
+      type: 'p',
+      text: 'A guild has five ranks: **Leader**, **Admin**, **Officer**, **Member** and **Recruit**. New players join as members. The leader and admins change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
+    },
     {
       type: 'table',
-      head: ['Role', 'Can do'],
+      head: ['Rank', 'Can do'],
       rows: [
-        ['Member', 'Guild chat, put money in the bank, use the guild home, build on the guild\'s land, leave the guild'],
-        ['Officer', 'Everything a member can do, plus invite players, kick members, level the guild up and set the guild home'],
-        ['Leader', 'Everything, plus promote and demote officers, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
+        ['Recruit', 'The same as a member. Use it for new or trial players: at first recruits cannot open chests on the guild\'s land'],
+        ['Member', 'Guild chat, put money in the bank, go to the guild base, build on the guild\'s land (as the guild settings allow), leave the guild'],
+        ['Officer', 'Everything a member can do, plus invite players, kick members and recruits, level the guild up and set the guild base'],
+        ['Admin', 'Everything an officer can do, plus kick officers, make players officers, members or recruits, change the guild settings (except for admins) and the guild icon'],
+        ['Leader', 'Everything, plus make admins, the admins\' settings, TNT & explosions, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
       ],
     },
     {
@@ -192,29 +244,33 @@ export const guilds: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): your guild, level, bank, land, home, invites and every member with their head.' },
+        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): Members, Level, Bank, Land, Base, Settings, Icon, Invite, Guild chat, Guild Boss, All guilds and Commands.' },
+        { command: '/guild members', description: 'Every member with their head and rank. Tap a player to change their rank or kick them (if your rank allows it).' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
-        { command: '/guild invite <player>', description: 'Invite a player (officers and the leader).' },
+        { command: '/guild invite <player>', description: 'Invite a player (officers, admins and the leader).' },
         { command: '/guild accept [guild]', description: 'Join a guild that invited you. `/guild deny` says no.' },
         { command: '/guild info [guild]', description: 'Level, members, bank, land and objectives of your guild or another one.' },
         { command: '/guilds', description: 'Every guild on the server, highest level first (a menu: tap a guild for its info). `/guild top` opens it too.' },
         { command: '/guild deposit <amount>', description: 'Put money in the guild bank. `/guild bank` shows the balance and the latest deposits.' },
         { command: '/guild withdraw <amount>', description: 'Take money out of the guild bank (leader only).' },
         { command: '/guild level', description: 'The objectives for the next level and how far the guild is.' },
-        { command: '/guild levelup', description: 'Level up when every objective is done (officers and the leader).' },
+        { command: '/guild levelup', description: 'Level up when every objective is done (officers, admins and the leader).' },
         { command: '/guild claim', description: 'Leader only. First claim: 3 × 3 chunks around you for $3,000,000. After that: the chunk you stand in, next to your land, for $333,333.' },
         { command: '/guild unclaim [all]', description: 'Give up the chunk you stand in, or all your land (leader only, no refund).' },
         { command: '/guild land', description: 'The land menu: how much land you have, claim, map and border.' },
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds\' land and where you can claim.' },
         { command: '/guild border', description: 'Show the edges of the guild land near you for a few seconds.' },
-        { command: '/guild sethome', description: 'Set the guild home on your guild\'s land (level 2+, officers and the leader).' },
-        { command: '/guild home', description: 'Teleport to the guild home.' },
+        { command: '/guild setbase', description: 'Set the guild base where you stand: your guild\'s land or the Wild (level 2+, officers, admins and the leader).' },
+        { command: '/guild base', description: 'Teleport to the guild base.' },
+        { command: '/guild settings', description: 'What visitors and each rank may do on your guild\'s land, and TNT & explosions. `/guild settings recruits` opens one group.' },
+        { command: '/guild icon', description: 'Pick the guild\'s icon for `/guilds` (leader and admins). `/guild icon hand` uses the item in your hand.' },
         { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
         { command: '/guild boss', description: 'The Guild Boss menu: when the next boss comes, its health, the damage by guild, the rewards and the Join button.' },
         { command: '/guild boss join', description: 'Go to the Guild Boss Arena (guild members, from 10 minutes before the boss until it dies). `/guild boss leave` takes you back to spawn.' },
-        { command: '/guild promote <player>', description: 'Make a member an officer. `/guild demote` makes an officer a member again (leader only).' },
-        { command: '/guild kick <player>', description: 'Kick a player from the guild. Officers can only kick members.' },
-        { command: '/guild transfer <player>', description: 'Make another member the leader (leader only).' },
+        { command: '/guild setrank <player> <rank>', description: 'Give a player a rank: admin, officer, member or recruit. The leader and admins can, only for players below them, and only the leader makes admins.' },
+        { command: '/guild promote <player>', description: 'One rank up (recruit, member, officer, admin). `/guild demote` is one rank down.' },
+        { command: '/guild kick <player>', description: 'Kick a player with a lower rank than yours from the guild (officers and up).' },
+        { command: '/guild transfer <player>', description: 'Make another member the leader (leader only). You become an admin.' },
         { command: '/guild leave', description: 'Leave the guild. The leader has to hand over leadership or disband first.' },
         { command: '/guild disband', description: 'End the guild (leader only). The bank money goes to the leader.' },
       ],
