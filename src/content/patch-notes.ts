@@ -22,6 +22,47 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-14: chest shops Mall-only LIVE 15:42 (QuickShop blacklist-world + PlotWorld/TEST/guildboss/mossfall), the 18 plot shops
+    // (7 players) deleted 16:13 with /qs removeworld PlotWorld (signs gone, chests and items kept; list in
+    // /root/launch/backups/before-qs-removeplot-2026-12-14-1613/db/plotshops.txt). Network restart 16:39-16:43 PH
+    // (/root/launch/restart-1214/go.sh, owner: "... then we restart"): KasadyaGuild 1.3.0 (./wiki/guilds.ts) + Bedrock KasadyaSets 1.6.0
+    // (first-person swing for 3D items, inventory pictures drawn from the front; proxy 1671 items / 295 models). Left out: op log echo
+    // (staff only). Floating shop items NOT fixed (needs a QuickShop update, not approved yet). Discord posted 2026-12-14 18:30 PH, no ping,
+    // message id 1581981591930937397 (owner pasted the webhook).
+    slug: 'guild-settings-update',
+    title: 'Guild Settings Update',
+    date: '2026-12-14',
+    summary: 'Guild leaders choose who may build, break and open chests on their land, TNT raids stop working on protected land, guilds get icons and a base, and Bedrock weapons swing like on Java.',
+    body: [
+      { type: 'h3', text: 'Guilds' },
+      {
+        type: 'list',
+        items: [
+          '**Guild settings** (`/guild settings`): the leader chooses what visitors, members and officers may do on the guild\'s land: build, break, open chests, use doors and switches, use blocks, and touch animals and villagers. Everyone in the guild can see the settings.',
+          '**TNT & explosions** is a setting too, and it starts **off**: no explosion breaks blocks on your land, so TNT cannons and TNT raids do nothing there. The leader can turn it on if they want explosions to work like in the Wild.',
+          '**Guild icons**: the leader picks an icon with `/guild icon` (45 to choose from, or the item in your hand with `/guild icon hand`). It shows next to your guild in `/guilds`.',
+          '**Guild base**: the guild home is now the guild base. `/guild setbase` works on your guild\'s land or anywhere in the Wild, and `/guild base` takes every member there. It unlocks at guild level 2, as before.',
+          'Everything is on the [Guilds](/wiki/guilds) page.',
+        ],
+      },
+      { type: 'h3', text: 'Player shops' },
+      {
+        type: 'list',
+        items: [
+          '**Chest shops only work in the Shopping Mall** (`/warp mall`) now. The old shops on plots were removed. Their chests and the items inside stayed where they were, so empty them and rent a stall in the Mall.',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          '**Weapons swing like on Java.** Swords, axes and other 3D weapons and tools now swing in first person instead of just moving with your arm.',
+          '**Better item pictures.** The pictures of 3D items in your inventory show the front of the item, lit like on Java.',
+        ],
+      },
+    ],
+  },
+  {
     // Survival restart 2026-12-13 ~05:13 PH (/root/launch/restart-1212f/go.sh, owner: "make everything live"): KasadyaDelves 1.11.2 (1.11.1
     // sidebars: TAB boards "lab" + "mossfall" like "delve", golive-1111.sh / tab_boards_1111.py; + the fix of the 2026-12-12 23:09 watchdog
     // restart: forced respawn inside /dungeon leave), KasadyaFishBedrock 1.0.0 (./wiki/fishing.ts), KasadyaEnchant 1.2.0 (fishing enchants on

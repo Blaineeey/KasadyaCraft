@@ -25,6 +25,16 @@ import type { WikiPage } from '@/lib/content'
  *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm guild land; graves stay lootable;
  *     PvP is the same as in the rest of the Wild.
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
+ *   1.3.0 (LIVE 2026-12-14 16:43, owner: "guild icon ... in /guilds", "set the guild base", "guild settings where leader can control who can
+ *     build who can break and open chest and etc.", "if TNT is disabled in guild settings the tnt cannon raids should not work"):
+ *     /guild settings: visitors / members / officers x build, break, open chests, doors & switches, use blocks, animals & villagers
+ *     (defaults: members + officers all, visitors none; the leader always all; only the leader changes them; everyone in the guild sees them);
+ *     TNT & explosions default OFF = no explosion breaks blocks/frames/animals in the land, TNT/TNT minecarts/end crystals/beds/anchors
+ *     hurt nobody there (creepers still hurt players); ON = explosions work as in the Wild, also raiders' TNT (asks to confirm).
+ *     Sandbox 35/35 incl. TNT in/at the border of/shot into the land. Fire, outside liquids, pistons, hoppers, griefing mobs: always blocked.
+ *     /guild icon (leader): picker of 45 items, "hand" (item type + item model), or an item name; shown in /guilds, the guild menu, invites.
+ *     guild base = the guild home renamed: /guild base, /guild setbase (old /guild home, /guild sethome still work); level 2+ as before,
+ *     now also anywhere in the Wild overworld that is not another guild's land; refuses to teleport into another guild's land.
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
  *   /gchat (alias /guildchat) because EssentialsX owns /gc. Bedrock: the menus are forms (KasadyaForms).
  *   guild boss (KasadyaGuild 1.2.0, owner 2026-12-12, guildboss.yml): nights FRIDAY/SATURDAY/SUNDAY 20:00 Asia/Manila, boss "aloc"
@@ -45,12 +55,12 @@ export const guilds: WikiPage = {
   category: 'features',
   order: 9,
   updated: '2026-12-12',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy'],
   body: [
     {
       type: 'p',
-      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild home, an XP boost and more land of your own in the Wild. Type `/guild` to open the guild menu: it shows your guild, what you can do, and every member with their head.',
+      text: 'A guild is a team of players. You share a **guild bank**, do **objectives** together to level the guild up, and at higher levels get more members, a guild base, an XP boost and more land of your own in the Wild. Type `/guild` to open the guild menu: it shows your guild, what you can do, and every member with their head.',
     },
     {
       type: 'steps',
@@ -64,7 +74,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Levels and perks' },
     {
       type: 'table',
-      head: ['Level', 'Members', 'Land (chunks)', 'Guild home', 'XP boost', 'Cost (guild bank)'],
+      head: ['Level', 'Members', 'Land (chunks)', 'Guild base', 'XP boost', 'Cost (guild bank)'],
       rows: [
         ['1', '5', '9', 'No', '+0%', 'Free (starting level)'],
         ['2', '8', '9', 'Yes', '+5%', '$25,000'],
@@ -125,17 +135,45 @@ export const guilds: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'Only guild members can build, break, open chests and doors, use things, and hurt animals on guild land. TNT, creepers, fire, and lava or water flowing in from outside cannot damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+    },
+    { type: 'h2', text: 'Guild settings' },
+    {
+      type: 'p',
+      text: 'Open `/guild settings` (or **Guild settings** in the `/guild` menu). For each group, **Visitors** (players outside your guild), **Members** and **Officers**, the leader switches each of these on or off for your guild\'s land. Everyone in the guild can look, only the leader can change them, and the leader can always do everything.',
+    },
+    {
+      type: 'table',
+      head: ['Setting', 'What it covers', 'At first'],
+      rows: [
+        ['Build', 'Place blocks, use buckets, edit signs, use items on blocks', 'Members and officers'],
+        ['Break', 'Break blocks, crops, item frames, boats and minecarts', 'Members and officers'],
+        ['Open chests', 'Chests, barrels, furnaces, shulker boxes, hoppers, item frames, armor stands', 'Members and officers'],
+        ['Doors & switches', 'Doors, trapdoors, gates, buttons, levers, pressure plates', 'Members and officers'],
+        ['Use blocks', 'Beds, anvils, cauldrons, note blocks, repeaters, boats and minecarts to ride', 'Members and officers'],
+        ['Animals & villagers', 'Hurt, feed, shear, leash or ride animals, trade with villagers', 'Members and officers'],
+      ],
+    },
+    {
+      type: 'callout',
+      tone: 'info',
+      title: 'TNT & explosions: off at first',
+      text: 'While **TNT & explosions** is off, no explosion breaks a block in your land: TNT, TNT cannons, creepers and end crystals do nothing to your builds, and TNT and end crystals hurt nobody there. TNT raids on your base do not work. If the leader turns it on (the game asks to confirm), explosions work like in the rest of the Wild, also TNT from other players.',
     },
     { type: 'h2', text: 'Your guild\'s name on the server' },
     {
       type: 'p',
       text: 'Everyone in a guild has it in three places: a **Guild** line on the scoreboard on the right (name and level), **[Guild]** on its own line above your name over your head, and the same tag after your name in chat. The tab list does not show it.',
     },
-    { type: 'h2', text: 'Guild home' },
+    { type: 'h2', text: 'Guild base' },
     {
       type: 'p',
-      text: 'From level 2, an officer or the leader can stand on the guild\'s land and type `/guild sethome`. Then every member can use `/guild home`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins.',
+      text: 'From level 2, an officer or the leader stands where the base should be and types `/guild setbase` (or taps **Guild base** in `/guild`). It can be on your guild\'s land or anywhere in the Wild overworld, just not on another guild\'s land. Then every member can use `/guild base`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins. `/guild sethome` and `/guild home` still work too.',
+    },
+    { type: 'h2', text: 'Guild icon' },
+    {
+      type: 'p',
+      text: 'The leader picks the guild\'s icon with `/guild icon` (or by tapping the guild at the top of `/guild`): choose one of 45 items, or hold any item and use `/guild icon hand`. Everyone sees the icon next to your guild in `/guilds`.',
     },
     { type: 'h2', text: 'Guild Boss' },
     {
@@ -179,9 +217,9 @@ export const guilds: WikiPage = {
       type: 'table',
       head: ['Role', 'Can do'],
       rows: [
-        ['Member', 'Guild chat, put money in the bank, use the guild home, build on the guild\'s land, leave the guild'],
-        ['Officer', 'Everything a member can do, plus invite players, kick members, level the guild up and set the guild home'],
-        ['Leader', 'Everything, plus promote and demote officers, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
+        ['Member', 'Guild chat, put money in the bank, go to the guild base, build on the guild\'s land (unless the leader turned it off), leave the guild'],
+        ['Officer', 'Everything a member can do, plus invite players, kick members, level the guild up and set the guild base'],
+        ['Leader', 'Everything, plus the guild settings and icon, promote and demote officers, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
       ],
     },
     {
@@ -192,7 +230,7 @@ export const guilds: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): your guild, level, bank, land, home, invites and every member with their head.' },
+        { command: '/guild', description: 'Open the guild menu (on Bedrock, a form): your guild, level, bank, land, base, settings, invites and every member with their head.' },
         { command: '/guild create <name>', description: 'Start a guild for $10,000.' },
         { command: '/guild invite <player>', description: 'Invite a player (officers and the leader).' },
         { command: '/guild accept [guild]', description: 'Join a guild that invited you. `/guild deny` says no.' },
@@ -207,8 +245,10 @@ export const guilds: WikiPage = {
         { command: '/guild land', description: 'The land menu: how much land you have, claim, map and border.' },
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds\' land and where you can claim.' },
         { command: '/guild border', description: 'Show the edges of the guild land near you for a few seconds.' },
-        { command: '/guild sethome', description: 'Set the guild home on your guild\'s land (level 2+, officers and the leader).' },
-        { command: '/guild home', description: 'Teleport to the guild home.' },
+        { command: '/guild setbase', description: 'Set the guild base where you stand: your guild\'s land or the Wild (level 2+, officers and the leader).' },
+        { command: '/guild base', description: 'Teleport to the guild base.' },
+        { command: '/guild settings', description: 'Who may build, break, open chests, use doors and more on your guild\'s land, and TNT & explosions (the leader changes them).' },
+        { command: '/guild icon', description: 'Pick the guild\'s icon for `/guilds` (leader). `/guild icon hand` uses the item in your hand.' },
         { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
         { command: '/guild boss', description: 'The Guild Boss menu: when the next boss comes, its health, the damage by guild, the rewards and the Join button.' },
         { command: '/guild boss join', description: 'Go to the Guild Boss Arena (guild members, from 10 minutes before the boss until it dies). `/guild boss leave` takes you back to spawn.' },

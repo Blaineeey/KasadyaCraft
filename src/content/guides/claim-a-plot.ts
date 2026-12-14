@@ -21,7 +21,7 @@ export const claimAPlot: Guide = {
   body: [
     {
       type: 'p',
-      text: 'Your plot is the only land on the server that is protected. Build your base, your farms and your shop here.',
+      text: 'Your plot is the only land on the server that is protected. Build your base and your farms here.',
     },
     { type: 'h2', text: 'The basics' },
     {
@@ -95,7 +95,7 @@ export const claimAPlot: Guide = {
       type: 'list',
       items: [
         'Mobs do not spawn on their own on plots, and spawners do not work there. Build mob farms in the wild.',
-        'Chest shops work on your plot. See [Open your own shop](/guides/open-a-shop).',
+        'Chest shops do not work on plots, only in the Shopping Mall. See [Open your own shop](/guides/open-a-shop).',
         '`/plot clear` wipes everything on your plot and `/plot delete` gives the plot up. There is no undo for either.',
       ],
     },
