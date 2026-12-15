@@ -22,6 +22,28 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-16 proxy + hub restart 07:03-07:04 PH (/root/skins-1216/golive-skins.sh go, owner: "make the /skin as for skin restorer
+    // and allow all players to use it" + "restart when everything is ready"): SkinsRestorer 15.12.7 was only on survival (proxy mode,
+    // waiting for a proxy copy) so /skin did nothing; same jar + survival config now on the Velocity proxy and the hub, limbo (VeloAuth
+    // login room) added to the blocked servers. forceDefaultPermissions = every player. Survival was not restarted. Not in this note:
+    // the hub rank removal + hub WorldEdit (not done, waiting for the owner). Discord: not posted (needs the webhook from the owner).
+    slug: 'skins',
+    title: 'Change Your Skin',
+    date: '2026-12-16',
+    summary: 'Everyone can now change their skin with /skin, on Survival and in the Hub.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**`/skin set <name>`:** wear the skin of any Minecraft account. It changes right away, everyone around you sees it, and it stays after you leave and come back.',
+          '**`/skin`** shows all the skin commands, and **`/skin clear`** puts your own skin back.',
+          '**One change every 30 seconds.**',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-16 survival restart 05:29-05:43 PH (/root/gui1215/golive-gui2.sh go + /root/addons-1216/hook.sh, owner: "just go restart
     // it when its done"): KasadyaMall 1.1.0 (/ah in the house look), KasadyaMenuGuard 1.0.0 (empty slots of the glass-free menus ignore
     // clicks), no glass in FreeCoinFlip / AE armorSetsPreview.yml + gkits.yml / DailyRewards (fill-background off, Settings back arrow to
