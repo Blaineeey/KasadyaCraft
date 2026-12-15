@@ -428,6 +428,11 @@
   border: var(--bw-thin) solid currentColor;
 }
 
+/* ranks: the real in-game logo in place of the text plate */
+.rankBadge {
+  display: block;
+}
+
 .tileName {
   font-size: var(--fs-lg);
   color: var(--item-color);

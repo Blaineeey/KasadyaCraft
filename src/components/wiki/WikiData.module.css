@@ -70,13 +70,6 @@
   color: var(--rank, var(--text));
 }
 
-.prefix {
-  font-family: var(--font-pixel);
-  font-weight: 600;
-  color: var(--rank, var(--text));
-  white-space: nowrap;
-}
-
 .price {
   font-family: var(--font-term);
   font-size: var(--fs-lg);

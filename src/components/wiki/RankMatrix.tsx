@@ -2,6 +2,7 @@ import type { CSSProperties, ReactNode } from 'react'
 import TableFrame from '@/components/content/TableFrame'
 import Callout from '@/components/ui/Callout'
 import PixelIcon from '@/components/ui/PixelIcon'
+import RankLogo from '@/components/ui/RankLogo'
 import {
   CHECKOUT_MODE,
   defaultLimits,
@@ -123,9 +124,7 @@ export default function RankMatrix() {
               'Chat prefix',
               'None',
               (r) => (
-                <span className={s.prefix} style={rankStyle(r)}>
-                  {r.prefix}
-                </span>
+                <RankLogo rank={r.id} scale={2} label={r.prefix} />
               ),
               'prefix',
             )}

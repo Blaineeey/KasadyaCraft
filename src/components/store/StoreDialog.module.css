@@ -146,16 +146,6 @@
   min-width: 0;
 }
 
-.prefix {
-  padding: var(--s-1) var(--s-2);
-  font-family: var(--font-pixel);
-  font-weight: 600;
-  color: var(--item-color);
-  background: var(--gui-ink);
-  border: var(--bw-thin) solid var(--edge);
-  text-shadow: var(--text-shadow-pixel);
-}
-
 .bigPrice {
   padding: var(--s-1) var(--s-3);
   color: var(--chat-yellow);

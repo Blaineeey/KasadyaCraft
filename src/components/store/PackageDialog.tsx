@@ -23,6 +23,7 @@ import {
 import { itemTooltipLines, statusLabel } from './itemLines'
 import PriceTag from './PriceTag'
 import StoreSprite from './StoreSprite'
+import RankLogo from '@/components/ui/RankLogo'
 import ItemIcon from '@/components/ui/ItemIcon'
 import { useStore } from './StoreProvider'
 import s from './StoreDialog.module.css'
@@ -101,10 +102,14 @@ function ItemDetail({ item, onClose }: { item: StoreItem; onClose: () => void })
       <div className={s.body}>
         <div className={s.hero}>
           <span className={s.bigSlot}>
-            <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={64} />
+            {rank ? (
+              <RankLogo rank={rank.id} part="emblem" scale={7} />
+            ) : (
+              <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={64} />
+            )}
           </span>
           <div className={s.heroText}>
-            {rank ? <span className={s.prefix}>{rank.prefix}</span> : null}
+            {rank ? <RankLogo rank={rank.id} scale={4} label={`${rank.name} chat logo`} /> : null}
             {item.status === 'in-game' ? (
               <PriceTag price={item.price} from={item.priceFrom} size="lg" className={s.bigPrice} />
             ) : webOnlyPrice ? (
