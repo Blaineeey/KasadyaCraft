@@ -25,21 +25,25 @@ export const patchNotes: PatchNote[] = [
     // 2026-12-16 survival restart 05:29-05:43 PH (/root/gui1215/golive-gui2.sh go + /root/addons-1216/hook.sh, owner: "just go restart
     // it when its done"): KasadyaMall 1.1.0 (/ah in the house look), KasadyaMenuGuard 1.0.0 (empty slots of the glass-free menus ignore
     // clicks), no glass in FreeCoinFlip / AE armorSetsPreview.yml + gkits.yml / DailyRewards (fill-background off, Settings back arrow to
-    // slot 40: Go Back was dead since 2026-12-15 22:44). NOT in this note: the restyled AE /alchemist + /tinkerer (pin not moved, old files
-    // back), the co-founder add-ons (Direfang, 10 Ginko NPCs, Christmas 2025 / Star Devourer / Ghost sets: staff only, nothing handed out;
-    // their 12 blueprints deadlocked ModelEngine's import at this start). Discord: posted with the 2026-12-15 menu lines (never posted).
+    // slot 40: Go Back was dead since 2026-12-15 22:44). The restyled AE /alchemist + /tinkerer did NOT go live then: the 12 add-on
+    // blueprints deadlocked ModelEngine's import (10 generator threads), so the pin could not move. Fix restart 05:52-06:00 PH
+    // (/root/addons-1216/golive-mefix.sh go, owner: "continue ... alchemist and tinkerer still no GUI change"): ModelEngine
+    // Max-Generator-Threads 10 -> 1, AE menus back in, pin 1058ebd0 -> f2c1b138. Not in this note: the co-founder add-ons (Direfang,
+    // 10 Ginko NPCs, Christmas 2025 / Star Devourer / Ghost sets: staff only, nothing handed out). Discord: posted 05:47 PH with the
+    // 2026-12-15 menu lines (never posted before), edited after the fix restart for /alchemist + /tinkerer.
     slug: 'menu-makeover-2',
     title: 'Menu Makeover Part 2',
     date: '2026-12-16',
-    summary: '/ah gets the new menu look, Coin Flip, Daily Rewards, Armor Sets and Global Kits lose their glass panes, and Go Back in the Daily Rewards settings works again.',
+    summary: '/ah, /alchemist and /tinkerer get the new menu look, Coin Flip, Daily Rewards, Armor Sets and Global Kits lose their glass panes, and Go Back in the Daily Rewards settings works again.',
     body: [
       { type: 'h3', text: 'Menus' },
       {
         type: 'list',
         items: [
           '**`/ah` has the new look too:** the gold frame with the title in the middle, and Close at the bottom in the middle.',
+          '**`/alchemist` keeps its layout with a clearer look:** the two book slots have a gold edge with a **+** between them and an arrow down to the result. The brewing stand explains how combining works, and once both books are in it turns into a green **✔ Yes, combine** that shows the XP cost.',
+          '**`/tinkerer` keeps its layout too:** your side and the Tinkerer\'s side are split by a gold line, and the yellow **Accept Trade** button turns into a green **✔ Yes, trade** to confirm.',
           '**No more glass panes** in Coin Flip, Daily Rewards, Armor Sets and Global Kits. Clicking an empty spot in these menus does nothing, so nothing gets lost.',
-          '`/alchemist` and `/tinkerer` get their new look in a later restart.',
         ],
       },
       { type: 'h3', text: 'Fixed' },
