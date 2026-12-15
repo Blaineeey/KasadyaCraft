@@ -1,13 +1,8 @@
 /*
- * Store browser: creative-inventory tabs, grey container, item tiles.
+ * Store browser: list bar (ListBar.tsx), categories (CategoryNav.tsx: creative-inventory tabs on phones,
+ * a sidebar list from 64rem), grey container and item tiles (StoreBrowser.tsx, PackageTile.tsx).
  * Owner: STORE ENGINEER. Tokens only, square corners, bevels not blur.
  */
-
-.browser {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-5);
-}
 
 /* ---------- Sticky shopping-list bar (dark oak sign) ---------------------- */
 .toolbar {
@@ -90,10 +85,26 @@
   border: var(--bw-thin) solid var(--edge);
 }
 
-/* ---------- Window + creative-inventory tabs ------------------------------ */
-.windowWrap {
+/* ---------- Categories: creative-inventory tabs (phones) --------------------- */
+.nav {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+}
+
+/* The heading only shows in the sidebar layout; on phones the tabs speak for themselves */
+.navTitle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Item count next to each category: sidebar layout only */
+.tabCount {
+  display: none;
 }
 
 .tabs {
@@ -202,6 +213,103 @@
   }
 }
 
+/* ---------- Categories: sidebar list (wide screens) ------------------------ */
+@media (min-width: 64rem) {
+  .nav {
+    gap: var(--s-3);
+    padding: var(--s-3);
+    color: var(--text);
+    background: var(--mat-deepslate-dark);
+    border: var(--bw) solid var(--edge);
+    box-shadow: var(--bevel-up), var(--block-drop);
+  }
+
+  .navTitle {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-size: var(--fs-lg);
+    color: var(--text);
+    text-shadow: var(--text-shadow-pixel);
+  }
+
+  .tabs {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-2);
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+  }
+
+  .tab {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: var(--s-2);
+    min-height: 52px;
+    padding: var(--s-1) var(--s-3) var(--s-1) var(--s-2);
+    font-size: var(--fs-md);
+    text-align: left;
+    color: var(--text);
+    text-shadow: var(--text-shadow-pixel);
+    background: var(--mat-stone-dark);
+    filter: none;
+    border: var(--bw-thin) solid var(--edge);
+    box-shadow: var(--bevel-up), 0 3px 0 0 var(--mat-deepslate);
+    margin-bottom: 3px;
+    transform: none;
+  }
+
+  .tab:hover {
+    filter: brightness(1.15);
+  }
+
+  .tab[aria-selected='true'] {
+    min-height: 52px;
+    padding-bottom: var(--s-1);
+    color: var(--ink);
+    text-shadow: none;
+    background: var(--kc-gold);
+    box-shadow: var(--bevel-down);
+    transform: translateY(3px);
+  }
+
+  .tab:focus-visible {
+    outline-offset: 2px;
+  }
+
+  .labelShort {
+    display: none;
+  }
+
+  .labelLong {
+    display: inline;
+  }
+
+  .tabCount {
+    display: grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    margin-left: auto;
+    padding: 0 var(--s-1);
+    font-family: var(--font-term);
+    font-size: var(--fs-lg);
+    line-height: 1;
+    color: var(--text);
+    text-shadow: none;
+    background: var(--mat-deepslate-dark);
+    border: var(--bw-thin) solid var(--edge);
+  }
+}
+
+/* ---------- Item window ---------------------------------------------------- */
 .window {
   color: var(--gui-ink);
   background: var(--gui-bg);

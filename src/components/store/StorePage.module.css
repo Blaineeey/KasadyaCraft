@@ -1,5 +1,6 @@
 /*
- * /store page sections: currency strip, rank table, Tokens ladder, support, FAQ.
+ * /store page: stat cards, the two-column store (sidebar + item window), recent buyers, top customer,
+ * community goal, rank table, FAQ. (Currency strip, Tokens ladder and support styles are kept for the wiki inserts.)
  * Owner: STORE ENGINEER. Tokens only, square corners, bevels not blur.
  */
 
@@ -853,68 +854,337 @@
   color: var(--link);
 }
 
-/* ---------- Latest purchases (RecentPurchases.tsx) --------------------------- */
-.recent {
+/* ---------- Stat cards under the hero (StoreStats.tsx) ----------------------- */
+.stats {
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-6) 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  padding: var(--s-3);
+  color: var(--text);
+  background-color: var(--mat-deepslate-dark);
+  border: var(--bw) solid var(--edge);
+  box-shadow: var(--bevel-up), var(--block-drop);
+}
+
+/* The Discord card is one big link: it fills the card, padding included */
+.statLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--s-3);
+  min-width: 0;
+  margin: calc(var(--s-3) * -1);
+  padding: var(--s-3);
+  color: inherit;
+  text-decoration: none;
+}
+
+.statLink:hover .statValue {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.statIcon {
+  align-self: center;
+}
+
+.statIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  background: var(--gui-slot);
+  box-shadow: var(--bevel-slot);
+}
+
+.statBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statLabel {
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--kc-gold);
+}
+
+.statValue {
+  font-family: var(--font-term);
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: var(--text);
+  text-shadow: var(--text-shadow-pixel);
+}
+
+.statValue[data-tone='go'] {
+  color: var(--chat-green);
+}
+
+.statValue[data-tone='wait'] {
+  color: var(--chat-yellow);
+}
+
+.statSub {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.statDot {
+  width: 8px;
+  height: 8px;
+  background: var(--chat-green);
+  box-shadow: 0 0 0 var(--bw-thin) var(--edge);
+}
+
+/* ---------- The store: list bar, categories, item window, sidebar ------------- */
+/* Phones: one column in source order (title, bar, categories, window + buyers, sidebar).
+   From 64rem: the sidebar sits left of the window. The window spans every sidebar row plus a
+   flexible last row, so a tall window never pushes the sidebar cards apart. */
+.shop {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--s-4);
+  padding-block: var(--s-6);
+  scroll-margin-top: var(--s-4);
+}
+
+.shopTitle {
+  justify-self: start;
+}
+
+.shopBar {
+  /* the list bar stays in view while scrolling through the store */
+  align-self: start;
+}
+
+/* Phones: the category tabs sit right on top of the item window (cancel the grid gap) */
+.shopNav {
+  margin-bottom: calc(var(--s-4) * -1);
+}
+
+.shopMain,
+.shopSide {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+
+/* Sidebar cards use a smaller sign, the size of the "Categories" heading, so titles fit the narrow column */
+.shopSide :global(.kc-panel__title) {
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-lg);
+}
+
+@media (min-width: 64rem) {
+  .shop {
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: var(--s-5);
+  }
+
+  .shopTitle,
+  .shopBar {
+    grid-column: 1 / -1;
+  }
+
+  .shopNav {
+    grid-column: 1;
+    grid-row: 3;
+    margin-bottom: 0;
+  }
+
+  .shopSide {
+    grid-column: 1;
+    grid-row: 4;
+  }
+
+  .shopMain {
+    grid-column: 2;
+    grid-row: 3 / -1;
+  }
+}
+
+/* ---------- Top customer (TopCustomer.tsx) ------------------------------------ */
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+/* The bust stands on a stone floor with its name tag floating above, like in game */
+.topStage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-2);
+  padding-top: var(--s-3);
+  background:
+    linear-gradient(to top, var(--mat-stone-dark) 0 12px, var(--edge) 12px 15px, transparent 15px),
+    var(--mat-deepslate-dark);
+  border: var(--bw-thin) solid var(--edge);
+  box-shadow: inset 0 0 0 var(--bw-thin) rgba(255, 255, 255, 0.06);
+}
+
+.topTag {
+  max-width: calc(100% - var(--s-4));
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.topBust {
+  margin-bottom: 12px;
+}
+
+.topCaption {
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  color: var(--text-dim);
+}
+
+.topCaption strong {
+  color: var(--kc-gold);
+}
+
+/* ---------- Community goal (CommunityGoal.tsx) -------------------------------- */
+.goal {
   display: flex;
   flex-direction: column;
   gap: var(--s-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
-.recentRow {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: center;
+.goalHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.goalName {
+  min-width: 0;
+  font-family: var(--font-pixel);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.goalPct {
+  flex: none;
+  font-family: var(--font-term);
+  font-size: var(--fs-2xl);
+  line-height: 1;
+  color: var(--chat-green);
+  text-shadow: var(--text-shadow-pixel);
+}
+
+.goalNote {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+/* ---------- Need help? (StoreHelp.tsx) ------------------------------------------ */
+.help {
+  display: flex;
+  flex-direction: column;
   gap: var(--s-3);
-  padding: var(--s-2) var(--s-3);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.help a {
+  color: var(--link);
+}
+
+/* ---------- Recent buyers (RecentPurchases.tsx) --------------------------------- */
+.buyers {
+  list-style: none;
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 100%), 1fr));
+}
+
+.buyer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'head time'
+    'name name'
+    'items items';
+  align-content: start;
+  gap: var(--s-1) var(--s-2);
+  padding: var(--s-3);
   color: var(--text);
   background: var(--surface-1);
   border: var(--bw-thin) solid var(--edge);
   box-shadow: var(--bevel-up);
 }
 
-.recentSlot {
+.buyerSlot {
+  grid-area: head;
   display: inline-flex;
+  margin-bottom: var(--s-1);
   padding: var(--s-1);
   background: var(--mat-stone);
   box-shadow: var(--bevel-slot);
 }
 
-.recentText {
-  min-width: 0;
-  font-size: var(--fs-sm);
+.buyerTime {
+  grid-area: time;
+  justify-self: end;
+  align-self: start;
+  padding: 0 var(--s-1);
+  font-family: var(--font-label);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  white-space: nowrap;
+  color: var(--text-dim);
+  background: var(--mat-deepslate-dark);
+  border: var(--bw-thin) solid var(--edge);
+}
+
+.buyerName {
+  grid-area: name;
+  font-family: var(--font-pixel);
+  font-size: var(--fs-md);
+  color: var(--chat-yellow);
+  text-shadow: var(--text-shadow-pixel);
   overflow-wrap: anywhere;
 }
 
-.recentName {
-  color: var(--chat-yellow);
-}
-
-.recentItem {
-  color: var(--text);
-  font-weight: 700;
-}
-
-.recentTime {
+.buyerItems {
+  grid-area: items;
   font-size: var(--fs-xs);
-  color: var(--text-muted);
-  white-space: nowrap;
+  line-height: 1.45;
+  color: var(--text-dim);
+  overflow-wrap: anywhere;
 }
 
-.recentEmpty {
+.buyerItem {
+  font-weight: 700;
+  color: var(--text);
+}
+
+.buyersEmpty {
   margin: 0;
   font-size: var(--fs-sm);
   color: var(--text-muted);
-}
-
-@media (max-width: 30rem) {
-  .recentRow {
-    grid-template-columns: auto 1fr;
-  }
-
-  .recentTime {
-    grid-column: 2;
-  }
 }
