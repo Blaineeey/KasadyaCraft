@@ -10,6 +10,7 @@ import { CHECKOUT_MODE, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, 
 import { startTebexCheckout, tebexLines, USERNAME_RE } from './checkout'
 import PriceTag from './PriceTag'
 import StoreSprite from './StoreSprite'
+import RankLogo from '@/components/ui/RankLogo'
 import { useStore, type ListLine } from './StoreProvider'
 import { listTotals, webTotal } from './totals'
 import s from './StoreDialog.module.css'
@@ -163,7 +164,11 @@ function ListRow({
   return (
     <li className={s.line}>
       <span className={s.lineSlot}>
-        <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={32} />
+        {item.rankId ? (
+          <RankLogo rank={item.rankId} part="emblem" scale={3} />
+        ) : (
+          <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={32} />
+        )}
       </span>
       <div className={s.lineText}>
         <span className={s.lineName}>{item.name}</span>

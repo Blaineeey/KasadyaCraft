@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { PixelButton } from '@/components/ui'
+import { PixelButton, RankLogo } from '@/components/ui'
 import { CHECKOUT_MODE, STORE_CHECKOUT_URL, formatPrice, listPrice, priceLabel, ranks } from '@/lib/store'
 import s from './StoreTeaser.module.css'
 
@@ -27,7 +27,7 @@ export default function StoreTeaser() {
             const price = listPrice(r.web)
             return (
               <li key={r.id} className={s.rank} style={{ '--rank': r.color } as CSSProperties}>
-                <span className={s.prefix}>{r.prefix}</span>
+                <RankLogo rank={r.id} scale={3} label={r.name} className={s.logo} />
                 {price ? (
                   <>
                     <span className={s.price} aria-hidden="true">

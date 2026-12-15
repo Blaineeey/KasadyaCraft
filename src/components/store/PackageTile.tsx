@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from 'react'
 import ItemTooltip from '@/components/ui/ItemTooltip'
+import RankLogo from '@/components/ui/RankLogo'
 import { CHECKOUT_MODE, getRank, listPrice, priceLabel, type StoreItem } from '@/lib/store'
 import { itemTooltipLines, statusLabel } from './itemLines'
 import PriceTag from './PriceTag'
@@ -22,7 +23,7 @@ export default function PackageTile({ item }: { item: StoreItem }) {
   const inList = quantityOf(item.id)
   const canList = item.maxQuantity > 0
   const full = canList && inList >= item.maxQuantity
-  const plate = rank ? rank.prefix : rarityName[item.rarity]
+  const plate = rarityName[item.rarity]
   const style = { '--item-color': rank?.color ?? `var(--rarity-${item.rarity})` } as CSSProperties
   // Web-only items (ranks, the Cardael key): the decided dollar price shows even while the web store is not open yet.
   const webOnly = item.status === 'web' ? listPrice(item.web) : null
@@ -52,13 +53,18 @@ export default function PackageTile({ item }: { item: StoreItem }) {
           aria-label={`${item.name}, ${priceText}. Show details`}
         >
           <span className={s.slot}>
-            <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={48} />
+            {rank ? (
+              <RankLogo rank={rank.id} part="emblem" scale={5} />
+            ) : (
+              <StoreSprite shape={item.sprite.shape} tone={item.sprite.tone} size={48} />
+            )}
           </span>
         </button>
       </ItemTooltip>
 
       <div className={s.tileBody}>
-        <span className={s.plate}>{plate}</span>
+        {/* Ranks show their real in-game logo (the chat badge) in place of the text plate. */}
+        {rank ? <RankLogo rank={rank.id} scale={3} className={s.rankBadge} /> : <span className={s.plate}>{plate}</span>}
         <h4 className={s.tileName}>{item.name}</h4>
         <p className={s.tileSummary}>{item.summary}</p>
       </div>

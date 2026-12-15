@@ -16,7 +16,7 @@ import {
   type RankId,
   type RankLimits,
 } from '@/lib/store'
-import StoreSprite from './StoreSprite'
+import RankLogo from '@/components/ui/RankLogo'
 import s from './StorePage.module.css'
 
 const limitRows: { key: keyof RankLimits; label: string }[] = [
@@ -113,7 +113,7 @@ function RankPicker() {
       <section className={s.pick} style={rankStyle(rank)} aria-labelledby={`${uid}-title`}>
         <header className={s.pickHead}>
           <span className={s.pickSlot}>
-            <StoreSprite shape={rank.sprite.shape} tone={rank.sprite.tone} size={48} />
+            <RankLogo rank={rank.id} part="emblem" scale={5} />
           </span>
           <div className={s.pickHeadText}>
             <h3 id={`${uid}-title`} className={s.pickName}>
@@ -230,7 +230,7 @@ function RankTable() {
               </th>
               {ranks.map((r) => (
                 <th key={r.id} scope="col" className={s.colHead} style={rankStyle(r)}>
-                  <StoreSprite shape={r.sprite.shape} tone={r.sprite.tone} size={32} />
+                  <RankLogo rank={r.id} part="emblem" scale={3} />
                   <span className={s.colName}>{r.name}</span>
                 </th>
               ))}

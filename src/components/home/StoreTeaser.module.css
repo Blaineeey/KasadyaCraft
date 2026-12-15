@@ -46,12 +46,10 @@
   box-shadow: inset 0 calc(var(--bw-thin) * -1) 0 0 var(--rank, var(--text));
 }
 
-.prefix {
-  font-family: var(--font-pixel);
-  font-size: var(--fs-md);
-  font-weight: 700;
-  color: var(--rank, var(--text));
-  text-shadow: var(--text-shadow-pixel);
+/* the real in-game rank logo (RankLogo) */
+.logo {
+  display: block;
+  margin-block-end: var(--s-1);
 }
 
 .price {
