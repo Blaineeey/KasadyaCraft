@@ -22,6 +22,65 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-16 survival restart 05:29-05:43 PH (/root/gui1215/golive-gui2.sh go + /root/addons-1216/hook.sh, owner: "just go restart
+    // it when its done"): KasadyaMall 1.1.0 (/ah in the house look), KasadyaMenuGuard 1.0.0 (empty slots of the glass-free menus ignore
+    // clicks), no glass in FreeCoinFlip / AE armorSetsPreview.yml + gkits.yml / DailyRewards (fill-background off, Settings back arrow to
+    // slot 40: Go Back was dead since 2026-12-15 22:44). The restyled AE /alchemist + /tinkerer did NOT go live then: the 12 add-on
+    // blueprints deadlocked ModelEngine's import (10 generator threads), so the pin could not move. Fix restart 05:52-06:00 PH
+    // (/root/addons-1216/golive-mefix.sh go, owner: "continue ... alchemist and tinkerer still no GUI change"): ModelEngine
+    // Max-Generator-Threads 10 -> 1, AE menus back in, pin 1058ebd0 -> f2c1b138. Not in this note: the co-founder add-ons (Direfang,
+    // 10 Ginko NPCs, Christmas 2025 / Star Devourer / Ghost sets: staff only, nothing handed out). Discord: posted 05:47 PH with the
+    // 2026-12-15 menu lines (never posted before), edited after the fix restart for /alchemist + /tinkerer.
+    slug: 'menu-makeover-2',
+    title: 'Menu Makeover Part 2',
+    date: '2026-12-16',
+    summary: '/ah, /alchemist and /tinkerer get the new menu look, Coin Flip, Daily Rewards, Armor Sets and Global Kits lose their glass panes, and Go Back in the Daily Rewards settings works again.',
+    body: [
+      { type: 'h3', text: 'Menus' },
+      {
+        type: 'list',
+        items: [
+          '**`/ah` has the new look too:** the gold frame with the title in the middle, and Close at the bottom in the middle.',
+          '**`/alchemist` keeps its layout with a clearer look:** the two book slots have a gold edge with a **+** between them and an arrow down to the result. The brewing stand explains how combining works, and once both books are in it turns into a green **✔ Yes, combine** that shows the XP cost.',
+          '**`/tinkerer` keeps its layout too:** your side and the Tinkerer\'s side are split by a gold line, and the yellow **Accept Trade** button turns into a green **✔ Yes, trade** to confirm.',
+          '**No more glass panes** in Coin Flip, Daily Rewards, Armor Sets and Global Kits. Clicking an empty spot in these menus does nothing, so nothing gets lost.',
+        ],
+      },
+      { type: 'h3', text: 'Fixed' },
+      {
+        type: 'list',
+        items: ['**Daily Rewards:** Go Back in the Settings page works again.'],
+      },
+    ],
+  },
+  {
+    // 2026-12-15 survival restart 22:37-22:44 PH (/root/gui1215/golive-gui.sh go, owner: "now lets restart"): one menu look for every
+    // Java menu (GuiStyle/STYLE.md: gold frame title, no glass filler, Close bottom middle, Go Back bottom left). Jars KasadyaForms 1.3.0
+    // (Bedrock chest titles cleaned), Vote 1.2.0, Paint 1.2.0, Seasons 1.1.0, Grave 1.1.0, Enchant 1.3.0, Pets 1.4.0, Guild 1.5.0,
+    // Delves 1.12.0; 72 DeluxeMenus menus; EconomyShopGUI, ODailyQuests, UpgradeableSpawners, AxTrade, FreeCoinFlip, InfiniteFishing,
+    // AdvancedEnchantments, ExcellentCrates, DailyRewards, AlonsoTags menu files; gold /dungeon picture (pin 1058ebd0).
+    // 22:56 PH KasadyaEnchant trader-menus: everyone (tap menus for /tinkerer and /alchemist on Java) was undone at 23:23 PH (owner:
+    // "I like the layout from orginal just change the UI"): Java has AE's own chests again, so that is not in this note. NOT in this
+    // note (not live): /ah (KasadyaMall 1.1.0), glass removal in Coin Flip / Armor Sets / Global Kits / Daily Rewards, the restyled AE
+    // /alchemist + /tinkerer (golive-gui2.sh). Discord: not posted (needs the webhook from the owner).
+    slug: 'menu-makeover',
+    title: 'Menu Makeover',
+    date: '2026-12-15',
+    summary: 'Menus now share the look of /guide: the gold frame, the title in the middle, and Close in the same place everywhere.',
+    body: [
+      { type: 'h3', text: 'Menus' },
+      {
+        type: 'list',
+        items: [
+          '**One look for the menus.** `/vote`, `/guild`, `/pets`, `/paint`, `/season`, graves, the enchant menus, the dungeon menus, the shop, `/tags`, `/quests`, the spawner menus and many more now look like `/guide`: the gold frame with the title in the middle, and in most menus no more glass panes.',
+          '**Close is at the bottom in the middle**, Go Back at the bottom left, and the page arrows next to Close.',
+          '**The `/dungeon` portals are on the gold frame too.**',
+          '**Bedrock:** menus that open as a chest now show a plain, readable title.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-15 survival restart 04:52-04:56 PH (/root/launch/restart-1214c/go.sh, owner: "now lets restart to release all the updates"):
     // KasadyaGuild 1.4.0 (new /guild menu, ranks Admin + Recruit, ./wiki/guilds.ts); Java pack pin e02c0481 -> c1c6c2fa (the pin was the
     // 2026-12-10 build, so the 3 pets of 2026-12-13 had no textures; /root/launch/repin-java-pack.sh); Bedrock KasadyaSets 1.7.0 (the
