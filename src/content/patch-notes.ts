@@ -25,7 +25,9 @@ export const patchNotes: PatchNote[] = [
     // 2026-12-15 survival restart 04:52-04:56 PH (/root/launch/restart-1214c/go.sh, owner: "now lets restart to release all the updates"):
     // KasadyaGuild 1.4.0 (new /guild menu, ranks Admin + Recruit, ./wiki/guilds.ts); Java pack pin e02c0481 -> c1c6c2fa (the pin was the
     // 2026-12-10 build, so the 3 pets of 2026-12-13 had no textures; /root/launch/repin-java-pack.sh); Bedrock KasadyaSets 1.7.0 (the
-    // extra first-person swing of 1.6.0 removed on owner request: custom items ride the vanilla arm swing; /pets pictures of the 3 pets);
+    // extra first-person swing of 1.6.0 removed; /pets pictures of the 3 pets); KasadyaSets 1.8.0 live 05:38 PH (owner: 1.7.0 felt "weirder"):
+    // the arm's punch is undone and custom 3D items get the vanilla-like item swing (BedrockPack README); KasadyaSets 1.9.0 live 06:22 PH
+    // (owner: first person looked "floating" vs Java): first-person hold = Java's hand point and frame, measured on the owner's screenshot.
     // KasadyaDelves 1.11.3 (Draedon's Lost Souls are bound to the arena middle, glow, and are brought back when they leave the dome;
     // they used to drift into the void under the Lab: 2 stuck runs 2026-12-14). Discord: not posted yet (needs the webhook from the owner).
     slug: 'guild-ranks-update',
@@ -55,7 +57,8 @@ export const patchNotes: PatchNote[] = [
       {
         type: 'list',
         items: [
-          '**Weapons swing like normal Bedrock weapons.** The extra swing that 3D weapons and tools got in the last update is gone: custom swords, axes and tools now swing exactly like vanilla ones.',
+          '**Weapons swing like normal Bedrock weapons.** Custom 3D swords, axes and tools used to move like a punch with the bare hand. Now they swing the same way as vanilla swords and tools.',
+          '**Weapons sit in your hand like on Java.** In first person, custom 3D swords and tools used to float small at the right edge of the screen. Now they are held where Java holds them: bigger and lower, with the handle in your hand at the bottom right.',
         ],
       },
       { type: 'h3', text: 'Lab of Horrors' },
