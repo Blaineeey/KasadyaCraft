@@ -43,10 +43,21 @@ the latest ones. Tebex is the one place every purchase goes through:
    purchased, player online, 0 slots): ranks since 07:55, keys and bundles since 09:40 (a manual Cardael bundle
    payment delivered but stayed silent before that). Test without broadcasting: `storeannounce <name> <key> preview`.
    A new package needs its own key in the script and this second command.
-3. **Latest purchases on /store:** `src/components/store/RecentPurchases.tsx` reads Tebex's Plugin API
-   (`GET /payments`) on the server, cached 60 s. It needs the Vercel env value **`TEBEX_PLUGIN_SECRET`** (the game
-   server's secret key; server side only, never `NEXT_PUBLIC_`). The owner sets it; without it the section is hidden.
-   Only the player name, package names and date are shown; refunds and chargebacks are left out.
+3. **Recent buyers, Top customer and Community goal on /store** (layout redone 2026-12-15, owner: "display the top
+   customer and player heads of recent buyers"): `src/lib/tebex.ts` reads Tebex's Plugin API on the server
+   (`GET /payments`, cached 60 s; `GET /community_goals`, cached 5 min). It needs the Vercel env value
+   **`TEBEX_PLUGIN_SECRET`** (the game server's secret key; server side only, never `NEXT_PUBLIC_`). The owner sets
+   it; without it all three sections are hidden.
+   - *Recent buyers* (`RecentPurchases.tsx`): the 8 newest completed payments, with each player's head
+     (`mc-heads.net/avatar/<name>`), the package names and how long ago.
+   - *Top customer* (`TopCustomer.tsx`): whoever spent the most this calendar month, Manila time, over completed
+     payments (refunds and chargebacks left out). Shown as a 3D bust (`visage.surgeplay.com/bust/<size>/<name>`)
+     with a name tag. The amount is summed on the server and never shown or sent to the page.
+   - *Community goal* (`CommunityGoal.tsx`): the first **active** goal from Tebex (Engagement > Community Goals),
+     as a percentage only. No goal set up = no card.
+   Only player names, package names, dates and the goal's percentage ever reach the page: never emails, amounts or
+   gateways. Bedrock players (`.Name`) have no Java skin, so they get our own pixel stand-in head; so does anyone when
+   the head service is down.
 
 Careful: this Nexo build (2.0.0-dev.1) wants `nexo give <item> <amount> <player>`. The old order
 `nexo give <player> <item> 1` fails with "Expected integer"; the crate rewards used it until 2026-12-09.

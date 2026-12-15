@@ -2,11 +2,12 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useReducer, useState, type ReactNode } from 'react'
 import { useToast } from '@/components/interactive'
-import { getStoreItem, isForSale, type StoreItem } from '@/lib/store'
+import { getStoreItem, isForSale, saleCategories, type StoreCategoryId, type StoreItem } from '@/lib/store'
 
 /**
  * Shopping-list state for /store: which items are on the list, which item's
- * detail window is open, and whether the list drawer is open.
+ * detail window is open, whether the list drawer is open, and which category is shown
+ * (the sidebar list in CategoryNav and the item window in StoreBrowser share it).
  * The list is a PLANNER: it never charges anyone. With a Tebex store configured
  * it hands the items to Tebex's own checkout (see checkout.ts).
  * Owner: STORE ENGINEER.
@@ -30,6 +31,15 @@ interface StoreApi {
   openItem: (id: string | null) => void
   listOpen: boolean
   setListOpen: (open: boolean) => void
+  /** Category shown in the item window. Deep links: /store#ranks, /store#keys, /store#bundles. */
+  category: StoreCategoryId
+  setCategory: (id: StoreCategoryId) => void
+}
+
+const categoryIds = saleCategories.map((c) => c.id)
+
+export function isSaleCategory(value: string): value is StoreCategoryId {
+  return (categoryIds as string[]).includes(value)
 }
 
 const StoreContext = createContext<StoreApi | null>(null)
@@ -93,7 +103,28 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
   const [loaded, setLoaded] = useState(false)
   const [openItemId, setOpenItemId] = useState<string | null>(null)
   const [listOpen, setListOpen] = useState(false)
+  const [category, setCategoryState] = useState<StoreCategoryId>(categoryIds[0] ?? 'ranks')
   const { toast } = useToast()
+
+  // Follow #hash links (from the wiki, home page, or the hotbar) without a page jump.
+  useEffect(() => {
+    const sync = () => {
+      const hash = window.location.hash.slice(1)
+      if (isSaleCategory(hash)) setCategoryState(hash)
+    }
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [])
+
+  const setCategory = useCallback((id: StoreCategoryId) => {
+    setCategoryState(id)
+    try {
+      window.history.replaceState(null, '', `#${id}`)
+    } catch {
+      // history can be locked down in embeds; the category still switches
+    }
+  }, [])
 
   // Per-viewer convenience only: the list survives a reload on this browser.
   useEffect(() => {
@@ -145,8 +176,10 @@ export default function StoreProvider({ children }: { children: ReactNode }) {
       openItem: setOpenItemId,
       listOpen,
       setListOpen,
+      category,
+      setCategory,
     }
-  }, [state, add, openItemId, listOpen])
+  }, [state, add, openItemId, listOpen, category, setCategory])
 
   return <StoreContext.Provider value={api}>{children}</StoreContext.Provider>
 }

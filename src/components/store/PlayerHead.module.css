@@ -1,0 +1,43 @@
+/*
+ * Player heads and busts (PlayerHead.tsx). Owner: STORE ENGINEER.
+ * --ph-size is set inline from the size prop.
+ */
+
+.head {
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--ph-size);
+  height: var(--ph-size);
+  overflow: hidden;
+}
+
+.head img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The flat face is pixel art upscaled by mc-heads: keep it blocky */
+.face img {
+  image-rendering: pixelated;
+}
+
+/* The global svg { max-width: 100% } would squeeze the oversized stand-in sprite into the box */
+.sprite {
+  max-width: none;
+}
+
+/* Stand-in face: the sprite is drawn at twice the box width, its face (cols 4-11 of 16) shifted into view */
+.face .sprite {
+  position: absolute;
+  top: 0;
+  left: calc(var(--ph-size) / -2);
+}
+
+/* Stand-in bust: the top half of the sprite (head and shoulders) */
+.bust .sprite {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
