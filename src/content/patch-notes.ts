@@ -26,7 +26,7 @@ export const patchNotes: PatchNote[] = [
     // and allow all players to use it" + "restart when everything is ready"): SkinsRestorer 15.12.7 was only on survival (proxy mode,
     // waiting for a proxy copy) so /skin did nothing; same jar + survival config now on the Velocity proxy and the hub, limbo (VeloAuth
     // login room) added to the blocked servers. forceDefaultPermissions = every player. Survival was not restarted. Not in this note:
-    // the hub rank removal + hub WorldEdit (not done, waiting for the owner). Discord: not posted (needs the webhook from the owner).
+    // the hub rank removal + hub WorldEdit (not done, waiting for the owner). Discord: "Skin Update" posted 07:09 PH, no ping.
     slug: 'skins',
     title: 'Change Your Skin',
     date: '2026-12-16',
