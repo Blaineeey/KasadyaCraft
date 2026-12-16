@@ -215,7 +215,8 @@ export function vaultText(d: DelveInfo): string {
 /**
  * The Rootbound Foundry since KasadyaDelves 1.8.0 (owner 2026-12-05): only dungeon items, troops that hunt, a kill quota.
  * loot.yml common_C / uncommon_C / rare_C (weights add up to 100, so they are percent), extra_C, odds.warden, mob-drops.C, mob-xp.C;
- * rewards.yml pet-egg.C and clear-drops C; scriptC/build_script.py EXTRA (0.5); reward/DelveRewards.XP_RANGE (24 blocks).
+ * rewards.yml pet-egg.C and clear-drops C; reward/DelveRewards.XP_RANGE (24 blocks). The kill quota is gone since 1.12.1 (owner 2026-12-16,
+ * scriptC/build_script.py EXTRA 0, was 0.5): clear and NPC steps bring only the troops that have to die.
  */
 /** Gloomhold Keep monster XP: loot.yml mob-xp.A, new 2026-12-12 (owner: dungeon XP buff; Gloomhold had none). Same numbers as the Foundry. */
 export const GLOOMHOLD_XP = { monster: 18, elite: 60, minion: 5, boss: 1500, rangeBlocks: 24 } as const
@@ -239,6 +240,4 @@ export const FOUNDRY_LOOT = {
   /** 2026-12-06 (1.10.0): all five rarities, the rare ones rarer (was rare 70, epic 25, legendary 5); same numbers as BOSS_EGG_HARD in ../facts.ts */
   petEgg: { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 },
   clear: '4 to 6 Silver Dungeon Coins, a 65% chance of 1 or 2 Gold Dungeon Coins and a 30% chance of **Regent’s Crest**',
-  /** EXTRA: clear and NPC steps bring this share of troops more; only the planned number has to die */
-  extraTroopsPercent: 50,
 } as const

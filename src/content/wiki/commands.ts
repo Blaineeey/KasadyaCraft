@@ -159,6 +159,7 @@ export const commands: WikiPage = {
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds and where you can claim.' },
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
         { command: '/guild boss', description: 'The Guild Boss: Friday, Saturday and Sunday 8 PM (PH time). Join with `/guild boss join`.' },
+        { command: '/boss', description: 'The World Boss: every Wednesday 3 PM (PH time), everyone for themselves. Join, live status and rewards. See [World Boss](/wiki/world-boss).' },
         { command: '/gchat <message>', description: 'Talk in guild chat.' },
       ],
     },

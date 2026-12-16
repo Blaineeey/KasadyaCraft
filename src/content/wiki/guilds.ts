@@ -64,7 +64,7 @@ export const guilds: WikiPage = {
   order: 9,
   updated: '2026-12-12',
   keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
-  related: ['plots', 'world-and-warps', 'graves', 'economy'],
+  related: ['plots', 'world-and-warps', 'graves', 'economy', 'world-boss'],
   body: [
     {
       type: 'p',

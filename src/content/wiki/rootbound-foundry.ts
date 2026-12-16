@@ -19,6 +19,8 @@ import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, FOUNDR
  *   the rest stay), every wave of the crater and Tiberius on the crater floor in the middle, a chest from every warden (reward: chest,
  *   loot.yml odds.warden), XP and dungeon-item drops for kills (mob-xp.C, mob-drops.C), only dungeon items in chests and vault, a Pet Egg
  *   every paid clear (pet-egg.C). Numbers in FOUNDRY_LOOT (./delve-facts.ts).
+ * - 1.12.1 (owner 2026-12-16 "just spawn the amount of mobs that needs to be killed"): params.extra 0 on every step, so clear and npc steps
+ *   bring only the planned troops (party-size scaling unchanged), all of them have to die, nothing stays behind; the sidebar says "x left".
  * - 1.11.0 (owner 2026-12-12 "have those walls in ... rootbound"): room doors = step "open" boxes in script-C.json (scriptC/build_script.py
  *   ROOM_DOORS, checked by scriptC/check_doors.py): F1_S2 Root Mound, F1_S3 Necromancer, F4_S1 Hesk escort, F4_S2 Pilgrim Road, F4_S3 Reaper.
  *   None on F2/F3/F5 (optional rooms or open pits). 12 copies (slots-per-map 12).
@@ -123,7 +125,7 @@ export const rootboundFoundry: WikiPage = {
         '**Save points.** Each escort has two save points on the way. If the health reaches 0, the party goes back to the last one: the monsters vanish, the one you escort stands up with full health, and the waves after that point come again.',
         '**More troops.** The skeleton pack of Gloomhold Keep with Hard numbers: more health, harder hits, a little faster, and more of them in every wave.',
         '**They hunt you.** Troops know where you are on their whole floor and come for the nearest player, however far. One that falls far behind jumps closer. No more running after them.',
-        `**More come than you need.** When a step asks you to beat waves, ${F.extraTroopsPercent}% more troops come, but only the number on the goal has to die (the sidebar counts them: "5/8 slain"). The step ends there, and the rest stay to be hunted for XP and drops.`,
+        '**Only what has to die.** When a step asks you to beat waves, only the troops of the goal come, no extras on top. The sidebar shows how many are left, and the step ends when the last one falls.',
         '**Shut gates.** The gate to the next floor closes the whole doorway, up to the top, until the floor is done.',
         '**Room doors.** On floors 1 and 4 the way on stays shut until that room is won: a door opens when the Root Mound is purged and when the Necromancer falls, and on floor 4 after the escort of Hesk, after his road is cleared and after the Reaper. Optional rooms stay open all the time.',
       ],
