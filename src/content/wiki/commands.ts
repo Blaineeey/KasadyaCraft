@@ -185,6 +185,7 @@ export const commands: WikiPage = {
         { command: '/ae guide', description: 'Every custom enchant per item.' },
         { command: '/ae info <enchantment>', description: 'What one enchant does and which items it goes on.' },
         { command: '/enchanter', description: 'Buy enchant books with XP. `/e` and `/ce` work too.' },
+        { command: '/ce bulk', description: 'Buy many enchant books of one rarity at once, as many as your XP pays for.' },
         { command: '/usebook', description: 'Put a book, scroll or dust on an item by tapping. Made for phones.' },
         { command: '/tinkerer', description: 'Trade books for dust, enchanted gear for XP.' },
         { command: '/alchemist', description: 'Combine books and dust.' },

@@ -77,8 +77,8 @@ export const voteRewards = {
   flyMinutes: 5,
   /** exp give %player% 200: experience points */
   xpPerVote: 200,
-  /** Every this many votes, everyone online on Survival gets partyKeys and the piñata spawns. */
-  partyVotes: 25,
+  /** Every this many votes, everyone online on Survival gets partyKeys and the piñata spawns. 25 -> 75 on 2026-12-17 03:50 PH (owner). */
+  partyVotes: 75,
   partyKeys: 1,
   /** kpinata party (Skript pinata.sk): the piñata stands at /warp crates for this many minutes */
   pinataMinutes: 5,

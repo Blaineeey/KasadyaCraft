@@ -22,6 +22,43 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-17 survival restart 02:04-02:07 PH (owner: "restart it now"; /root/worldboss/hitbox/golive-hitbox.sh go --tilt --enchant,
+    // log go-1217-020219.log). KasadyaEnchant 1.4.0 (owner: "add option on buying /ce a bulk buy depends on level"): /usebook bulk,
+    // /ce bulk, "Buy in bulk" at /ce slot 22; Buy 1/5/10/25/All you can afford; same price per book. KasadyaMention 1.0.0 (owner: "I cant
+    // mention bedrock players"): @.Name / @Name ping Bedrock players with LPC-Pro's own sound + title. Guzzler288: 20 sub-hitboxes
+    // (63% -> 100% of the model; crane arm, smokestacks, chains, upper legs new) + level body (ground tilt off, owner screenshot of it
+    // tipped over). Not posted on Discord yet (needs the owner's webhook).
+    // + 04:20 PH mm reload (/root/worldboss/slow/golive-slow.sh): Guzzler288 ambient throws -> Slowness II, walking under = damage every 0.5 s, push on hit once per 6 s; camera shake kept.
+    // + double survival restart 03:06-03:14 PH (/root/launch/go-1217b.sh): Guzzler288 42 b_ hitboxes visible in F3+B; KasadyaMention 1.1.0
+    // (LPC-Pro highlights @.Name: yellow underline, aqua bold for the mentioned player; @Name rewritten to @.Name); one Java resource
+    // pack (KasadyaBadges' 4 badge glyphs moved into the Nexo pack, pin f72bc577, KasadyaBadges removed).
+    slug: 'bulk-books-and-boss-fixes',
+    title: 'Bulk Enchant Books + Boss Fixes',
+    date: '2026-12-17',
+    summary: 'Buy many enchant books at once in /ce, mention Bedrock players with @, the World Boss can be hit on every part, and only one resource pack loads when you join.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Buy enchant books in bulk:** tap **Buy in bulk** in `/ce` (or type `/ce bulk`), pick a rarity, then buy 1, 5, 10, 25 or **all you can afford** with your XP. Same price per book as buying one at a time, and it works on Bedrock too.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**You can now mention Bedrock players:** type `@.Name` or just `@Name`. The name turns yellow like any other mention, the player hears the ping, and they see their own name in bold blue.',
+          '**World Boss:** you can now hit Guzzler288 on every part, including the crane arm, the smokestacks, the chains and the upper legs. With F3+B you can see the hitboxes on every part.',
+          '**One loading screen:** the resource pack now loads once when you join Survival, instead of twice.',
+          '**Vote party:** it now starts every **75 votes** (was 25).',
+          '**World Boss:** Guzzler288 no longer tips over on the uneven arena.',
+          '**World Boss:** standing next to or under Guzzler288 no longer throws you around. Under its body you are slowed, and while it walks it also hurts a lot, so hiding under it is no longer safe. Hitting it pushes you back once every few seconds. Its stomp, drill, mortars, arrows, flames and magma are unchanged.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-16 survival restart 16:06-16:10 PH (/root/worldboss/golive-worldboss.sh go, owner: "now lets add boss fight ... individual
     // reward ... aztec schema as map and the GUZZLER288 as boss ... 25 minutes" + "/boss command and have a UI" + "every Wednesday
     // 3:00 PM PH time but still admin can force it" + "restart right away"). KasadyaWorldBoss 1.0.0: world worldboss (aztec), Guzzler288,

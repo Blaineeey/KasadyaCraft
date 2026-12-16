@@ -17,6 +17,9 @@ import type { WikiPage } from '@/lib/content'
  * - 2026-12-10: KasadyaEnchant 1.1.0: Bedrock menus for the Tinkerer and the Alchemist (their chests misfire on phones); /ae and
  *   /ce with words (aegui.sk: guide, list, info, builds, use, tinkerer ...), /ae info open for players; /enchanter: left click
  *   buys, right click lists the enchants.
+ * - 2026-12-17 02:07 PH (survival restart): KasadyaEnchant 1.4.0 bulk buy: /usebook bulk, /ce bulk, "Buy in bulk" (bookshelf) in
+ *   /enchanter; tier -> Buy 1 / 5 / 10 / 25 / All you can afford (XP / price, capped by inventory room; unopened books stack to 64)
+ *   -> confirm. Same price per book (enchanter.yml), the same unopened books as a single buy.
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -76,6 +79,10 @@ export const customEnchants: WikiPage = {
     {
       type: 'p',
       text: '`/enchanter` (or `/e`, `/ce`) sells a book with a random enchant of the rarity you pick. You pay with **XP points** (experience points, not levels). Right-click the book to open it and see what you got.',
+    },
+    {
+      type: 'p',
+      text: '**Buy in bulk:** tap **Buy in bulk** in `/ce` (or type `/ce bulk`), pick a rarity, then buy 1, 5, 10, 25 or **all you can afford** with your XP. Each book costs the same as buying it on its own, and unopened books stack.',
     },
     {
       type: 'slots',
@@ -178,6 +185,7 @@ export const customEnchants: WikiPage = {
         { command: '/ae guide', description: 'The Enchant Guide: every enchant per item.' },
         { command: '/ae info <enchantment>', description: 'What one enchant does, its levels and which items it goes on.' },
         { command: '/enchanter', description: 'Buy enchant books with XP (also `/e`, `/ce`). Left-click a book to buy, right-click to see what it can hold.' },
+        { command: '/ce bulk', description: 'Buy many books of one rarity at once: 1, 5, 10, 25 or all your XP pays for.' },
         { command: '/usebook', description: 'Put a book, scroll or dust on an item by tapping.' },
         { command: '/tinkerer', description: 'Trade books for dust, enchanted gear for XP.' },
         { command: '/alchemist', description: 'Combine books and dust.' },
