@@ -54,6 +54,11 @@ import type { WikiPage } from '@/lib/content'
  *     30 XP levels, 100 PlayerPoints (owner 2026-12-12 21:10; were 5 + 50), 2 loot rolls (DIAMOND 4-8, GOLDEN_APPLE 2-4, EXPERIENCE_BOTTLE 16-32, NETHERITE_SCRAP 1-2,
  *     ANCIENT_DEBRIS 1-2, ENCHANTED_GOLDEN_APPLE 1 rare); guild bank $250,000; arena closes 60 s after the kill (spawn), then rewards;
  *     offline fighters get them at their next join.
+ *   KasadyaGuild 1.6.0 (LIVE 2026-12-17 05:23 PH, restart-1217c; owner: "250k for the #1 guild ... 2nd is 150k 3rd is 100k 4th-below
+ *     50k ... instead of giving 50k for each players just make it keys ... points as well ... if boss is killed reward the top 3
+ *     guilds more ... everyone should have a reward at least"): guildboss.yml rewards.places 1/2/3/rest + kill-bonus (places 1-3:
+ *     excellentcrates spawner 1); per fighter (>= 0.5%): 1st 2 epic keys, 100 points, 30 levels, 2 loot rolls; 2nd 1 epic, 75, 20, 1;
+ *     3rd 1 epic, 50, 15, 1; rest 1 vote key, 25, 10, 0; guild bank 250k/150k/100k/50k; no player money; min-fighters 1.
  */
 export const guilds: WikiPage = {
   slug: 'guilds',
@@ -186,7 +191,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Guild Boss' },
     {
       type: 'p',
-      text: 'Every **Friday, Saturday and Sunday at 8 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. Guilds fight it together, and the guild that does the **most damage** wins the rewards. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
+      text: 'Every **Friday, Saturday and Sunday at 8 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. Guilds fight it together, and **every guild that helps gets rewards**: the more damage your guild does, the better its place and its rewards. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
     },
     {
       type: 'steps',
@@ -194,7 +199,7 @@ export const guilds: WikiPage = {
         { title: 'Get ready', text: 'Chat announces the boss 30, 10, 5 and 1 minutes before it comes. The arena opens 10 minutes before. Bring your best gear, food and a bow.' },
         { title: 'Join the fight', text: 'Type `/guild boss` and tap **Join the fight**, or type `/guild boss join`. Only guild members can go in.', command: '/guild boss join' },
         { title: 'Hit it hard', text: 'Every bit of damage counts for your guild: swords, axes, arrows, tridents, tamed wolves and your pet\'s damage boost. In the arena your sidebar shows the boss\'s health, your guild and its damage, your own damage and the top 5 guilds.' },
-        { title: 'Win', text: 'When the boss dies, the guild with the most damage wins. You have 60 seconds to pick up anything you dropped, then everyone goes back to spawn and the rewards arrive.' },
+        { title: 'Get your rewards', text: 'When the boss dies, every guild gets a place by its damage. You have 60 seconds to pick up anything you dropped, then everyone goes back to spawn and the rewards arrive. `/guild boss` → **Rewards** shows what each place gets.' },
       ],
     },
     {
@@ -209,16 +214,15 @@ export const guilds: WikiPage = {
     },
     {
       type: 'table',
-      head: ['Reward', 'Who gets it'],
+      head: ['Guild place', 'Guild bank', 'Each fighter gets'],
       rows: [
-        ['$50,000', 'Each fighter of the winning guild'],
-        ['An Epic crate key', 'Each fighter of the winning guild'],
-        ['30 XP levels', 'Each fighter of the winning guild'],
-        ['100 points', 'Each fighter of the winning guild'],
-        ['2 boss loot items (diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris, or, rarely, an enchanted golden apple)', 'Each fighter of the winning guild'],
-        ['$250,000', 'The winning guild\'s bank'],
+        ['1st', '$250,000', '2 Epic crate keys, 100 points, 30 XP levels, 2 boss loot items'],
+        ['2nd', '$150,000', '1 Epic crate key, 75 points, 20 XP levels, 1 boss loot item'],
+        ['3rd', '$100,000', '1 Epic crate key, 50 points, 15 XP levels, 1 boss loot item'],
+        ['4th and below', '$50,000', '1 Vote crate key, 25 points, 10 XP levels'],
+        ['Boss killed: 1st to 3rd', '—', '+1 Spawner crate key'],
       ],
-      caption: 'A fighter is a member of the winning guild who did at least 0.5% of the boss\'s health in damage. If you are offline when the boss dies, you get your rewards the next time you join.',
+      caption: 'A fighter is a guild member who did at least 0.5% of the boss\'s health in damage. The money goes into the guild bank, not to players. Boss loot items are diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris or, rarely, an enchanted golden apple. If you are offline when the boss dies, you get your rewards the next time you join.',
     },
     { type: 'h2', text: 'Ranks' },
     {

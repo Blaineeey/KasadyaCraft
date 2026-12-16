@@ -55,7 +55,7 @@ const faqs: { q: string; a: ReactNode }[] = [
       <>
         {webOpen ? 'Purchases arrive' : 'When the web store opens, purchases will arrive'} in Survival automatically for the
         username you type at checkout, while you are online. Bedrock players type their name with the dot in front, like{' '}
-        <code>.Steve</code>. Your rank shows in the hub and in Survival. A key or a set bundle needs one free inventory slot. A
+        <code>.Steve</code>. Your rank shows in Survival. A key or a set bundle needs one free inventory slot. A
         set bundle comes as one shulker box with every piece inside: place it and open it to unpack.
       </>
     ),
