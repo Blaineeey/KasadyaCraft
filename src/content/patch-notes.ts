@@ -22,6 +22,35 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-17 restart-1217f 07:14-07:23 PH (/root/launch/go-1217f.sh): glassy event boards (Nexo EE10-EE17 + TAB), KasadyaBossBars
+    // Crimson King frame (own drawn crown, leak model untouched), Tiberius/Ergeox MythicMobs bars outside delves (KasadyaDelves 1.12.2
+    // hides them inside), Bedrock small portraits (main pack 1.6.3), pinata Glowing; egg names (Egg.MobName, 17 mobs) mm reload 07:26.
+    slug: 'glass-scoreboards-and-boss-fixes',
+    title: 'Glass Scoreboards + Boss Fixes',
+    date: '2026-12-17',
+    summary: 'Dungeon and boss scoreboards got the glass look, the piñata glows, and a few boss bar fixes.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Glass scoreboards everywhere:** the dungeon, Guild Boss and World Boss scoreboards now have the same glass background as the main scoreboard (Java).',
+          '**The piñata glows** so you can spot it at /warp crates (Java).',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**Crimson King** now has the same framed health bar as every other boss.',
+          '**Tiberius and Ergeox** now show their health bar outside their dungeon too.',
+          '**Bedrock boss icons** are now the size of the boss name, so they no longer cover the health bar.',
+          '**Staff:** every spawn egg in /bosses and /mobs now carries the real boss or mob name.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-17 network restart 06:27-06:30 PH + survival re-pin restart (/root/launch/go-1217e.sh, owner: "lets restart together
     // will all the fixes"): KasadyaBossBars 1.0.0 (18 bosses: Java Draedon-style frame glyph + portrait + name, Bedrock portrait glyph
     // + name; Crimson King only renamed, declined leak content), wings + crimson_emperor_backpack back to PAPER (hats/crowns/3D helmets
@@ -36,9 +65,7 @@ export const patchNotes: PatchNote[] = [
       {
         type: 'list',
         items: [
-          '**New boss health bars:** every boss, Crimson King included, now has the same health bar as Draedon: a framed bar with the boss\'s portrait and name. On Bedrock you see the boss\'s portrait icon and its name above the bar.',
-          '**Glass scoreboards everywhere:** the dungeon, Guild Boss and World Boss scoreboards now have the same glass background as the main scoreboard (Java).',
-          '**The piñata glows** so you can spot it at /warp crates (Java).',
+          '**New boss health bars:** every boss now has the same health bar as Draedon: a framed bar with the boss\'s portrait and name. On Bedrock you see the boss\'s portrait icon and its name above the bar.',
         ],
       },
       { type: 'h3', text: 'Fixes' },
@@ -46,8 +73,6 @@ export const patchNotes: PatchNote[] = [
         type: 'list',
         items: [
           '**Cosmetic wings show again on Bedrock.** Wings are normal wings again; only hats and crowns are helmets.',
-          '**Tiberius and Ergeox** now show their health bar outside their dungeon too.',
-          '**Bedrock boss icons** are now the size of the boss name, so they no longer cover the health bar.',
           '**World Boss lags less:** Guzzler288\'s hitboxes send much less data, and its camera shake no longer pulls Bedrock players back. Its hitboxes still cover every part and still show with F3+B.',
         ],
       },
