@@ -21,6 +21,10 @@ import { voteRewards } from '@/lib/vote'
  * - 2026-12-09 cosmetic crates (cardael_crate, eagle_ascendant_crate, aurion_crate .yml): weight 10 per reward, rarities
  *   70/40/25/10 out of 145. Common 5 tools 9.7 %, uncommon 4 armour + shield 5.5 %. Rare: Cardael and Aurion 5 (3.4 %),
  *   Eagle 7 (2.5 %). Legendary: Cardael 6 and Eagle 6 (1.1 %), Aurion 7 (1 %). Keys and bundles: src/lib/store.ts.
+ * - 2026-12-17 (LIVE 05:23 PH, restart-1217c; owner: "make crates for all the cosmetics bundle we have"): crimson_emperor 23, dracula 21,
+ *   fairy 22, nora 21, star_devourer 24, ghost 19, arsenal 8, fantasy 20, christmas25 22, xmas_spirit 11 rewards; keys staff-given
+ *   (crate key give), not on Tebex; crate blocks placed/linked by the owner. 12 hats/crowns/3D helmets are NETHERITE_HELMET since
+ *   then ("make all hat cosmetics a helmet"); the 15 wings + backpack went back to PAPER at 06:2x (owner: "keep the wings paper").
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -169,7 +173,11 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Three crates hold a full set of animated gear each: **Cardael**, **Eagle Ascendant** and **Aurion**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, and the wings, hats and crown protect like a netherite helmet.',
+      text: 'Three crates hold a full set of animated gear each: **Cardael**, **Eagle Ascendant** and **Aurion**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too.',
+    },
+    {
+      type: 'p',
+      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Star Devourer**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out.',
     },
     {
       type: 'table',

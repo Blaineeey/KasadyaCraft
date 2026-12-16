@@ -22,6 +22,136 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-17 restart-1217f 07:14-07:23 PH (/root/launch/go-1217f.sh): glassy event boards (Nexo EE10-EE17 + TAB), KasadyaBossBars
+    // Crimson King frame (own drawn crown, leak model untouched), Tiberius/Ergeox MythicMobs bars outside delves (KasadyaDelves 1.12.2
+    // hides them inside), Bedrock small portraits (main pack 1.6.3), pinata Glowing; egg names (Egg.MobName, 17 mobs) mm reload 07:26.
+    slug: 'glass-scoreboards-and-boss-fixes',
+    title: 'Glass Scoreboards + Boss Fixes',
+    date: '2026-12-17',
+    summary: 'Dungeon and boss scoreboards got the glass look, the piñata glows, and a few boss bar fixes.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Glass scoreboards everywhere:** the dungeon, Guild Boss and World Boss scoreboards now have the same glass background as the main scoreboard (Java).',
+          '**The piñata glows** so you can spot it at /warp crates (Java).',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**Crimson King** now has the same framed health bar as every other boss.',
+          '**Tiberius and Ergeox** now show their health bar outside their dungeon too.',
+          '**Bedrock boss icons** are now the size of the boss name, so they no longer cover the health bar.',
+          '**Staff:** every spawn egg in /bosses and /mobs now carries the real boss or mob name.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-17 network restart 06:27-06:30 PH + survival re-pin restart (/root/launch/go-1217e.sh, owner: "lets restart together
+    // will all the fixes"): KasadyaBossBars 1.0.0 (18 bosses: Java Draedon-style frame glyph + portrait + name, Bedrock portrait glyph
+    // + name; Crimson King only renamed, declined leak content), wings + crimson_emperor_backpack back to PAPER (hats/crowns/3D helmets
+    // stay NETHERITE_HELMET, Bedrock maps both), Guzzler288 24 visible b_ boxes (was 42), camera shake Java-only (MythicMobs recoil ->
+    // Geyser teleported Bedrock players), walking shake removed 05:36. Facts: /root/launch/CHANGELOG.md, memory kasadya-bossbars.md.
+    slug: 'boss-health-bars',
+    title: 'Boss Health Bars + World Boss Fixes',
+    date: '2026-12-17',
+    summary: 'Every boss now has the same health bar as Draedon, cosmetic wings show again on Bedrock, and fighting the World Boss lags much less.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**New boss health bars:** every boss now has the same health bar as Draedon: a framed bar with the boss\'s portrait and name. On Bedrock you see the boss\'s portrait icon and its name above the bar.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic wings show again on Bedrock.** Wings are normal wings again; only hats and crowns are helmets.',
+          '**World Boss lags less:** Guzzler288\'s hitboxes send much less data, and its camera shake no longer pulls Bedrock players back. Its hitboxes still cover every part and still show with F3+B.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-17 network restart 05:20-05:23 PH + survival re-pin restart 05:26 (/root/launch/go-1217c.sh, owner: "go restart now"):
+    // KasadyaGuild 1.6.0 (Guild Boss rewards by place, guildboss.yml rewards.places + kill-bonus), 10 cosmetic crates (staff-given
+    // keys), 27 head cosmetics PAPER -> NETHERITE_HELMET, item-frame display of 129 cosmetics (Java) + Bedrock frames, Bedrock World
+    // Boss Slayer logo (KasadyaCraft.mcpack 1.6.1). Staff-only parts not listed: KasadyaWorldInv (TEST own inventory), /bosses /mobs
+    // /npcskins + Gambler NPC. Facts: ./wiki/guilds.ts, ./wiki/crates.ts, /root/launch/CHANGELOG.md.
+    slug: 'cosmetic-crates-and-guild-rewards',
+    title: 'New Cosmetic Crates + Guild Boss Rewards',
+    date: '2026-12-17',
+    summary: 'Ten new cosmetic crates, every guild now gets Guild Boss rewards by its damage place, hats are real helmets, and cosmetics look great in item frames.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**10 new cosmetic crates:** Crimson Emperor, Dracula, Fairy, Nora, Star Devourer, Ghost, Arsenal, Fantasy, Christmas 2025 and Christmas Spirit. Every reward is a piece of that set, as strong as netherite. Their keys are not sold: staff hand them out.',
+          '**Guild Boss rewards for every guild:** the guild with the most damage is no longer the only winner. Every guild gets a place by its damage. Guild banks get **$250,000 / $150,000 / $100,000** for 1st, 2nd and 3rd and **$50,000** for every other guild. Each fighter gets crate keys, points and XP levels by their guild\'s place (1st: 2 Epic keys, 100 points, 30 levels and 2 boss loot items). If the boss dies, fighters of the top 3 guilds also get a **Spawner key**. See `/guild boss` → **Rewards**.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic hats and crowns are real helmets now:** shift-click or right-click to wear them, and enchant them like a helmet (Protection, Respiration, Aqua Affinity and our custom helmet enchants). They look the same as before and still protect like a netherite helmet. Ones you already own update when you join.',
+          '**Cosmetics look great in item frames:** weapons and tools from every set now stand big and upright in a frame, on Java and Bedrock.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**Bedrock:** the World Boss Slayer title now shows its logo on Bedrock too.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-17 survival restart 02:04-02:07 PH (owner: "restart it now"; /root/worldboss/hitbox/golive-hitbox.sh go --tilt --enchant,
+    // log go-1217-020219.log). KasadyaEnchant 1.4.0 (owner: "add option on buying /ce a bulk buy depends on level"): /usebook bulk,
+    // /ce bulk, "Buy in bulk" at /ce slot 22; Buy 1/5/10/25/All you can afford; same price per book. KasadyaMention 1.0.0 (owner: "I cant
+    // mention bedrock players"): @.Name / @Name ping Bedrock players with LPC-Pro's own sound + title. Guzzler288: 20 sub-hitboxes
+    // (63% -> 100% of the model; crane arm, smokestacks, chains, upper legs new) + level body (ground tilt off, owner screenshot of it
+    // tipped over).
+    // + 04:20 PH mm reload (/root/worldboss/slow/golive-slow.sh): Guzzler288 ambient throws -> Slowness II, walking under = damage every 0.5 s, push on hit once per 6 s; camera shake kept.
+    // + double survival restart 03:06-03:14 PH (/root/launch/go-1217b.sh): Guzzler288 42 b_ hitboxes visible in F3+B; KasadyaMention 1.1.0
+    // (LPC-Pro highlights @.Name: yellow underline, aqua bold for the mentioned player; @Name rewritten to @.Name); one Java resource
+    // pack (KasadyaBadges' 4 badge glyphs moved into the Nexo pack, pin f72bc577, KasadyaBadges removed).
+    slug: 'bulk-books-and-boss-fixes',
+    title: 'Bulk Enchant Books + Boss Fixes',
+    date: '2026-12-17',
+    summary: 'Buy many enchant books at once in /ce, mention Bedrock players with @, the World Boss can be hit on every part, and only one resource pack loads when you join.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Buy enchant books in bulk:** tap **Buy in bulk** in `/ce` (or type `/ce bulk`), pick a rarity, then buy 1, 5, 10, 25 or **all you can afford** with your XP. Same price per book as buying one at a time, and it works on Bedrock too.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**You can now mention Bedrock players:** type `@.Name` or just `@Name`. The name turns yellow like any other mention, the player hears the ping, and they see their own name in bold blue.',
+          '**World Boss:** you can now hit Guzzler288 on every part, including the crane arm, the smokestacks, the chains and the upper legs. With F3+B you can see the hitboxes on every part.',
+          '**One loading screen:** the resource pack now loads once when you join Survival, instead of twice.',
+          '**Vote party:** it now starts every **75 votes** (was 25).',
+          '**World Boss:** Guzzler288 no longer tips over on the uneven arena.',
+          '**World Boss:** standing next to or under Guzzler288 no longer throws you around. Under its body you are slowed, and while it walks it also hurts a lot, so hiding under it is no longer safe. Hitting it pushes you back once every few seconds. Its stomp, drill, mortars, arrows, flames and magma are unchanged.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-16 survival restart 16:06-16:10 PH (/root/worldboss/golive-worldboss.sh go, owner: "now lets add boss fight ... individual
     // reward ... aztec schema as map and the GUZZLER288 as boss ... 25 minutes" + "/boss command and have a UI" + "every Wednesday
     // 3:00 PM PH time but still admin can force it" + "restart right away"). KasadyaWorldBoss 1.0.0: world worldboss (aztec), Guzzler288,

@@ -69,6 +69,12 @@ export const chat: WikiPage = {
       type: 'p',
       text: 'Type **@name** in chat to ping a player: they hear a sound, the name lights up and a title shows on their screen. You can mention up to 3 players in one message (more with a rank). `@everyone` is for staff only.',
     },
+    {
+      type: 'p',
+      // KasadyaMention 1.0.0 (02:07 PH) + 1.1.0 (03:14 PH, 2026-12-17): LPC-Pro itself finds @.Name (pattern swapped in memory) =
+      // same highlight, hover and ping as Java names; an exact @Name of an online Bedrock player is rewritten to @.Name.
+      text: 'Bedrock players can be mentioned too: type **@.Name** or just **@Name** (the dot is added for you). Their name lights up like any other mention.',
+    },
     { type: 'h2', text: 'Show off your items' },
     {
       type: 'table',
