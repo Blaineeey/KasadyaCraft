@@ -41,6 +41,7 @@ import { rules } from './rules'
 import { spawners } from './spawners'
 import { tags } from './tags'
 import { worldAndWarps } from './world-and-warps'
+import { worldBoss } from './world-boss'
 
 export const wikiPages: WikiPage[] = [
   // basics
@@ -66,6 +67,7 @@ export const wikiPages: WikiPage[] = [
   legendaryWeapons,
   painting,
   guilds,
+  worldBoss,
   // dungeon
   dungeon,
   dungeonItems,

@@ -22,6 +22,66 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-16 survival restart 16:06-16:10 PH (/root/worldboss/golive-worldboss.sh go, owner: "now lets add boss fight ... individual
+    // reward ... aztec schema as map and the GUZZLER288 as boss ... 25 minutes" + "/boss command and have a UI" + "every Wednesday
+    // 3:00 PM PH time but still admin can force it" + "restart right away"). KasadyaWorldBoss 1.0.0: world worldboss (aztec), Guzzler288,
+    // health 40000 + 8000/player, rewards per player by damage (worldboss.yml), spawner key for the top 3 on a kill, title
+    // World Boss Slayer (AlonsoTags tag worldboss_slayer, logo glyph U+EC2F) until the next fight. Facts: ./wiki/world-boss.ts.
+    // Discord: "World Boss Update" posted 17:58 PH together with the Rootbound + armadillo lines below, no ping.
+    slug: 'world-boss',
+    title: 'The World Boss',
+    date: '2026-12-16',
+    summary: 'A new boss fight for everyone: every Wednesday at 3 PM, 25 minutes, and your own damage decides your reward. Type /boss.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**The World Boss:** Guzzler288, a giant walking mining machine, in the new Aztec arena. Unlike the Guild Boss, everyone plays for themselves: the more damage **you** do, the better your reward.',
+          '**Every Wednesday at 3:00 PM (PH time)**, for 25 minutes. Chat warns you 30, 10, 5 and 1 minute before.',
+          '**`/boss`** opens the World Boss menu: join the fight, see its health and the time left, your damage and place, the top 5, the rewards and who holds the title. On Bedrock it is a form.',
+          '**Sidebar in the arena:** the boss\'s health, time left, your damage, your place and the top 5 players.',
+          '**Rewards** for the top 5: Gold Dungeon Coins plus Epic or Vote keys. Everyone else who did at least 2% of its health gets 2 Gold Dungeon Coins and a Vote key. If the boss dies, 1st to 3rd place also get a **Spawner key**.',
+          '**World Boss Slayer:** a new tag for the player with the most damage, yours until the next World Boss starts. Pick it in `/tags`.',
+          'No PvP in the arena. If you die there you drop your items and XP. After the fight everyone goes back to exactly where they came from, safely.',
+        ],
+      },
+    ],
+  },
+  {
+    // 2026-12-16 survival restart 14:39-14:42 PH (/root/delves/1.12.1/golive-delves.sh install + /root/farmstack/golive-farmstack.sh go).
+    // KasadyaDelves 1.12.1, owner: "lets adjust the rootbound dungeon just spawned the amount of mobs needs to be killed": Rootbound
+    // script-C.json extra 0.5 -> 0 on 16 clear/npc steps (whole run solo 215 -> 138 mobs, party of 3 378 -> 258); kills needed unchanged.
+    // KasadyaFarmStack 1.0.0, owner: "stock armadillos but the amount of silver fish spawn is just the same" + "max stacked 256": RoseStacker
+    // ARMADILLO on + max 256, SILVERFISH max 256, silverfish join a stack within 8 blocks at spawn, Infested rolled per stacked armadillo,
+    // shed scutes x stack size, brushing 1 per brush. Survival worlds only (world, nether, end, PlotWorld). Sandbox: same silverfish per
+    // minute (3672 vs 3662). Discord: part of the "World Boss Update" post (17:58 PH).
+    slug: 'rootbound-and-farm-stacking',
+    title: 'Lighter Rootbound + Armadillo Stacking',
+    date: '2026-12-16',
+    summary: 'Rootbound only sends the monsters you have to kill, and armadillos and silverfish now stack up to 256 without changing what farms make.',
+    body: [
+      { type: 'h3', text: 'Rootbound Foundry' },
+      {
+        type: 'list',
+        items: [
+          '**No more extra troops:** each wave brings only the monsters the step needs. You still need the same number of kills, but every monster that comes is one that counts, and the sidebar shows how many are left.',
+          'A whole run now has about a third fewer monsters (a party of 3 faces about 258 instead of 378). Elites, bosses and their helpers are unchanged.',
+        ],
+      },
+      { type: 'h3', text: 'Armadillos and silverfish stack' },
+      {
+        type: 'list',
+        items: [
+          '**Armadillos now stack, up to 256 in one.** A stack sheds scutes for every armadillo in it, and an Infested stack still releases silverfish for every armadillo in it, so farms make the same as before.',
+          '**New silverfish join a nearby silverfish stack right away** instead of spawning one by one. Silverfish stacks also go up to 256.',
+          'Brushing an armadillo still gives 1 scute per brush.',
+          'Only in the Survival worlds and the Plot World. Dungeon and boss monsters never stack.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-16 proxy + hub restart 07:03-07:04 PH (/root/skins-1216/golive-skins.sh go, owner: "make the /skin as for skin restorer
     // and allow all players to use it" + "restart when everything is ready"): SkinsRestorer 15.12.7 was only on survival (proxy mode,
     // waiting for a proxy copy) so /skin did nothing; same jar + survival config now on the Velocity proxy and the hub, limbo (VeloAuth
