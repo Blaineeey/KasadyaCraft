@@ -38,6 +38,11 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - 2026-12-12 12:30 LIVE (owner: "every killed in a stacked mobs will kill maximum of 20 mobs so the vanilla xp farms still works"):
  *   RoseStacker kill-entire-stack-on-death-conditions [] + multikill-enabled true, multikill-amount 20, player-only false (rs reload, no
  *   restart; backup /root/launch/backups/before-rs-multikill-2026-12-12-1230). Tested: stack of 50 -> player kill 30 -> fall kill 10.
+ * - 2026-12-16 KasadyaFarmStack 1.0.0: RoseStacker ARMADILLO stacking on (max 256), SILVERFISH max 256 (so armadillos merge now).
+ * - 2026-12-19 KasadyaFarmStack 1.1.1 chunk mob cap (owner: "1k max mobs in total per chunks"; live with the survival restart of
+ *   /root/farmstack/golive-cap.sh): max 1000 vanilla mobs per chunk in world/world_nether/world_the_end/PlotWorld, stacks counted one
+ *   by one; a full chunk gets no spawns, spawner mobs, breeding, eggs, Infested silverfish or stack merges from the next chunk; nothing
+ *   is removed; MythicMobs/NPCs/pets not counted; /summon, plugins and mob conversions never blocked. Sandbox test/cap.js.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -49,8 +54,8 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-12',
-  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag'],
+  updated: '2026-12-19',
+  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag', 'mob limit', 'mob cap', 'chunk limit', 'mob farm'],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
     { type: 'h2', text: 'Joining' },
@@ -95,12 +100,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Do I keep my items when I die?' },
     {
       type: 'p',
-      text: 'You keep them at spawn (including the PvP field, but not the duel pit), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether and End your items go into a grave for 2 hours, and `/grave` shows where it is. Anyone can loot a grave, so hurry. On plots, in the duel pit and in Mossfall Ruins your items drop on the spot. See [Graves](/wiki/graves).',
+      text: 'You keep them at spawn (including the PvP field and duels), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether and End your items go into a grave for 2 hours, and `/grave` shows where it is. Anyone can loot a grave, so hurry. On plots and in Mossfall Ruins your items drop on the spot. See [Graves](/wiki/graves).',
     },
     { type: 'h3', text: 'Is there PvP?' },
     {
       type: 'p',
-      text: 'Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at `/warp pvp` (you keep your items) and `/warp duel` (you drop them). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
+      text: 'Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at `/warp pvp` and in duels at `/warp duel` (you keep your items at both). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
     },
     { type: 'h3', text: 'Why can my animals not breed on my plot?' },
     {
@@ -110,7 +115,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Why does a mob have a number over its head, like 12x?' },
     {
       type: 'p',
-      text: 'To keep the server fast, mobs of the same kind standing close together in the Wild, the Nether, the End and on plots merge into one mob with a number. Each kill takes up to 20 mobs from the stack at once, whatever kills them (your sword, a fall, lava, fire, magma or drowning), and each of them drops its own loot and XP, so mob and XP farms still work. A chicken stack lays eggs for every chicken, and shearing a sheep stack shears every sheep. These never merge: mobs with a name tag, tamed pets, villagers, zombie villagers, iron golems, armadillos, bees, piglins, frogs, turtles, bosses, and every monster in the dungeons, the delves and Mossfall Ruins. Spawner mobs keep their own stacks. Animals stop breeding when 40 mobs already stand within 16 blocks.',
+      text: 'To keep the server fast, mobs of the same kind standing close together in the Wild, the Nether, the End and on plots merge into one mob with a number. Each kill takes up to 20 mobs from the stack at once, whatever kills them (your sword, a fall, lava, fire, magma or drowning), and each of them drops its own loot and XP, so mob and XP farms still work. A chicken stack lays eggs for every chicken, and shearing a sheep stack shears every sheep. These never merge: mobs with a name tag, tamed pets, villagers, zombie villagers, iron golems, bees, piglins, frogs, turtles, bosses, and every monster in the dungeons, the delves and Mossfall Ruins. Spawner mobs keep their own stacks. Animals stop breeding when 40 mobs already stand within 16 blocks.',
+    },
+    { type: 'h3', text: 'Why did my farm stop making mobs?' },
+    {
+      type: 'p',
+      text: 'One chunk holds at most **1,000 mobs**, and every mob in a stack counts, so a stack of 128 counts as 128. When a chunk is full, no new mobs appear in it: nothing spawns, spawners and spawn eggs make nothing, animals do not breed, and Infested gives no silverfish. Kill some of the mobs and the farm starts again by itself. The animals that run the farm count too: with 1,000 armadillos in the chunk there is no room for a single silverfish. Mobs already in the chunk are never removed, except silverfish that are pushed into a full chunk. This applies in the Wild, the Nether, the End and on plots.',
     },
     { type: 'h3', text: 'Why did my TNT or creeper not break anything?' },
     {

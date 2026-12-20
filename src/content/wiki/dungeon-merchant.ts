@@ -26,9 +26,12 @@ export const dungeonMerchant: WikiPage = {
   icon: 'trade',
   category: 'dungeon',
   order: 7,
-  updated: '2026-12-06',
+  updated: '2026-12-19',
   keywords: [
     'dungeon merchant',
+    'dungeon forge',
+    '/dforge',
+    'sharpness vi',
     'merchant',
     'trader',
     '/dungeontrader',
@@ -66,7 +69,8 @@ export const dungeonMerchant: WikiPage = {
       head: ['Way', 'How'],
       rows: [
         ['The merchant', 'The villager at `/warp dungeon`, next to the Codex NPC'],
-        ['From anywhere', '`/dungeontrader` shows every trade on one page, with the price and the reward'],
+        ['From anywhere', '`/dungeontrader` shows every trade, sorted into tabs, with the price and the reward'],
+        ['Dungeon Forge', '`/dforge`, or the Forge button at the merchant: Sharpness VI for 45 Gold Coins (see below)'],
         ['From the menus', 'The Dungeon Merchant button in `/dungeon` and in the Dungeon Codex (`/codex`)'],
         ['Every drop on one page', '`/dungeondrops`: each coin, relic and Lab material, where it drops and what it is for'],
       ],
@@ -167,6 +171,11 @@ export const dungeonMerchant: WikiPage = {
         ['IV', "Cleric Helmet III and a Necromancer's Phylactery", 'Protection IV, Unbreaking III, Respiration III, Aqua Affinity'],
         ['V', "Cleric Helmet IV and a Regent's Crest", 'Protection IV, Unbreaking III, Respiration III, Aqua Affinity, Mending'],
       ],
+    },
+    { type: 'h2', text: 'Dungeon Forge' },
+    {
+      type: 'p',
+      text: 'Hold a **Sharpness V** sword or axe and open the Forge with `/dforge` (or the Forge button at the merchant). For {{coin-gold}} **45 Gold Dungeon Coins** it becomes **Sharpness VI**: about +0.5 damage per hit over V. Every other enchant stays, custom enchants too. You confirm first, and nothing is taken if the weapon or the coins are not right when you tap Yes. A weapon below Sharpness V has to be enchanted to V first, and each weapon can be forged once.',
     },
     { type: 'h2', text: 'Drops by dungeon' },
     {

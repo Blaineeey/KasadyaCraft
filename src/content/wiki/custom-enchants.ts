@@ -10,7 +10,7 @@ import type { WikiPage } from '@/lib/content'
  *   (Build Ideas). ENCHANTS/guide/*.yml: enchants per item type.
  * - 2026-12-07 (owner: "allow ae plugin effects in /warp pvp"): WorldGuard region "arena" in world spawn now has
  *   lightning, mob-spawning and mob-damage ALLOW, and spawn has doMobSpawning false (no natural mobs). Elsewhere at spawn
- *   (region "spawn", also the duel pit) lightning, mob-spawning and mob-damage stay denied. KasadyaDelves refuses entities
+ *   (region "spawn", also the duel arena in spawn2, checked 2026-12-20) lightning, mob-spawning and mob-damage stay denied. KasadyaDelves refuses entities
  *   it did not spawn (AE guards) in the delves and caps Strength at I (delves.ts).
  * - 2026-12-10: KasadyaEnchant 1.0.0 (/usebook, "Use your books" in /ce and /ae; using a book in the hand opens it on Bedrock),
  *   live with the next survival restart (/root/enchant/golive-enchant.sh).
@@ -167,7 +167,7 @@ export const customEnchants: WikiPage = {
     { type: 'h2', text: 'Where they work' },
     {
       type: 'p',
-      text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. The safe zones of spawn and the duel pit have no lightning and no guards. In the delves, guards do not appear and Strength is capped at Strength I. Kill Aura only kills mobs with 100 health or less, so bosses and the big dungeon mobs never die from it in one hit. Snap (fishing rods) pulls a player you hooked towards you when you reel in. It works only on players, and only where PvP is on.',
+      text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. In the safe zones of spawn and in the duel arena there is no lightning, and guards do no damage. In the delves, guards do not appear and Strength is capped at Strength I. Kill Aura only kills mobs with 100 health or less, so bosses and the big dungeon mobs never die from it in one hit. Snap (fishing rods) pulls a player you hooked towards you when you reel in. It works only on players, and only where PvP is on.',
     },
     { type: 'h2', text: 'Tinkerer and Alchemist' },
     {
