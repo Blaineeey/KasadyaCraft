@@ -12,6 +12,8 @@ import type { WikiPage } from '@/lib/content'
  * - Delves row (2026-11-26): KasadyaDelves 1.0.0, world delves with gamerule keepInventory true (DelveWorld.java), started
  *   from /dungeon (Engine.refusal only blocks combat, the Lab of Horrors, legendary weapons and the daily limits)
  * - Graves (2026-12-08): KasadyaGrave 1.0.0, worlds world/world_nether/world_the_end only, 2 h, not protected (see ./graves.ts)
+ * - Duels (2026-12-20): KasadyaDuels 1.0.0 config.yml (Referee queue, keep-items true, countdown 3, max-seconds 300), duel
+ *   leaderboards = KasadyaStats 1.1.0 DuelRanking (wins / best streak / Wilson lower bound of the win rate)
  * - Guild land (2026-12-09): KasadyaGuild 1.1.0, chunks in world only: first 3x3 chunks $3,000,000, then 1 chunk next to it $333,333 (see ./guilds.ts)
  */
 export const worldAndWarps: WikiPage = {
@@ -21,7 +23,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-08',
+  updated: '2026-12-20',
   keywords: [
     '/warp',
     '/warps',
@@ -41,6 +43,8 @@ export const worldAndWarps: WikiPage = {
     'keep inventory',
     'explosions',
     'tnt',
+    'duel',
+    'duel leaderboard',
   ],
   related: ['plots', 'guilds', 'commands', 'legendary-weapons', 'faq'],
   body: [
@@ -70,7 +74,7 @@ export const worldAndWarps: WikiPage = {
       rows: [
         ['Spawn', '`/spawn`', '250 blocks across', 'On', 'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.'],
         ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
-        ['Duel pit', '`/warp duel`', 'At spawn', 'Off', 'A pit with no way out. The loser drops everything.'],
+        ['Duel arena', '`/warp duel`', 'At spawn', 'On', 'One-on-one duels through the Referee. See [Duels](#duels).'],
         ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild land is protected.'],
         ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite and blazes.'],
         ['The End', '`/endtp` or a portal', '5,000 blocks across', 'Off', 'Endermen, shulkers and elytra hunting.'],
@@ -83,13 +87,13 @@ export const worldAndWarps: WikiPage = {
     },
     {
       type: 'p',
-      text: 'PvP is on in the Wild, the Nether, the End, the PvP field, the duel pit and Mossfall Ruins (outside its safe spots). The rest of spawn and the Shopping Mall are safe zones.',
+      text: 'PvP is on in the Wild, the Nether, the End, the PvP field and Mossfall Ruins (outside its safe spots), and between the two fighters of a duel. The rest of spawn and the Shopping Mall are safe zones.',
     },
     {
       type: 'callout',
       tone: 'warn',
       title: 'Graves in the Wild, Nether and End',
-      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world, duel pit and Mossfall Ruins. In the Wild, Nether and End your items go into a grave that stays for 2 hours, but anyone can loot it, so run back fast. See [Graves](/wiki/graves). On plots, in the duel pit and in Mossfall Ruins your items drop on the spot.',
+      text: 'Keep inventory is **off** in the Wild, Nether, End, plot world and Mossfall Ruins. In the Wild, Nether and End your items go into a grave that stays for 2 hours, but anyone can loot it, so run back fast. See [Graves](/wiki/graves). On plots and in Mossfall Ruins your items drop on the spot.',
     },
     {
       type: 'callout',
@@ -109,7 +113,26 @@ export const worldAndWarps: WikiPage = {
         { command: '/warp afk', description: 'The AFK pool. Earn points while you are away.' },
         { command: '/warp dungeon', description: 'Entrance to the Lab of Horrors.' },
         { command: '/warp pvp', description: 'The PvP field. You keep your items if you die.' },
-        { command: '/warp duel', description: 'The duel pit. You drop your items if you die.' },
+        { command: '/warp duel', description: 'The duel arena, the Referee and the duel leaderboards. You keep your items.' },
+        { command: '/warp dummies', description: 'Training dummies: pick the armor a dummy wears and see your damage for 60 seconds.' },
+        { command: '/warp leaderboards', description: 'The leaderboards: dungeons, kills, money, playtime, points, Tokens and deaths.' },
+        { command: '/warp fish', description: 'The fishing spot at spawn.' },
+      ],
+    },
+    { type: 'h2', text: 'Duels' },
+    {
+      type: 'p',
+      text: 'Fight one-on-one at `/warp duel`. Click the **Referee** to join the queue, then challenge someone who is waiting. They have 30 seconds to accept. After a 3-second countdown the fight starts, and it ends as a draw if nobody wins within 5 minutes. You keep your items and XP, win or lose. Leaving the arena during the fight counts as a loss.',
+    },
+    { type: 'p', text: 'Three leaderboards stand next to the arena. Your own numbers are at the bottom of each board.' },
+    {
+      type: 'table',
+      caption: 'Duel leaderboards',
+      head: ['Board', 'Ranked by'],
+      rows: [
+        ['Highest Wins', 'Duels won in total.'],
+        ['Highest Winstreak', 'Most duels won in a row. A loss ends your streak, but your best one stays on the board. A draw changes nothing.'],
+        ['Top Duel Players', 'Win rate together with how many duels you played. One win out of one duel is 100%, but it ranks below someone who won 10 out of 11.'],
       ],
     },
     { type: 'h2', text: 'Homes' },

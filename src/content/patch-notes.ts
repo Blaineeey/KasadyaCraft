@@ -22,6 +22,45 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-20 survival restart 17:50-17:54 PH (owner: "Restart after more leaderboads for duel"; /root/farmstack/golive-cap.sh go with
+    // EXTRA=/root/duelboards/golive-duelboards.sh, log golive-1220.log): KasadyaStats 1.1.0 + KasadyaBoards 1.1.0 (3 duel boards),
+    // KasadyaFarmStack 1.1.1 (max 1000 vanilla mobs per chunk), paper-world.yml monster limit 50 -> 25 (world, nether, end), main thread
+    // priority. Also everything since the 2026-12-17 note that was never announced: spawn2 is the spawn (2026-12-20 00:58), KasadyaDuels,
+    // KasadyaStats and KasadyaDummy (live 2026-12-18 09:23), Dungeon Forge (/dforge, 2026-12-19), Guild Boss 20:30 + bank 165k/100k/65k/35k
+    // (guildboss.yml, owner 2026-12-19) + KasadyaBossKeys 1.0.0 (Spawner Keys for the top fighters only; loaded by this restart).
+    slug: 'new-spawn-and-duels',
+    title: 'New Spawn + Duels',
+    date: '2026-12-20',
+    summary: 'A new spawn, one-on-one duels with their own leaderboards, /stats, training dummies, the Dungeon Forge, new Guild Boss rewards and less lag.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**New spawn:** `/spawn` takes you to our new spawn. Click an NPC to open its menu: the Dungeon Master, Merchant, Codex, Ranks, the Referee and more. New warps: `/warp leaderboards`, `/warp dummies` and `/warp fish`.',
+          '**Duels:** click the **Referee** at `/warp duel`, join the queue and challenge someone for a one-on-one fight. You keep your items and XP, win or lose. Leaving the arena counts as a loss, and after 5 minutes it is a draw.',
+          '**Duel leaderboards** next to the arena: **Highest Wins**, **Highest Winstreak** and **Top Duel Players**. Top Duel Players looks at your win rate and how many duels you played, so 1 win out of 1 does not beat 10 out of 11. Every duel since 18 December counts.',
+          '**`/stats`** shows your player kills, deaths, duels, dungeon wins and boss wins. Add a name to see someone else\'s.',
+          '**Training dummies** at `/warp dummies`: right-click one, pick the armor it wears and hit it for 60 seconds. Only you see your damage numbers, and you get a summary at the end.',
+          '**Dungeon Forge:** `/dforge` turns a Sharpness V sword or axe into **Sharpness VI** for 45 Gold Dungeon Coins. Your other enchants stay.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**The Guild Boss now starts at 8:30 PM** (PH time) on Friday, Saturday and Sunday. It was 8 PM.',
+          '**Guild Boss bank rewards** are now **$165,000 / $100,000 / $65,000** for 1st, 2nd and 3rd, and **$35,000** for every other guild.',
+          '**Spawner keys go to the best fighters:** if the Guild Boss is killed, the top 2 fighters of the 1st guild and the top fighter of the 2nd to 5th guild each get one. Before, every fighter of the top 3 guilds got one.',
+          '**At most 1,000 mobs per chunk**, and every mob in a stack counts. A full chunk makes no new mobs until you kill some. This stops huge farms from slowing down the server for everyone.',
+          '**Fewer monsters spawn by themselves** in the Wild, the Nether and the End. Spawners, dungeons and bosses are not affected.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      { type: 'list', items: ['**Less lag:** we fixed several causes of low TPS when many players are online.'] },
+    ],
+  },
+  {
     // 2026-12-17 restart-1217f 07:14-07:23 PH (/root/launch/go-1217f.sh): glassy event boards (Nexo EE10-EE17 + TAB), KasadyaBossBars
     // Crimson King frame (own drawn crown, leak model untouched), Tiberius/Ergeox MythicMobs bars outside delves (KasadyaDelves 1.12.2
     // hides them inside), Bedrock small portraits (main pack 1.6.3), pinata Glowing; egg names (Egg.MobName, 17 mobs) mm reload 07:26.

@@ -53,9 +53,9 @@ export const graves: WikiPage = {
       head: ['Place', 'When you die'],
       rows: [
         ['The Wild, Nether and End', 'Your items and XP go into a grave'],
-        ['Spawn, the PvP field and the Shopping Mall', 'You keep your items'],
+        ['Spawn, the PvP field, duels and the Shopping Mall', 'You keep your items'],
         ['Lab of Horrors and the delves', 'You keep your items and XP'],
-        ['Duel pit, Mossfall Ruins and the plot world', 'No grave: your items drop where you die'],
+        ['Mossfall Ruins and the plot world', 'No grave: your items drop where you die'],
       ],
     },
     {

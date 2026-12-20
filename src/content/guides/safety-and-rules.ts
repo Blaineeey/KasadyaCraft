@@ -38,7 +38,7 @@ export const safetyAndRules: Guide = {
       rows: [
         ['Hub', 'Yes (and nothing can hurt you)', 'Nobody'],
         ['Survival spawn and the PvP field', 'Yes', 'Nobody'],
-        ['Duel pit', 'No, you drop everything', 'Nobody'],
+        ['Duel arena', 'Yes', 'Nobody'],
         ['Shopping Mall', 'Yes', 'Each renter, inside their own stall'],
         ['Your plot', 'No', 'You and the people you add'],
         ['The wild, nether and end', 'No, they go into a grave for 2 hours that anyone can loot', 'Anyone. Nothing there is protected'],
@@ -46,7 +46,7 @@ export const safetyAndRules: Guide = {
     },
     {
       type: 'p',
-      text: 'PvP is off at the hub, at spawn and in the mall. In the wild, the nether and the end it is on, so other players can attack you there. Two places at spawn are made for fighting: `/warp pvp`, where you keep your items, and `/warp duel`, a pit with no way out where the loser drops everything.',
+      text: 'PvP is off at the hub, at spawn and in the mall. In the wild, the nether and the end it is on, so other players can attack you there. Two places at spawn are made for fighting: `/warp pvp`, an open field, and `/warp duel`, where you fight one-on-one through the Referee. You keep your items at both.',
     },
     {
       type: 'callout',

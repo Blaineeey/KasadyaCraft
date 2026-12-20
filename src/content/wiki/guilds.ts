@@ -59,6 +59,8 @@ import type { WikiPage } from '@/lib/content'
  *     guilds more ... everyone should have a reward at least"): guildboss.yml rewards.places 1/2/3/rest + kill-bonus (places 1-3:
  *     excellentcrates spawner 1); per fighter (>= 0.5%): 1st 2 epic keys, 100 points, 30 levels, 2 loot rolls; 2nd 1 epic, 75, 20, 1;
  *     3rd 1 epic, 50, 15, 1; rest 1 vote key, 25, 10, 0; guild bank 250k/150k/100k/50k; no player money; min-fighters 1.
+ *   2026-12-19/20 (owner, live with the 2026-12-20 17:53 restart): time 20:30; guild bank 165k/100k/65k/35k; kill-bonus places [] -> KasadyaBossKeys
+ *     1.0.0 config.yml top-fighters {1: 2, 2: 1, 3: 1, 4: 1, 5: 1}: 1 spawner key each, only when the boss is killed, most damage first.
  */
 export const guilds: WikiPage = {
   slug: 'guilds',
@@ -67,7 +69,7 @@ export const guilds: WikiPage = {
   icon: 'flag',
   category: 'features',
   order: 9,
-  updated: '2026-12-12',
+  updated: '2026-12-20',
   keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy', 'world-boss'],
   body: [
@@ -191,7 +193,7 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Guild Boss' },
     {
       type: 'p',
-      text: 'Every **Friday, Saturday and Sunday at 8 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. Guilds fight it together, and **every guild that helps gets rewards**: the more damage your guild does, the better its place and its rewards. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
+      text: 'Every **Friday, Saturday and Sunday at 8:30 PM** (Philippine time) a guild boss appears in the Guild Boss Arena. Guilds fight it together, and **every guild that helps gets rewards**: the more damage your guild does, the better its place and its rewards. The first boss is **Áloc, the Demonic Mech**, and more bosses are coming.',
     },
     {
       type: 'steps',
@@ -216,11 +218,12 @@ export const guilds: WikiPage = {
       type: 'table',
       head: ['Guild place', 'Guild bank', 'Each fighter gets'],
       rows: [
-        ['1st', '$250,000', '2 Epic crate keys, 100 points, 30 XP levels, 2 boss loot items'],
-        ['2nd', '$150,000', '1 Epic crate key, 75 points, 20 XP levels, 1 boss loot item'],
-        ['3rd', '$100,000', '1 Epic crate key, 50 points, 15 XP levels, 1 boss loot item'],
-        ['4th and below', '$50,000', '1 Vote crate key, 25 points, 10 XP levels'],
-        ['Boss killed: 1st to 3rd', '—', '+1 Spawner crate key'],
+        ['1st', '$165,000', '2 Epic crate keys, 100 points, 30 XP levels, 2 boss loot items'],
+        ['2nd', '$100,000', '1 Epic crate key, 75 points, 20 XP levels, 1 boss loot item'],
+        ['3rd', '$65,000', '1 Epic crate key, 50 points, 15 XP levels, 1 boss loot item'],
+        ['4th and below', '$35,000', '1 Vote crate key, 25 points, 10 XP levels'],
+        ['Boss killed: 1st', '—', '+1 Spawner crate key for the 2 fighters with the most damage'],
+        ['Boss killed: 2nd to 5th', '—', '+1 Spawner crate key for the fighter with the most damage'],
       ],
       caption: 'A fighter is a guild member who did at least 0.5% of the boss\'s health in damage. The money goes into the guild bank, not to players. Boss loot items are diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris or, rarely, an enchanted golden apple. If you are offline when the boss dies, you get your rewards the next time you join.',
     },
