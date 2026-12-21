@@ -36,6 +36,8 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  *   chest/BukkitChestFx.java (hint: END_ROD sparkle + chime within loot.yml hint.radius 7), loot.yml mimic twitch
  * - reward/DelveRewards.java (vault empty after the paid clears, "Your items are waiting in the vault"), reward/Eligibility.java,
  *   core/listen/RulesListener ("Your inventory is full: the item is kept for you. Use /dungeon claim.")
+ * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ *   by clicking the NPC. solo, create, quick, start, join, list and open only work next to the Dungeon Master.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -83,7 +85,7 @@ export const delves: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
-      text: '`/dungeon` opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep, The Rootbound Foundry and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins).',
+      text: 'The Dungeon Master at spawn opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep, The Rootbound Foundry and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins). `/dungeon` takes you there.',
     },
     {
       type: 'table',
@@ -127,7 +129,7 @@ export const delves: WikiPage = {
       items: [
         {
           title: 'Open the dungeon menu',
-          text: 'Type it anywhere in Survival. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click Gloomhold Keep or The Rootbound Foundry to see its gear, lives, rewards and your own results. The same menu opens the Codex of every dungeon and the Dungeon Merchant.',
+          text: 'Type it anywhere in Survival to go to the Dungeon Master at spawn, then click the NPC. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click Gloomhold Keep or The Rootbound Foundry to see its gear, lives, rewards and your own results. The same menu opens the Codex of every dungeon and the Dungeon Merchant.',
           command: '/dungeon',
         },
         {
@@ -136,12 +138,12 @@ export const delves: WikiPage = {
         },
         {
           title: 'Invite your friends',
-          text: 'They accept from the invitation in their `/dungeon` menu, or with `/dungeon accept`. `/dungeon open` lets anyone join from **Open parties**.',
+          text: 'They accept with `/dungeon accept`, or from the invitation in the Dungeon Master\'s menu. `/dungeon open` (next to the Dungeon Master) lets anyone join from **Open parties**.',
           command: '/dungeon invite <player>',
         },
         {
           title: 'Start',
-          text: `The party leader starts. After an ${DELVE_RULES.startCountdownSeconds} second countdown the whole party is teleported to the first floor. When the run ends, you go back to where you were.`,
+          text: `The party leader starts, next to the Dungeon Master. After an ${DELVE_RULES.startCountdownSeconds} second countdown the whole party is teleported to the first floor. When the run ends, you go back to where you were.`,
           command: '/dungeon start',
         },
       ],
@@ -249,7 +251,7 @@ export const delves: WikiPage = {
     { type: 'h2', text: 'Rewards' },
     {
       type: 'p',
-      text: `Beat the boss and the vault opens for **${R.vaultMinutes} minutes**. Points, crate keys, special gear and the vault come with a **paid clear**: you get **${R.paidClearsPerDay} paid clears a day**, both delves together. After that a clear still gives you a rank, your best time and chest loot. The Today block in \`/dungeon\` shows how many you have left; when they are used up it says **Points used up** and the next clear gives no points (rank and leaderboard only).`,
+      text: `Beat the boss and the vault opens for **${R.vaultMinutes} minutes**. Points, crate keys, special gear and the vault come with a **paid clear**: you get **${R.paidClearsPerDay} paid clears a day**, both delves together. After that a clear still gives you a rank, your best time and chest loot. The Today block in the Dungeon Master's menu shows how many you have left; when they are used up it says **Points used up** and the next clear gives no points (rank and leaderboard only).`,
     },
     {
       type: 'table',

@@ -347,6 +347,25 @@ export const starterKit: { name: string; cooldown: string; items: string[] } = {
 
 const sell = 'Cannot be sold to the shop'
 
+/*
+ * MVP+ and MVP++ (owner 2026-12-22): EVERY item max vanilla enchants, the SAME lists for both ranks; MVP+ is diamond, MVP++
+ * netherite. Max levels, every compatible enchant, no curses. Picked where two exclude each other: Depth Strider (not Frost
+ * Walker), Fortune (not Silk Touch), Sharpness (not Smite/Bane), Mending (not Infinity), Density (not Breach). kits.yml.
+ */
+const maxGear = {
+  sword: ['Sharpness V', 'Fire Aspect II', 'Looting III', 'Sweeping Edge III', 'Knockback II', 'Unbreaking III', 'Mending', sell],
+  pickaxe: ['Efficiency V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
+  axe: ['Efficiency V', 'Sharpness V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
+  tool: ['Efficiency V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
+  helmet: ['Protection IV', 'Respiration III', 'Aqua Affinity', 'Thorns III', 'Unbreaking III', 'Mending', sell],
+  chestplate: ['Protection IV', 'Thorns III', 'Unbreaking III', 'Mending', sell],
+  leggings: ['Protection IV', 'Swift Sneak III', 'Thorns III', 'Unbreaking III', 'Mending', sell],
+  boots: ['Protection IV', 'Feather Falling IV', 'Depth Strider III', 'Soul Speed III', 'Thorns III', 'Unbreaking III', 'Mending', sell],
+  shield: ['Unbreaking III', 'Mending', sell],
+  bow: ['Power V', 'Punch II', 'Flame', 'Unbreaking III', 'Mending', sell],
+  mace: ['Density V', 'Wind Burst III', 'Fire Aspect II', 'Unbreaking III', 'Mending', sell],
+}
+
 interface RankInput extends Omit<Rank, 'perks' | 'kit'> {
   kit: { name: string; cooldown: string; contents: KitItem[] }
 }
@@ -426,6 +445,9 @@ const vip = buildRank({
       { name: 'Cooked beef', count: 16, sprite: { shape: 'steak' } },
       { name: 'Torches', count: 32, sprite: { shape: 'torch' } },
       { name: "Bottles o' enchanting", count: 4, sprite: { shape: 'xpbottle' } },
+      { name: 'Bow', lore: ['Power I', 'Unbreaking II', sell], sprite: { shape: 'bow' } },
+      { name: 'Arrows', count: 32, sprite: { shape: 'arrow' } },
+      { name: 'Ender pearls', count: 4, sprite: { shape: 'pearl' } },
     ],
   },
   web: { tebexPackageId: '7839629', price: { PHP: 169, USD: 2.99 }, placeholder: false },
@@ -476,6 +498,7 @@ const vipPlus = buildRank(
         { name: 'Golden carrots', count: 16, sprite: { shape: 'carrot', tone: 'gold' } },
         { name: 'Golden apple', sprite: { shape: 'apple', tone: 'gold' } },
         { name: "Bottles o' enchanting", count: 8, sprite: { shape: 'xpbottle' } },
+        { name: 'Ender pearls', count: 4, sprite: { shape: 'pearl' } },
         { name: 'Resource crate key', sprite: { shape: 'key', tone: 'resource' } },
       ],
     },
@@ -515,6 +538,8 @@ const mvp = buildRank(
         { name: 'Diamond chestplate', lore: ['Protection III', 'Unbreaking III', sell], sprite: { shape: 'chestplate', tone: 'diamond' } },
         { name: 'Diamond leggings', lore: ['Protection III', 'Unbreaking III', sell], sprite: { shape: 'leggings', tone: 'diamond' } },
         { name: 'Diamond boots', lore: ['Protection III', 'Feather Falling III', 'Unbreaking III', sell], sprite: { shape: 'boots', tone: 'diamond' } },
+        { name: 'Bow', lore: ['Power III', 'Unbreaking III', sell], sprite: { shape: 'bow' } },
+        { name: 'Arrows', count: 64, sprite: { shape: 'arrow' } },
         { name: 'Golden apples', count: 2, sprite: { shape: 'apple', tone: 'gold' } },
         { name: 'Ender pearls', count: 4, sprite: { shape: 'pearl' } },
         { name: "Bottles o' enchanting", count: 16, sprite: { shape: 'xpbottle' } },
@@ -534,7 +559,7 @@ const mvpPlus = buildRank(
     color: 'var(--chat-aqua)',
     order: 4,
     price: null,
-    tagline: 'Fly on plots and in the Mall, wear anything as a hat, carry your ender chest, and a Protection IV diamond kit.',
+    tagline: 'Fly on plots and in the Mall, wear anything as a hat, carry your ender chest, and a max-enchanted diamond kit.',
     rarity: 'epic',
     sprite: { shape: 'banner4' },
     limits: { plots: 5, homes: 8, stalls: 4 },
@@ -554,17 +579,21 @@ const mvpPlus = buildRank(
       name: 'MVP+',
       cooldown: '5 days',
       contents: [
-        { name: 'Diamond helmet', lore: ['Protection IV', 'Unbreaking III', sell], sprite: { shape: 'helmet', tone: 'diamond' } },
-        { name: 'Diamond chestplate', lore: ['Protection IV', 'Unbreaking III', sell], sprite: { shape: 'chestplate', tone: 'diamond' } },
-        { name: 'Diamond leggings', lore: ['Protection IV', 'Unbreaking III', sell], sprite: { shape: 'leggings', tone: 'diamond' } },
-        {
-          name: 'Diamond boots',
-          lore: ['Protection IV', 'Feather Falling IV', 'Unbreaking III', sell],
-          sprite: { shape: 'boots', tone: 'diamond' },
-        },
-        { name: 'Shield', lore: ['Unbreaking III', sell], sprite: { shape: 'shield' } },
+        { name: 'Diamond sword', lore: maxGear.sword, sprite: { shape: 'sword', tone: 'diamond' } },
+        { name: 'Diamond pickaxe', lore: maxGear.pickaxe, sprite: { shape: 'pickaxe', tone: 'diamond' } },
+        { name: 'Diamond axe', lore: maxGear.axe, sprite: { shape: 'axe', tone: 'diamond' } },
+        { name: 'Diamond shovel', lore: maxGear.tool, sprite: { shape: 'shovel', tone: 'diamond' } },
+        { name: 'Diamond hoe', lore: maxGear.tool, sprite: { shape: 'hoe', tone: 'diamond' } },
+        { name: 'Diamond helmet', lore: maxGear.helmet, sprite: { shape: 'helmet', tone: 'diamond' } },
+        { name: 'Diamond chestplate', lore: maxGear.chestplate, sprite: { shape: 'chestplate', tone: 'diamond' } },
+        { name: 'Diamond leggings', lore: maxGear.leggings, sprite: { shape: 'leggings', tone: 'diamond' } },
+        { name: 'Diamond boots', lore: maxGear.boots, sprite: { shape: 'boots', tone: 'diamond' } },
+        { name: 'Shield', lore: maxGear.shield, sprite: { shape: 'shield' } },
+        { name: 'Bow', lore: maxGear.bow, sprite: { shape: 'bow' } },
+        { name: 'Arrows', count: 64, sprite: { shape: 'arrow' } },
         { name: 'Golden apples', count: 6, sprite: { shape: 'apple', tone: 'gold' } },
         { name: "Bottles o' enchanting", count: 32, sprite: { shape: 'xpbottle' } },
+        { name: 'Ender pearls', count: 8, sprite: { shape: 'pearl' } },
         { name: 'Epic crate key', sprite: { shape: 'key', tone: 'epic' } },
       ],
     },
@@ -581,7 +610,7 @@ const mvpPlusPlus = buildRank(
     color: 'var(--chat-gold)',
     order: 5,
     price: null,
-    tagline: 'The top rank. Ten homes, six plots, your own weather and a netherite kit every week.',
+    tagline: 'The top rank. Ten homes, six plots, your own weather and a max-enchanted netherite kit with a mace every week.',
     rarity: 'legendary',
     sprite: { shape: 'banner5' },
     limits: { plots: 6, homes: 10, stalls: 5 },
@@ -596,19 +625,24 @@ const mvpPlusPlus = buildRank(
       name: 'MVP++',
       cooldown: '7 days',
       contents: [
-        {
-          name: 'Netherite blade',
-          lore: ['Sharpness IV', 'Looting II', 'Unbreaking III', 'Mending', sell],
-          sprite: { shape: 'sword', tone: 'netherite' },
-        },
-        {
-          name: 'Netherite pickaxe',
-          lore: ['Efficiency IV', 'Fortune II', 'Unbreaking III', 'Mending', sell],
-          sprite: { shape: 'pickaxe', tone: 'netherite' },
-        },
+        { name: 'Netherite blade', item: 'netherite-sword', lore: maxGear.sword, sprite: { shape: 'sword', tone: 'netherite' } },
+        { name: 'Netherite pickaxe', lore: maxGear.pickaxe, sprite: { shape: 'pickaxe', tone: 'netherite' } },
+        { name: 'Netherite axe', lore: maxGear.axe, sprite: { shape: 'axe', tone: 'netherite' } },
+        { name: 'Netherite shovel', lore: maxGear.tool, sprite: { shape: 'shovel', tone: 'netherite' } },
+        { name: 'Netherite hoe', lore: maxGear.tool, sprite: { shape: 'hoe', tone: 'netherite' } },
+        { name: 'Netherite helmet', lore: maxGear.helmet, sprite: { shape: 'helmet', tone: 'netherite' } },
+        { name: 'Netherite chestplate', lore: maxGear.chestplate, sprite: { shape: 'chestplate', tone: 'netherite' } },
+        { name: 'Netherite leggings', lore: maxGear.leggings, sprite: { shape: 'leggings', tone: 'netherite' } },
+        { name: 'Netherite boots', lore: maxGear.boots, sprite: { shape: 'boots', tone: 'netherite' } },
+        { name: 'Shield', lore: maxGear.shield, sprite: { shape: 'shield' } },
+        { name: 'Bow', lore: maxGear.bow, sprite: { shape: 'bow' } },
+        { name: 'Arrows', count: 64, sprite: { shape: 'arrow' } },
+        { name: 'Mace', lore: maxGear.mace, sprite: { shape: 'axe', tone: 'netherite' } },
+        { name: 'Wind charges', count: 32, sprite: { shape: 'pearl' } },
         { name: 'Totem of undying', lore: [sell], sprite: { shape: 'totem' } },
         { name: 'Golden apples', count: 8, sprite: { shape: 'apple', tone: 'gold' } },
         { name: "Bottles o' enchanting", count: 64, sprite: { shape: 'xpbottle' } },
+        { name: 'Ender pearls', count: 16, sprite: { shape: 'pearl' } },
         { name: 'Shulker box', sprite: { shape: 'shulker' } },
         { name: 'Epic crate key', sprite: { shape: 'key', tone: 'epic' } },
         { name: 'Trim crate key', sprite: { shape: 'key', tone: 'trim' } },

@@ -33,6 +33,8 @@ import { PET_EGG_LINE } from '@/content/facts'
  *   enchanted books, trade loot for Epic/Spawner crate keys and the dungeon-only [HEXTECH] tag (see ./locksmith.ts)
  * - KasadyaDelves 1.0.0 (2026-11-26): /dungeon outside a run opens its Dungeons menu first (config dungeon-hub true);
  *   its Lab of Horrors button opens DUNGEON/Main.yml. Inside the lab /dungeon is still MythicDungeons'.
+ * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu
+ *   opens by clicking the NPC. /dungeon lab and /dungeon start only work next to the Dungeon Master.
  */
 export const dungeon: WikiPage = {
   slug: 'dungeon',
@@ -41,7 +43,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-12-12',
+  updated: '2026-12-22',
   keywords: [
     'dungeon',
     'lab of horrors',
@@ -91,10 +93,10 @@ export const dungeon: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Go to the entrance', text: 'The Dungeon Guard and Dungeon Master NPCs wait there.', command: '/warp dungeon' },
+        { title: 'Go to the entrance', text: 'The Dungeon Guard and Dungeon Master NPCs wait there. `/dungeon` takes you there too.', command: '/warp dungeon' },
         {
           title: 'Open the Lab page',
-          text: `Talk to the Dungeon Master, or type \`/dungeon\` and click **Lab of Horrors**. Its card shows a **Today** block: paid clears used (like ■■□□□ 2/${DUNGEON.paidClearsPerDay}), supply chests looted (out of ${DUNGEON.supplyChestsPerDay}) and the points of your next clear. On the Lab page, **Play solo** starts after a short countdown and **Party** makes a party.`,
+          text: `Click the Dungeon Master and then **Lab of Horrors**, or type \`/dungeon lab\` next to the Dungeon Master. Its card shows a **Today** block: paid clears used (like ■■□□□ 2/${DUNGEON.paidClearsPerDay}), supply chests looted (out of ${DUNGEON.supplyChestsPerDay}) and the points of your next clear. On the Lab page, **Play solo** starts after a short countdown and **Party** makes a party.`,
           command: '/dungeon lab',
         },
         { title: 'Fill your party', text: 'Invite friends with `/dungeon invite <name>`; they click **Accept an invite** on the Lab page. **Quick join** puts you in an open Lab party, or opens one, and **Open parties** lists them. A run holds up to 5 players.' },
@@ -142,7 +144,7 @@ export const dungeon: WikiPage = {
     { type: 'h2', text: 'Points per clear' },
     {
       type: 'p',
-      text: `Every clear pays **${DUNGEON.pointsPerClear} points**, and your first clear of the day pays **${DUNGEON.firstClearBonus} more** (${DUNGEON.pointsPerClear + DUNGEON.firstClearBonus} in total). You get **${DUNGEON.paidClearsPerDay} paid clears a day**. After that, clears still count for your total and the leaderboard, but give no points: the Today block in \`/dungeon\` then says the points are used up. A second boss kill within ${DUNGEON.repeatGuardMinutes} minutes of your last clear does not count. The day resets at midnight, Philippine time.`,
+      text: `Every clear pays **${DUNGEON.pointsPerClear} points**, and your first clear of the day pays **${DUNGEON.firstClearBonus} more** (${DUNGEON.pointsPerClear + DUNGEON.firstClearBonus} in total). You get **${DUNGEON.paidClearsPerDay} paid clears a day**. After that, clears still count for your total and the leaderboard, but give no points: the Today block in the Dungeon Master's menu then says the points are used up. A second boss kill within ${DUNGEON.repeatGuardMinutes} minutes of your last clear does not count. The day resets at midnight, Philippine time.`,
     },
     { type: 'h2', text: 'Supply chests' },
     {

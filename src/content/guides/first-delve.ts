@@ -41,7 +41,7 @@ export const firstDelve: Guide = {
     {
       type: 'steps',
       items: [
-        { title: 'Open the dungeon menu', text: `Click **${G.name}** to see its gear, lives and rewards.`, command: '/dungeon' },
+        { title: 'Open the dungeon menu', text: `The command takes you to the Dungeon Master at spawn. Click the NPC, then click **${G.name}** to see its gear, lives and rewards.`, command: '/dungeon' },
         {
           title: 'Pick how to play',
           text: '**Play solo** starts at once. **Party** lets you invite friends with `/dungeon invite <player>`. **Quick join** finds other players.',

@@ -105,7 +105,7 @@ export const rootboundFoundry: WikiPage = {
         ['The twist', 'A warden on every floor: four bosses from Mossfall Ruins, the Lab of Horrors and Gloomhold Keep. And people who ask for help.'],
         ['Boss', `${D.boss}. Its plates lock three times.`],
         ['Loot', `Only dungeon items: coins, Key Fragments, Undeciphered Books, Raw Hextech. XP and drops from every kill, and a Pet Egg every paid clear.`],
-        ['Start', '`/dungeon solo rootbound`, or pick it in `/dungeon`'],
+        ['Start', 'At the Dungeon Master at spawn (`/dungeon` takes you there): click the NPC and pick it, or type `/dungeon solo rootbound`'],
       ],
     },
     {
