@@ -128,6 +128,10 @@
   "name": "Aurion crate key",
   "from": "pack:aurion_key"
  },
+ "key-star-devourer": {
+  "name": "Star Devourer crate key",
+  "from": "file:scripts/item-sources/star_devourer_key.png"
+ },
  "cardael-chestplate": {
   "name": "Cardael Chestplate",
   "from": "pack:plny_cardael_set_chestplate"

@@ -25,7 +25,8 @@ import { pageMetadata } from '@/lib/seo'
  * /store. Owner: STORE ENGINEER. Data: src/lib/store.ts (single source of truth).
  * Contract and content rules: docs/SITE_PLAN.md
  * Since 2026-12-09 (owner: "only include the things that are for sale, dont include the in game items") the page lists
- * only what the web store sells: ranks, the Cardael / Eagle Ascendant / Aurion crate keys and the set bundles. The
+ * only what the web store sells: ranks, the Cardael / Eagle Ascendant / Aurion / Star Devourer (2026-12-22) crate keys
+ * and the set bundles. The
  * currency guide, the Tokens ladder and the Support tab are gone; in-game prices live on the wiki (/wiki/crates etc.).
  * Payments (owner 2026-12-09): every web purchase goes through Tebex; paying staff directly in Discord is still allowed.
  * Layout (owner 2026-12-15: "keep the theme and style, web structure similar to" a server web store): stat cards under
@@ -53,8 +54,8 @@ export default function StorePage() {
         crumbs={[{ label: 'Home', href: '/' }, { label: 'Store' }]}
         lead={
           webOpen
-            ? 'Everything here is sold on our web store: ranks, the Cardael, Eagle Ascendant and Aurion crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
-            : 'Everything here will be sold on our web store, which is opening soon: ranks, the Cardael, Eagle Ascendant and Aurion crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
+            ? 'Everything here is sold on our web store: ranks, the Cardael, Eagle Ascendant, Aurion and Star Devourer crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
+            : 'Everything here will be sold on our web store, which is opening soon: ranks, the Cardael, Eagle Ascendant, Aurion and Star Devourer crate keys, and full set bundles. Tap any item to see exactly what it gives you.'
         }
       >
         <PixelButton href="#browse" variant="gold" icon="chest">
