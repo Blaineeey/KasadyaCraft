@@ -28,6 +28,7 @@ export type SpriteTone =
   | 'cardael'
   | 'eagle'
   | 'aurion'
+  | 'stardevourer'
   | 'vip'
   | 'mvp'
   | 'mvpgold'
@@ -54,6 +55,8 @@ export const spriteTones: Record<SpriteTone, Abc> = {
   // the key name colours in game (keys/eagle_ascendant.yml #E8912D, keys/aurion.yml #F7D774)
   eagle: { a: '#e8912d', b: '#9c5a14', c: '#ffd09a' },
   aurion: { a: '#f7d774', b: '#b8902a', c: '#fff4c8' },
+  // the Star Devourer crate colour (crates/star_devourer_crate.yml #C8752D)
+  stardevourer: { a: '#c8752d', b: '#7f4515', c: '#f2c38c' },
   // rank banners use the in-game prefix colours (&a green, &b aqua, &6 gold)
   vip: { a: '#55ff55', b: '#24a83a', c: '#c4ffc4' },
   mvp: { a: '#55ffff', b: '#1fa2b0', c: '#d0ffff' },

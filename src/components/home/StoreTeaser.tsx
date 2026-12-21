@@ -44,7 +44,7 @@ export default function StoreTeaser() {
 
       {/* Matches /store, which lists only web store items since 2026-12-09 (owner). */}
       <p className={s.text}>
-        Ranks, the Cardael, Eagle Ascendant and Aurion crate keys and full set bundles are sold on our web store
+        Ranks, the Cardael, Eagle Ascendant, Aurion and Star Devourer crate keys and full set bundles are sold on our web store
         {webOpen ? '' : ', which is opening soon'}.
       </p>
 

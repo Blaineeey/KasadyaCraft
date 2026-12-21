@@ -37,6 +37,12 @@
  *   `givesetbundle {username} <cardael|eagle_ascendant|aurion>` (survival Skript setbundle.sk, player online, 1 free
  *   slot), which gives a named shulker box holding every piece of the set.
  *   The Muertos and Soul Skull sets have no crate, key or bundle: their files match the declined asset bundle.
+ * - 2026-12-21 (owner: "lets add the cosmic bundle to the crates and in tebex", cosmic = Star Devourer): the Star Devourer
+ *   Set Bundle, $9.99, Tebex 7896355 in "Cosmetic Bundles", `givesetbundle {username} star_devourer` (24 pieces, brown
+ *   shulker).
+ * - 2026-12-22 (owner: "yes go ahead"): the Star Devourer crate key joined the other three keys on the web store, $0.99,
+ *   Tebex 7897602 in "Crate Keys", `crate key give {username} star_devourer 1` + `storeannounce {username}
+ *   star_devourer_key`. The other crates built 2026-12-17 (Crimson Emperor, Dracula, ...) keep staff-given keys.
  *
  * FACTS CHECKED 2026-11-25 (read-only) on the Survival server:
  * - plugins/DeluxeMenus/gui_menus/PURCHASE/{Menu,Ranks,Keys,Points}.yml
@@ -924,6 +930,34 @@ const keyItems: StoreItem[] = [
     maxQuantity: 64,
     web: { tebexPackageId: '7865702', price: { PHP: 55, USD: 0.99 }, placeholder: false },
   },
+  {
+    // Star Devourer crate (built 2026-12-17, crate placed in spawn2 next to the other three): crates/star_devourer_crate.yml
+    // + keys/star_devourer.yml, 24 rewards, weight 10 each. Rarities: 5 common (tools), 5 uncommon (armour + shield),
+    // 7 rare (bow, crossbow, sword, rapier, dagger, staff, spear), 7 legendary (hammer, scythe, trident, hat, wings,
+    // wings II, chest). Odds: 9.7 %, 5.5 %, 25/145/7 = 2.5 %, 10/145/7 = 1 %. Web store since 2026-12-22 (owner:
+    // "yes go ahead"), Tebex 7897602, $0.99 like the other keys.
+    id: 'key-star-devourer',
+    category: 'keys',
+    name: 'Star Devourer crate key',
+    summary: 'Cosmic Star Devourer weapons, tools and armour, with a rapier, a dagger, a hat and two pairs of wings. Every reward is a Star Devourer item.',
+    icon: 'key',
+    rarity: 'epic',
+    price: null,
+    howToGet: 'On the web store. Open the Star Devourer crate at /warp crates.',
+    status: 'web',
+    sprite: { shape: 'key', tone: 'stardevourer' },
+    commands: ['/warp crates'],
+    contents: [
+      'Star Devourer pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
+      'Star Devourer helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
+      'Star Devourer bow, crossbow, sword, rapier, dagger, staff or spear (weapons as strong as netherite)',
+      'Star Devourer hammer, scythe, trident, hat, two pairs of wings or chest (the wings and hat protect like a netherite helmet)',
+    ],
+    odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, rapier, dagger, staff or spear about 2.5%, each hammer, scythe, trident, hat, wings or chest about 1%.',
+    packSizes: [1],
+    maxQuantity: 64,
+    web: { tebexPackageId: '7897602', price: { PHP: 55, USD: 0.99 }, placeholder: false },
+  },
 ]
 
 /*
@@ -1000,6 +1034,28 @@ const bundleItems: StoreItem[] = [
     ],
     maxQuantity: 1,
     web: { tebexPackageId: '7865710', price: { PHP: 579, USD: 9.99 }, placeholder: false },
+  },
+  {
+    id: 'bundle-star-devourer',
+    category: 'bundles',
+    name: 'Star Devourer set bundle',
+    summary: 'All 24 Star Devourer pieces at once: every tool, armour piece and weapon, the hat, two pairs of wings and the chest.',
+    icon: 'chest',
+    rarity: 'legendary',
+    price: null,
+    howToGet: bundleHow('Star Devourer', 24),
+    status: 'web',
+    sprite: { shape: 'chestplate', tone: 'stardevourer' },
+    commands: ['/warp crates'],
+    contents: [
+      'Star Devourer pickaxe, axe, shovel, hoe and fishing rod',
+      'Star Devourer helmet, chestplate, leggings, boots and shield',
+      'Star Devourer bow, crossbow, sword, rapier, dagger, staff and spear',
+      'Star Devourer hammer, scythe, trident, hat, two pairs of wings and chest',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and hat protect like a netherite helmet',
+    ],
+    maxQuantity: 1,
+    web: { tebexPackageId: '7896355', price: { PHP: 579, USD: 9.99 }, placeholder: false },
   },
 ]
 

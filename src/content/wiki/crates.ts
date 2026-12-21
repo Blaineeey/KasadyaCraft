@@ -173,11 +173,11 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Three crates hold a full set of animated gear each: **Cardael**, **Eagle Ascendant** and **Aurion**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too.',
+      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too.',
     },
     {
       type: 'p',
-      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Star Devourer**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out.',
+      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out.',
     },
     {
       type: 'table',
@@ -192,12 +192,14 @@ export const crates: WikiPage = {
         ['{{key-eagle-ascendant}} Eagle Ascendant: hammer, scythe, trident, wings, hat or chest', 'Legendary', 'about 1.1% each'],
         ['{{key-aurion}} Aurion: bow, crossbow, sword, staff or spear', 'Rare', 'about 3.4% each'],
         ['{{key-aurion}} Aurion: hammer, mace, scythe, trident, wings, crown helmet or chest', 'Legendary', 'about 1% each'],
+        ['{{key-star-devourer}} Star Devourer: bow, crossbow, sword, rapier, dagger, staff or spear', 'Rare', 'about 2.5% each'],
+        ['{{key-star-devourer}} Star Devourer: hammer, scythe, trident, hat, two pairs of wings or chest', 'Legendary', 'about 1% each'],
       ],
     },
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces) or {{aurion-chestplate}} Aurion (22 pieces). It arrives as one shulker box with every piece inside, so you only need one free inventory slot.',
+      text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces), {{aurion-chestplate}} Aurion (22 pieces) or {{star-devourer-chestplate}} Star Devourer (24 pieces). It arrives as one shulker box with every piece inside, so you only need one free inventory slot.',
     },
     { type: 'h2', text: 'How the odds work' },
     {

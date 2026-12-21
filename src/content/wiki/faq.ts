@@ -54,7 +54,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-19',
+  updated: '2026-12-20',
   keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag', 'mob limit', 'mob cap', 'chunk limit', 'mob farm'],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
@@ -90,6 +90,11 @@ export const faq: WikiPage = {
     {
       type: 'p',
       text: 'That is the hub. Walk through the portal, click the Survival Guide NPC, use the compass in the middle hotbar slot (key 5), or type `/survival`.',
+    },
+    { type: 'h3', text: 'Can I skip the film at the start, or watch it again?' },
+    {
+      type: 'p',
+      text: 'Both. Hold **sneak** for a second or type `/skip` to skip it. Type `/tutorial` to watch it again, for example at `/spawn`. Stand on the ground and not in a fight. If you lose the connection during the film, it starts once more the next time you join.',
     },
     { type: 'h2', text: 'Playing' },
     { type: 'h3', text: 'How do I protect my stuff?' },
