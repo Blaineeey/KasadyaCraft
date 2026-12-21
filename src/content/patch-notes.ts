@@ -22,6 +22,26 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-21: KasadyaTutorial 1.1.0 (welcome film, live with the survival restart of /root/tutorial/golive-tutorial.sh go; owner:
+    // "I want the new players to have a creative tutorial like a senimatic style") + the Star Devourer Set Bundle (Tebex 7896355,
+    // live 22:14 PH without a restart, /root/bundles/sd/golive-sd.sh). The Star Devourer crate itself was in the 2026-12-17 note.
+    slug: 'welcome-film',
+    title: 'Welcome Film',
+    date: '2026-12-21',
+    summary: 'A short welcome film shows new players around the server, and the Star Devourer set is now a bundle on the web store.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Welcome film:** new players now get a short film on their first join, on Java and Bedrock. A flying camera shows the spawn, the Wild, plots, dungeons, Mossfall, the Guild Boss, the World Boss, the shop, crates and duels, with tips on screen. It takes about 2 minutes. Hold **sneak** or type `/skip` to end it early. When it ends, your first steps are in the chat.',
+          '**`/tutorial`** plays the film again whenever you like: at the spawn, in the Wild, the Nether, the End, on plots or in the mall. You come back right where you were.',
+          '**Star Devourer Set Bundle** on the web store for $9.99: all 24 Star Devourer pieces at once in one shulker box, including the hat and two pairs of wings. Keep one inventory slot free while you are online, then place the box and open it to unpack.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-20 survival restart 17:50-17:54 PH (owner: "Restart after more leaderboads for duel"; /root/farmstack/golive-cap.sh go with
     // EXTRA=/root/duelboards/golive-duelboards.sh, log golive-1220.log): KasadyaStats 1.1.0 + KasadyaBoards 1.1.0 (3 duel boards),
     // KasadyaFarmStack 1.1.1 (max 1000 vanilla mobs per chunk), paper-world.yml monster limit 50 -> 25 (world, nether, end), main thread

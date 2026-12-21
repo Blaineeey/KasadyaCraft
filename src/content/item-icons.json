@@ -140,6 +140,10 @@
   "name": "Aurion Chestplate",
   "from": "pack:aurion_chestplate"
  },
+ "star-devourer-chestplate": {
+  "name": "Star Devourer Chestplate",
+  "from": "file:scripts/item-sources/star_devourer_chestplate.png"
+ },
  "fly-voucher": {
   "name": "Fly Voucher",
   "from": "vanilla:paper"

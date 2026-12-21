@@ -42,8 +42,8 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-12',
-  keywords: ['commands', 'help', '/menu', '/help', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
+  updated: '2026-12-20',
+  keywords: ['commands', 'help', '/menu', '/help', '/tutorial', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
     {
@@ -71,6 +71,8 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/menu', description: 'The Guide menu with every feature. `/help`, `/guide` and `/wiki` open it too.' },
+        { command: '/tutorial', description: 'Watch the welcome film again: a two-minute flight over the spawn, the Wild, plots, dungeons and bosses. New players see it by itself.' },
+        { command: '/skip', description: 'Skip the welcome film. Holding sneak works too.' },
         { command: '/rules', description: 'The server rules.' },
         { command: '/warps', description: 'The warp menu.' },
         { command: '/links', description: 'Discord and website links. `/socials` opens it too.' },

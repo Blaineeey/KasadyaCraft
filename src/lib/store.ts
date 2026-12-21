@@ -37,6 +37,9 @@
  *   `givesetbundle {username} <cardael|eagle_ascendant|aurion>` (survival Skript setbundle.sk, player online, 1 free
  *   slot), which gives a named shulker box holding every piece of the set.
  *   The Muertos and Soul Skull sets have no crate, key or bundle: their files match the declined asset bundle.
+ * - 2026-12-21 (owner: "lets add the cosmic bundle to the crates and in tebex", cosmic = Star Devourer): the Star Devourer
+ *   Set Bundle, $9.99, Tebex 7896355 in "Cosmetic Bundles", `givesetbundle {username} star_devourer` (24 pieces, brown
+ *   shulker). Its crate key is not sold on the web store (staff-given like the other new crates).
  *
  * FACTS CHECKED 2026-11-25 (read-only) on the Survival server:
  * - plugins/DeluxeMenus/gui_menus/PURCHASE/{Menu,Ranks,Keys,Points}.yml
@@ -1000,6 +1003,28 @@ const bundleItems: StoreItem[] = [
     ],
     maxQuantity: 1,
     web: { tebexPackageId: '7865710', price: { PHP: 579, USD: 9.99 }, placeholder: false },
+  },
+  {
+    id: 'bundle-star-devourer',
+    category: 'bundles',
+    name: 'Star Devourer set bundle',
+    summary: 'All 24 Star Devourer pieces at once: every tool, armour piece and weapon, the hat, two pairs of wings and the chest.',
+    icon: 'chest',
+    rarity: 'legendary',
+    price: null,
+    howToGet: bundleHow('Star Devourer', 24),
+    status: 'web',
+    sprite: { shape: 'chestplate', tone: 'stardevourer' },
+    commands: ['/warp crates'],
+    contents: [
+      'Star Devourer pickaxe, axe, shovel, hoe and fishing rod',
+      'Star Devourer helmet, chestplate, leggings, boots and shield',
+      'Star Devourer bow, crossbow, sword, rapier, dagger, staff and spear',
+      'Star Devourer hammer, scythe, trident, hat, two pairs of wings and chest',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and hat protect like a netherite helmet',
+    ],
+    maxQuantity: 1,
+    web: { tebexPackageId: '7896355', price: { PHP: 579, USD: 9.99 }, placeholder: false },
   },
 ]
 

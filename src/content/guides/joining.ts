@@ -118,7 +118,7 @@ export const joining: Guide = {
     { type: 'h2', text: 'Your first join' },
     {
       type: 'p',
-      text: 'First time on the network? The hub sets off fireworks for you and the whole server sees your member number. In Survival you start at spawn with a starter kit already on you.',
+      text: 'First time on the network? The hub sets off fireworks for you and the whole server sees your member number. In Survival a short welcome film shows you around (hold sneak or type `/skip` to skip it). Then you stand at spawn with a starter kit already on you.',
     },
     {
       type: 'callout',

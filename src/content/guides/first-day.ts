@@ -49,6 +49,11 @@ export const firstDay: Guide = {
       type: 'p',
       text: 'You just arrived at the Survival spawn. Here is a plan that works for most new players. Go at your own pace, nobody is timing you.',
     },
+    { type: 'h2', text: 'Watch the welcome film' },
+    {
+      type: 'p',
+      text: 'The first time you enter Survival, a short film starts by itself. In about two minutes a flying camera shows you the spawn, the Wild, plots, dungeons, bosses, duels and more. It works on Java and Bedrock. In a hurry? Hold **sneak** or type `/skip`. Type `/tutorial` to watch it again later.',
+    },
     { type: 'h2', text: 'Check your starter kit' },
     {
       type: 'p',
