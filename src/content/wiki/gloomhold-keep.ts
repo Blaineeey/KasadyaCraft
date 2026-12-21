@@ -59,7 +59,7 @@ export const gloomholdKeep: WikiPage = {
         ['Par time', `${D.par.solo} minutes alone, ${D.par.party} together`],
         ['Meter', 'Gloom (0 to 100, every player has their own)'],
         ['Boss', `${D.boss}. He falls twice.`],
-        ['Start', '`/dungeon solo gloomhold`, or pick it in `/dungeon`'],
+        ['Start', 'At the Dungeon Master at spawn (`/dungeon` takes you there): click the NPC and pick it, or type `/dungeon solo gloomhold`'],
       ],
     },
     {

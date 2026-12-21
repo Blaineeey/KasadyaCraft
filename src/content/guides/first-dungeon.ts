@@ -11,6 +11,8 @@ import { CHECKED, DUNGEON } from './facts'
  * Play Solo, Play with Friends, Quick Match, Join a Party, Accept an Invite, Start, Leave Dungeon), locale en_US.yml,
  * Citizens NPCs in the dungeon hall (Dungeon Master opens /dungeon), warp dungeon.
  * KasadyaDelves 1.0.0 (2026-11-26): typed /dungeon opens the Dungeons menu first; its Lab of Horrors button opens Main.yml.
+ * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ * by clicking the NPC. /dungeon lab and /dungeon start only work next to the Dungeon Master.
  */
 export const firstDungeon: Guide = {
   slug: 'first-dungeon',
@@ -43,8 +45,8 @@ export const firstDungeon: Guide = {
     {
       type: 'steps',
       items: [
-        { title: 'Go to the dungeon hall', text: 'It is at spawn. Say hi to the Dungeon Guard on the way in.', command: '/warp dungeon' },
-        { title: 'Open the Lab page', text: 'Talk to the Dungeon Master, or type `/dungeon` and click **Lab of Horrors**. Click **Play solo** to go in after a short countdown, or **Party** to make a party.', command: '/dungeon lab' },
+        { title: 'Go to the dungeon hall', text: 'It is at spawn. `/dungeon` takes you there too. Say hi to the Dungeon Guard on the way in.', command: '/warp dungeon' },
+        { title: 'Open the Lab page', text: 'Click the Dungeon Master and then **Lab of Horrors**, or type `/dungeon lab` next to the Dungeon Master. Click **Play solo** to go in after a short countdown, or **Party** to make a party.', command: '/dungeon lab' },
         { title: 'Bring your friends', text: 'Type `/dungeon invite <name>`; your friend clicks **Accept an invite** on the Lab page. No friends online? **Quick join** puts you in an open Lab party, or opens one.' },
         { title: 'Start and meet at the gate', text: 'The leader clicks Start (or types `/dungeon start`). Your party gets its own copy of the lab, so no other run gets in your way. Inside, the whole party stands at the lab gate together to open it.' },
       ],

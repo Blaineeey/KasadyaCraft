@@ -22,6 +22,46 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-22 (CHANGELOG): Star Devourer key on Tebex (05:26, never announced), Cardael Scythe reshape + KasadyaDelves 1.12.4
+    // (/dungeon -> Dungeon Master, restarts 06:26 + 06:32), staff gamemode bypass + delves respawn + /warps Spawn button (06:37-06:39),
+    // kits rework (Essentials kits.yml, 06:53 + 07:02), one spawn world: spawn2 renamed to spawn, old spawn archived (restart 07:05,
+    // /root/spawnmerge/golive-spawnmerge.sh).
+    slug: 'kits-and-dungeon-master',
+    title: 'Kits + Dungeon Master',
+    date: '2026-12-22',
+    summary: 'Max-enchanted MVP+ and MVP++ kits, dungeons start at the Dungeon Master, one spawn for everyone and a new look for the Cardael Scythe.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**MVP+ and MVP++ kits are max enchanted:** every sword, tool, armour piece, shield and bow has the best vanilla enchants, all with Unbreaking III and Mending. MVP+ is diamond, MVP++ is netherite. Sword: Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III, Knockback II. Tools: Efficiency V and Fortune III. Armour: Protection IV and Thorns III, helmet Respiration III and Aqua Affinity, leggings Swift Sneak III, boots Feather Falling IV, Depth Strider III and Soul Speed III. Bow: Power V, Punch II, Flame.',
+          '**MVP++ kit also gets a mace** (Density V, Wind Burst III, Fire Aspect II) **and 32 wind charges.**',
+          '**More in the rank kits:** VIP and MVP now get a bow and arrows, MVP+ and MVP++ a bow with 64 arrows, and every rank kit has ender pearls (4 for VIP to MVP, 8 for MVP+, 16 for MVP++).',
+          '**Star Devourer crate key** on the web store for $0.99, the same as the other set keys. Open it at `/warp crates`.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Dungeons start at the Dungeon Master:** `/dungeon` now takes you to the Dungeon Master at the spawn. Click the Dungeon Master to pick a dungeon or open your party. `/dungeon leave`, `accept`, `party` and the other party commands still work anywhere.',
+          '**One spawn:** the old spawn is gone. If you last logged out there, you now join at the new spawn, and your saved spots there (like `/back`) point to the spawn.',
+          '**Cardael Scythe** has a new look: a bigger blade and a longer handle, so it no longer looks like a pickaxe in your inventory (Java and Bedrock).',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**After a dungeon you come back to the new spawn**, not the old one. Dying in a delve sends you there too.',
+          'The **Spawn** button in `/warps` takes you to the new spawn.',
+          '**Staff:** your game mode no longer changes when you go to the spawn.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-21: KasadyaTutorial 1.1.0 (welcome film, live with the survival restart of /root/tutorial/golive-tutorial.sh go; owner:
     // "I want the new players to have a creative tutorial like a senimatic style") + the Star Devourer Set Bundle (Tebex 7896355,
     // live 22:14 PH without a restart, /root/bundles/sd/golive-sd.sh). The Star Devourer crate itself was in the 2026-12-17 note.

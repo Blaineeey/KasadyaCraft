@@ -43,6 +43,8 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  *   /root/farmstack/golive-cap.sh): max 1000 vanilla mobs per chunk in world/world_nether/world_the_end/PlotWorld, stacks counted one
  *   by one; a full chunk gets no spawns, spawner mobs, breeding, eggs, Infested silverfish or stack merges from the next chunk; nothing
  *   is removed; MythicMobs/NPCs/pets not counted; /summon, plugins and mob conversions never blocked. Sandbox test/cap.js.
+ * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ *   by clicking the NPC. solo, lab and the other start words only work next to the Dungeon Master.
  */
 const G = DELVES.gloomhold
 const C = DELVES.rootbound
@@ -54,7 +56,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag', 'mob limit', 'mob cap', 'chunk limit', 'mob farm'],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
@@ -150,12 +152,12 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Which dungeon should I try first?' },
     {
       type: 'p',
-      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. Type \`/dungeon\` to see them all.`,
+      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. The Dungeon Master at spawn shows them all: \`/dungeon\` takes you there.`,
     },
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. All three take 1 to 5 players. For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click Play solo in \`/dungeon\`. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
+      text: `Yes. All three take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

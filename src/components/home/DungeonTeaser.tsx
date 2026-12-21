@@ -9,6 +9,7 @@ import s from './DungeonTeaser.module.css'
  * (64 Key Fragments each, MC SERVER/DungeonTrader, 2026-12-03).
  * Below it, the two delves (KasadyaDelves 1.6.1, 2026-12-04): names, difficulty, twist, boss, gear,
  * lives and points from src/content/wiki/delve-facts.ts (script-A/C.json, rewards.yml, config.yml).
+ * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens by clicking the NPC.
  * Owner: INTERACTIVITY ENGINEER.
  */
 
@@ -49,7 +50,7 @@ export default function DungeonTeaser() {
             Go to the lab with <code className="kc-cmd-inline">/warp dungeon</code>.
           </li>
           <li>
-            Open <code className="kc-cmd-inline">/dungeon</code>, click Lab of Horrors and play solo or with friends.
+            Click the Dungeon Master, then Lab of Horrors, and play solo or with friends.
           </li>
           <li>
             Check what drops where with <code className="kc-cmd-inline">/dungeoninfo</code>.
@@ -138,8 +139,8 @@ export default function DungeonTeaser() {
         </ul>
         <ol className={s.howto}>
           <li>
-            Open <code className="kc-cmd-inline">/dungeon</code> and click a delve, or type{' '}
-            <code className="kc-cmd-inline">/dungeon solo gloomhold</code>.
+            <code className="kc-cmd-inline">/dungeon</code> takes you to the Dungeon Master at spawn. Click the NPC and pick a delve,
+            or type <code className="kc-cmd-inline">/dungeon solo gloomhold</code> next to the Dungeon Master.
           </li>
           <li>
             The party shares {livesFor(1)} lives alone, {DELVE_RULES.livesPerPlayer} more per extra player. You keep your items when you

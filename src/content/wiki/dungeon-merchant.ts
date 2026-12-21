@@ -26,7 +26,7 @@ export const dungeonMerchant: WikiPage = {
   icon: 'trade',
   category: 'dungeon',
   order: 7,
-  updated: '2026-12-19',
+  updated: '2026-12-22',
   keywords: [
     'dungeon merchant',
     'dungeon forge',
@@ -71,7 +71,7 @@ export const dungeonMerchant: WikiPage = {
         ['The merchant', 'The villager at `/warp dungeon`, next to the Codex NPC'],
         ['From anywhere', '`/dungeontrader` shows every trade, sorted into tabs, with the price and the reward'],
         ['Dungeon Forge', '`/dforge`, or the Forge button at the merchant: Sharpness VI for 45 Gold Coins (see below)'],
-        ['From the menus', 'The Dungeon Merchant button in `/dungeon` and in the Dungeon Codex (`/codex`)'],
+        ['From the menus', 'The Dungeon Merchant button in the Dungeon Master\'s menu and in the Dungeon Codex (`/codex`)'],
         ['Every drop on one page', '`/dungeondrops`: each coin, relic and Lab material, where it drops and what it is for'],
       ],
     },

@@ -15,6 +15,8 @@ import type { WikiPage } from '@/lib/content'
  * - Duels (2026-12-20): KasadyaDuels 1.0.0 config.yml (Referee queue, keep-items true, countdown 3, max-seconds 300), duel
  *   leaderboards = KasadyaStats 1.1.0 DuelRanking (wins / best streak / Wilson lower bound of the win rate)
  * - Guild land (2026-12-09): KasadyaGuild 1.1.0, chunks in world only: first 3x3 chunks $3,000,000, then 1 chunk next to it $333,333 (see ./guilds.ts)
+ * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ *   by clicking the NPC, and delves / Mossfall Ruins are started only next to the Dungeon Master.
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -23,7 +25,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   keywords: [
     '/warp',
     '/warps',
@@ -81,8 +83,8 @@ export const worldAndWarps: WikiPage = {
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
         ['Shopping Mall', '`/warp mall`', '40 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
         ['Lab of Horrors', '`/warp dungeon`', 'Instanced', 'On during a run', 'Our first dungeon. See [Lab of Horrors](/wiki/dungeon).'],
-        ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and The Rootbound Foundry. You start them from the menu, from anywhere in Survival. See [Delves](/wiki/delves).'],
-        ['Mossfall Ruins', '`/dungeon mossfall`', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
+        ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and The Rootbound Foundry. `/dungeon` takes you to the Dungeon Master at spawn; click the NPC to start one. See [Delves](/wiki/delves).'],
+        ['Mossfall Ruins', '`/dungeon`, then the Dungeon Master', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
       ],
     },
     {

@@ -34,6 +34,9 @@ import type { WikiPage } from '@/lib/content'
  *   default true) picks Bedrock forms or chest menus for yourself. Java players are not affected.
  * 2026-12-06: KasadyaLocation 1.0.0 (own plugin, survival): /location (alias /loc, default true) = own place + coordinates;
  *   /loc <player> is op only (kasadyalocation.others).
+ * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ *   by clicking the NPC. lab, delves, solo, create, quick, start, join, list, open and /dungeon <dungeon> (party / invite without a
+ *   name when not in a party) only work next to the Dungeon Master (10 blocks).
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -42,7 +45,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   keywords: ['commands', 'help', '/menu', '/help', '/tutorial', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
@@ -239,10 +242,10 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/warp dungeon', description: 'Go to the dungeon entrance.' },
-        { command: '/dungeon lab', description: 'The Lab of Horrors page: play solo, make a party, quick join, open parties, accept an invite. `/dungeon` and a click on **Lab of Horrors** opens it too.' },
+        { command: '/dungeon lab', description: 'The Lab of Horrors page (next to the Dungeon Master): play solo, make a party, quick join, open parties, accept an invite. A click on the Dungeon Master and then on **Lab of Horrors** opens it too.' },
         { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
         { command: '/dungeon accept', description: 'Accept a party invite.' },
-        { command: '/dungeon start', description: 'Start the run of your party (leader). Your party gets its own copy of the lab.' },
+        { command: '/dungeon start', description: 'Start the run of your party (leader, next to the Dungeon Master). Your party gets its own copy of the lab.' },
         { command: '/dungeon leave', description: 'Leave a run. In a party the others are asked first, and you leave together.' },
         { command: '/dungeoninfo', description: 'The Dungeon Codex: mobs, boss and loot. `/codex` works too.' },
         { command: '/locksmith', description: 'Decipher dungeon books and trade Lab loot for crate keys.' },
@@ -261,18 +264,18 @@ export const commands: WikiPage = {
       type: 'commands',
       title: 'Before a run',
       items: [
-        { command: '/dungeon', description: 'The dungeon menu: pick a delve, see open parties and invitations, read the codex. In a party it opens your party.' },
-        { command: '/dungeon solo <delve>', description: 'Go in alone, at once.' },
-        { command: '/dungeon mossfall', description: 'The page of [Mossfall Ruins](/wiki/mossfall-ruins), our open PvP dungeon. `/dungeon mossfall enter` goes in alone, `/dungeon create mossfall` makes a party for it.' },
+        { command: '/dungeon', description: 'Takes you to the Dungeon Master at spawn (it runs `/warp dungeon`, so you wait 3 seconds). Click the NPC to choose a dungeon: pick a delve, see open parties and invitations, read the codex. In a party it opens your party.' },
+        { command: '/dungeon solo <delve>', description: 'Go in alone, at once (next to the Dungeon Master).' },
+        { command: '/dungeon mossfall', description: 'The page of [Mossfall Ruins](/wiki/mossfall-ruins), our open PvP dungeon (next to the Dungeon Master). `/dungeon mossfall enter` goes in alone, `/dungeon create mossfall` makes a party for it.' },
         { command: '/dungeon mossfall spots', description: 'The safe spots of Mossfall Ruins and how far away they are. `/dungeon mossfall bosses` shows the bosses.' },
-        { command: '/dungeon create <delve>', description: 'Make a party for up to 5 players.' },
-        { command: '/dungeon quick <delve>', description: 'Join an open party, or wait for other players.' },
+        { command: '/dungeon create <delve>', description: 'Make a party for up to 5 players (next to the Dungeon Master).' },
+        { command: '/dungeon quick <delve>', description: 'Join an open party, or wait for other players (next to the Dungeon Master).' },
         { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
         { command: '/dungeon accept', description: 'Accept an invitation. `/dungeon decline` says no.' },
-        { command: '/dungeon list', description: 'Open parties that anyone can join.' },
-        { command: '/dungeon join <player>', description: "Join that player's open party." },
-        { command: '/dungeon open', description: 'Let anyone join your party. `/dungeon close` makes it invite only.' },
-        { command: '/dungeon start', description: 'Leader only: start the run. `/dungeon stop` stops the countdown.' },
+        { command: '/dungeon list', description: 'Open parties that anyone can join (next to the Dungeon Master).' },
+        { command: '/dungeon join <player>', description: "Join that player's open party (next to the Dungeon Master)." },
+        { command: '/dungeon open', description: 'Let anyone join your party (next to the Dungeon Master). `/dungeon close` makes it invite only.' },
+        { command: '/dungeon start', description: 'Leader only, next to the Dungeon Master: start the run. `/dungeon stop` stops the countdown.' },
         { command: '/dungeon kick <player>', description: 'Leader only: remove someone from your party.' },
         { command: '/dungeon promote <player>', description: 'Leader only: make someone else the leader.' },
         { command: '/dungeon leave', description: 'Leave your party. Inside Mossfall Ruins it takes you back to spawn with your loot (only from a safe spot).' },

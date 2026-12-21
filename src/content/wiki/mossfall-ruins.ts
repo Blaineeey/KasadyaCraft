@@ -20,6 +20,8 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  * - 2026-12-03: the bosses are MythicMobs bosses (Reaper, the Necromancer, Argos; DungeonTrader MF_BOSSES) in Tier V arenas.
  * - 2026-12-06 (owner: "the boss fight drop is too low"): max-fragments-each 16, own drops silver 2-4 always / gold 35 % / relic 15 %,
  *   boss-loot with more coins, hextech, books, soulsteel and scrap; boss-egg (KasadyaDelves 1.10.0); the Dungeon Merchant buys the materials.
+ * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
+ *   by clicking the NPC. Going in (/dungeon mossfall, create mossfall) only works next to the Dungeon Master; inside Mossfall /dungeon works as before.
  */
 export const mossfallRuins: WikiPage = {
   slug: 'mossfall-ruins',
@@ -29,7 +31,7 @@ export const mossfallRuins: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 6,
-  updated: '2026-12-12',
+  updated: '2026-12-22',
   keywords: [
     'mossfall',
     'mossfall ruins',
@@ -63,7 +65,7 @@ export const mossfallRuins: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Open the dungeon menu', text: 'Type `/dungeon` and click **Mossfall Ruins**.', command: '/dungeon' },
+        { title: 'Open the dungeon menu', text: 'Go to the Dungeon Master at spawn (`/dungeon` takes you there). Click the NPC, then click **Mossfall Ruins**.', command: '/dungeon' },
         { title: 'Alone', text: 'Click **Enter** and stand still for 3 seconds. Or type the command.', command: '/dungeon mossfall enter' },
         {
           title: 'With friends',
