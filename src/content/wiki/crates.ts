@@ -173,11 +173,11 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too.',
+      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace.',
     },
     {
       type: 'p',
-      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out.',
+      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out. The Thunderbolt, Fairy, Nora and Christmas 2025 hammers and the Crimson Emperor, Ghost and Christmas 2025 maces work like a real mace too.',
     },
     {
       type: 'table',

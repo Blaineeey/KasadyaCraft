@@ -351,16 +351,17 @@ const sell = 'Cannot be sold to the shop'
  * MVP+ and MVP++ (owner 2026-12-22): EVERY item max vanilla enchants, the SAME lists for both ranks; MVP+ is diamond, MVP++
  * netherite. Max levels, every compatible enchant, no curses. Picked where two exclude each other: Depth Strider (not Frost
  * Walker), Fortune (not Silk Touch), Sharpness (not Smite/Bane), Mending (not Infinity), Density (not Breach). kits.yml.
+ * No Thorns on the armour (owner 2026-12-22 17:14 "remove the thorns enchant in all of the /kits").
  */
 const maxGear = {
   sword: ['Sharpness V', 'Fire Aspect II', 'Looting III', 'Sweeping Edge III', 'Knockback II', 'Unbreaking III', 'Mending', sell],
   pickaxe: ['Efficiency V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
   axe: ['Efficiency V', 'Sharpness V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
   tool: ['Efficiency V', 'Fortune III', 'Unbreaking III', 'Mending', sell],
-  helmet: ['Protection IV', 'Respiration III', 'Aqua Affinity', 'Thorns III', 'Unbreaking III', 'Mending', sell],
-  chestplate: ['Protection IV', 'Thorns III', 'Unbreaking III', 'Mending', sell],
-  leggings: ['Protection IV', 'Swift Sneak III', 'Thorns III', 'Unbreaking III', 'Mending', sell],
-  boots: ['Protection IV', 'Feather Falling IV', 'Depth Strider III', 'Soul Speed III', 'Thorns III', 'Unbreaking III', 'Mending', sell],
+  helmet: ['Protection IV', 'Respiration III', 'Aqua Affinity', 'Unbreaking III', 'Mending', sell],
+  chestplate: ['Protection IV', 'Unbreaking III', 'Mending', sell],
+  leggings: ['Protection IV', 'Swift Sneak III', 'Unbreaking III', 'Mending', sell],
+  boots: ['Protection IV', 'Feather Falling IV', 'Depth Strider III', 'Soul Speed III', 'Unbreaking III', 'Mending', sell],
   shield: ['Unbreaking III', 'Mending', sell],
   bow: ['Power V', 'Punch II', 'Flame', 'Unbreaking III', 'Mending', sell],
   mace: ['Density V', 'Wind Burst III', 'Fire Aspect II', 'Unbreaking III', 'Mending', sell],
@@ -930,7 +931,7 @@ const keyItems: StoreItem[] = [
       'Eagle Ascendant pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
       'Eagle Ascendant helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
       'Eagle Ascendant bow, crossbow, sword, staff, spear, dagger or rapier (weapons as strong as netherite)',
-      'Eagle Ascendant hammer, scythe, trident, wings, hat or chest (the wings and hat protect like a netherite helmet)',
+      'Eagle Ascendant hammer, scythe, trident, wings, hat or chest (the hammer works like a mace; the wings and hat protect like a netherite helmet)',
     ],
     odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, staff, spear, dagger or rapier about 2.5%, each hammer, scythe, trident, wings, hat or chest about 1.1%.',
     packSizes: [1],
@@ -985,7 +986,7 @@ const keyItems: StoreItem[] = [
       'Star Devourer pickaxe, axe, shovel, hoe or fishing rod (tools as strong as netherite)',
       'Star Devourer helmet, chestplate, leggings, boots or shield (armour as strong as netherite)',
       'Star Devourer bow, crossbow, sword, rapier, dagger, staff or spear (weapons as strong as netherite)',
-      'Star Devourer hammer, scythe, trident, hat, two pairs of wings or chest (the wings and hat protect like a netherite helmet)',
+      'Star Devourer hammer, scythe, trident, hat, two pairs of wings or chest (the hammer works like a mace; the wings and hat protect like a netherite helmet)',
     ],
     odds: 'Each tool about 9.7%, each armour piece or the shield about 5.5%, each bow, crossbow, sword, rapier, dagger, staff or spear about 2.5%, each hammer, scythe, trident, hat, wings or chest about 1%.',
     packSizes: [1],
@@ -1042,7 +1043,7 @@ const bundleItems: StoreItem[] = [
       'Eagle Ascendant helmet, chestplate, leggings, boots and shield',
       'Eagle Ascendant bow, crossbow, sword, staff, spear, dagger and rapier',
       'Eagle Ascendant hammer, scythe, trident, wings, hat and chest',
-      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and hat protect like a netherite helmet',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the hammer works like a mace, the wings and hat protect like a netherite helmet',
     ],
     maxQuantity: 1,
     web: { tebexPackageId: '7865708', price: { PHP: 579, USD: 9.99 }, placeholder: false },
@@ -1086,7 +1087,7 @@ const bundleItems: StoreItem[] = [
       'Star Devourer helmet, chestplate, leggings, boots and shield',
       'Star Devourer bow, crossbow, sword, rapier, dagger, staff and spear',
       'Star Devourer hammer, scythe, trident, hat, two pairs of wings and chest',
-      'Netherite stats: armour, weapons and tools as strong as netherite, the wings and hat protect like a netherite helmet',
+      'Netherite stats: armour, weapons and tools as strong as netherite, the hammer works like a mace, the wings and hat protect like a netherite helmet',
     ],
     maxQuantity: 1,
     web: { tebexPackageId: '7896355', price: { PHP: 579, USD: 9.99 }, placeholder: false },

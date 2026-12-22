@@ -160,7 +160,7 @@ export const KITS: { kit: string; title: string; every: string; items: string[] 
     title: 'MVP+ kit',
     every: 'Every 5 days',
     items: [
-      'Diamond sword, pickaxe, axe, shovel and hoe, full diamond armour, shield and bow: every item has the max vanilla enchants. Sword: Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III, Knockback II. Pickaxe, shovel, hoe: Efficiency V, Fortune III; axe also Sharpness V. Armour: Protection IV, Thorns III; helmet Respiration III + Aqua Affinity, leggings Swift Sneak III, boots Feather Falling IV + Depth Strider III + Soul Speed III. Bow: Power V, Punch II, Flame. Unbreaking III and Mending on all of it',
+      'Diamond sword, pickaxe, axe, shovel and hoe, full diamond armour, shield and bow: every item has the max vanilla enchants. Sword: Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III, Knockback II. Pickaxe, shovel, hoe: Efficiency V, Fortune III; axe also Sharpness V. Armour: Protection IV; helmet Respiration III + Aqua Affinity, leggings Swift Sneak III, boots Feather Falling IV + Depth Strider III + Soul Speed III. Bow: Power V, Punch II, Flame. Unbreaking III and Mending on all of it',
       '64 arrows',
       '6 golden apples, 8 ender pearls',
       '32 bottles o’ enchanting',
@@ -172,7 +172,7 @@ export const KITS: { kit: string; title: string; every: string; items: string[] 
     title: 'MVP++ kit',
     every: 'Every 7 days',
     items: [
-      'The same as MVP+ in netherite: sword, pickaxe, axe, shovel, hoe, full armour, shield and bow, every item has the max vanilla enchants. Sword: Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III, Knockback II. Pickaxe, shovel, hoe: Efficiency V, Fortune III; axe also Sharpness V. Armour: Protection IV, Thorns III; helmet Respiration III + Aqua Affinity, leggings Swift Sneak III, boots Feather Falling IV + Depth Strider III + Soul Speed III. Bow: Power V, Punch II, Flame. Unbreaking III and Mending on all of it',
+      'The same as MVP+ in netherite: sword, pickaxe, axe, shovel, hoe, full armour, shield and bow, every item has the max vanilla enchants. Sword: Sharpness V, Fire Aspect II, Looting III, Sweeping Edge III, Knockback II. Pickaxe, shovel, hoe: Efficiency V, Fortune III; axe also Sharpness V. Armour: Protection IV; helmet Respiration III + Aqua Affinity, leggings Swift Sneak III, boots Feather Falling IV + Depth Strider III + Soul Speed III. Bow: Power V, Punch II, Flame. Unbreaking III and Mending on all of it',
       '64 arrows',
       'Mace (Density V, Wind Burst III, Fire Aspect II, Unbreaking III, Mending) and 32 wind charges',
       'Totem of Undying',

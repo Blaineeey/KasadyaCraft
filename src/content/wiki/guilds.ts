@@ -23,7 +23,11 @@ import type { WikiPage } from '@/lib/content'
  *     "[Name]" on its own line ABOVE the name (UnlimitedNameTags first line = TAB condition guildline; no line without a guild).
  *   protection (owner 2026-12-08 "Overworld, full protection"): non-members cannot build, break, open, use, hurt animals,
  *     take item frames/armor stands; nobody's TNT/creepers/fire/lava/water from outside harm guild land; graves stay lootable;
- *     PvP is the same as in the rest of the Wild.
+ *     PvP is the same as in the rest of the Wild, except 1.7.0 (owner 2026-12-22 "make the guild base no pvp allowed for all guild
+ *     members" -> members vs members only): members of the same guild cannot hurt each other while one of them is on their land.
+ *   1.8.0 (owner 2026-12-22): bases by rank ("make the /guild home differnt from roles so guild admins can set the guild home for
+ *     recruit or not set ..."): per rank main base / own base / no base, leader + admins (admins: ranks below admin), leader always main;
+ *     /gchat toggle ("make the /gchat can be toggle instead of doing /gchat everytime"): /gchat with no message = guild chat mode.
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
  *   1.3.0 (LIVE 2026-12-14 16:43, owner: "guild icon ... in /guilds", "set the guild base", "guild settings where leader can control who can
  *     build who can break and open chest and etc.", "if TNT is disabled in guild settings the tnt cannon raids should not work"):
@@ -38,7 +42,8 @@ import type { WikiPage } from '@/lib/content'
  *   roles: invite/kick members/level up/sethome = officers + leader; promote/demote/transfer/withdraw/claim/unclaim/disband = leader.
  *   1.4.0 (LIVE 2026-12-15 04:56 PH, restart-1214c; owner: "rework the /guild gui the members should only be seend if
  *     members is click and include all needed in guild gui like guild icon" + "only guild officer rank no guild admin or other rank, I need
- *     it for guild permissions"): ranks Leader > Admin > Officer > Member > Recruit (new players still join as Member).
+ *     it for guild permissions"): ranks Leader > Admin > Officer > Member > Recruit (new players joined as Member until 1.8.0;
+ *     since 1.8.0 owner 2026-12-22 "make the newly recruit in guild as recruit rank not member": they join as Recruit).
  *     Admin = officer + kick officers, set ranks up to officer (/guild setrank, promote/demote one step), settings of the groups below
  *     admin, guild icon. Leader only: admins, the Admins settings, TNT & explosions, withdraw, claim/unclaim, transfer (old leader -> admin),
  *     disband. Settings groups: visitors, recruits, members, officers, admins; defaults of the new ones: recruits all but chests, admins all.
@@ -150,7 +155,7 @@ export const guilds: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild) and loot graves.',
+      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild, except that members of the same guild cannot hurt each other there) and loot graves.',
     },
     { type: 'h2', text: 'Guild settings' },
     {
@@ -184,6 +189,10 @@ export const guilds: WikiPage = {
     {
       type: 'p',
       text: 'From level 2, an officer or the leader stands where the base should be and types `/guild setbase` (or taps **Guild base** in `/guild`). It can be on your guild\'s land or anywhere in the Wild overworld, just not on another guild\'s land. Then every member can use `/guild base`: stand still for 3 seconds and you are there (30 second cooldown). It does not work from a dungeon, a delve or Mossfall Ruins. `/guild sethome` and `/guild home` still work too.',
+    },
+    {
+      type: 'p',
+      text: '**Bases by rank:** the leader and admins can choose where `/guild base` takes each rank: the **main base** (the default), the rank\'s **own base**, or **no base** (that rank cannot use `/guild base`). For example, recruits can get their own spot outside your main base, or no base at all. Open **Guild base → Bases by Rank** in `/guild`, or type `/guild setbase recruits` where you stand (also `members`, `officers`, `admins`, then `main` or `none`). Admins change the ranks below admin, the leader all of them. The leader always uses the main base. If a rank\'s own base is on a chunk your guild gives up, that rank has no base until a new one is set.',
     },
     { type: 'h2', text: 'Guild icon' },
     {
@@ -230,16 +239,16 @@ export const guilds: WikiPage = {
     { type: 'h2', text: 'Ranks' },
     {
       type: 'p',
-      text: 'A guild has five ranks: **Leader**, **Admin**, **Officer**, **Member** and **Recruit**. New players join as members. The leader and admins change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
+      text: 'A guild has five ranks: **Leader**, **Admin**, **Officer**, **Member** and **Recruit**. New players join as recruits. The leader and admins change ranks on the **Members** page of `/guild` (tap a player) or with `/guild setrank <player> <rank>`. You can only change the rank of players below you.',
     },
     {
       type: 'table',
       head: ['Rank', 'Can do'],
       rows: [
-        ['Recruit', 'The same as a member. Use it for new or trial players: at first recruits cannot open chests on the guild\'s land'],
+        ['Recruit', 'Every new player starts here. The same as a member, except that at first recruits cannot open chests on the guild\'s land (the guild settings can change that). The leader and admins promote them to member'],
         ['Member', 'Guild chat, put money in the bank, go to the guild base, build on the guild\'s land (as the guild settings allow), leave the guild'],
-        ['Officer', 'Everything a member can do, plus invite players, kick members and recruits, level the guild up and set the guild base'],
-        ['Admin', 'Everything an officer can do, plus kick officers, make players officers, members or recruits, change the guild settings (except for admins) and the guild icon'],
+        ['Officer', 'Everything a member can do, plus invite players, kick members and recruits, level the guild up and set the main guild base'],
+        ['Admin', 'Everything an officer can do, plus kick officers, make players officers, members or recruits, change the guild settings and the bases by rank (except for admins) and the guild icon'],
         ['Leader', 'Everything, plus make admins, the admins\' settings, TNT & explosions, take money out of the bank, claim and unclaim land, hand over leadership and disband the guild'],
       ],
     },
@@ -267,11 +276,13 @@ export const guilds: WikiPage = {
         { command: '/guild land', description: 'The land menu: how much land you have, claim, map and border.' },
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds\' land and where you can claim.' },
         { command: '/guild border', description: 'Show the edges of the guild land near you for a few seconds.' },
-        { command: '/guild setbase', description: 'Set the guild base where you stand: your guild\'s land or the Wild (level 2+, officers, admins and the leader).' },
-        { command: '/guild base', description: 'Teleport to the guild base.' },
+        { command: '/guild setbase', description: 'Set the main guild base where you stand: your guild\'s land or the Wild (level 2+, officers, admins and the leader).' },
+        { command: '/guild setbase <rank> [here|main|none]', description: 'Give a rank (recruits, members, officers, admins) its own base where you stand, the main base again, or no base (leader and admins).' },
+        { command: '/guild base', description: 'Teleport to the base of your rank (the main guild base unless your rank has its own or none).' },
         { command: '/guild settings', description: 'What visitors and each rank may do on your guild\'s land, and TNT & explosions. `/guild settings recruits` opens one group.' },
         { command: '/guild icon', description: 'Pick the guild\'s icon for `/guilds` (leader and admins). `/guild icon hand` uses the item in your hand.' },
-        { command: '/gchat <message>', description: 'Talk in guild chat (also `/guildchat`).' },
+        { command: '/gchat', description: 'Turn guild chat on or off: while it is on, everything you type in chat goes to your guild only (also `/guildchat`, `/guild chat`, or the **Guild Chat** button in `/guild`).' },
+        { command: '/gchat <message>', description: 'Send one line to guild chat without turning it on.' },
         { command: '/guild boss', description: 'The Guild Boss menu: when the next boss comes, its health, the damage by guild, the rewards and the Join button.' },
         { command: '/guild boss join', description: 'Go to the Guild Boss Arena (guild members, from 10 minutes before the boss until it dies). `/guild boss leave` takes you back to spawn.' },
         { command: '/guild setrank <player> <rank>', description: 'Give a player a rank: admin, officer, member or recruit. The leader and admins can, only for players below them, and only the leader makes admins.' },
