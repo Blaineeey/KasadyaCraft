@@ -28,6 +28,9 @@ import type { WikiPage } from '@/lib/content'
  *   1.8.0 (owner 2026-12-22): bases by rank ("make the /guild home differnt from roles so guild admins can set the guild home for
  *     recruit or not set ..."): per rank main base / own base / no base, leader + admins (admins: ranks below admin), leader always main;
  *     /gchat toggle ("make the /gchat can be toggle instead of doing /gchat everytime"): /gchat with no message = guild chat mode.
+ *   1.8.1 (owner 2026-12-22 "dont allow outsiders to sethome somewhere in any guilds's land"; STAGED /root/guild/r181/golive-181.sh,
+ *     needs a survival restart): EssentialsX homes cannot be set or moved onto a guild's land by non-members (any rank of that guild
+ *     can, staff can); homes already there and /home untouched; claims.outsider-homes: true + guild admin reload = off.
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
  *   1.3.0 (LIVE 2026-12-14 16:43, owner: "guild icon ... in /guilds", "set the guild base", "guild settings where leader can control who can
  *     build who can break and open chest and etc.", "if TNT is disabled in guild settings the tnt cannon raids should not work"):
@@ -74,7 +77,7 @@ export const guilds: WikiPage = {
   icon: 'flag',
   category: 'features',
   order: 9,
-  updated: '2026-12-20',
+  updated: '2026-12-22',
   keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
   related: ['plots', 'world-and-warps', 'graves', 'economy', 'world-boss'],
   body: [
@@ -155,7 +158,7 @@ export const guilds: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild, except that members of the same guild cannot hurt each other there) and loot graves.',
+      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild, except that members of the same guild cannot hurt each other there) and loot graves, but they cannot set a home there with `/sethome`. Homes they set before stay.',
     },
     { type: 'h2', text: 'Guild settings' },
     {
