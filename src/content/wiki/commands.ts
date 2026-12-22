@@ -223,6 +223,7 @@ export const commands: WikiPage = {
         { command: '/cosmetics', description: 'Chat colours, glow and tags.' },
         { command: '/colors', description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.' },
         { command: '/glow', description: 'Glow outline: unlock colours with points, turn one on or off. /glowshop opens the same menu.' },
+        { command: '/cosmeticforge', description: 'The Cosmetic Forge: move all the enchants of a normal item onto a cosmetic of the same type, with no anvil and no "Too Expensive". 5 Gold Coins. `/cforge` works too. The NPC stands at spawn. See [Crates](/wiki/crates#cosmetic-forge).' },
         { command: '/paint', description: 'Draw pixel art, look at your paintings and show them to friends. See [Painting](/wiki/painting).' },
       ],
     },

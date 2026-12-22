@@ -25,6 +25,12 @@ import { voteRewards } from '@/lib/vote'
  *   fairy 22, nora 21, star_devourer 24, ghost 19, arsenal 8, fantasy 20, christmas25 22, xmas_spirit 11 rewards; keys staff-given
  *   (crate key give), not on Tebex; crate blocks placed/linked by the owner. 12 hats/crowns/3D helmets are NETHERITE_HELMET since
  *   then ("make all hat cosmetics a helmet"); the 15 wings + backpack went back to PAPER at 06:2x (owner: "keep the wings paper").
+ * - 2026-12-22 (LIVE 21:32 PH, /root/cforge/golive-forge.sh): Cosmetic Forge, KasadyaCosmeticForge 1.0.0
+ *   (owner: "a trader where all cosmetics can be forge to a normal armos/weapons/tools with full enchants with CE ... only for cosmetics").
+ *   NPC 52 COSMETIC FORGE at spawn 443.5 100 -45.5 (moved there 21:39, owner; first next to the COSMETIC NPC), /cosmeticforge (/cforge). 5 Gold Coins (Nexo ancient_coin_gold) per forge.
+ *   Moves every vanilla + AE enchant, extra AE slots, white and holy scroll from a plain item of the same kind (sword->sword...)
+ *   onto a crate cosmetic; higher level wins, a conflicting enchant is replaced; the plain item is used up. Plain = no custom model,
+ *   no Nexo/MythicMobs/ExecutableItems data. The 24 PAPER cosmetics (wings, backpack ...) are not in the list.
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -33,7 +39,7 @@ export const crates: WikiPage = {
   icon: 'key',
   category: 'features',
   order: 5,
-  updated: '2026-12-09',
+  updated: '2026-12-22',
   keywords: [
     '/warp crates',
     '/keys',
@@ -56,6 +62,9 @@ export const crates: WikiPage = {
     'aurion',
     'cosmetic crate',
     'set bundle',
+    'cosmetic forge',
+    '/cosmeticforge',
+    'too expensive',
   ],
   related: ['economy', 'rewards', 'spawners', 'ranks'],
   body: [
@@ -173,11 +182,11 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too.',
+      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace.',
     },
     {
       type: 'p',
-      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out.',
+      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out. The Thunderbolt, Fairy, Nora and Christmas 2025 hammers and the Crimson Emperor, Ghost and Christmas 2025 maces work like a real mace too.',
     },
     {
       type: 'table',
@@ -200,6 +209,23 @@ export const crates: WikiPage = {
       type: 'callout',
       tone: 'tip',
       text: 'Want the whole set without the luck? Each set is also sold as a **set bundle** on the [web store](/store) for $9.99: {{cardael-chestplate}} Cardael (21 pieces), {{eagle-ascendant-chestplate}} Eagle Ascendant (23 pieces), {{aurion-chestplate}} Aurion (22 pieces) or {{star-devourer-chestplate}} Star Devourer (24 pieces). It arrives as one shulker box with every piece inside, so you only need one free inventory slot.',
+    },
+    { type: 'h2', text: 'Cosmetic Forge' },
+    {
+      type: 'p',
+      text: 'An anvil says **Too Expensive!** once an item has lots of enchants, so you cannot simply combine your best gear with a cosmetic. The **Cosmetic Forge** does it for you. Talk to the **Cosmetic Forge** NPC at spawn, or type `/cosmeticforge` (`/cforge` works too). On a phone or console it opens as tap menus.',
+    },
+    {
+      type: 'steps',
+      items: [
+        { title: 'Pick your cosmetic', text: 'The menu lists the cosmetics you carry: armour, weapons and tools from the cosmetic crates. Wings and other cosmetics that are not real gear cannot be forged.' },
+        { title: 'Pick the enchanted item', text: 'Pick a normal item of the same type with the enchants you want: a sword for a sword, a helmet for a helmet, and so on. The menu only shows the items that fit. Dungeon gear and other special items cannot be used.' },
+        { title: 'Check and confirm', text: 'You see the result before you pay. One forge costs **5 Gold Coins**.' },
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Every enchant moves onto the cosmetic: normal enchants and custom enchants, plus extra enchant slots and white or holy scrolls. If both items have the same enchant, the higher level stays. If two enchants cannot go together (like Sharpness and Smite), the one from the normal item replaces the old one. The cosmetic keeps its look, and the normal item is used up.',
     },
     { type: 'h2', text: 'How the odds work' },
     {

@@ -22,6 +22,46 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-22 evening (CHANGELOG): cosmetic hammers -> MACE + all cosmetics at the Star Devourer size (13:36, golive-cosmace.sh),
+    // Thorns out of every kit (17:14), KasadyaGuild 1.8.0 (member PvP off on own land, bases by rank, /gchat mode, join as Recruit)
+    // + KasadyaPack /sendpack (17:38, golive-tp.sh), the third-person x0.5 of 17:38 undone + KasadyaCosmeticForge 1.0.0 (restart ~21:3x,
+    // /root/cforge/golive-forge.sh go --sizes). Facts: ./wiki/crates.ts (Cosmetic Forge), ./wiki/guilds.ts.
+    slug: 'cosmetic-forge',
+    title: 'Cosmetic Forge',
+    date: '2026-12-22',
+    summary: 'Move all your enchants onto your cosmetics at the new Cosmetic Forge, guild chat mode and bases by rank, no PvP between guild members on their own land, and cosmetic hammers that are real maces.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic Forge:** an anvil says **Too Expensive!** once an item has lots of enchants, so your best enchants could never go onto a cosmetic. Now they can. Talk to the **Cosmetic Forge** NPC at spawn, or type `/cosmeticforge` (`/cforge` works too). Pick your cosmetic, then a normal item of the same type with the enchants you want (a sword for a sword, a helmet for a helmet), check the result and confirm. One forge costs **5 Gold Coins**.',
+          'Every enchant moves onto the cosmetic: normal enchants and custom enchants, plus extra enchant slots and white or holy scrolls. If both have the same enchant, the higher level stays. If two enchants cannot go together (like Sharpness and Smite), the one from the normal item wins. The cosmetic keeps its look, and the normal item is used up. On a phone or console it works by tapping. Only crate cosmetics that are real gear can be forged (not wings), and dungeon gear cannot be used as the enchanted item. See [Crates](/wiki/crates#cosmetic-forge).',
+          '**Guild chat mode:** type `/gchat` with no message and everything you type goes to your guild only. Type `/gchat` again to talk in public chat. `/guild chat` and the Guild Chat button do the same.',
+          '**Bases by rank:** the leader and admins can give each rank (Recruit, Member, Officer, Admin) the main guild base, a base of its own, or no base at all. Use `/guild setbase <rank> here|main|none`, or **Guild Base** → **Bases by Rank** in `/guild`. Officers still set the main base. See [Guilds](/wiki/guilds).',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**No PvP between guild members on your own land:** members of the same guild cannot hurt each other while one of them is on their guild\'s land (hits, arrows, pets, TNT, potions). Outsiders can still fight you there, and members can still fight each other in the Wild.',
+          '**New guild members join as Recruit**, not Member. The leader and admins can promote them in `/guild` → Members. Players who already joined keep their rank.',
+          '**Cosmetic hammers are real maces:** the Eagle Ascendant, Star Devourer, Fairy, Nora and Thunderbolt hammers and the Crimson Emperor Mace now work like a real mace (smash attacks, Density and Wind Burst). Copies you already have change by themselves when you join. Names and enchants stay.',
+          '**Every cosmetic is the Star Devourer size:** cosmetic weapons and tools now match the Star Devourer set in your hand, in other players\' hands, in your inventory, on the ground and in item frames. Wings, hats and crowns keep their size. The smaller look in other players\' hands from earlier this evening is undone.',
+          '**Thorns is gone from all kits.** The MVP+ and MVP++ armour no longer has Thorns.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**Resource pack failed to load?** Ask a staff member: they can now send it to you again without you having to rejoin.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-22 (CHANGELOG): Star Devourer key on Tebex (05:26, never announced), Cardael Scythe reshape + KasadyaDelves 1.12.4
     // (/dungeon -> Dungeon Master, restarts 06:26 + 06:32), staff gamemode bypass + delves respawn + /warps Spawn button (06:37-06:39),
     // kits rework (Essentials kits.yml, 06:53 + 07:02), one spawn world: spawn2 renamed to spawn, old spawn archived (restart 07:05,
