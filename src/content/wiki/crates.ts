@@ -31,6 +31,9 @@ import { voteRewards } from '@/lib/vote'
  *   Moves every vanilla + AE enchant, extra AE slots, white and holy scroll from a plain item of the same kind (sword->sword...)
  *   onto a crate cosmetic; higher level wins, a conflicting enchant is replaced; the plain item is used up. Plain = no custom model,
  *   no Nexo/MythicMobs/ExecutableItems data. The 24 PAPER cosmetics (wings, backpack ...) are not in the list.
+ * - 2026-12-24 KasadyaWings 1.0.0 (LIVE 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; owner: "a special slot ... only for the wings ... /wings /unwings"):
+ *   wings in the wing slot are only a look (no armour points), so a real helmet can be worn with them. Bedrock players see the
+ *   wings of others as an off-hand item (1.0.1+, was the helmet look) and do not see their own.
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -182,7 +185,7 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace.',
+      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. Or put your wings in your wing slot with `/wings`: then you can wear a real helmet with them (the wings are only for looks there, the helmet protects you), and `/unwings` takes them off again. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace.',
     },
     {
       type: 'p',

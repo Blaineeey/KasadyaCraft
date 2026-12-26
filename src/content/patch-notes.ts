@@ -22,6 +22,46 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-26 08:10 PH survival restart (CHANGELOG, /root/launch/restart-1225.sh): KasadyaWings 1.0.3 + KasadyaDummy 1.2.0.
+    // Also never posted before: the wing slot itself (KasadyaWings 1.0.0 live 2026-12-24 10:00, off-hand look 1.0.1 12:12,
+    // body turn 1.0.2 2026-12-25 05:37) and KasadyaGuild 1.8.1 (no homes for outsiders on guild land, live 2026-12-23 15:29).
+    // Left out: Escort Santa (staff-run Christmas event, wiki escort-santa.ts), gifts, /ipcheck (staff), server-side work.
+    // Facts: ./wiki/commands.ts (/wings), ./wiki/world-and-warps.ts (/warp dummies), ./wiki/guilds.ts (1.8.1).
+    slug: 'wings-and-dummies',
+    title: 'Wing Slot + Training Dummies',
+    date: '2026-12-26',
+    summary: 'Wear your wings and a real helmet at the same time with /wings, and test every custom enchant on the training dummies with any weapon, against a player or a mob.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Wing slot:** hold your wings (or wear them on your head) and type `/wings` to put them in your wing slot. Now you can wear a real helmet and your wings at the same time. `/unwings` puts them back in your inventory. Wings in the wing slot are only for looks: they add no armor, and your helmet protects you as usual. They hide while you are invisible, swimming, gliding or sleeping. See [Commands](/wiki/commands).',
+          '**Every custom enchant works on the training dummies** at `/warp dummies`, not just the sword ones. Swords, axes, bows, crossbows, tridents and fishing rods all count. Damage from enchant effects (fire, poison, bleed, explosions) gets its own line in your summary, and Kill Aura shows as **☠ KILL**.',
+          '**Test against a mob:** the top row of the dummy menu picks what the dummy is for your test: a **Player**, or a **Zombie**, **Skeleton**, **Spider**, **Enderman**, **Blaze** or **Cow**. Mob enchants like Death Punch, Bone Crusher, Immolate, Ender Slayer, Nether Slayer and Beastslayer work on the mob dummies. Then pick the armor as before. After your test the dummy turns back into a player. See [World and Warps](/wiki/world-and-warps).',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Wings stay on your back:** wings in the wing slot sit on your back like wings held in your off-hand, turn with your body when you walk sideways or run in circles, and no longer show up in your own view when you turn fast in first person.',
+          '**Players near a dummy are safe:** explosions and arrow rain from someone else\'s enchants at the dummies do not hit you.',
+          '**No homes on another guild\'s land:** you can only set a home on guild land if you are in that guild. Homes that were already there still work. See [Guilds](/wiki/guilds).',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: [
+          'Lightning is blocked at spawn, so when a lightning enchant (Strike, Paralyze, Deranged, Thunderlord) fires on a dummy you see a **⚡** in your hit messages.',
+          'Netherling and Endmaster only work in the Nether and the End, and Nightowl and Nightwalker only at night, so they do not show at the dummies.',
+          'An Enderman dummy cannot wear armor, so that test is always without armor.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-22 evening (CHANGELOG): cosmetic hammers -> MACE + all cosmetics at the Star Devourer size (13:36, golive-cosmace.sh),
     // Thorns out of every kit (17:14), KasadyaGuild 1.8.0 (member PvP off on own land, bases by rank, /gchat mode, join as Recruit)
     // + KasadyaPack /sendpack (17:38, golive-tp.sh), the third-person x0.5 of 17:38 undone + KasadyaCosmeticForge 1.0.0 (restart ~21:3x,

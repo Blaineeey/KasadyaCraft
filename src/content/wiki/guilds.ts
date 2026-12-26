@@ -28,8 +28,8 @@ import type { WikiPage } from '@/lib/content'
  *   1.8.0 (owner 2026-12-22): bases by rank ("make the /guild home differnt from roles so guild admins can set the guild home for
  *     recruit or not set ..."): per rank main base / own base / no base, leader + admins (admins: ranks below admin), leader always main;
  *     /gchat toggle ("make the /gchat can be toggle instead of doing /gchat everytime"): /gchat with no message = guild chat mode.
- *   1.8.1 (owner 2026-12-22 "dont allow outsiders to sethome somewhere in any guilds's land"; STAGED /root/guild/r181/golive-181.sh,
- *     needs a survival restart): EssentialsX homes cannot be set or moved onto a guild's land by non-members (any rank of that guild
+ *   1.8.1 (owner 2026-12-22 "dont allow outsiders to sethome somewhere in any guilds's land"; LIVE since the survival restart
+ *     2026-12-23 15:29 PH, with Escort Santa): EssentialsX homes cannot be set or moved onto a guild's land by non-members (any rank of that guild
  *     can, staff can); homes already there and /home untouched; claims.outsider-homes: true + guild admin reload = off.
  *   home: level 2+, set by officers on the guild's land, 3 s warm-up, 30 s cooldown, not from delves/dungeons/Mossfall.
  *   1.3.0 (LIVE 2026-12-14 16:43, owner: "guild icon ... in /guilds", "set the guild base", "guild settings where leader can control who can

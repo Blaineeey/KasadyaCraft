@@ -23,6 +23,7 @@ import { dungeon } from './dungeon'
 import { dungeonItems } from './dungeon-items'
 import { dungeonMerchant } from './dungeon-merchant'
 import { economy } from './economy'
+import { escortSanta } from './escort-santa'
 import { faq } from './faq'
 import { features } from './features'
 import { fishing } from './fishing'
@@ -68,6 +69,7 @@ export const wikiPages: WikiPage[] = [
   painting,
   guilds,
   worldBoss,
+  escortSanta,
   // dungeon
   dungeon,
   dungeonItems,
