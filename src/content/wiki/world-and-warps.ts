@@ -116,7 +116,7 @@ export const worldAndWarps: WikiPage = {
         { command: '/warp dungeon', description: 'Entrance to the Lab of Horrors.' },
         { command: '/warp pvp', description: 'The PvP field. You keep your items if you die.' },
         { command: '/warp duel', description: 'The duel arena, the Referee and the duel leaderboards. You keep your items.' },
-        { command: '/warp dummies', description: 'Training dummies: pick the armor a dummy wears and see your damage for 60 seconds.' },
+        { command: '/warp dummies', description: 'Training dummies: make a dummy a player or a mob (zombie, skeleton, spider, enderman, blaze or cow), pick its armor and see your damage for 60 seconds, custom enchants included.' },
         { command: '/warp leaderboards', description: 'The leaderboards: dungeons, kills, money, playtime, points, Tokens and deaths.' },
         { command: '/warp fish', description: 'The fishing spot at spawn.' },
       ],

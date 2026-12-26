@@ -37,6 +37,8 @@ import type { WikiPage } from '@/lib/content'
  * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. lab, delves, solo, create, quick, start, join, list, open and /dungeon <dungeon> (party / invite without a
  *   name when not in a party) only work next to the Dungeon Master (10 blocks).
+ * 2026-12-24: KasadyaWings 1.0.0 (LIVE since the survival restart 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; /root/wings): /wings moves wings from the hand or the helmet
+ *   slot into a wing slot (player data), /unwings gives them back (default true; Pl-Hide-Pro whitelist).
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -166,6 +168,7 @@ export const commands: WikiPage = {
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
         { command: '/guild boss', description: 'The Guild Boss: Friday, Saturday and Sunday 8:30 PM (PH time). Join with `/guild boss join`.' },
         { command: '/boss', description: 'The World Boss: every Wednesday 3 PM (PH time), everyone for themselves. Join, live status and rewards. See [World Boss](/wiki/world-boss).' },
+        { command: '/escort', description: 'Escort Santa, the Christmas event: go to Santa while it is on (`/escort info` = your circle time and damage, `/escort music` = music off/on). See [Escort Santa](/wiki/escort-santa).' },
         { command: '/gchat <message>', description: 'Talk in guild chat.' },
       ],
     },
@@ -223,6 +226,8 @@ export const commands: WikiPage = {
         { command: '/cosmetics', description: 'Chat colours, glow and tags.' },
         { command: '/colors', description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.' },
         { command: '/glow', description: 'Glow outline: unlock colours with points, turn one on or off. /glowshop opens the same menu.' },
+        { command: '/wings', description: 'Put the wings in your hand (or on your head) in your wing slot. Then you can wear a real helmet and your wings at the same time. See [Crates](/wiki/crates).' },
+        { command: '/unwings', description: 'Take your wings out of the wing slot and back into your inventory.' },
         { command: '/cosmeticforge', description: 'The Cosmetic Forge: move all the enchants of a normal item onto a cosmetic of the same type, with no anvil and no "Too Expensive". 5 Gold Coins. `/cforge` works too. The NPC stands at spawn. See [Crates](/wiki/crates#cosmetic-forge).' },
         { command: '/paint', description: 'Draw pixel art, look at your paintings and show them to friends. See [Painting](/wiki/painting).' },
       ],
