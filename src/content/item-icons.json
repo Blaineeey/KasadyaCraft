@@ -1,68 +1,68 @@
 {
- "$comment": "Item icons for the website: public/items/<key>.png, made by scripts/make-item-icons.py. 'pack:' = KasadyaCraft pack icon (Bedrock build), 'vanilla:' = Minecraft 1.21.10 (owner 2026-12-07: real in-game pictures). Use with {{key}} in content text or item: '<key>' on slots.",
+ "$comment": "Item icons for the website: public/items/<key>.png, made by scripts/make-item-icons.py. 'pack:' = KasadyaCraft pack icon (Bedrock build), 'vanilla:' = Minecraft 1.21.10 (owner 2026-12-07: real in-game pictures), 'file:' = a PNG in this repo (the Lab items, AE items and books point at the dungeon loot rework pictures, 2026-12-28). Use with {{key}} in content text or item: '<key>' on slots.",
  "infected-flesh": {
   "name": "Infected Flesh",
-  "from": "pack:cmd_white_dye_4"
+  "from": "file:scripts/item-sources/rework/rw-infected-flesh.png"
  },
  "key-fragment": {
   "name": "Key Fragment",
-  "from": "pack:cmd_white_dye_1"
+  "from": "file:scripts/item-sources/rework/rw-key-fragment.png"
  },
  "lab-sample": {
   "name": "Lab Sample",
-  "from": "pack:cmd_white_dye_2"
+  "from": "file:scripts/item-sources/rework/rw-lab-sample.png"
  },
  "hextech-crystal": {
   "name": "Hextech Crystal",
-  "from": "pack:cmd_white_dye_3"
+  "from": "file:scripts/item-sources/rework/rw-hextech-crystal.png"
  },
  "cobalt-ingot": {
   "name": "Cobalt Ingot",
-  "from": "pack:cmd_raw_iron_2"
+  "from": "file:scripts/item-sources/rework/rw-cobalt-ingot.png"
  },
  "mithril-ingot": {
   "name": "Mithril Ingot",
-  "from": "pack:cmd_raw_iron_4"
+  "from": "file:scripts/item-sources/rework/rw-mithril-ingot.png"
  },
  "soulsteel-ingot": {
   "name": "Soulsteel Ingot",
-  "from": "pack:cmd_raw_iron_8"
+  "from": "file:scripts/item-sources/rework/rw-soulsteel-ingot.png"
  },
  "warden-ingot": {
   "name": "Warden Ingot",
-  "from": "pack:cmd_raw_iron_11"
+  "from": "file:scripts/item-sources/rework/rw-warden-ingot.png"
  },
  "raw-hextech": {
   "name": "Raw Hextech",
-  "from": "pack:cmd_raw_iron_13"
+  "from": "file:scripts/item-sources/rework/rw-raw-hextech.png"
  },
  "book-common": {
   "name": "Undeciphered Book (Common)",
-  "from": "pack:cmd_lapis_lazuli_1"
+  "from": "file:scripts/item-sources/rework/rw-journal-common.png"
  },
  "book-rare": {
   "name": "Undeciphered Book (Rare)",
-  "from": "pack:cmd_lapis_lazuli_2"
+  "from": "file:scripts/item-sources/rework/rw-journal-rare.png"
  },
  "book-legendary": {
   "name": "Undeciphered Book (Legendary)",
-  "from": "pack:cmd_lapis_lazuli_3"
+  "from": "file:scripts/item-sources/rework/rw-journal-legendary.png"
  },
  "book-fabled": {
   "name": "Undeciphered Book (Fabled)",
-  "from": "pack:cmd_lapis_lazuli_4"
+  "from": "file:scripts/item-sources/rework/rw-journal-fabled.png"
  },
  "key-diamond": {
   "name": "Diamond Chamber Key",
-  "from": "pack:cmd_tripwire_hook_1"
+  "from": "file:scripts/item-sources/rework/rw-key-diamond.png"
  },
  "key-emerald": {
   "name": "Emerald Chamber Key",
-  "from": "pack:cmd_tripwire_hook_2"
+  "from": "file:scripts/item-sources/rework/rw-key-emerald.png"
  },
  "key-star": {
   "name": "Star Chamber Key",
-  "from": "pack:cmd_tripwire_hook_3"
+  "from": "file:scripts/item-sources/rework/rw-key-star.png"
  },
  "coin-bronze": {
   "name": "Bronze Dungeon Coin",
@@ -318,35 +318,35 @@
  },
  "enchanter-book": {
   "name": "Enchanter book",
-  "from": "vanilla:book"
+  "from": "file:scripts/item-sources/rework/rw-tome-elite.png"
  },
  "magic-dust": {
   "name": "Magic Dust",
-  "from": "vanilla:sugar"
+  "from": "file:scripts/item-sources/rework/rw-ae-magic-dust.png"
  },
  "white-scroll": {
   "name": "White Scroll",
-  "from": "vanilla:map"
+  "from": "file:scripts/item-sources/rework/rw-ae-white-scroll.png"
  },
  "holy-white-scroll": {
   "name": "Holy White Scroll",
-  "from": "vanilla:paper"
+  "from": "file:scripts/item-sources/rework/rw-ae-holy-white-scroll.png"
  },
  "black-scroll": {
   "name": "Black Scroll",
-  "from": "vanilla:ink_sac"
+  "from": "file:scripts/item-sources/rework/rw-ae-black-scroll.png"
  },
  "randomization-scroll": {
   "name": "Randomization Scroll",
-  "from": "vanilla:paper"
+  "from": "file:scripts/item-sources/rework/rw-ae-randomization-scroll.png"
  },
  "transmog-scroll": {
   "name": "Transmog Scroll",
-  "from": "vanilla:paper"
+  "from": "file:scripts/item-sources/rework/rw-ae-transmog-scroll.png"
  },
  "slot-increaser": {
   "name": "Slot Increaser",
-  "from": "vanilla:ender_eye"
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-simple.png"
  },
  "enchant-orb": {
   "name": "Enchantment Orb",
@@ -354,39 +354,11 @@
  },
  "item-nametag": {
   "name": "Item NameTag",
-  "from": "vanilla:name_tag"
+  "from": "file:scripts/item-sources/rework/rw-ae-item-nametag.png"
  },
  "soul-tracker": {
   "name": "Soul Tracker",
   "from": "vanilla:paper"
- },
- "lanternwarden-blade": {
-  "name": "Lanternwarden Blade",
-  "from": "vanilla:netherite_sword"
- },
- "gloamstep-boots": {
-  "name": "Gloamstep Boots",
-  "from": "vanilla:netherite_boots"
- },
- "cryptwatch-crossbow": {
-  "name": "Cryptwatch Crossbow",
-  "from": "vanilla:crossbow"
- },
- "foundry-cleaver": {
-  "name": "Foundry Cleaver",
-  "from": "vanilla:netherite_axe"
- },
- "rootwarden-plate": {
-  "name": "Rootwarden Plate",
-  "from": "vanilla:netherite_chestplate"
- },
- "mechbreaker-bow": {
-  "name": "Mechbreaker Bow",
-  "from": "vanilla:bow"
- },
- "regent-snuffer": {
-  "name": "The Regent Snuffer",
-  "from": "vanilla:soul_lantern"
  },
  "mech-heart": {
   "name": "The Mech Heart",
@@ -1116,5 +1088,573 @@
  "tropical-fish": {
   "name": "Tropical fish",
   "from": "vanilla:tropical_fish"
+ },
+ "rw-root-sprig": {
+  "name": "Rootbound Sprig",
+  "from": "file:scripts/item-sources/rework/rw-root-sprig.png"
+ },
+ "rw-foundry-core": {
+  "name": "Foundry Core",
+  "from": "file:scripts/item-sources/rework/rw-foundry-core.png"
+ },
+ "rw-moss-relic": {
+  "name": "Moss Relic",
+  "from": "file:scripts/item-sources/rework/rw-moss-relic.png"
+ },
+ "rw-mossfall-idol": {
+  "name": "Mossfall Idol",
+  "from": "file:scripts/item-sources/rework/rw-mossfall-idol.png"
+ },
+ "rw-crypt-stone": {
+  "name": "Crypt Stone",
+  "from": "file:scripts/item-sources/rework/rw-crypt-stone.png"
+ },
+ "rw-lich-skull": {
+  "name": "Lich Skull",
+  "from": "file:scripts/item-sources/rework/rw-lich-skull.png"
+ },
+ "rw-verdant-shard": {
+  "name": "Verdant Shard",
+  "from": "file:scripts/item-sources/rework/rw-verdant-shard.png"
+ },
+ "rw-wild-bloom": {
+  "name": "Wild Bloom",
+  "from": "file:scripts/item-sources/rework/rw-wild-bloom.png"
+ },
+ "rw-ember-shard": {
+  "name": "Ember Shard",
+  "from": "file:scripts/item-sources/rework/rw-ember-shard.png"
+ },
+ "rw-magma-heart": {
+  "name": "Magma Heart",
+  "from": "file:scripts/item-sources/rework/rw-magma-heart.png"
+ },
+ "rw-frost-shard": {
+  "name": "Frost Shard",
+  "from": "file:scripts/item-sources/rework/rw-frost-shard.png"
+ },
+ "rw-glacial-core": {
+  "name": "Glacial Core",
+  "from": "file:scripts/item-sources/rework/rw-glacial-core.png"
+ },
+ "rw-rift-shard": {
+  "name": "Rift Shard",
+  "from": "file:scripts/item-sources/rework/rw-rift-shard.png"
+ },
+ "rw-void-eye": {
+  "name": "Void Eye",
+  "from": "file:scripts/item-sources/rework/rw-void-eye.png"
+ },
+ "rw-titan-crest": {
+  "name": "Titan's Crest",
+  "from": "file:scripts/item-sources/rework/rw-titan-crest.png"
+ },
+ "rw-infected-flesh": {
+  "name": "Infected Flesh",
+  "from": "file:scripts/item-sources/rework/rw-infected-flesh.png"
+ },
+ "rw-lab-sample": {
+  "name": "Lab Sample",
+  "from": "file:scripts/item-sources/rework/rw-lab-sample.png"
+ },
+ "rw-key-fragment": {
+  "name": "Key Fragment",
+  "from": "file:scripts/item-sources/rework/rw-key-fragment.png"
+ },
+ "rw-cobalt-ingot": {
+  "name": "Cobalt Ingot",
+  "from": "file:scripts/item-sources/rework/rw-cobalt-ingot.png"
+ },
+ "rw-mithril-ingot": {
+  "name": "Mithril Ingot",
+  "from": "file:scripts/item-sources/rework/rw-mithril-ingot.png"
+ },
+ "rw-soulsteel-ingot": {
+  "name": "Soulsteel Ingot",
+  "from": "file:scripts/item-sources/rework/rw-soulsteel-ingot.png"
+ },
+ "rw-warden-ingot": {
+  "name": "Warden Ingot",
+  "from": "file:scripts/item-sources/rework/rw-warden-ingot.png"
+ },
+ "rw-raw-hextech": {
+  "name": "Raw Hextech",
+  "from": "file:scripts/item-sources/rework/rw-raw-hextech.png"
+ },
+ "rw-hextech-crystal": {
+  "name": "Hextech Crystal",
+  "from": "file:scripts/item-sources/rework/rw-hextech-crystal.png"
+ },
+ "rw-key-diamond": {
+  "name": "Diamond Chamber Key",
+  "from": "file:scripts/item-sources/rework/rw-key-diamond.png"
+ },
+ "rw-key-emerald": {
+  "name": "Emerald Chamber Key",
+  "from": "file:scripts/item-sources/rework/rw-key-emerald.png"
+ },
+ "rw-key-star": {
+  "name": "Star Chamber Key",
+  "from": "file:scripts/item-sources/rework/rw-key-star.png"
+ },
+ "rw-journal-common": {
+  "name": "Undeciphered Book (Common)",
+  "from": "file:scripts/item-sources/rework/rw-journal-common.png"
+ },
+ "rw-journal-rare": {
+  "name": "Undeciphered Book (Rare)",
+  "from": "file:scripts/item-sources/rework/rw-journal-rare.png"
+ },
+ "rw-journal-legendary": {
+  "name": "Undeciphered Book (Legendary)",
+  "from": "file:scripts/item-sources/rework/rw-journal-legendary.png"
+ },
+ "rw-journal-fabled": {
+  "name": "Undeciphered Book (Fabled)",
+  "from": "file:scripts/item-sources/rework/rw-journal-fabled.png"
+ },
+ "rw-tome-simple": {
+  "name": "Simple Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-simple.png"
+ },
+ "rw-tome-unique": {
+  "name": "Unique Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-unique.png"
+ },
+ "rw-tome-elite": {
+  "name": "Elite Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-elite.png"
+ },
+ "rw-tome-ultimate": {
+  "name": "Ultimate Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-ultimate.png"
+ },
+ "rw-tome-legendary": {
+  "name": "Legendary Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-legendary.png"
+ },
+ "rw-tome-fabled": {
+  "name": "Fabled Enchantment Book",
+  "from": "file:scripts/item-sources/rework/rw-tome-fabled.png"
+ },
+ "rw-ae-mystery-dust": {
+  "name": "Mystery Dust",
+  "from": "file:scripts/item-sources/rework/rw-ae-mystery-dust.png"
+ },
+ "rw-ae-magic-dust": {
+  "name": "Magic Dust (per tier)",
+  "from": "file:scripts/item-sources/rework/rw-ae-magic-dust.png"
+ },
+ "rw-ae-secret-dust": {
+  "name": "Secret Dust (per tier)",
+  "from": "file:scripts/item-sources/rework/rw-ae-secret-dust.png"
+ },
+ "rw-ae-black-scroll": {
+  "name": "Black Scroll",
+  "from": "file:scripts/item-sources/rework/rw-ae-black-scroll.png"
+ },
+ "rw-ae-white-scroll": {
+  "name": "White Scroll",
+  "from": "file:scripts/item-sources/rework/rw-ae-white-scroll.png"
+ },
+ "rw-ae-holy-white-scroll": {
+  "name": "Holy White Scroll",
+  "from": "file:scripts/item-sources/rework/rw-ae-holy-white-scroll.png"
+ },
+ "rw-ae-transmog-scroll": {
+  "name": "Transmog Scroll",
+  "from": "file:scripts/item-sources/rework/rw-ae-transmog-scroll.png"
+ },
+ "rw-ae-randomization-scroll": {
+  "name": "Randomization Scroll (per tier)",
+  "from": "file:scripts/item-sources/rework/rw-ae-randomization-scroll.png"
+ },
+ "rw-ae-weapon-orb": {
+  "name": "Weapon Enchantment Orb",
+  "from": "file:scripts/item-sources/rework/rw-ae-weapon-orb.png"
+ },
+ "rw-ae-armor-orb": {
+  "name": "Armor Enchantment Orb",
+  "from": "file:scripts/item-sources/rework/rw-ae-armor-orb.png"
+ },
+ "rw-ae-tool-orb": {
+  "name": "Tool Enchantment Orb",
+  "from": "file:scripts/item-sources/rework/rw-ae-tool-orb.png"
+ },
+ "rw-ae-soul-gem": {
+  "name": "Soul Gem",
+  "from": "file:scripts/item-sources/rework/rw-ae-soul-gem.png"
+ },
+ "rw-ae-soul-tracker": {
+  "name": "Soul Tracker",
+  "from": "file:scripts/item-sources/rework/rw-ae-soul-tracker.png"
+ },
+ "rw-ae-item-nametag": {
+  "name": "Item NameTag",
+  "from": "file:scripts/item-sources/rework/rw-ae-item-nametag.png"
+ },
+ "rw-ae-stattrak": {
+  "name": "StatTrak Creator",
+  "from": "file:scripts/item-sources/rework/rw-ae-stattrak.png"
+ },
+ "rw-ae-mobtrak": {
+  "name": "MobTrak Creator",
+  "from": "file:scripts/item-sources/rework/rw-ae-mobtrak.png"
+ },
+ "rw-ae-blocktrak": {
+  "name": "BlockTrak Creator",
+  "from": "file:scripts/item-sources/rework/rw-ae-blocktrak.png"
+ },
+ "rw-ae-fishtrak": {
+  "name": "FishTrak Creator",
+  "from": "file:scripts/item-sources/rework/rw-ae-fishtrak.png"
+ },
+ "rw-ae-slot-simple": {
+  "name": "Simple Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-simple.png"
+ },
+ "rw-ae-slot-unique": {
+  "name": "Unique Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-unique.png"
+ },
+ "rw-ae-slot-elite": {
+  "name": "Elite Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-elite.png"
+ },
+ "rw-ae-slot-ultimate": {
+  "name": "Ultimate Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-ultimate.png"
+ },
+ "rw-ae-slot-legendary": {
+  "name": "Legendary Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-legendary.png"
+ },
+ "rw-ae-slot-fabled": {
+  "name": "Fabled Slot Increaser",
+  "from": "file:scripts/item-sources/rework/rw-ae-slot-fabled.png"
+ },
+ "rw-scroll-fantasy-sword-1": {
+  "name": "Recipe Scroll: Vesper's Oath",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-1.png"
+ },
+ "rw-w-fantasy-sword-1": {
+  "name": "Vesper's Oath",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-1.png"
+ },
+ "rw-scroll-fantasy-sword-10": {
+  "name": "Recipe Scroll: Duskhalo",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-10.png"
+ },
+ "rw-w-fantasy-sword-10": {
+  "name": "Duskhalo",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-10.png"
+ },
+ "rw-scroll-fantasy-sword-12": {
+  "name": "Recipe Scroll: Forgeroot",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-12.png"
+ },
+ "rw-w-fantasy-sword-12": {
+  "name": "Forgeroot",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-12.png"
+ },
+ "rw-scroll-fantasy-twinsword-1": {
+  "name": "Recipe Scroll: Twinforge",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-twinsword-1.png"
+ },
+ "rw-w-fantasy-twinsword-1": {
+  "name": "Twinforge",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-twinsword-1.png"
+ },
+ "rw-scroll-fantasy-sword-11": {
+  "name": "Recipe Scroll: Hexara",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-11.png"
+ },
+ "rw-w-fantasy-sword-11": {
+  "name": "Hexara",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-11.png"
+ },
+ "rw-scroll-fantasy-sword-2": {
+  "name": "Recipe Scroll: Blightmaw",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-2.png"
+ },
+ "rw-w-fantasy-sword-2": {
+  "name": "Blightmaw",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-2.png"
+ },
+ "rw-scroll-fantasy-twinsword-3": {
+  "name": "Recipe Scroll: Jadeveil",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-twinsword-3.png"
+ },
+ "rw-w-fantasy-twinsword-3": {
+  "name": "Jadeveil",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-twinsword-3.png"
+ },
+ "rw-scroll-fantasy-spear": {
+  "name": "Recipe Scroll: Morvain's Lance",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-spear.png"
+ },
+ "rw-w-fantasy-spear": {
+  "name": "Morvain's Lance",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-spear.png"
+ },
+ "rw-scroll-fantasy-sickle": {
+  "name": "Recipe Scroll: Gravewhisper",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sickle.png"
+ },
+ "rw-w-fantasy-sickle": {
+  "name": "Gravewhisper",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sickle.png"
+ },
+ "rw-scroll-fantasy-sword-6": {
+  "name": "Recipe Scroll: Kaelith",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-6.png"
+ },
+ "rw-w-fantasy-sword-6": {
+  "name": "Kaelith",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-6.png"
+ },
+ "rw-scroll-fantasy-twinsword-2": {
+  "name": "Recipe Scroll: Elderbough",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-twinsword-2.png"
+ },
+ "rw-w-fantasy-twinsword-2": {
+  "name": "Elderbough",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-twinsword-2.png"
+ },
+ "rw-scroll-fantasy-sword-4": {
+  "name": "Recipe Scroll: Wildheart",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-4.png"
+ },
+ "rw-w-fantasy-sword-4": {
+  "name": "Wildheart",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-4.png"
+ },
+ "rw-scroll-fantasy-sword-15": {
+  "name": "Recipe Scroll: Volkaris",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-15.png"
+ },
+ "rw-w-fantasy-sword-15": {
+  "name": "Volkaris",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-15.png"
+ },
+ "rw-scroll-fantasy-sword-5": {
+  "name": "Recipe Scroll: Cinderfang",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-5.png"
+ },
+ "rw-w-fantasy-sword-5": {
+  "name": "Cinderfang",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-5.png"
+ },
+ "rw-scroll-fantasy-sword-3": {
+  "name": "Recipe Scroll: Glacira's Grasp",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-3.png"
+ },
+ "rw-w-fantasy-sword-3": {
+  "name": "Glacira's Grasp",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-3.png"
+ },
+ "rw-scroll-fantasy-sword-13": {
+  "name": "Recipe Scroll: Moonrime",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-13.png"
+ },
+ "rw-w-fantasy-sword-13": {
+  "name": "Moonrime",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-13.png"
+ },
+ "rw-scroll-fantasy-sword-9": {
+  "name": "Recipe Scroll: Shattered Dawn",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-9.png"
+ },
+ "rw-w-fantasy-sword-9": {
+  "name": "Shattered Dawn",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-9.png"
+ },
+ "rw-scroll-fantasy-sword-7": {
+  "name": "Recipe Scroll: Nyxara",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-7.png"
+ },
+ "rw-w-fantasy-sword-7": {
+  "name": "Nyxara",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-7.png"
+ },
+ "rw-scroll-fantasy-sword-8": {
+  "name": "Recipe Scroll: Titanbane",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-8.png"
+ },
+ "rw-w-fantasy-sword-8": {
+  "name": "Titanbane",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-8.png"
+ },
+ "rw-scroll-fantasy-sword-14": {
+  "name": "Recipe Scroll: Stormcrown",
+  "from": "file:scripts/item-sources/rework/rw-scroll-fantasy-sword-14.png"
+ },
+ "rw-w-fantasy-sword-14": {
+  "name": "Stormcrown",
+  "from": "file:scripts/item-sources/rework/rw-w-fantasy-sword-14.png"
+ },
+ "rw-scroll-tower-bow-1": {
+  "name": "Recipe Scroll: Gravesong",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-bow-1.png"
+ },
+ "rw-w-tower-bow-1": {
+  "name": "Gravesong",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-bow-1.png"
+ },
+ "rw-scroll-tower-axe-1": {
+  "name": "Recipe Scroll: Bonecleaver",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-axe-1.png"
+ },
+ "rw-w-tower-axe-1": {
+  "name": "Bonecleaver",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-axe-1.png"
+ },
+ "rw-scroll-tower-bow-2": {
+  "name": "Recipe Scroll: Thornstring",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-bow-2.png"
+ },
+ "rw-w-tower-bow-2": {
+  "name": "Thornstring",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-bow-2.png"
+ },
+ "rw-scroll-tower-axe-2": {
+  "name": "Recipe Scroll: Barkbiter",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-axe-2.png"
+ },
+ "rw-w-tower-axe-2": {
+  "name": "Barkbiter",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-axe-2.png"
+ },
+ "rw-scroll-tower-bow-3": {
+  "name": "Recipe Scroll: Scorchfall",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-bow-3.png"
+ },
+ "rw-w-tower-bow-3": {
+  "name": "Scorchfall",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-bow-3.png"
+ },
+ "rw-scroll-tower-axe-3": {
+  "name": "Recipe Scroll: Emberhew",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-axe-3.png"
+ },
+ "rw-w-tower-axe-3": {
+  "name": "Emberhew",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-axe-3.png"
+ },
+ "rw-scroll-tower-bow-4": {
+  "name": "Recipe Scroll: Rimeshot",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-bow-4.png"
+ },
+ "rw-w-tower-bow-4": {
+  "name": "Rimeshot",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-bow-4.png"
+ },
+ "rw-scroll-tower-axe-4": {
+  "name": "Recipe Scroll: Frostreaver",
+  "from": "file:scripts/item-sources/rework/rw-scroll-tower-axe-4.png"
+ },
+ "rw-w-tower-axe-4": {
+  "name": "Frostreaver",
+  "from": "file:scripts/item-sources/rework/rw-w-tower-axe-4.png"
+ },
+ "rw-pattern-gloamwarden": {
+  "name": "Armor Pattern: Gloamwarden",
+  "from": "file:scripts/item-sources/rework/rw-pattern-gloamwarden.png"
+ },
+ "rw-a-gloamwarden-helmet": {
+  "name": "Gloamwarden Helm",
+  "from": "file:scripts/item-sources/rework/rw-a-gloamwarden-helmet.png"
+ },
+ "rw-a-gloamwarden-chestplate": {
+  "name": "Gloamwarden Chestplate",
+  "from": "file:scripts/item-sources/rework/rw-a-gloamwarden-chestplate.png"
+ },
+ "rw-a-gloamwarden-leggings": {
+  "name": "Gloamwarden Leggings",
+  "from": "file:scripts/item-sources/rework/rw-a-gloamwarden-leggings.png"
+ },
+ "rw-a-gloamwarden-boots": {
+  "name": "Gloamwarden Boots",
+  "from": "file:scripts/item-sources/rework/rw-a-gloamwarden-boots.png"
+ },
+ "rw-pattern-rootforged": {
+  "name": "Armor Pattern: Rootforged",
+  "from": "file:scripts/item-sources/rework/rw-pattern-rootforged.png"
+ },
+ "rw-a-rootforged-helmet": {
+  "name": "Rootforged Helm",
+  "from": "file:scripts/item-sources/rework/rw-a-rootforged-helmet.png"
+ },
+ "rw-a-rootforged-chestplate": {
+  "name": "Rootforged Chestplate",
+  "from": "file:scripts/item-sources/rework/rw-a-rootforged-chestplate.png"
+ },
+ "rw-a-rootforged-leggings": {
+  "name": "Rootforged Leggings",
+  "from": "file:scripts/item-sources/rework/rw-a-rootforged-leggings.png"
+ },
+ "rw-a-rootforged-boots": {
+  "name": "Rootforged Boots",
+  "from": "file:scripts/item-sources/rework/rw-a-rootforged-boots.png"
+ },
+ "rw-pattern-hexbound": {
+  "name": "Armor Pattern: Hexbound",
+  "from": "file:scripts/item-sources/rework/rw-pattern-hexbound.png"
+ },
+ "rw-a-hexbound-helmet": {
+  "name": "Hexbound Helm",
+  "from": "file:scripts/item-sources/rework/rw-a-hexbound-helmet.png"
+ },
+ "rw-a-hexbound-chestplate": {
+  "name": "Hexbound Chestplate",
+  "from": "file:scripts/item-sources/rework/rw-a-hexbound-chestplate.png"
+ },
+ "rw-a-hexbound-leggings": {
+  "name": "Hexbound Leggings",
+  "from": "file:scripts/item-sources/rework/rw-a-hexbound-leggings.png"
+ },
+ "rw-a-hexbound-boots": {
+  "name": "Hexbound Boots",
+  "from": "file:scripts/item-sources/rework/rw-a-hexbound-boots.png"
+ },
+ "rw-pattern-mossguard": {
+  "name": "Armor Pattern: Mossguard",
+  "from": "file:scripts/item-sources/rework/rw-pattern-mossguard.png"
+ },
+ "rw-a-mossguard-helmet": {
+  "name": "Mossguard Helm",
+  "from": "file:scripts/item-sources/rework/rw-a-mossguard-helmet.png"
+ },
+ "rw-a-mossguard-chestplate": {
+  "name": "Mossguard Chestplate",
+  "from": "file:scripts/item-sources/rework/rw-a-mossguard-chestplate.png"
+ },
+ "rw-a-mossguard-leggings": {
+  "name": "Mossguard Leggings",
+  "from": "file:scripts/item-sources/rework/rw-a-mossguard-leggings.png"
+ },
+ "rw-a-mossguard-boots": {
+  "name": "Mossguard Boots",
+  "from": "file:scripts/item-sources/rework/rw-a-mossguard-boots.png"
+ },
+ "rw-pattern-spireborn": {
+  "name": "Armor Pattern: Spireborn",
+  "from": "file:scripts/item-sources/rework/rw-pattern-spireborn.png"
+ },
+ "rw-a-spireborn-helmet": {
+  "name": "Spireborn Helm",
+  "from": "file:scripts/item-sources/rework/rw-a-spireborn-helmet.png"
+ },
+ "rw-a-spireborn-chestplate": {
+  "name": "Spireborn Chestplate",
+  "from": "file:scripts/item-sources/rework/rw-a-spireborn-chestplate.png"
+ },
+ "rw-a-spireborn-leggings": {
+  "name": "Spireborn Leggings",
+  "from": "file:scripts/item-sources/rework/rw-a-spireborn-leggings.png"
+ },
+ "rw-a-spireborn-boots": {
+  "name": "Spireborn Boots",
+  "from": "file:scripts/item-sources/rework/rw-a-spireborn-boots.png"
  }
 }

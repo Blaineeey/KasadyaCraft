@@ -1,4 +1,5 @@
-import { DELVE_LIST, DELVE_REWARDS, DELVE_RULES, livesFor } from '@/content/wiki/delve-facts'
+import { CHAMBER_KEYS } from '@/content/guides/facts'
+import { DELVE_LIST, DELVE_REWARDS, DELVE_RULES, livesFor, TOWER, towerLivesFor } from '@/content/wiki/delve-facts'
 import { ItemIcon, PixelButton, Slot, SlotGrid } from '@/components/ui'
 import BossFight from './BossFight'
 import s from './DungeonTeaser.module.css'
@@ -6,9 +7,9 @@ import s from './DungeonTeaser.module.css'
 /**
  * Lab of Horrors teaser. Every fact comes from the in-game dungeon codex and
  * locksmith menus (plugins/DeluxeMenus/gui_menus/DUNGEON/Codex.yml, Locksmith.yml); Chamber Keys come from the Dungeon Merchant
- * (64 Key Fragments each, MC SERVER/DungeonTrader, 2026-12-03).
- * Below it, the two delves (KasadyaDelves 1.6.1, 2026-12-04): names, difficulty, twist, boss, gear,
- * lives and points from src/content/wiki/delve-facts.ts (script-A/C.json, rewards.yml, config.yml).
+ * (24 / 40 / 64 Key Fragments since the dungeon loot rework, owner 2026-12-28: CHAMBER_KEYS in src/content/guides/facts.ts).
+ * Below it, the delve The Rootbound Foundry and the Endless Tower that took Gloomhold Keep's place (2026-12-28): names, difficulty, twist, boss,
+ * gear, lives and points from src/content/wiki/delve-facts.ts (DELVES, TOWER).
  * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens by clicking the NPC.
  * Owner: INTERACTIVITY ENGINEER.
  */
@@ -20,7 +21,15 @@ const FACTS = [
   { k: 'If you die', v: 'Back to the last door' },
 ]
 
-const MOBS = ['Infected Scientist', 'Uncaged Subject', 'Half-Converted Researcher', 'Converted Undead', 'Silver Parasite', 'Confused Hextechnologist', 'Draedon Disciple']
+const MOBS = [
+  'Infected Scientist',
+  'Uncaged Subject',
+  'Half-Converted Researcher',
+  'Converted Undead',
+  'Silver Parasite',
+  'Confused Hextechnologist',
+  'Draedon Disciple',
+]
 
 export default function DungeonTeaser() {
   return (
@@ -32,8 +41,8 @@ export default function DungeonTeaser() {
         </h2>
         <p className={s.quote}>&ldquo;When science goes wrong...&rdquo;</p>
         <p className={s.lead}>
-          A wrecked lab that still smells of what happened there. Clear seven rooms, slay the Disciple, then face Draedon.
-          Each door opens once its room is clear.
+          A wrecked lab that still smells of what happened there. Clear seven rooms, slay the Disciple, then face Draedon. Each door opens once its room is
+          clear.
         </p>
 
         <dl className={s.facts}>
@@ -49,14 +58,13 @@ export default function DungeonTeaser() {
           <li>
             Go to the lab with <code className="kc-cmd-inline">/warp dungeon</code>.
           </li>
-          <li>
-            Click the Dungeon Master, then Lab of Horrors, and play solo or with friends.
-          </li>
+          <li>Click the Dungeon Master, then Lab of Horrors, and play solo or with friends.</li>
           <li>
             Check what drops where with <code className="kc-cmd-inline">/dungeoninfo</code>.
           </li>
           <li>
-            Trade 64 Key Fragments for a Chamber Key at the Dungeon Merchant (<code className="kc-cmd-inline">/warp dungeon</code>). Keys open the raid chests behind Draedon.
+            Trade {CHAMBER_KEYS.map((k) => k.recipe[0].count).join(', ')} Key Fragments for a Diamond, Emerald or Star Chamber Key at the Dungeon Merchant (
+            <code className="kc-cmd-inline">/warp dungeon</code>). Keys open the raid chests behind Draedon.
           </li>
         </ol>
 
@@ -72,9 +80,18 @@ export default function DungeonTeaser() {
 
         <div className={s.keys}>
           <SlotGrid label="Chamber keys" title="Chamber keys" columns={3}>
-            <Slot label="Diamond Chamber Key" art={<ItemIcon item="key-diamond" size={32} />} rarity="rare" lines={['Opens a Diamond Raid Chest (2 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
-            <Slot label="Emerald Chamber Key" art={<ItemIcon item="key-emerald" size={32} />} rarity="rare" lines={['Opens an Emerald Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
-            <Slot label="Star Chamber Key" art={<ItemIcon item="key-star" size={32} />} rarity="rare" lines={['Opens a Star Raid Chest (3 items).', 'Dungeon Merchant: 64 Key Fragments.']} />
+            {CHAMBER_KEYS.map((k) => (
+              <Slot
+                key={k.name}
+                label={k.name}
+                art={<ItemIcon item={k.picture} size={32} />}
+                rarity="rare"
+                lines={[
+                  `Opens ${k.opens.startsWith('E') ? 'an' : 'a'} ${k.opens} (${k.items} items).`,
+                  `Dungeon Merchant: ${k.recipe[0].count} Key Fragments.`,
+                ]}
+              />
+            ))}
           </SlotGrid>
         </div>
 
@@ -92,20 +109,19 @@ export default function DungeonTeaser() {
         <p className={s.sideLabel}>Try the boss fight (website edition)</p>
         <BossFight />
         <p className={s.sideNote}>
-          The real Draedon has 2,048 health, a close-range Wave of Pain, Soul Blast and Sonic Boom, and he summons lab
-          subjects to help. At 80, 50, 25 and 10% he floats up and rains soul lanterns. From 50% he is immune until you kill
-          the Lost Souls.
+          The real Draedon has 2,048 health, a close-range Wave of Pain, Soul Blast and Sonic Boom, and he summons lab subjects to help. At 80, 50, 25 and 10%
+          he floats up and rains soul lanterns. From 50% he is immune until you kill the Lost Souls.
         </p>
       </div>
 
       <section className={s.delves} aria-labelledby="home-delves">
-        <p className={s.eyebrow}>New dungeons</p>
+        <p className={s.eyebrow}>More dungeons</p>
         <h2 id="home-delves" className={s.delvesTitle}>
-          The delves
+          The delve and the tower
         </h2>
         <p className={s.lead}>
-          Five floors and a boss each, and every floor teaches you one idea. The boss bar, an arrow and a glowing floor show the
-          way. Go alone or bring up to {DELVE_RULES.maxPlayers - 1} friends, on Java or Bedrock.
+          The delve has five floors and a boss, and the boss bar, an arrow and a glowing floor show the way: go alone or bring up to{' '}
+          {DELVE_RULES.maxPlayers - 1} friends. The Endless Tower has no top: climb floor after floor with any number of friends. On Java or Bedrock.
         </p>
         <ul className={s.delveCards}>
           {DELVE_LIST.map((d) => (
@@ -131,24 +147,54 @@ export default function DungeonTeaser() {
                 </div>
               </dl>
               <p className={s.delveGear}>Gear: {d.gear}</p>
-              <PixelButton href={`/wiki/${d.slug}`} variant="stone" icon={d.id === 'gloomhold' ? 'lantern' : 'spawner'}>
+              <PixelButton href={`/wiki/${d.slug}`} variant="stone" icon="spawner">
                 {d.name}
               </PixelButton>
             </li>
           ))}
+          <li className={s.delveCard} data-delve="tower">
+            <h3 className={s.delveName}>{TOWER.name}</h3>
+            <p className={s.delveAbout}>{TOWER.about}</p>
+            <dl className={s.delveFacts}>
+              <div>
+                <dt>Difficulty</dt>
+                <dd>Harder every floor</dd>
+              </div>
+              <div>
+                <dt>Bosses</dt>
+                <dd>Every {TOWER.bossEvery}th floor</dd>
+              </div>
+              <div>
+                <dt>Themes</dt>
+                <dd>
+                  {TOWER.themes.length}, a new one every {TOWER.themeEvery} floors
+                </dd>
+              </div>
+              <div>
+                <dt>Checkpoints</dt>
+                <dd>Every {TOWER.checkpointEvery} floors</dd>
+              </div>
+            </dl>
+            <p className={s.delveGear}>
+              Lives: {towerLivesFor(1)} alone, {TOWER.livesPerExtraPlayer} more per extra player. {TOWER.timeLimitMinutes} minutes a climb.
+            </p>
+            <PixelButton href={`/wiki/${TOWER.slug}`} variant="stone" icon="flag">
+              {TOWER.name}
+            </PixelButton>
+          </li>
         </ul>
         <ol className={s.howto}>
           <li>
-            <code className="kc-cmd-inline">/dungeon</code> takes you to the Dungeon Master at spawn. Click the NPC and pick a delve,
-            or type <code className="kc-cmd-inline">/dungeon solo gloomhold</code> next to the Dungeon Master.
+            <code className="kc-cmd-inline">/dungeon</code> takes you to the Dungeon Master at spawn. Click the NPC and pick the delve or the tower.{' '}
+            <code className="kc-cmd-inline">/dungeon tower</code> starts a climb.
           </li>
           <li>
-            The party shares {livesFor(1)} lives alone, {DELVE_RULES.livesPerPlayer} more per extra player. You keep your items when you
-            die.
+            In the delve the party shares {livesFor(1)} lives alone, {DELVE_RULES.livesPerPlayer} more per extra player. You keep your items when you die, in
+            the delve and in the tower.
           </li>
           <li>
-            Beat the boss for points, the vault and a chance at a crate key or special gear. {DELVE_REWARDS.paidClearsPerDay} paid
-            clears a day.
+            Beat the delve&apos;s boss for points, the vault and a chance at a crate key or a Recipe Scroll ({DELVE_REWARDS.paidClearsPerDay} paid clears a
+            day). Every {TOWER.milestone.every}th floor of the tower pays coins and rolls for a Recipe Scroll of its theme.
           </li>
         </ol>
         <div className={s.ctas}>

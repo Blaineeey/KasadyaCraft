@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { MALL, PLOT, STARTING_BALANCE, WILD_SIZE, money } from '@/content/guides/facts'
-import { DELVE_RULES, DELVES } from '@/content/wiki/delve-facts'
+import { DELVE_RULES, DELVES, TOWER } from '@/content/wiki/delve-facts'
 import Panel from '@/components/ui/Panel'
 import PixelButton from '@/components/ui/PixelButton'
 import PixelIcon from '@/components/ui/PixelIcon'
@@ -39,8 +39,8 @@ const features: { icon: PixelIconName; title: string; body: string; href: string
   },
   {
     icon: 'lantern',
-    title: 'The delves',
-    body: `${DELVES.gloomhold.name} (${DELVES.gloomhold.difficulty}) and ${DELVES.rootbound.name} (${DELVES.rootbound.difficulty}): five floors and a boss each. Solo or up to ${DELVE_RULES.maxPlayers}, start them at the Dungeon Master (/dungeon takes you there).`,
+    title: 'The delve and the tower',
+    body: `${DELVES.rootbound.name} (${DELVES.rootbound.difficulty}): five floors and a boss, solo or up to ${DELVE_RULES.maxPlayers}. ${TOWER.name}: floor after floor, a boss every ${TOWER.bossEvery}th, with any number of friends. Start them at the Dungeon Master (/dungeon takes you there).`,
     href: '/wiki/delves',
   },
   {

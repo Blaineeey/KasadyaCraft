@@ -248,15 +248,17 @@ export const PLAYTIME_TOKEN_LEVELS = PLAYTIME_LADDER.filter((l) => l.tokens)
  * only in the dungeon worlds (required_worlds delves, mossfall, dungeons), reward EXP_POINTS. Every player draws their
  * own 5. synchronised_progression true: one kill counts for every quest it fits.
  * config.yml global_reward: eco give 1500, diamond_block 1 (the 25 Tokens are gone).
+ * 2026-12-28 (dungeon loot rework): Gloomhold Keep is gone, so its skeleton quests name only the Rootbound Foundry (same skeleton pack,
+ * Tiberius is its floor 5 warden). The Endless Tower world (tower) is not in required_worlds, so tower kills do not count.
  */
 export const DAILY_QUESTS = {
   perDay: 5,
   pool: [
-    { name: 'Reaver Hunt', task: 'Kill 25 Skeleton Reavers', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 1500 },
-    { name: 'Break the Breakers', task: 'Kill 8 Skeleton Breakers', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 2000 },
-    { name: 'Marksmen Down', task: 'Kill 12 Skeleton Marksmen', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 1500 },
-    { name: 'Deep Delver', task: 'Kill 40 skeleton troops', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 2500 },
-    { name: 'Regicide', task: 'Defeat Tiberius once', where: 'Gloomhold Keep or the Rootbound Foundry', xp: 3000 },
+    { name: 'Reaver Hunt', task: 'Kill 25 Skeleton Reavers', where: 'The Rootbound Foundry', xp: 1500 },
+    { name: 'Break the Breakers', task: 'Kill 8 Skeleton Breakers', where: 'The Rootbound Foundry', xp: 2000 },
+    { name: 'Marksmen Down', task: 'Kill 12 Skeleton Marksmen', where: 'The Rootbound Foundry', xp: 1500 },
+    { name: 'Deep Delver', task: 'Kill 40 skeleton troops', where: 'The Rootbound Foundry', xp: 2500 },
+    { name: 'Regicide', task: 'Defeat Tiberius once', where: 'The Rootbound Foundry', xp: 3000 },
     { name: 'Scrap the Mech', task: 'Defeat Ergeox once', where: 'The Rootbound Foundry', xp: 4000 },
     { name: 'Lab Cleanup', task: 'Kill 15 Infected Scientists', where: 'The Lab of Horrors', xp: 1500 },
     { name: 'Half and Half', task: 'Kill 12 Half-Converted Researchers', where: 'The Lab of Horrors', xp: 1500 },

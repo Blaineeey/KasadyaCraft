@@ -7,8 +7,9 @@ import type { PixelIconName, Rarity } from '@/components/ui'
  * 2026-11-25 (see the INTERACTIVITY report): LuckPerms groups (plots.plot.N),
  * Essentials (starting-balance 250, warps), ToastedAFK (10 points / 1200 s),
  * ExcellentCrates (5 crates), DeluxeMenus DUNGEON/*.yml, BetterRTP, ODailyQuests.
- * The dungeon card covers every dungeon: /dungeon opens one menu with the Lab of Horrors, Gloomhold Keep and The Rootbound
- * Foundry (1 to 5 players each, src/content/wiki/delve-facts.ts) and the open PvP world Mossfall Ruins (2026-12-04). It stays one card
+ * The dungeon card covers every dungeon: /dungeon opens one menu with the Lab of Horrors and The Rootbound Foundry (1 to 5 players each),
+ * the Endless Tower (any party size; it took Gloomhold Keep's place 2026-12-28, src/content/wiki/delve-facts.ts) and the open PvP world
+ * Mossfall Ruins (2026-12-04). It stays one card
  * so the inventory keeps its nine slots.
  * 2026-11-27: the tags card covers picture tags (AlonsoTags, money) plus chat colours and glow (points), see wiki/tags.ts.
  * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens by clicking the NPC.
@@ -78,7 +79,7 @@ export const features: Feature[] = [
     rarity: 'epic',
     recipe: ['sword', _, 'shield', _, 'skull', _, 'potion', 'key', 'lantern'],
     flavour: 'Four dungeons. Big bosses. Bring friends.',
-    body: 'The Lab of Horrors, Gloomhold Keep and The Rootbound Foundry, each with a boss at the end: go alone or bring up to 4 friends, and keep your items when you die. Mossfall Ruins is the open PvP city. Type /dungeon to go to the Dungeon Master and pick one there, and trade the loot at the Dungeon Merchant.',
+    body: 'The Lab of Horrors and The Rootbound Foundry, each with a boss at the end: go alone or bring up to 4 friends, and keep your items when you die. The Endless Tower has no top: climb floor after floor with any number of friends. Mossfall Ruins is the open PvP city. Type /dungeon to go to the Dungeon Master and pick one there, and craft dungeon weapons and armor at the Dungeon Merchant.',
     commands: ['/dungeon', '/codex', '/warp dungeon', '/dungeontrader'],
     href: '/wiki/delves',
     linkLabel: 'The delves',

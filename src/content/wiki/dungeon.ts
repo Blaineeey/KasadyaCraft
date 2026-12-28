@@ -1,5 +1,5 @@
 import type { WikiPage } from '@/lib/content'
-import { DUNGEON } from '@/content/guides/facts'
+import { CHAMBER_KEYS, DUNGEON } from '@/content/guides/facts'
 import { HEXTECH_TAG } from './locksmith'
 import { PET_EGG_LINE } from '@/content/facts'
 
@@ -23,6 +23,9 @@ import { PET_EGG_LINE } from '@/content/facts'
  * - plugins/MythicMobs/mobs/LabOfHorrors/{loh,draedon}.yml: health/damage, drops (INFECTED_FLESH 0.1 / 0.5 / 1-3)
  * - plugins/MythicDungeons/loottables/loh_lootchest.yml (supply chests), MythicMobs droptables/LabOfHorrors/loh.yml (raid chests)
  * - DeluxeMenus DUNGEON/Codex.yml (/dungeoninfo, /codex): 7 rooms, 12 supply chests, boss phases, 3 minute rewards room
+ * - Dungeon loot rework (owner 2026-12-28, the item map src/content/item-map.ts): Chamber Keys 24 / 40 / 64 Key Fragments (CHAMBER_KEYS),
+ *   the Star chest 4 items, new raid chest loot (coins, enchantment books, scrolls, Recipe Scrolls); supply chests add a FishTrak Creator
+ *   (1%); every dungeon monster can drop a Mystery Dust (2%). Dungeon Coins go to the tabbed Dungeon Merchant (the Cleric Helmet is gone).
  * - KasadyaDungeon 1.2.0: raid chests (any click, key anywhere in the inventory), respawn protection 5 s, party leave vote 120 s,
  *   a run with nobody online closes after 5 min; general.yml Expire.Time 7200; boss sounds v=0.5
  * - Citizens NPCs at spawn: Dungeon Guard, Dungeon Master (/dungeon), Dungeon Codex (/dungeoninfo)
@@ -43,7 +46,7 @@ export const dungeon: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 1,
-  updated: '2026-12-22',
+  updated: '2026-12-28',
   keywords: [
     'dungeon',
     'lab of horrors',
@@ -79,9 +82,18 @@ export const dungeon: WikiPage = {
         ['Players', '1 to 5 per run'],
         ['Cost to enter', 'Free. No cooldown, no entry fee.'],
         ['Time limit', '2 hours per run'],
-        ['Your own copy', 'Every party plays its own copy of the lab (12 copies), so you never meet other runs. When all 12 are in use, your party waits in a short queue and starts by itself.'],
-        ['If you die', 'You respawn at the last door you reached, or inside the boss room during the fight. You keep your items and XP and cannot be hurt for 5 seconds.'],
-        ['Inside', 'Adventure mode: no breaking or placing blocks, no PvP, most commands blocked. `/dungeon`, `/dungeoninfo`, `/locksmith`, `/dchat` and private messages work.'],
+        [
+          'Your own copy',
+          'Every party plays its own copy of the lab (12 copies), so you never meet other runs. When all 12 are in use, your party waits in a short queue and starts by itself.',
+        ],
+        [
+          'If you die',
+          'You respawn at the last door you reached, or inside the boss room during the fight. You keep your items and XP and cannot be hurt for 5 seconds.',
+        ],
+        [
+          'Inside',
+          'Adventure mode: no breaking or placing blocks, no PvP, most commands blocked. `/dungeon`, `/dungeoninfo`, `/locksmith`, `/dchat` and private messages work.',
+        ],
         [
           'Points',
           `${DUNGEON.pointsPerClear} points per clear, ${DUNGEON.firstClearBonus} more for your first clear of the day. ${DUNGEON.paidClearsPerDay} paid clears a day; later clears still count for the leaderboard.`,
@@ -93,14 +105,24 @@ export const dungeon: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Go to the entrance', text: 'The Dungeon Guard and Dungeon Master NPCs wait there. `/dungeon` takes you there too.', command: '/warp dungeon' },
+        {
+          title: 'Go to the entrance',
+          text: 'The Dungeon Guard and Dungeon Master NPCs wait there. `/dungeon` takes you there too.',
+          command: '/warp dungeon',
+        },
         {
           title: 'Open the Lab page',
           text: `Click the Dungeon Master and then **Lab of Horrors**, or type \`/dungeon lab\` next to the Dungeon Master. Its card shows a **Today** block: paid clears used (like ■■□□□ 2/${DUNGEON.paidClearsPerDay}), supply chests looted (out of ${DUNGEON.supplyChestsPerDay}) and the points of your next clear. On the Lab page, **Play solo** starts after a short countdown and **Party** makes a party.`,
           command: '/dungeon lab',
         },
-        { title: 'Fill your party', text: 'Invite friends with `/dungeon invite <name>`; they click **Accept an invite** on the Lab page. **Quick join** puts you in an open Lab party, or opens one, and **Open parties** lists them. A run holds up to 5 players.' },
-        { title: 'Start', text: 'The leader clicks Start (or types `/dungeon start`). After a short countdown the whole party is teleported into its own copy. Stand together at the gate to open it; each door opens when its room is cleared. The sidebar on the right shows the room you are in, what to do next, how many monsters are left, the time, your paid clears today, your kills and the supply chests you found.' },
+        {
+          title: 'Fill your party',
+          text: 'Invite friends with `/dungeon invite <name>`; they click **Accept an invite** on the Lab page. **Quick join** puts you in an open Lab party, or opens one, and **Open parties** lists them. A run holds up to 5 players.',
+        },
+        {
+          title: 'Start',
+          text: 'The leader clicks Start (or types `/dungeon start`). After a short countdown the whole party is teleported into its own copy. Stand together at the gate to open it; each door opens when its room is cleared. The sidebar on the right shows the room you are in, what to do next, how many monsters are left, the time, your paid clears today, your kills and the supply chests you found.',
+        },
       ],
     },
     {
@@ -112,7 +134,7 @@ export const dungeon: WikiPage = {
     { type: 'h2', text: 'The monsters' },
     {
       type: 'table',
-      caption: 'Health and damage are in hit points (2 points is 1 heart)',
+      caption: 'Health and damage are in hit points (2 points is 1 heart). On top, every monster can drop Dungeon Coins and a Mystery Dust (2%).',
       head: ['Mob', 'Health', 'Damage', 'XP', 'Watch out for', 'Drops'],
       rows: [
         ['Infected Scientist', '40', '4', '15', 'Throws poison, slowness and weakness potions', '{{infected-flesh}} Infected Flesh (10%)'],
@@ -149,27 +171,42 @@ export const dungeon: WikiPage = {
     { type: 'h2', text: 'Supply chests' },
     {
       type: 'p',
-      text: '12 supply chests are hidden around the lab. Every player gets their own loot from each one, so nobody can steal yours. Each holds 2 or 3 stacks of ores, food or supplies, plus 1 or 2 dungeon items: mostly Key Fragments, sometimes Cobalt or Mithril Ingots, and once in a while an Undeciphered Book. You can loot 36 supply chests a day; after that they open again at midnight (Philippine time).',
+      text: '12 supply chests are hidden around the lab. Every player gets their own loot from each one, so nobody can steal yours. Each holds 2 or 3 stacks of ores, food or supplies, plus 1 or 2 dungeon items: mostly Key Fragments, sometimes Cobalt or Mithril Ingots, and once in a while an Undeciphered Book. 1 in 100 also holds a FishTrak Creator. You can loot 36 supply chests a day; after that they open again at midnight (Philippine time).',
     },
     { type: 'p', text: PET_EGG_LINE },
     { type: 'h2', text: 'Raid chests' },
     {
       type: 'p',
-      text: 'Beat Draedon and you go back to the rewards room for **3 minutes**. Click the matching chest with a Chamber Key in your inventory and 3 free slots. If something is missing, the chat tells you what. You can open **one chest per player** each time the boss falls.',
+      text: 'Beat Draedon and you go back to the rewards room for **3 minutes**. Click the matching chest with a Chamber Key in your inventory and free slots for its items. If something is missing, the chat tells you what. You can open **one chest per player** each time the boss falls.',
     },
     {
       type: 'table',
       caption: 'Raid chests',
       head: ['Chest', 'Needs', 'Items', 'Best loot'],
       rows: [
-        ['Diamond', '{{key-diamond}} Diamond Chamber Key', '2', 'Lab Samples, Cobalt, Mithril, Raw Hextech, Common and Rare books'],
-        ['Emerald', '{{key-emerald}} Emerald Chamber Key', '3', 'Adds Warden Ingots, Legendary books and a chance at a Hextech Crystal'],
-        ['Star', '{{key-star}} Star Chamber Key', '3', 'Adds Soulsteel Ingots, the Fabled book and the best Hextech Crystal odds'],
+        [
+          'Diamond',
+          '{{key-diamond}} Diamond Chamber Key',
+          String(CHAMBER_KEYS[0].items),
+          'Lab Samples, Cobalt, Mithril, Raw Hextech, Silver Coins, Common and Rare books, a White Scroll',
+        ],
+        [
+          'Emerald',
+          '{{key-emerald}} Emerald Chamber Key',
+          String(CHAMBER_KEYS[1].items),
+          'Adds Warden Ingots, a Gold Coin, Legendary books, Elite Enchantment Books and a chance at a Hextech Crystal or a Recipe Scroll',
+        ],
+        [
+          'Star',
+          '{{key-star}} Star Chamber Key',
+          String(CHAMBER_KEYS[2].items),
+          'The best: Soulsteel Ingots, Gold Coins, the Fabled book, Ultimate Enchantment Books, the best Hextech Crystal and Recipe Scroll odds',
+        ],
       ],
     },
     {
       type: 'p',
-      text: 'Each key costs **64 Key Fragments** at the [Dungeon Merchant](/wiki/dungeon-merchant) (`/warp dungeon`). The **Locksmith** (`/locksmith`) deciphers your books into enchanted books and trades Raw Hextech, Warden Ingots and Hextech Crystals for crate keys. Every trade and drop table is on [Lab of Horrors items](/wiki/dungeon-items).',
+      text: `The keys cost ${CHAMBER_KEYS.map((k) => `**${k.recipe[0].count}** (${k.name.replace(' Chamber Key', '')})`).join(', ')} Key Fragments at the [Dungeon Merchant](/wiki/dungeon-merchant) (\`/warp dungeon\`). The **Locksmith** (\`/locksmith\`) deciphers your books into enchanted books and trades Raw Hextech, Warden Ingots and Hextech Crystals for crate keys. Every trade and drop table is on [Lab of Horrors items](/wiki/dungeon-items).`,
     },
     { type: 'h2', text: 'Leaving a run' },
     {
@@ -188,8 +225,8 @@ export const dungeon: WikiPage = {
     {
       type: 'list',
       items: [
-        'Your first runs are for Key Fragments: 64 buy any Chamber Key at the Dungeon Merchant. The Star key holds the best loot.',
-        'Monsters and supply chests also drop Dungeon Coins. Save them for the Tavern weapons and the Cleric Helmet.',
+        `Your first runs are for Key Fragments: ${CHAMBER_KEYS[0].recipe[0].count} buy a Diamond Chamber Key at the Dungeon Merchant. The Star key (${CHAMBER_KEYS[2].recipe[0].count}) holds the best loot.`,
+        'Monsters and supply chests also drop Dungeon Coins. Save them for the Tavern weapons and the dungeon weapons and armor at the Dungeon Merchant.',
         'Your inventory is safe inside, but bring food, potions and good armour. Poison adds up.',
         'Talk to just your party with `/dchat <message>`.',
       ],

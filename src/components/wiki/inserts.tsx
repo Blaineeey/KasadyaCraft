@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import CrateKeyPrices from './CrateKeyPrices'
+import { ItemMapArmor, ItemMapRecipes, ItemMapSources } from './ItemMap'
 import RankKits from './RankKits'
 import RankMatrix from './RankMatrix'
 
@@ -16,5 +17,10 @@ export const wikiInserts: Record<string, Record<string, () => ReactNode>> = {
   },
   crates: {
     'getting-keys': () => <CrateKeyPrices />,
+  },
+  'item-map': {
+    'where-everything-drops': () => <ItemMapSources />,
+    'weapon-recipes': () => <ItemMapRecipes />,
+    'armor-sets': () => <ItemMapArmor />,
   },
 }

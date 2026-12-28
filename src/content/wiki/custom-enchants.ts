@@ -1,4 +1,6 @@
 import type { WikiPage } from '@/lib/content'
+import type { ItemKey } from '@/lib/item-icons'
+import { mapItems, mapRaidChests } from '@/content/item-map'
 
 /*
  * Sources (read-only, 2026-11-27):
@@ -20,26 +22,52 @@ import type { WikiPage } from '@/lib/content'
  * - 2026-12-17 02:07 PH (survival restart): KasadyaEnchant 1.4.0 bulk buy: /usebook bulk, /ce bulk, "Buy in bulk" (bookshelf) in
  *   /enchanter; tier -> Buy 1 / 5 / 10 / 25 / All you can afford (XP / price, capped by inventory room; unopened books stack to 64)
  *   -> confirm. Same price per book (enchanter.yml), the same unopened books as a single buy.
+ * - Dungeon loot rework (owner 2026-12-28; Desktop/MC SERVER/ItemRework/tools/pictures.py + concept.py, the item map src/content/item-map.ts):
+ *   every AE item and each book tier has its own picture (rw-ae-* / rw-tome-*); AE config.yml destroy-item true (item breaking ON);
+ *   KasadyaEnchant 1.5.0 Protect.java cancels EnchantDestroyItemEvent for the crate cosmetics (never-break prefixes); the dungeons drop
+ *   books, scrolls and dust (where: item map; rift and starter sources left out, they have no page here).
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
+/** Where the dungeons drop these items, from the item map (plus the Lab raid chests): "The Rootbound Foundry, the Endless Tower". */
+const SOURCE_NAMES: Record<string, string> = {
+  rootbound: 'The Rootbound Foundry',
+  lab: 'Lab of Horrors raid chests',
+  mossfall: 'Mossfall Ruins',
+  't-undead': 'the Endless Tower',
+  't-wilds': 'the Endless Tower',
+  't-ember': 'the Endless Tower',
+  't-frost': 'the Endless Tower',
+  worldboss: 'the World Boss',
+}
+const dropsAt = (...keys: ItemKey[]): string => {
+  const srcs = keys.flatMap((key) => [
+    ...(mapItems.find((i) => i.key === key)?.from ?? []).map((f) => f.src as string),
+    ...(mapRaidChests.some((c) => c.lines.some((l) => l.item === key)) ? ['lab'] : []),
+  ])
+  const names = [...new Set(srcs.map((x) => SOURCE_NAMES[x]).filter(Boolean))]
+  const text = names.join(', ')
+  return text ? text.charAt(0).toUpperCase() + text.slice(1) : '-'
+}
+
 export const ENCHANTER_PRICES = [
-  { rarity: 'Simple', xp: 400, tier: 'common' },
-  { rarity: 'Unique', xp: 800, tier: 'uncommon' },
-  { rarity: 'Elite', xp: 2500, tier: 'rare' },
-  { rarity: 'Ultimate', xp: 5000, tier: 'epic' },
-  { rarity: 'Legendary', xp: 25000, tier: 'legendary' },
-  { rarity: 'Fabled', xp: 40000, tier: 'legendary' },
+  { rarity: 'Simple', xp: 400, tier: 'common', picture: 'rw-tome-simple' },
+  { rarity: 'Unique', xp: 800, tier: 'uncommon', picture: 'rw-tome-unique' },
+  { rarity: 'Elite', xp: 2500, tier: 'rare', picture: 'rw-tome-elite' },
+  { rarity: 'Ultimate', xp: 5000, tier: 'epic', picture: 'rw-tome-ultimate' },
+  { rarity: 'Legendary', xp: 25000, tier: 'legendary', picture: 'rw-tome-legendary' },
+  { rarity: 'Fabled', xp: 40000, tier: 'legendary', picture: 'rw-tome-fabled' },
 ] as const
 
 export const customEnchants: WikiPage = {
   slug: 'custom-enchants',
   title: 'Custom enchants',
-  summary: 'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items (or use /usebook on a phone), and use the Enchant Guide in /ae to see what goes on each item.',
+  summary:
+    'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items (or use /usebook on a phone), and use the Enchant Guide in /ae to see what goes on each item.',
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-12-10',
+  updated: '2026-12-28',
   keywords: [
     '/ae',
     '/enchants',
@@ -63,8 +91,11 @@ export const customEnchants: WikiPage = {
     'slot increaser',
     'fabled',
     'legendary',
+    'item breaking',
+    'destroy',
+    'cosmetics',
   ],
-  related: ['dungeon-items', 'economy', 'commands'],
+  related: ['dungeon-items', 'dungeon-merchant', 'crates', 'commands'],
   body: [
     {
       type: 'p',
@@ -90,7 +121,7 @@ export const customEnchants: WikiPage = {
       columns: 6,
       items: ENCHANTER_PRICES.map((p) => ({
         label: `${p.rarity} book`,
-        item: 'enchanter-book' as const,
+        item: p.picture,
         rarity: p.tier,
         lines: [{ text: `${p.xp.toLocaleString('en-US')} XP points`, color: 'aqua' as const }, 'A random enchant of this rarity.', ae],
       })),
@@ -106,8 +137,14 @@ export const customEnchants: WikiPage = {
       type: 'steps',
       items: [
         { title: 'Open the book', text: 'Right-click it. It shows the enchant, its **success** chance and its **destroy** chance.' },
-        { title: 'Drop it onto your item', text: 'In your inventory, pick up the book and drop it onto the item. On a phone or console use `/usebook` instead. Books do not work in an anvil.' },
-        { title: 'Success or not', text: 'On success the enchant goes on. On a fail the destroy chance decides whether your item breaks. A White Scroll on the item stops that.' },
+        {
+          title: 'Drop it onto your item',
+          text: 'In your inventory, pick up the book and drop it onto the item. On a phone or console use `/usebook` instead. Books do not work in an anvil.',
+        },
+        {
+          title: 'Success or not',
+          text: 'On success the enchant goes on. On a fail the destroy chance decides whether your item **breaks**: it is gone. A White Scroll on the item saves it once, and the scroll is used up. Crate cosmetics never break from a failed book.',
+        },
       ],
     },
     {
@@ -138,23 +175,42 @@ export const customEnchants: WikiPage = {
       columns: 4,
       items: [
         { label: 'Magic Dust', item: 'magic-dust', rarity: 'uncommon', lines: ['Drop onto a book:', 'more success chance.', ae] },
-        { label: 'White Scroll', item: 'white-scroll', rarity: 'rare', lines: ['Drop onto an item:', 'it cannot break on a failed book.', ae] },
+        {
+          label: 'White Scroll',
+          item: 'white-scroll',
+          rarity: 'uncommon',
+          lines: ['Drop onto an item:', 'it does not break on a failed book.', 'Used up when it saves it.', ae],
+        },
         { label: 'Black Scroll', item: 'black-scroll', rarity: 'rare', lines: ['Drop onto an item:', 'takes an enchant off.', ae] },
         { label: 'Slot Increaser', item: 'slot-increaser', rarity: 'epic', lines: ['More enchant slots', 'on an item (up to 13).', ae] },
       ],
     },
     {
       type: 'table',
-      head: ['Item', 'What it does'],
+      head: ['Item', 'What it does', 'Dungeons that drop it'],
       rows: [
-        ['{{magic-dust}} Magic Dust', 'More success chance on a book.'],
-        ['{{white-scroll}} White Scroll', 'The item cannot break if a book fails.'],
-        ['{{holy-white-scroll}} Holy White Scroll', 'You keep the item when you die.'],
-        ['{{black-scroll}} Black Scroll', 'Takes an enchant off an item.'],
-        ['{{randomization-scroll}} Randomization Scroll', 'Rolls new success and destroy chances for a book.'],
-        ['{{slot-increaser}} Slot Increaser, Orbs', 'More enchant slots on an item.'],
-        ['{{transmog-scroll}} Transmog Scroll', 'Sorts the enchants on an item.'],
-        ['{{item-nametag}} Item NameTag', 'Renames an enchanted item.'],
+        ['{{magic-dust}} Magic Dust', 'More success chance on a book.', dropsAt('rw-ae-magic-dust')],
+        ['{{white-scroll}} White Scroll', 'The item does not break if a book fails. Used up when it saves the item.', dropsAt('rw-ae-white-scroll')],
+        ['{{holy-white-scroll}} Holy White Scroll', 'You keep the item when you die.', dropsAt('rw-ae-holy-white-scroll')],
+        ['{{black-scroll}} Black Scroll', 'Takes an enchant off an item.', dropsAt('rw-ae-black-scroll')],
+        ['{{randomization-scroll}} Randomization Scroll', 'Rolls new success and destroy chances for a book.', dropsAt('rw-ae-randomization-scroll')],
+        [
+          '{{slot-increaser}} Slot Increaser, Orbs',
+          'More enchant slots on an item.',
+          dropsAt(
+            'rw-ae-slot-simple',
+            'rw-ae-slot-unique',
+            'rw-ae-slot-elite',
+            'rw-ae-slot-ultimate',
+            'rw-ae-slot-legendary',
+            'rw-ae-slot-fabled',
+            'rw-ae-weapon-orb',
+            'rw-ae-armor-orb',
+            'rw-ae-tool-orb',
+          ),
+        ],
+        ['{{transmog-scroll}} Transmog Scroll', 'Sorts the enchants on an item.', dropsAt('rw-ae-transmog-scroll')],
+        ['{{item-nametag}} Item NameTag', 'Renames an enchanted item.', dropsAt('rw-ae-item-nametag')],
       ],
     },
     { type: 'p', text: 'Drop scrolls and dust onto the book or the item, the same way as a book, or use `/usebook`.' },
@@ -175,7 +231,7 @@ export const customEnchants: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'Where else books come from',
-      text: 'Undeciphered Books from the [Lab of Horrors](/wiki/dungeon-items) turn into enchanted books at `/locksmith`.',
+      text: `The dungeons drop enchantment books of every tier: ${ENCHANTER_PRICES.map((p) => `${p.rarity} (${dropsAt(p.picture)})`).join('; ')}. Undeciphered Books from the [Lab of Horrors](/wiki/dungeon-items) turn into enchanted books at \`/locksmith\`. Every drop: [Item map](/wiki/item-map).`,
     },
     { type: 'h2', text: 'Commands' },
     {

@@ -1,0 +1,92 @@
+/* The item map of /wiki/item-map (draft). Owner: WIKI WRITER. */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  color: var(--text);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.chip {
+  min-height: 44px;
+  padding: var(--s-2) var(--s-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  background: var(--mat-deepslate-dark);
+  border: var(--bw-thin) solid var(--edge);
+  cursor: pointer;
+}
+
+.chip[aria-pressed='true'] {
+  color: var(--mat-deepslate-dark);
+  background: var(--text);
+}
+
+.chip:focus-visible {
+  outline: var(--bw-thick, 3px) solid var(--focus, #fff);
+  outline-offset: 2px;
+}
+
+.source {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  border: var(--bw-thin) solid var(--edge);
+  background: color-mix(in srgb, var(--mat-deepslate-dark) 70%, transparent);
+}
+
+.sourceHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+
+.sourceName {
+  margin: 0;
+  font-size: var(--fs-lg, 1.25rem);
+}
+
+.tier {
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+}
+
+.how {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--text-dim);
+  max-width: 46.5em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 46.5em;
+}
+
+.recipes {
+  --grid-min: 280px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.recipe {
+  height: 100%;
+}
+
+.look {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin: 0 auto var(--s-3);
+}

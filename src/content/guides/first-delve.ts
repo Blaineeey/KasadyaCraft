@@ -1,37 +1,38 @@
 import type { Guide } from '@/lib/content'
-import { DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, livesFor } from '@/content/wiki/delve-facts'
+import { DELVE_REWARDS, DELVE_RULES, DELVES, livesFor, TOWER } from '@/content/wiki/delve-facts'
 
 /*
- * Sources: KasadyaDelves 1.0.0 (2026-11-26; second delve The Rootbound Foundry since 1.6.0, 2026-12-04), numbers in src/content/wiki/delve-facts.ts:
- * config.yml (players, respawn 10 s, protection 5 s, rejoin 300 s, leave vote 120 s, start countdown 8 s),
- * balance.json/rewards.yml (lives 2 + 3 per player, 3 paid clears a day, vault 180 s), script-A.json (Gloomhold Keep:
- * difficulty, recommended_gear, floor 1 steps and hints, lights.gloom, codex "Start here" and "The Regent"),
- * ui/DungeonMenu.java (Play solo, Party, Quick join), ui/GuideMenu.java, core/vote/LeaveVotes.java.
+ * Sources: KasadyaDelves (The Rootbound Foundry since 1.6.0, 2026-12-04; as fights, quests and escorts since 1.7.0), numbers in
+ * src/content/wiki/delve-facts.ts: config.yml (players, respawn 10 s, protection 5 s, rejoin 300 s, leave vote 120 s, start countdown 8 s),
+ * balance.json/rewards.yml (lives 2 + 3 per player, 3 paid clears a day, vault 180 s), script-C.json (The Rootbound Foundry: difficulty,
+ * recommended_gear, floor 1 steps), the boss Ergeox (plate locks at 75/50/25%, coolant vents 18 s, glowing floor every 9 s), ui/DungeonMenu.java
+ * (Play solo, Party, Quick join), ui/GuideMenu.java, core/vote/LeaveVotes.java. The floor steps are the same as on src/content/wiki/rootbound-foundry.ts.
+ * Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone, so this guide is about The Rootbound Foundry (slug kept: first-delve), and the
+ * Endless Tower (TOWER) is the place to start for a new player.
  */
-const G = DELVES.gloomhold
 const C = DELVES.rootbound
 
 export const firstDelve: Guide = {
   slug: 'first-delve',
   title: 'Your first delve',
-  summary: `Start ${G.name}, follow the glowing floor, keep your Gloom low, share your lives and beat the Regent.`,
-  icon: 'lantern',
+  summary: `Start ${C.name}, follow the glowing floor, help the root keepers, share your lives and wake the mech ${C.boss}.`,
+  icon: 'spawner',
   stage: 'next-steps',
   order: 4,
   minutes: 4,
-  updated: DELVES_CHECKED,
+  updated: '2026-12-28',
   next: 'ranks-and-kits',
-  related: ['delves', 'gloomhold-keep', 'rootbound-foundry', 'commands'],
+  related: ['delves', 'rootbound-foundry', 'endless-tower', 'commands'],
   body: [
     {
       type: 'p',
-      text: `Delves are our newer dungeons: five floors and a boss, alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. Start with **${G.name}** (${G.difficulty}). Leave **${C.name}** (${C.difficulty}) for when you have netherite gear and a party.`,
+      text: `A delve is a dungeon of five floors and a boss, alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. Ours is **${C.name}** (${C.difficulty}): every step is a fight, someone to help, an escort or a warden. New to dungeons? Warm up in [${TOWER.name}](/wiki/${TOWER.slug}) first: its first floors are easy, and it gets harder as you climb.`,
     },
     { type: 'h2', text: 'Before you go' },
     {
       type: 'list',
       items: [
-        `Gear: ${G.gear.charAt(0).toLowerCase()}${G.gear.slice(1)}. One golden apple helps.`,
+        `Gear: ${C.gear.charAt(0).toLowerCase()}${C.gear.slice(1)}. Golden apples help.`,
         `The party shares one pool of lives: ${livesFor(1)} alone, ${DELVE_RULES.livesPerPlayer} more for each extra player.`,
         'You keep your items and XP when you die.',
         'Store legendary weapons first. They are not allowed inside.',
@@ -41,7 +42,11 @@ export const firstDelve: Guide = {
     {
       type: 'steps',
       items: [
-        { title: 'Open the dungeon menu', text: `The command takes you to the Dungeon Master at spawn. Click the NPC, then click **${G.name}** to see its gear, lives and rewards.`, command: '/dungeon' },
+        {
+          title: 'Open the dungeon menu',
+          text: `The command takes you to the Dungeon Master at spawn. Click the NPC, then click **${C.name}** to see its gear, lives and rewards.`,
+          command: '/dungeon',
+        },
         {
           title: 'Pick how to play',
           text: '**Play solo** starts at once. **Party** lets you invite friends with `/dungeon invite <player>`. **Quick join** finds other players.',
@@ -56,26 +61,34 @@ export const firstDelve: Guide = {
     {
       type: 'list',
       items: [
-        'The **boss bar** says what to do. The **action bar** has an arrow to your target and your Gloom.',
+        'The **boss bar** and the sidebar say what to do. The **action bar** has an arrow to your target.',
         'The **glowing floor** leads the way. `/dungeon trail` hides it if you prefer.',
         'Stuck? `/dungeon guide` shows your goal, tips and lives.',
-        'Your first real job: light the brazier in the Four-Pit Hall. Stand still beside it for 3 seconds.',
       ],
     },
-    { type: 'h2', text: 'Gloom in one minute' },
+    { type: 'h2', text: 'Floor 1 in one minute' },
+    {
+      type: 'list',
+      items: [
+        'Someone with a **!** over the head asks for help. Walk up to them, beat the waves they name, then go back to them (now a **?**). They heal you, give you XP, and a chest appears.',
+        'Help Old Wick clear the plaza (2 waves). He gives 100 XP.',
+        'Purge the Root Mound (3 waves), then defeat the Necromancer, the first warden. Its door opens when it falls.',
+        'Help Mira the Smith clear the east hall (2 waves, 120 XP). The bone cache is optional.',
+      ],
+    },
     {
       type: 'p',
-      text: 'Dark rooms raise your Gloom, lit rooms lower it. Every brazier you light makes more of the keep safe. Floor 1 is gentle. From floor 2 on, Gloom 100 calls a Wraith that cannot be killed: get back into the light.',
+      text: 'Later floors bring **escorts**: walk close to the one you escort, and when a **root** grabs them, break it while you fight the wave. Each escort has two save points on the way. Every floor has a warden, a boss from another dungeon, and its chest glows where it falls. The whole route is on [The Rootbound Foundry](/wiki/rootbound-foundry#floor-by-floor).',
     },
     { type: 'h2', text: 'When you fall' },
     {
       type: 'p',
-      text: `You watch for ${DELVE_RULES.respawnSeconds} seconds, then come back at the last landing with ${DELVE_RULES.protectionSeconds} seconds of protection. The party loses one life. When the pool is empty and nobody is standing, the run is over, but you keep what you looted.`,
+      text: `You watch for ${DELVE_RULES.respawnSeconds} seconds, then come back at the last checkpoint with ${DELVE_RULES.protectionSeconds} seconds of protection. The party loses one life. When the pool is empty and nobody is standing, the run is over, but you keep what you looted.`,
     },
-    { type: 'h2', text: 'The Regent and the vault' },
+    { type: 'h2', text: `${C.boss} and the vault` },
     {
       type: 'p',
-      text: `The Regent cannot die while his braziers are out. Light them, carry embers to them, cut away their roots. The floor always warns before it burns. He falls twice, and only the second time counts. Then the vault opens for ${DELVE_REWARDS.vaultMinutes} minutes. Your first clear ever gives ${G.firstClear.points} points, ${G.firstClear.keys} and the trophy **${G.firstClear.trophy}**.`,
+      text: `${C.boss} wakes on the crater floor once the whole party gathers at its cradle. At 75%, 50% and 25% health its plates lock: stand on the coolant vents for 18 seconds to open them. Every 9 seconds the floor glows orange: get off it. Then the vault opens for ${DELVE_REWARDS.vaultMinutes} minutes. Your first clear ever gives ${C.firstClear.points} points, ${C.firstClear.keys} and the trophy **${C.firstClear.trophy}**.`,
     },
     {
       type: 'callout',

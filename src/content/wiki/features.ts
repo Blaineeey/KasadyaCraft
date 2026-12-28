@@ -3,12 +3,12 @@ import type { WikiPage } from '@/lib/content'
 import { CHECKOUT_MODE } from '@/lib/store'
 import { VOTE_REWARD_TEXT, voteSites } from '@/lib/vote'
 import { CHAT_GAME_PRIZE } from './chat-games'
-import { DELVE_RULES, DELVES } from './delve-facts'
+import { DELVE_RULES, DELVES, TOWER } from './delve-facts'
 
 /*
  * Overview of every feature. Facts checked 2026-11-25 against the live Survival
  * and Hub configs (see the per-page files for the exact sources; shared numbers in src/content/facts.ts).
- * The delves section: KasadyaDelves 1.0.0 data, 2026-11-26 (see ./delve-facts.ts).
+ * The delves section: KasadyaDelves data (see ./delve-facts.ts); Gloomhold Keep made way for the Endless Tower (owner 2026-12-28).
  * 2026-11-27: fishing (InfiniteFishing), custom enchants (AdvancedEnchantments), chat (LPC Pro), vote fly time on plots,
  * chat game prize, picture tags and point prices for colours and glow (see ./fishing.ts, ./custom-enchants.ts, ./chat.ts, ./tags.ts).
  * 2026-11-28: ranks are sold only on the web store ("opening soon" while CHECKOUT_MODE is off); Tokens buy crate keys.
@@ -20,9 +20,9 @@ export const features: WikiPage = {
   icon: 'star',
   category: 'basics',
   order: 1,
-  updated: '2026-12-22',
+  updated: '2026-12-28',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
-  related: ['world-and-warps', 'plots', 'guilds', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'rewards', 'faq'],
+  related: ['world-and-warps', 'plots', 'guilds', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'endless-tower', 'rewards', 'faq'],
   body: [
     {
       type: 'p',
@@ -45,7 +45,7 @@ export const features: WikiPage = {
     { type: 'h2', text: 'The Wild' },
     {
       type: 'p',
-      text: '`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and the only protected land is guild land, so mine and explore in the Wild but keep your main base on your plot (or on your [guild](/wiki/guilds)\'s land). See [Worlds and warps](/wiki/world-and-warps).',
+      text: "`/wild` drops you somewhere random in the Wild, a world 10,000 blocks across. PvP is on there and the only protected land is guild land, so mine and explore in the Wild but keep your main base on your plot (or on your [guild](/wiki/guilds)'s land). See [Worlds and warps](/wiki/world-and-warps).",
     },
     { type: 'h2', text: 'Money and trading' },
     {
@@ -84,10 +84,14 @@ export const features: WikiPage = {
       type: 'p',
       text: 'Our first dungeon. Bring up to 5 players, clear 7 rooms, beat the Draedon Disciple and then fight **Draedon** himself. Dungeon loot goes into Chamber Keys for the raid chests, enchanted books, crate keys and a dungeon-only chat tag. Start with [Lab of Horrors](/wiki/dungeon).',
     },
-    { type: 'h2', text: 'The delves' },
+    { type: 'h2', text: 'The delve and the Endless Tower' },
     {
       type: 'p',
-      text: `Two more dungeons, each with five floors and a boss: **${DELVES.gloomhold.name}** (${DELVES.gloomhold.difficulty}), where you bring the light back, and **${DELVES.rootbound.name}** (${DELVES.rootbound.difficulty}), a foundry swallowed by roots where five wardens from our other dungeons guard the old mech. Go alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. The party shares one pool of lives: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} per player. A clear pays points, sometimes a crate key or special gear. Start at the Dungeon Master at spawn (\`/dungeon\` takes you there) and read [Delves](/wiki/delves).`,
+      text: `**${DELVES.rootbound.name}** (${DELVES.rootbound.difficulty}) is our delve: five floors and a boss, a foundry swallowed by roots where five wardens from our other dungeons guard the old mech. Go alone or with up to ${DELVE_RULES.maxPlayers - 1} friends. The party shares one pool of lives: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} per player. A clear pays points, sometimes a crate key or a Recipe Scroll. Read [Delves](/wiki/delves).`,
+    },
+    {
+      type: 'p',
+      text: `**[${TOWER.name}](/wiki/${TOWER.slug})** has no top: floor after floor, each harder than the last, with a boss on every ${TOWER.bossEvery}th floor and a checkpoint on every ${TOWER.checkpointEvery}th. Climb alone or with any number of friends. Start both at the Dungeon Master at spawn (\`/dungeon\` takes you there).`,
     },
     { type: 'h2', text: 'Crates, spawners and legendary weapons' },
     {

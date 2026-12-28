@@ -7,12 +7,12 @@ import {
   DELVES,
   DELVES_CHECKED,
   FOUNDRY_LOOT,
-  GLOOMHOLD_XP,
   keyChanceText,
   livesFor,
+  TOWER,
   vaultText,
 } from './delve-facts'
-import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
+import { PET_EGG_LINE, eggOdds } from '@/content/facts'
 
 /*
  * Sources (read-only, 2026-11-26): KasadyaDelves 1.0.0 resources and code, numbers in ./delve-facts.ts. 2026-12-05 (1.8.0): the chests,
@@ -38,8 +38,10 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  *   core/listen/RulesListener ("Your inventory is full: the item is kept for you. Use /dungeon claim.")
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. solo, create, quick, start, join, list and open only work next to the Dungeon Master.
+ * - Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is removed with its loot; the Endless Tower (./endless-tower.ts) takes its place in the
+ *   Dungeon Master's menu. The special gear roll gives Recipe Scrolls and an Armor Pattern (DELVES.rootbound.special); the old special gear
+ *   (Foundry Cleaver, Rootwarden Plate, Mechbreaker Bow and Gloomhold's) no longer drops, players keep what they have.
  */
-const G = DELVES.gloomhold
 const C = DELVES.rootbound
 const R = DELVE_REWARDS
 const pct = (n: number) => `${n}%`
@@ -48,7 +50,7 @@ export const delves: WikiPage = {
   slug: 'delves',
   title: 'Delves',
   summary:
-    'Gloomhold Keep and The Rootbound Foundry, our two delves for 1 to 5 players: how to start, shared lives, the on-screen guide, chests and mimics, rewards and the rules inside.',
+    'The Rootbound Foundry, our delve for 1 to 5 players: how to start, shared lives, the on-screen guide, chests and mimics, rewards and the rules inside. Gloomhold Keep made way for the Endless Tower.',
   icon: 'boss',
   category: 'dungeon',
   order: 3,
@@ -56,8 +58,6 @@ export const delves: WikiPage = {
   keywords: [
     'delve',
     'delves',
-    'gloomhold',
-    'gloomhold keep',
     'rootbound',
     'rootbound foundry',
     '/dungeon',
@@ -74,38 +74,42 @@ export const delves: WikiPage = {
     'omen',
     'points',
     'special gear',
+    'recipe scroll',
+    'armor pattern',
+    'gloomhold',
+    'endless tower',
     'bedrock',
   ],
-  related: ['gloomhold-keep', 'rootbound-foundry', 'dungeon', 'commands'],
+  related: ['rootbound-foundry', 'endless-tower', 'dungeon', 'commands'],
   body: [
     {
       type: 'p',
-      text: 'Delves are our newer dungeons. Each has five floors and a boss, and every floor teaches you one idea. Go alone or bring up to 4 friends, on Java or Bedrock. The game shows you the way at every step.',
+      text: `A delve is a dungeon of five floors and a boss, and every floor teaches you one idea. Go alone or bring up to 4 friends, on Java or Bedrock. The game shows you the way at every step. Our delve is **${C.name}** (${C.difficulty}).`,
     },
     {
       type: 'callout',
       tone: 'info',
-      text: 'The Dungeon Master at spawn opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), Gloomhold Keep, The Rootbound Foundry and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins). `/dungeon` takes you there.',
+      title: 'Gloomhold Keep made way for the Endless Tower',
+      text: `Gloomhold Keep is gone. In its place the Dungeon Master opens [${TOWER.name}](/wiki/${TOWER.slug}): floor after floor, each harder than the last, for any number of players. The Dungeon Master at spawn opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), ${C.name}, the Endless Tower and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins). \`/dungeon\` takes you there.`,
     },
     {
       type: 'table',
-      caption: 'The two delves',
-      head: ['What', G.name, C.name],
+      caption: C.name,
+      head: ['What', 'Details'],
       rows: [
-        ['Difficulty', G.difficulty, C.difficulty],
-        ['In short', G.about, C.about],
-        ['The twist', 'The Gloom meter: dark rooms raise it, light lowers it', 'Five wardens: a boss from another dungeon on every floor'],
-        ['Boss', G.boss, C.boss],
-        ['Recommended gear', G.gear, C.gear],
-        ['Par time', `${G.par.solo} min alone, ${G.par.party} min together`, `${C.par.solo} min alone, ${C.par.party} min together`],
-        ['Time limit', `${G.timeLimitMinutes} minutes`, `${C.timeLimitMinutes} minutes`],
-        ['Points per clear', `${G.points} (rank B)`, `${C.points} (rank B)`],
-        ['Full guide', `[${G.name}](/wiki/${G.slug})`, `[${C.name}](/wiki/${C.slug})`],
+        ['Difficulty', C.difficulty],
+        ['In short', C.about],
+        ['The twist', 'Five wardens: a boss from another dungeon on every floor'],
+        ['Boss', C.boss],
+        ['Recommended gear', C.gear],
+        ['Par time', `${C.par.solo} min alone, ${C.par.party} min together`],
+        ['Points per clear', `${C.points} (rank B)`],
+        ['Full guide', `[${C.name}](/wiki/${C.slug})`],
       ],
     },
     {
       type: 'table',
-      caption: 'Quick facts (both delves)',
+      caption: 'Quick facts',
       head: ['What', 'Details'],
       rows: [
         ['Players', `1 to ${DELVE_RULES.maxPlayers}, Java and Bedrock`],
@@ -113,8 +117,11 @@ export const delves: WikiPage = {
           'Cost to enter',
           `Free. ${DELVE_RULES.startsPerDay === 0 ? 'No daily limit' : `Up to ${DELVE_RULES.startsPerDay} starts a day`}, but after a run you wait ${DELVE_RULES.runCooldownMinutes} minutes before the next.`,
         ],
-        ['Time limit', `${G.timeLimitMinutes} minutes in ${G.name}, ${C.timeLimitMinutes} in ${C.name}`],
-        ['Lives', `One pool for the party: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} for each player (${livesFor(1)} alone, ${livesFor(5)} for five)`],
+        ['Time limit', `${C.timeLimitMinutes} minutes`],
+        [
+          'Lives',
+          `One pool for the party: ${DELVE_RULES.livesBase}, plus ${DELVE_RULES.livesPerPlayer} for each player (${livesFor(1)} alone, ${livesFor(5)} for five)`,
+        ],
         [
           'If you die',
           `You watch for ${DELVE_RULES.respawnSeconds} seconds, then come back at the last landing with ${DELVE_RULES.protectionSeconds} seconds of protection. You keep your items and XP.`,
@@ -129,7 +136,7 @@ export const delves: WikiPage = {
       items: [
         {
           title: 'Open the dungeon menu',
-          text: 'Type it anywhere in Survival to go to the Dungeon Master at spawn, then click the NPC. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click Gloomhold Keep or The Rootbound Foundry to see its gear, lives, rewards and your own results. The same menu opens the Codex of every dungeon and the Dungeon Merchant.',
+          text: 'Type it anywhere in Survival to go to the Dungeon Master at spawn, then click the NPC. Every card shows a **Today** block: how many paid clears and supply chests you have used today (filled boxes, like ■■□ 2/3) and the points of your next clear. Click The Rootbound Foundry to see its gear, lives, rewards and your own results. The same menu opens the Codex of every dungeon and the Dungeon Merchant.',
           command: '/dungeon',
         },
         {
@@ -138,7 +145,7 @@ export const delves: WikiPage = {
         },
         {
           title: 'Invite your friends',
-          text: 'They accept with `/dungeon accept`, or from the invitation in the Dungeon Master\'s menu. `/dungeon open` (next to the Dungeon Master) lets anyone join from **Open parties**.',
+          text: "They accept with `/dungeon accept`, or from the invitation in the Dungeon Master's menu. `/dungeon open` (next to the Dungeon Master) lets anyone join from **Open parties**.",
           command: '/dungeon invite <player>',
         },
         {
@@ -166,10 +173,10 @@ export const delves: WikiPage = {
       items: [
         '**Sidebar**: the dungeon and its difficulty, the floor, your goal and how far along it is, the open bonus room, the time and the time limit, the lives left, the omen, your kills and the party size.',
         '**Boss bar**: your goal right now, and how far along you are.',
-        '**Action bar**: an arrow that points to your next target, and in Gloomhold Keep your Gloom number.',
+        '**Action bar**: an arrow that points to your next target.',
         '**Glowing floor**: a trail of light blocks that leads to the next target. `/dungeon trail` hides it or shows it again, just for you.',
         '**Guide menu** (`/dungeon guide`, or `/dungeon` inside a run): your goal, the steps of this floor, tips, the omen of the run, your lives, the trail switch, the codex and a Leave button. Optional rooms have a **Lead me there** button.',
-        '**Codex** (`/dungeon codex`, or `/codex` inside): the monsters, dangers and boss of each delve. It works outside a run too.',
+        '**Codex** (`/dungeon codex`, or `/codex` inside): the monsters, dangers and boss of the delve. It works outside a run too.',
       ],
     },
     {
@@ -201,36 +208,36 @@ export const delves: WikiPage = {
     { type: 'h2', text: 'Omens' },
     {
       type: 'p',
-      text: 'Every run draws one omen. A good omen just helps. A bad one comes with a gift, often one more life. The Guide menu shows the omen of your run. The omens of each delve are on its own page.',
+      text: `Every run draws one omen. A good omen just helps. A bad one comes with a gift, often one more life. The Guide menu shows the omen of your run. The omens are on [${C.name}](/wiki/${C.slug}#omens).`,
     },
     { type: 'h2', text: 'Chests and mimics' },
     {
       type: 'list',
       items: [
-        `Each floor has its own chests, in new spots every run (${G.name}: ${G.chestsPerFloor.join(', ')} per floor; ${C.name}: ${C.chestsPerFloor.join(', ')}). Each run also hides one secret chest. ${G.name} adds one dark chest in a far wing. In ${C.name} the optional rooms can add more, and each of the five wardens leaves a chest when it falls.`,
+        `Each floor has its own chests, in new spots every run (${C.chestsPerFloor.join(', ')} per floor). Each run also hides one secret chest. The optional rooms can add more, and each of the five wardens leaves a chest when it falls.`,
         'Every player gets their own loot from each chest. Nobody can take yours.',
-        `A chest opens once the main job of its floor is done (in ${G.name}: once its room is lit). The chat tells you when.`,
+        'A chest opens once the main job of its floor is done. The chat tells you when.',
         `Unopened chests sparkle and chime softly when you are within ${R.chestHintBlocks} blocks.`,
-        `Every **mini boss** leaves a chest **where it falls**: the Barrack Reaver and the Court Bulwark in ${G.name}, the five wardens in ${C.name}. It glows through walls until you have opened it, and it is open at once.`,
+        'Every **warden** leaves a chest **where it falls**. It glows through walls until you have opened it, and it is open at once.',
         `Each chest gives ${R.chestRollsMin} or ${R.chestRollsMax} items. Higher floors have better odds, and the secret chest the best.`,
-        `You can loot **${R.chestsPerDay} chests a day**, both delves together. After that, chests are empty for you until midnight (Philippine time). Failed runs count too.`,
+        `You can loot **${R.chestsPerDay} chests a day**. After that, chests are empty for you until midnight (Philippine time). Failed runs count too.`,
       ],
     },
     {
       type: 'callout',
       tone: 'warn',
       title: 'Some chests bite',
-      text: `${pct(G.mimicPercent)} of the chests in ${G.name} and ${pct(C.mimicPercent)} in ${C.name} are mimics. Never on the first floor, and the first chest of a run is always real. A mimic's lid creaks now and then while you stand close. Kill it and everyone nearby gets its loot plus one bonus roll.`,
+      text: `${pct(C.mimicPercent)} of the chests are mimics. Never on the first floor, and the first chest of a run is always real. A mimic's lid creaks now and then while you stand close. Kill it and everyone nearby gets its loot plus one bonus roll.`,
     },
     {
       type: 'table',
-      caption: 'What a chest can hold',
-      head: ['Tier', G.name, `${C.name} (only dungeon items)`],
+      caption: 'What a chest can hold (only dungeon items)',
+      head: ['Tier', 'Items'],
       rows: [
-        ['Common', 'Bread, cooked beef, arrows, coal, iron ingots, gold ingots, redstone, lapis lazuli, bones', FOUNDRY_LOOT.common],
-        ['Uncommon', 'Golden carrots, emeralds, quartz, amethyst shards, obsidian, bottles o’ enchanting, spectral arrows, a Potion of Healing', FOUNDRY_LOOT.uncommon],
-        ['Rare', `A diamond, a golden apple, a name tag or an enchanted book: ${G.books}`, FOUNDRY_LOOT.rare],
-        ['On top, every chest and mimic', '1 to 3 Bronze Dungeon Coins (50%), a Silver Dungeon Coin (6%)', FOUNDRY_LOOT.onTop],
+        ['Common', FOUNDRY_LOOT.common],
+        ['Uncommon', FOUNDRY_LOOT.uncommon],
+        ['Rare', FOUNDRY_LOOT.rare],
+        ['On top, every chest and mimic', FOUNDRY_LOOT.onTop],
       ],
     },
     {
@@ -245,40 +252,36 @@ export const delves: WikiPage = {
         ['Floor 5', '57%', '33%', '10%'],
         ['Secret chest', '40%', '45%', '15%'],
         ['Vault roll', '45%', '43%', '12%'],
-        ['Mini boss chest (both delves)', pct(FOUNDRY_LOOT.wardenOdds.common), pct(FOUNDRY_LOOT.wardenOdds.uncommon), pct(FOUNDRY_LOOT.wardenOdds.rare)],
+        ['Warden chest', pct(FOUNDRY_LOOT.wardenOdds.common), pct(FOUNDRY_LOOT.wardenOdds.uncommon), pct(FOUNDRY_LOOT.wardenOdds.rare)],
       ],
     },
     { type: 'h2', text: 'Rewards' },
     {
       type: 'p',
-      text: `Beat the boss and the vault opens for **${R.vaultMinutes} minutes**. Points, crate keys, special gear and the vault come with a **paid clear**: you get **${R.paidClearsPerDay} paid clears a day**, both delves together. After that a clear still gives you a rank, your best time and chest loot. The Today block in the Dungeon Master's menu shows how many you have left; when they are used up it says **Points used up** and the next clear gives no points (rank and leaderboard only).`,
+      text: `Beat the boss and the vault opens for **${R.vaultMinutes} minutes**. Points, crate keys, special gear and the vault come with a **paid clear**: you get **${R.paidClearsPerDay} paid clears a day**. After that a clear still gives you a rank, your best time and chest loot. The Today block in the Dungeon Master's menu shows how many you have left; when they are used up it says **Points used up** and the next clear gives no points (rank and leaderboard only).`,
     },
     {
       type: 'table',
       caption: 'Paid clear rewards (per player)',
-      head: ['What', G.name, C.name],
+      head: ['What', 'Reward'],
       rows: [
-        ['Points (rank B)', String(G.points), String(C.points)],
-        ['First clear of the day', `+${R.firstOfDay} points`, `+${R.firstOfDay} points`],
-        [
-          'First clear ever',
-          `${G.firstClear.points} points, ${G.firstClear.keys} and the trophy {{${G.firstClear.trophyPicture}}} **${G.firstClear.trophy}**`,
-          `${C.firstClear.points} points, ${C.firstClear.keys} and the trophy {{${C.firstClear.trophyPicture}}} **${C.firstClear.trophy}**`,
-        ],
-        ['Vault', vaultText(G), vaultText(C)],
-        ['Crate key (one roll, at most one key)', keyChanceText(G), keyChanceText(C)],
-        ['Special gear', `${G.specialChance}% chance`, `${C.specialChance}% chance`],
-        ['{{pet-egg}} Pet Egg', `Always one: ${eggOdds(BOSS_EGG)}`, `Always one: ${eggOdds(FOUNDRY_LOOT.petEgg)}`],
+        ['Points (rank B)', String(C.points)],
+        ['First clear of the day', `+${R.firstOfDay} points`],
+        ['First clear ever', `${C.firstClear.points} points, ${C.firstClear.keys} and the trophy {{${C.firstClear.trophyPicture}}} **${C.firstClear.trophy}**`],
+        ['Vault', vaultText(C)],
+        ['Crate key (one roll, at most one key)', keyChanceText(C)],
+        ['Special gear (a Recipe Scroll or Armor Pattern)', `${C.specialChance}% chance`],
+        ['{{pet-egg}} Pet Egg', `Always one: ${eggOdds(FOUNDRY_LOOT.petEgg)}`],
       ],
     },
     {
       type: 'p',
-      text: 'The first-clear-of-the-day bonus counts once per delve per day. Days end at midnight Philippine time. Rewards that do not fit in your inventory wait for you: type `/dungeon claim`.',
+      text: 'The first-clear-of-the-day bonus counts once a day. Days end at midnight Philippine time. Rewards that do not fit in your inventory wait for you: type `/dungeon claim`.',
     },
     { type: 'p', text: PET_EGG_LINE },
     {
       type: 'p',
-      text: `In both delves every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks (${GLOOMHOLD_XP.monster} for a monster, ${GLOOMHOLD_XP.elite} for an elite), and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. In ${C.name} kills also drop dungeon items for the one who kills. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,
+      text: `Every kill gives XP to everyone within ${FOUNDRY_LOOT.xpRangeBlocks} blocks (${FOUNDRY_LOOT.kills[0][1]} for a troop, ${FOUNDRY_LOOT.kills[1][1]} for an elite), and the boss gives ${FOUNDRY_LOOT.bossXp.toLocaleString('en-US')} XP to everyone alive in the run. Kills also drop dungeon items for the one who kills. See [The Rootbound Foundry](/wiki/rootbound-foundry#rewards).`,
     },
     { type: 'h3', text: 'Rank' },
     {
@@ -296,27 +299,31 @@ export const delves: WikiPage = {
     },
     {
       type: 'p',
-      text: `S from ${R.rankFrom.S}, A from ${R.rankFrom.A}, B from ${R.rankFrom.B}, below that C. Rank S also gives ${R.vaultRankSExtraRolls} more vault roll and a better chance at special gear: ${G.specialChance + R.uniqueRankSBonusPercent}% instead of ${G.specialChance}% in ${G.name}, ${C.specialChance + R.uniqueRankSBonusPercent}% instead of ${C.specialChance}% in ${C.name}.`,
+      text: `S from ${R.rankFrom.S}, A from ${R.rankFrom.A}, B from ${R.rankFrom.B}, below that C. Rank S also gives ${R.vaultRankSExtraRolls} more vault roll and a better chance at special gear: ${C.specialChance + R.uniqueRankSBonusPercent}% instead of ${C.specialChance}%.`,
     },
     {
       type: 'table',
       caption: 'Points per paid clear by rank (before the first-clear bonuses)',
-      head: ['Rank', G.name, C.name],
-      rows: (['S', 'A', 'B', 'C'] as const).map((r) => [r, String(clearPoints(G.points, r)), String(clearPoints(C.points, r))]),
+      head: ['Rank', 'Points'],
+      rows: (['S', 'A', 'B', 'C'] as const).map((r) => [r, String(clearPoints(C.points, r))]),
     },
     { type: 'h3', text: 'Special gear' },
     {
+      type: 'p',
+      text: 'Since the dungeon loot rework the special gear roll gives a **Recipe Scroll** or an **Armor Pattern**. Take it to the [Dungeon Merchant](/wiki/dungeon-merchant) with the materials and Dungeon Coins it asks for, and it becomes the weapon or a piece of the armor. The scroll is used up. The old special gear no longer drops, but what you already have stays yours.',
+    },
+    {
       type: 'slots',
       title: 'Special gear',
-      label: 'Special gear from the delves',
+      label: 'Special gear from the delve',
       columns: 8,
       items: [
         ...DELVE_LIST.flatMap((d) =>
           d.special.map((s) => ({
             label: s.name,
             item: s.picture,
-            rarity: 'epic' as const,
-            lines: [s.item, { text: 'Cannot be sold to the shop', color: 'dark-gray' as const }, { text: d.name, color: 'dark-gray' as const }],
+            rarity: 'rare' as const,
+            lines: [s.item, { text: d.name, color: 'dark-gray' as const }],
           })),
         ),
         ...DELVE_LIST.map((d) => ({
@@ -329,15 +336,14 @@ export const delves: WikiPage = {
     },
     {
       type: 'table',
-      head: ['Item', 'Delve', 'What it is'],
-      rows: DELVE_LIST.flatMap((d) => d.special.map((s) => [`{{${s.picture}}} **${s.name}**`, d.name, s.item])),
+      head: ['Item', 'What it does'],
+      rows: DELVE_LIST.flatMap((d) => d.special.map((s) => [`{{${s.picture}}} **${s.name}**`, s.item])),
     },
     {
       type: 'list',
       items: [
-        'Pieces you do not own yet come first.',
-        `No luck for ${R.uniquePity - 1} paid clears of a delve in a row? The ${R.uniquePity}th gives you a piece for sure.`,
-        'Special gear cannot be sold to the shop. Your items wait in the vault: open a chest there.',
+        `No luck for ${R.uniquePity - 1} paid clears in a row? The ${R.uniquePity}th gives you one for sure.`,
+        'Your items wait in the vault: open a chest there.',
       ],
     },
     { type: 'h3', text: 'Who gets paid' },
