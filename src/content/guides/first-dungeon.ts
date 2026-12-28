@@ -1,5 +1,5 @@
 import type { Guide } from '@/lib/content'
-import { CHECKED, DUNGEON } from './facts'
+import { CHAMBER_KEYS, DUNGEON } from './facts'
 
 /*
  * Sources: MythicDungeons groups/LabOfHorrors/general.yml (1-5 players, no cost, no cooldown, keep inventory
@@ -13,6 +13,8 @@ import { CHECKED, DUNGEON } from './facts'
  * KasadyaDelves 1.0.0 (2026-11-26): typed /dungeon opens the Dungeons menu first; its Lab of Horrors button opens Main.yml.
  * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  * by clicking the NPC. /dungeon lab and /dungeon start only work next to the Dungeon Master.
+ * Dungeon loot rework (owner 2026-12-28, the item map src/content/item-map.ts mapRaidChests): keys 24 / 40 / 64 Key Fragments at the Keys
+ * tab of the Dungeon Merchant (CHAMBER_KEYS), the Star chest 4 items, each chest its own loot.
  */
 export const firstDungeon: Guide = {
   slug: 'first-dungeon',
@@ -22,7 +24,7 @@ export const firstDungeon: Guide = {
   stage: 'next-steps',
   order: 3,
   minutes: 7,
-  updated: CHECKED,
+  updated: '2026-12-28',
   next: 'first-delve',
   related: ['dungeon', 'delves', 'commands', 'features'],
   body: [
@@ -45,10 +47,24 @@ export const firstDungeon: Guide = {
     {
       type: 'steps',
       items: [
-        { title: 'Go to the dungeon hall', text: 'It is at spawn. `/dungeon` takes you there too. Say hi to the Dungeon Guard on the way in.', command: '/warp dungeon' },
-        { title: 'Open the Lab page', text: 'Click the Dungeon Master and then **Lab of Horrors**, or type `/dungeon lab` next to the Dungeon Master. Click **Play solo** to go in after a short countdown, or **Party** to make a party.', command: '/dungeon lab' },
-        { title: 'Bring your friends', text: 'Type `/dungeon invite <name>`; your friend clicks **Accept an invite** on the Lab page. No friends online? **Quick join** puts you in an open Lab party, or opens one.' },
-        { title: 'Start and meet at the gate', text: 'The leader clicks Start (or types `/dungeon start`). Your party gets its own copy of the lab, so no other run gets in your way. Inside, the whole party stands at the lab gate together to open it.' },
+        {
+          title: 'Go to the dungeon hall',
+          text: 'It is at spawn. `/dungeon` takes you there too. Say hi to the Dungeon Guard on the way in.',
+          command: '/warp dungeon',
+        },
+        {
+          title: 'Open the Lab page',
+          text: 'Click the Dungeon Master and then **Lab of Horrors**, or type `/dungeon lab` next to the Dungeon Master. Click **Play solo** to go in after a short countdown, or **Party** to make a party.',
+          command: '/dungeon lab',
+        },
+        {
+          title: 'Bring your friends',
+          text: 'Type `/dungeon invite <name>`; your friend clicks **Accept an invite** on the Lab page. No friends online? **Quick join** puts you in an open Lab party, or opens one.',
+        },
+        {
+          title: 'Start and meet at the gate',
+          text: 'The leader clicks Start (or types `/dungeon start`). Your party gets its own copy of the lab, so no other run gets in your way. Inside, the whole party stands at the lab gate together to open it.',
+        },
       ],
     },
     {
@@ -94,27 +110,35 @@ export const firstDungeon: Guide = {
     },
     {
       type: 'p',
-      text: `When Draedon falls, you go back to the rewards room for **${DUNGEON.rewardRoomMinutes} minutes**. Its three **Raid Chests** only open with a Chamber Key. Click the matching chest with the key in your inventory. No key yet? \`/locksmith\` works inside the lab too. The key is used up, and each player opens one chest per boss kill.`,
+      text: `When Draedon falls, you go back to the rewards room for **${DUNGEON.rewardRoomMinutes} minutes**. Its three **Raid Chests** only open with a Chamber Key. Click the matching chest with the key in your inventory. The key is used up, and each player opens one chest per boss kill.`,
     },
     {
       type: 'table',
       caption: 'Raid chests',
       head: ['Raid chest', 'Items', 'What can be inside'],
       rows: [
-        ['Diamond', '2', 'Mostly Lab Samples, plus Cobalt, Mithril, Raw Hextech, common and rare books'],
-        ['Emerald', '3', 'Mostly Lab Samples, plus Cobalt, Mithril, Warden Ingots, Raw Hextech, books up to legendary, a rare Hextech Crystal'],
-        ['Star', '3', 'Mostly Lab Samples, plus Cobalt, Mithril, Soulsteel and Warden Ingots, Raw Hextech, books up to fabled, Hextech Crystal'],
+        ['Diamond', String(CHAMBER_KEYS[0].items), 'Lab Samples, Cobalt, Mithril, Raw Hextech, Silver Coins, common and rare books, a White Scroll'],
+        [
+          'Emerald',
+          String(CHAMBER_KEYS[1].items),
+          'Lab Samples, Cobalt, Mithril, Warden Ingots, Raw Hextech, a Gold Coin, rare and legendary books, enchantment books, a White Scroll, a rare Hextech Crystal or Recipe Scroll',
+        ],
+        [
+          'Star',
+          String(CHAMBER_KEYS[2].items),
+          'The best: Lab Samples, Soulsteel and Warden Ingots, Raw Hextech, Gold Coins, legendary and fabled books, enchantment books, scrolls, Hextech Crystals and the best Recipe Scroll odds',
+        ],
       ],
     },
     { type: 'h2', text: 'Getting Chamber Keys' },
     {
       type: 'p',
-      text: 'Keys come from the **Dungeon Merchant** at `/warp dungeon`: each one costs **64 Key Fragments**. The supply chests of the lab are full of fragments, and the monsters of Mossfall Ruins drop them too. `/dungeontrader` shows every trade from anywhere.',
+      text: `Keys come from the Keys tab of the **Dungeon Merchant** at \`/warp dungeon\`: ${CHAMBER_KEYS.map((k) => `a ${k.name.replace(' Chamber Key', '')} key costs **${k.recipe[0].count} Key Fragments**`).join(', ')}. The supply chests of the lab are full of fragments, and The Rootbound Foundry and the monsters of Mossfall Ruins drop them too. \`/dungeontrader\` shows every trade from anywhere.`,
     },
     { type: 'h3', text: 'Which key first?' },
     {
       type: 'p',
-      text: 'All three cost the same, so save up for the **Star** key: its chest holds 3 items and the best loot. The Diamond chest holds only 2. Monsters and chests also drop **Dungeon Coins**: see [Dungeon Merchant and drops](/wiki/dungeon-merchant).',
+      text: `The Diamond key is the quickest to get, and its chest holds ${CHAMBER_KEYS[0].items} items. Save up for the **Star** key when you can: its chest holds ${CHAMBER_KEYS[2].items} items and the best loot. Monsters and chests also drop **Dungeon Coins**: see [Dungeon Merchant and drops](/wiki/dungeon-merchant).`,
     },
     {
       type: 'callout',

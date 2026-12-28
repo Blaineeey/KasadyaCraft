@@ -17,6 +17,8 @@ import type { WikiPage } from '@/lib/content'
  * - Guild land (2026-12-09): KasadyaGuild 1.1.0, chunks in world only: first 3x3 chunks $3,000,000, then 1 chunk next to it $333,333 (see ./guilds.ts)
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC, and delves / Mossfall Ruins are started only next to the Dungeon Master.
+ * - Endless Tower row (2026-12-28, Gloomhold Keep is gone): KasadyaDelves 1.15.0 TowerGuard keeps inventory and XP on death; DungeonCommands:
+ *   /dungeon tower works from spawn or the Wild, no Dungeon Master needed (see ./delve-facts.ts TOWER).
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -25,7 +27,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-22',
+  updated: '2026-12-28',
   keywords: [
     '/warp',
     '/warps',
@@ -74,7 +76,13 @@ export const worldAndWarps: WikiPage = {
       caption: 'Survival worlds at a glance',
       head: ['World', 'Get there', 'Size', 'Keep inventory', 'What it is for'],
       rows: [
-        ['Spawn', '`/spawn`', '250 blocks across', 'On', 'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.'],
+        [
+          'Spawn',
+          '`/spawn`',
+          '250 blocks across',
+          'On',
+          'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.',
+        ],
         ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
         ['Duel arena', '`/warp duel`', 'At spawn', 'On', 'One-on-one duels through the Referee. See [Duels](#duels).'],
         ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild land is protected.'],
@@ -83,8 +91,27 @@ export const worldAndWarps: WikiPage = {
         ['Plot world', '`/plot home`', 'No border', 'Off', 'Your protected base. See [Plots](/wiki/plots).'],
         ['Shopping Mall', '`/warp mall`', '40 stalls', 'On', 'Player shops. See [Player shops](/wiki/player-shops).'],
         ['Lab of Horrors', '`/warp dungeon`', 'Instanced', 'On during a run', 'Our first dungeon. See [Lab of Horrors](/wiki/dungeon).'],
-        ['Delves', '`/dungeon`', 'Instanced', 'On during a run', 'Gloomhold Keep and The Rootbound Foundry. `/dungeon` takes you to the Dungeon Master at spawn; click the NPC to start one. See [Delves](/wiki/delves).'],
-        ['Mossfall Ruins', '`/dungeon`, then the Dungeon Master', 'One shared map', 'Off', 'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).'],
+        [
+          'Delves',
+          '`/dungeon`',
+          'Instanced',
+          'On during a run',
+          'The Rootbound Foundry. `/dungeon` takes you to the Dungeon Master at spawn; click the NPC to start it. See [Delves](/wiki/delves).',
+        ],
+        [
+          'Endless Tower',
+          '`/dungeon tower`',
+          'Instanced',
+          'On during a run',
+          'Floor after floor, alone or with your party. See [The Endless Tower](/wiki/endless-tower).',
+        ],
+        [
+          'Mossfall Ruins',
+          '`/dungeon`, then the Dungeon Master',
+          'One shared map',
+          'Off',
+          'Open PvP dungeon: farm monsters, bosses and Key Fragments. Leave only from a safe spot. See [Mossfall Ruins](/wiki/mossfall-ruins).',
+        ],
       ],
     },
     {
@@ -116,7 +143,11 @@ export const worldAndWarps: WikiPage = {
         { command: '/warp dungeon', description: 'Entrance to the Lab of Horrors.' },
         { command: '/warp pvp', description: 'The PvP field. You keep your items if you die.' },
         { command: '/warp duel', description: 'The duel arena, the Referee and the duel leaderboards. You keep your items.' },
-        { command: '/warp dummies', description: 'Training dummies: make a dummy a player or a mob (zombie, skeleton, spider, enderman, blaze or cow), pick its armor and see your damage for 60 seconds, custom enchants included.' },
+        {
+          command: '/warp dummies',
+          description:
+            'Training dummies: make a dummy a player or a mob (zombie, skeleton, spider, enderman, blaze or cow), pick its armor and see your damage for 60 seconds, custom enchants included.',
+        },
         { command: '/warp leaderboards', description: 'The leaderboards: dungeons, kills, money, playtime, points, Tokens and deaths.' },
         { command: '/warp fish', description: 'The fishing spot at spawn.' },
       ],
@@ -134,7 +165,10 @@ export const worldAndWarps: WikiPage = {
       rows: [
         ['Highest Wins', 'Duels won in total.'],
         ['Highest Winstreak', 'Most duels won in a row. A loss ends your streak, but your best one stays on the board. A draw changes nothing.'],
-        ['Top Duel Players', 'Win rate together with how many duels you played. One win out of one duel is 100%, but it ranks below someone who won 10 out of 11.'],
+        [
+          'Top Duel Players',
+          'Win rate together with how many duels you played. One win out of one duel is 100%, but it ranks below someone who won 10 out of 11.',
+        ],
       ],
     },
     { type: 'h2', text: 'Homes' },
@@ -179,7 +213,7 @@ export const worldAndWarps: WikiPage = {
     {
       type: 'list',
       items: [
-        'In the Wild only guild land is protected. Anything else you build there can be broken, so keep your main base on your plot or on your [guild](/wiki/guilds)\'s land.',
+        "In the Wild only guild land is protected. Anything else you build there can be broken, so keep your main base on your plot or on your [guild](/wiki/guilds)'s land.",
         'Hitting a player or being hit by one puts you in combat for 10 seconds. While in combat you cannot use commands (messages still work), fly, use an elytra or run into a safe zone, and logging out kills you.',
         'You are never kicked for being AFK. After 5 minutes you are just marked as AFK.',
         'The Wild is big. Note your coordinates (F3) before you leave a good spot, or set a home there.',

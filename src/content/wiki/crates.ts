@@ -34,6 +34,8 @@ import { voteRewards } from '@/lib/vote'
  * - 2026-12-24 KasadyaWings 1.0.0 (LIVE 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; owner: "a special slot ... only for the wings ... /wings /unwings"):
  *   wings in the wing slot are only a look (no armour points), so a real helmet can be worn with them. Bedrock players see the
  *   wings of others as an off-hand item (1.0.1+, was the helmet look) and do not see their own.
+ * - 2026-12-28 dungeon loot rework (owner: "protect the cosmetics"): AE item breaking ON, KasadyaEnchant 1.5.0 Protect.java cancels the
+ *   destroy of crate cosmetics (config never-break: the cosmetic set id prefixes), so they never break from a failed book.
  */
 export const crates: WikiPage = {
   slug: 'crates',
@@ -42,7 +44,7 @@ export const crates: WikiPage = {
   icon: 'key',
   category: 'features',
   order: 5,
-  updated: '2026-12-22',
+  updated: '2026-12-28',
   keywords: [
     '/warp crates',
     '/keys',
@@ -77,7 +79,10 @@ export const crates: WikiPage = {
     },
     { type: 'h2', text: 'Getting keys' },
     { type: 'h2', text: 'Vote crate' },
-    { type: 'p', text: 'A grab bag of diamond gear, extra keys and Fly Vouchers, with a small shot at a Totem, an Enchanted Golden Apple or a 1 hour Fly Voucher.' },
+    {
+      type: 'p',
+      text: 'A grab bag of diamond gear, extra keys and Fly Vouchers, with a small shot at a Totem, an Enchanted Golden Apple or a 1 hour Fly Voucher.',
+    },
     {
       type: 'p',
       text: `Every vote gives you **${voteRewards.keysPerVote} Vote key**. The links are in \`/vote\` and on the [vote page](/vote).`,
@@ -87,13 +92,25 @@ export const crates: WikiPage = {
       caption: 'Vote crate rewards',
       head: ['Reward', 'Rarity', 'Chance'],
       rows: [
-        ['{{totem-of-undying}} {{enchanted-golden-apple}} {{fly-voucher}} A Totem of Undying, an Enchanted Golden Apple or a 1 hour Fly Voucher', 'Legendary', 'about 3% each'],
+        [
+          '{{totem-of-undying}} {{enchanted-golden-apple}} {{fly-voucher}} A Totem of Undying, an Enchanted Golden Apple or a 1 hour Fly Voucher',
+          'Legendary',
+          'about 3% each',
+        ],
         ['{{fly-voucher}} 15 minute Fly Voucher', 'Uncommon', '10%'],
         ['{{fly-voucher}} 30 minute Fly Voucher', 'Uncommon', 'about 7%'],
         ['{{key-trim}} {{key-resource}} 1 Trim key or 1 Resource key', 'Uncommon', 'about 8% each'],
-        ['{{diamond-helmet}} {{diamond-chestplate}} {{diamond-leggings}} {{diamond-boots}} Vote Helmet, Chestplate, Leggings or Boots (diamond, Protection II, Unbreaking II)', 'Common', 'about 6% each'],
+        [
+          '{{diamond-helmet}} {{diamond-chestplate}} {{diamond-leggings}} {{diamond-boots}} Vote Helmet, Chestplate, Leggings or Boots (diamond, Protection II, Unbreaking II)',
+          'Common',
+          'about 6% each',
+        ],
         ['{{diamond-sword}} Vote Sword (diamond, Sharpness II, Unbreaking II)', 'Common', 'about 6%'],
-        ['{{diamond-pickaxe}} {{diamond-axe}} {{diamond-shovel}} Vote Pickaxe, Axe or Shovel (diamond, Efficiency II, Unbreaking II)', 'Common', 'about 6% each'],
+        [
+          '{{diamond-pickaxe}} {{diamond-axe}} {{diamond-shovel}} Vote Pickaxe, Axe or Shovel (diamond, Efficiency II, Unbreaking II)',
+          'Common',
+          'about 6% each',
+        ],
         ['{{shield}} Vote Shield (Unbreaking II)', 'Common', 'about 6%'],
         ['{{golden-apple}} 3 Golden Apples', 'Common', 'about 6%'],
       ],
@@ -160,7 +177,11 @@ export const crates: WikiPage = {
         ['{{trim-flow}} {{trim-bolt}} Flow, Bolt', 'Uncommon', 'about 14% each'],
         ['{{trim-silence}} Silence', 'Legendary', 'about 7%'],
         ['{{trim-wayfinder}} {{trim-raiser}} {{trim-shaper}} {{trim-host}} Wayfinder, Raiser, Shaper, Host', 'Rare', 'about 4% each'],
-        ['{{trim-sentry}} Sentry, {{trim-vex}} Vex, {{trim-wild}} Wild, {{trim-coast}} Coast, {{trim-dune}} Dune, {{trim-ward}} Ward, {{trim-tide}} Tide, {{trim-snout}} Snout, {{trim-rib}} Rib, {{trim-eye}} Eye, {{trim-spire}} Spire', 'Common', 'about 4% each'],
+        [
+          '{{trim-sentry}} Sentry, {{trim-vex}} Vex, {{trim-wild}} Wild, {{trim-coast}} Coast, {{trim-dune}} Dune, {{trim-ward}} Ward, {{trim-tide}} Tide, {{trim-snout}} Snout, {{trim-rib}} Rib, {{trim-eye}} Eye, {{trim-spire}} Spire',
+          'Common',
+          'about 4% each',
+        ],
       ],
     },
     { type: 'h2', text: 'Spawner crate' },
@@ -185,7 +206,7 @@ export const crates: WikiPage = {
     { type: 'h2', text: 'Cosmetic crates' },
     {
       type: 'p',
-      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. Or put your wings in your wing slot with `/wings`: then you can wear a real helmet with them (the wings are only for looks there, the helmet protects you), and `/unwings` takes them off again. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace.',
+      text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. Or put your wings in your wing slot with `/wings`: then you can wear a real helmet with them (the wings are only for looks there, the helmet protects you), and `/unwings` takes them off again. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace. Crate cosmetics never break from a failed [custom enchant](/wiki/custom-enchants) book.',
     },
     {
       type: 'p',
@@ -221,8 +242,14 @@ export const crates: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Pick your cosmetic', text: 'The menu lists the cosmetics you carry: armour, weapons and tools from the cosmetic crates. Wings and other cosmetics that are not real gear cannot be forged.' },
-        { title: 'Pick the enchanted item', text: 'Pick a normal item of the same type with the enchants you want: a sword for a sword, a helmet for a helmet, and so on. The menu only shows the items that fit. Dungeon gear and other special items cannot be used.' },
+        {
+          title: 'Pick your cosmetic',
+          text: 'The menu lists the cosmetics you carry: armour, weapons and tools from the cosmetic crates. Wings and other cosmetics that are not real gear cannot be forged.',
+        },
+        {
+          title: 'Pick the enchanted item',
+          text: 'Pick a normal item of the same type with the enchants you want: a sword for a sword, a helmet for a helmet, and so on. The menu only shows the items that fit. Dungeon gear and other special items cannot be used.',
+        },
         { title: 'Check and confirm', text: 'You see the result before you pay. One forge costs **5 Gold Coins**.' },
       ],
     },

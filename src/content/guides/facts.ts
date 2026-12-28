@@ -94,8 +94,15 @@ export const RANK_LADDER: RankStep[] = [
  * (/invsort, /chestsort, /heads, anvil colours, chest-shop limits, "multiple claims").
  */
 export const RANK_COMMANDS: { rank: string; commands: string }[] = [
-  { rank: 'VIP', commands: '`/nv` night vision, `/sit`, `/craft` (a crafting table anywhere), `/kittycannon`, `/paint send` (send a painting to a friend), `/paint export` (turn a painting into maps)' },
-  { rank: 'VIP+', commands: '`/back`, `/grave tp` (once an hour), `/tpahere`, `/lay` (plus `/layback`, `/bellyflop` and `/spin`), `/anvil`, `/grindstone`, `/carttable`' },
+  {
+    rank: 'VIP',
+    commands:
+      '`/nv` night vision, `/sit`, `/craft` (a crafting table anywhere), `/kittycannon`, `/paint send` (send a painting to a friend), `/paint export` (turn a painting into maps)',
+  },
+  {
+    rank: 'VIP+',
+    commands: '`/back`, `/grave tp` (once an hour), `/tpahere`, `/lay` (plus `/layback`, `/bellyflop` and `/spin`), `/anvil`, `/grindstone`, `/carttable`',
+  },
   { rank: 'MVP', commands: '`/repair`, `/feed`, `/condense`, `/seen`, `/loom`, `/crawl`' },
   { rank: 'MVP+', commands: '`/fly` (plot world and Shopping Mall only), `/heal`, `/hat`, `/echest`, `/stonecutter`, `/beezooka`' },
   { rank: 'MVP++', commands: '`/pweather`, `/bigtree`, `/smite`, `/smithtable`, `/clear` (empties your own inventory)' },
@@ -193,17 +200,9 @@ export const KITS: { kit: string; title: string; every: string; items: string[] 
  * price players cannot get. The economy team is still tuning, so re-check
  * <srv>/plugins/EconomyShopGUI/{sections,shops}/*.yml right before each release.
  */
-export const SHOP_PRICES = shopPrices([
-  'Cobblestone',
-  'Oak Log',
-  'Sugar Cane',
-  'Coal',
-  'Iron Ingot',
-  'Gold Ingot',
-  'Diamond',
-  'Glass',
-  'Emerald',
-]).filter((p) => p.inShop)
+export const SHOP_PRICES = shopPrices(['Cobblestone', 'Oak Log', 'Sugar Cane', 'Coal', 'Iron Ingot', 'Gold Ingot', 'Diamond', 'Glass', 'Emerald']).filter(
+  (p) => p.inShop,
+)
 
 /**
  * True once /shop really buys raw iron and raw gold (their section is on and they have a sell price).
@@ -231,8 +230,9 @@ export const PLAYTIME_LEVELS = PLAYTIME_LADDER.slice(0, 5).map((l) => ({
 
 /**
  * Lab of Horrors. MythicDungeons groups/LabOfHorrors/{general,stages,lootchests}.yml,
- * MythicMobs mobs/LabOfHorrors/*.yml, droptables/LabOfHorrors/loh.yml. Chamber Keys: the Dungeon Merchant, 64 Key Fragments each
- * (MC SERVER/DungeonTrader KEY_PRICE, 2026-12-03); the Locksmith no longer forges them.
+ * MythicMobs mobs/LabOfHorrors/*.yml, droptables/LabOfHorrors/loh.yml. Chamber Keys: the Keys tab of the Dungeon Merchant, 24 / 40 / 64
+ * Key Fragments and a Star chest of 4 items since the dungeon loot rework (owner 2026-12-28, the item map src/content/item-map.ts
+ * mapRaidChests; was 64 each, MC SERVER/DungeonTrader KEY_PRICE 2026-12-03); the Locksmith no longer forges them.
  * Monster counts are the kill objectives of each stage.
  * Points and daily caps: plugins/KasadyaDungeon/config.yml (re-read 2026-11-27): points-per-clear 40, first-clear-bonus 20,
  * paid-clears-per-day 5, repeat-guard-minutes 5, loot.chests-per-day 36 (reset at midnight Asia/Manila).
@@ -268,7 +268,7 @@ export const CHAMBER_KEYS: { name: string; art: GuideArtName; picture: ItemKey; 
     picture: 'key-diamond',
     opens: 'Diamond Raid Chest',
     items: 2,
-    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
+    recipe: [{ item: 'Key Fragment', count: 24, art: 'fragment', picture: 'key-fragment' }],
   },
   {
     name: 'Emerald Chamber Key',
@@ -276,14 +276,14 @@ export const CHAMBER_KEYS: { name: string; art: GuideArtName; picture: ItemKey; 
     picture: 'key-emerald',
     opens: 'Emerald Raid Chest',
     items: 3,
-    recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
+    recipe: [{ item: 'Key Fragment', count: 40, art: 'fragment', picture: 'key-fragment' }],
   },
   {
     name: 'Star Chamber Key',
     art: 'key-star',
     picture: 'key-star',
     opens: 'Star Raid Chest',
-    items: 3,
+    items: 4,
     recipe: [{ item: 'Key Fragment', count: 64, art: 'fragment', picture: 'key-fragment' }],
   },
 ]

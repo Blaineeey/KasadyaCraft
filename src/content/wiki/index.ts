@@ -4,9 +4,10 @@
  *
  * Every fact was checked read-only against the live Survival + Hub configs on
  * 2026-11-25 (each page file lists its sources); chat, fishing, custom-enchants, chat-games, tags, plots (fly time), the
- * vote facts and the Lab/delve daily limits were (re)checked on 2026-11-27. The delves pages (delves, gloomhold-keep, rootbound-foundry)
- * were checked against the KasadyaDelves plugin data on 2026-12-04 (see ./delve-facts.ts). Cinderworks is switched off on the server:
- * its page is gone and /wiki/cinderworks redirects to /wiki/rootbound-foundry (next.config.ts). Rank perks/prices and crate key
+ * vote facts and the Lab/delve daily limits were (re)checked on 2026-11-27. The delves pages (delves, rootbound-foundry, endless-tower)
+ * were checked against the KasadyaDelves plugin data (see ./delve-facts.ts). Cinderworks and Gloomhold Keep are gone for good (dungeon loot
+ * rework, owner 2026-12-28): their pages are gone, /wiki/cinderworks redirects to /wiki/rootbound-foundry and /wiki/gloomhold-keep to
+ * /wiki/endless-tower, the tower that took Gloomhold's place (next.config.ts). Rank perks/prices and crate key
  * prices are NOT stored here: they render from src/lib/store.ts.
  */
 import type { PixelIconName } from '@/components/ui/pixel-icons'
@@ -19,6 +20,7 @@ import { crates } from './crates'
 import { customEnchants } from './custom-enchants'
 import { enchantList } from './enchant-list'
 import { delves } from './delves'
+import { endlessTower } from './endless-tower'
 import { dungeon } from './dungeon'
 import { dungeonItems } from './dungeon-items'
 import { dungeonMerchant } from './dungeon-merchant'
@@ -27,9 +29,9 @@ import { escortSanta } from './escort-santa'
 import { faq } from './faq'
 import { features } from './features'
 import { fishing } from './fishing'
-import { gloomholdKeep } from './gloomhold-keep'
 import { graves } from './graves'
 import { guilds } from './guilds'
+import { itemMap } from './item-map'
 import { mossfallRuins } from './mossfall-ruins'
 import { legendaryWeapons } from './legendary-weapons'
 import { painting } from './painting'
@@ -74,10 +76,11 @@ export const wikiPages: WikiPage[] = [
   dungeon,
   dungeonItems,
   delves,
-  gloomholdKeep,
   rootboundFoundry,
+  endlessTower,
   mossfallRuins,
   dungeonMerchant,
+  itemMap,
   // ranks, rules, help
   ranks,
   rules,
@@ -89,7 +92,12 @@ export const wikiCategories: { id: WikiCategory; label: string; icon: PixelIconN
   { id: 'basics', label: wikiCategoryLabels.basics, icon: 'compass', blurb: 'The map, your plot, warps, chat and every command.' },
   { id: 'economy', label: wikiCategoryLabels.economy, icon: 'coin', blurb: 'Money, the server shop and player shops.' },
   { id: 'features', label: wikiCategoryLabels.features, icon: 'star', blurb: 'Rewards, fishing, custom enchants, crates, spawners and the fun extras.' },
-  { id: 'dungeon', label: wikiCategoryLabels.dungeon, icon: 'skull', blurb: 'The Lab of Horrors, the delves Gloomhold Keep and The Rootbound Foundry, the open PvP dungeon Mossfall Ruins, their loot and the Dungeon Merchant.' },
+  {
+    id: 'dungeon',
+    label: wikiCategoryLabels.dungeon,
+    icon: 'skull',
+    blurb: 'The Lab of Horrors, the delve The Rootbound Foundry, the Endless Tower, the open PvP dungeon Mossfall Ruins, their loot and the Dungeon Merchant.',
+  },
   { id: 'ranks', label: wikiCategoryLabels.ranks, icon: 'crown', blurb: 'What each rank adds and how to get it.' },
   { id: 'rules', label: wikiCategoryLabels.rules, icon: 'shield', blurb: 'How we keep the server friendly.' },
   { id: 'help', label: wikiCategoryLabels.help, icon: 'question', blurb: 'Quick answers to common questions.' },

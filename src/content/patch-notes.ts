@@ -22,6 +22,66 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // 2026-12-28 ~14:34 PH network restart (/root/rel1228/golive-1228.sh, owner: "announce the update and restart the server",
+    // scope "everything tested locally"): Paper 1.21.11 (spears) + plugin updates; the roadmap chain: KasadyaDelves 1.13 -> 1.14
+    // (Starter Dungeon) -> 1.15 (Endless Tower, OPEN, replaces Gloomhold), KasadyaJourney 1.2.0 (/path, /streak, /delver,
+    // /collection), KasadyaAlerts (Discord pings), KasadyaRifts 1.2.1, KasadyaGuild 1.9.0 (league + small guild boss); the dungeon
+    // loot rework (Desktop/MC SERVER/ItemRework); Dungeon Items v2 weapons removed; KasadyaEnchant 1.5.0 (item breaking, cosmetics
+    // never break); KasadyaPlotMerge 1.0.0 (armed 2026-12-26, loads with this start) + the rank merge sizes (live 2026-12-26 09:04,
+    // never posted). Left out on purpose: Battle Pass (hidden, owner: "dont announce yet"), Supplies (on hold), staff tools.
+    // Facts: ./wiki/endless-tower.ts, ./wiki/delve-facts.ts TOWER, ./wiki/dungeon-merchant.ts, ./wiki/custom-enchants.ts,
+    // ./guides/claim-a-plot.ts, Roadmap-1226/ROADMAP.md.
+    slug: 'endless-tower-and-spears',
+    title: 'Endless Tower + Minecraft 1.21.11',
+    date: '2026-12-28',
+    summary:
+      'The server runs Minecraft 1.21.11 with spears. The Endless Tower replaces Gloomhold Keep, new players get a Starter Dungeon and a Starter Path, rifts open in the Wild, guilds get a weekly league, and the dungeons drop new armor and weapons.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Minecraft 1.21.11:** spears and everything else from 1.21.11 are in the game. Join with 1.21.11 to use them.',
+          '**The Endless Tower** (`/dungeon tower`) takes the place of Gloomhold Keep: floor after floor, a new theme every 20 floors, a boss on every 10th floor and a checkpoint on every 5th. Go alone or with a party of any size (every extra player brings 50% more monsters). Your checkpoint is saved for the week, and the weekly board resets on Monday at midnight (Philippine time). See [The Endless Tower](/wiki/endless-tower).',
+          '**Starter Dungeon** (`/dungeon starter`): a short, easy dungeon for new players with a guide at every step. You can clear it once, and you get a pet egg and iron gear at the end.',
+          '**Starter Path** (`/path`): five first steps on the server, each with a reward.',
+          '**Daily streak** (`/streak`): log in every day for a growing reward, with a big one on day 7. Away for 3 days or more? You get a Rested bonus when you come back.',
+          '**Delver Rank** (`/delver`): your rank grows with every dungeon run and shows next to your name in the tab list. `/collection` tracks the dungeon uniques and pets you found, with rewards for finishing parts of it.',
+          '**Dungeon Rifts:** every 1 to 2 hours, when 3 or more players are online, a rift opens in the Wild. A portal rift is fought around the portal with PvP on; an inside rift takes you into a peaceful arena. `/rift` shows where it is. Everyone who helps gets loot, the top fighters the most.',
+          '**Guild League** (`/guild league`): guilds earn weekly points from their members\' dungeon clears and guild boss places. Every Monday the top 3 guilds win guild bank money and rewards for their members.',
+          '**Small Guild Boss:** guilds with fewer than 5 members get their own, lighter guild boss on the same nights as the guild boss (Friday, Saturday and Sunday, 8:30 PM Philippine time).',
+          '**Discord pings:** our Discord now posts 15 minutes before the World Boss and the guild bosses, and when a vote party, the Escort, a rift or a Mossfall boss is ready.',
+        ],
+      },
+      { type: 'h3', text: 'Dungeon loot' },
+      {
+        type: 'list',
+        items: [
+          '**Five new dungeon armor sets** (Gloamwarden, Hexbound, Mossguard, Rootforged and Spireborn) and **new dungeon weapons**, crafted from Recipe Scrolls, Armor Patterns and dungeon materials that drop in the dungeons. Every dungeon drops its own.',
+          '**Enchant items** like White Scrolls, dusts, orbs and slot increasers now drop in set dungeons and have new pictures, and the Lab of Horrors items got new pictures too.',
+          '**One Dungeon Merchant menu** with tabs: Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell and Forge. The MERCHANT at spawn opens it straight away, and `/dungeontrader` works from anywhere. See [Dungeon Merchant](/wiki/dungeon-merchant).',
+          '**Careful with enchant books:** a failed book now **destroys the item** unless the item has a **White Scroll** on it. Crate cosmetics never break. See [Custom Enchants](/wiki/custom-enchants).',
+          'The old Dungeon Items v2 weapons are gone. The weapons to grind for are now the Fantasy and tower weapons, plus the Tavern weapons at the Dungeon Merchant.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Plot merge in two steps:** stand on one of your plots and type `/plot merge`, then walk onto the plot next to it and type `/plot merge` again. `/plot merge cancel` stops. Premium ranks can merge as many plots as their rank lets them own. See [Claim a plot](/guides/claim-a-plot).',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: [
+          'Enchant items you already own keep their old look. New ones get the new pictures.',
+          'On Bedrock the Lab of Horrors items keep their old look for now.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-26 08:10 PH survival restart (CHANGELOG, /root/launch/restart-1225.sh): KasadyaWings 1.0.3 + KasadyaDummy 1.2.0.
     // Also never posted before: the wing slot itself (KasadyaWings 1.0.0 live 2026-12-24 10:00, off-hand look 1.0.1 12:12,
     // body turn 1.0.2 2026-12-25 05:37) and KasadyaGuild 1.8.1 (no homes for outsiders on guild land, live 2026-12-23 15:29).

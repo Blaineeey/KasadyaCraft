@@ -27,6 +27,9 @@ import { clearPoints, DELVE_REWARDS, DELVE_RULES, DELVES, DELVES_CHECKED, FOUNDR
  * - rewards.yml / loot.yml key C and the dungeon drops of a paid clear (clear-drops C), via ./delve-facts.ts and the drops page.
  * - The in-game Dungeon Codex page (DeluxeMenus Dungeon-Codex-Rootbound, made by DungeonTrader/build_dungeon_trader.py) says the same
  *   things: keep them in step.
+ * - Dungeon loot rework (owner 2026-12-28, the item map src/content/item-map.ts): Gloomhold Keep is gone (Tiberius stays the floor 5 warden);
+ *   new drops Rootbound Sprig and Foundry Core, enchantment books and AE items in the vault, Magic and Mystery Dust from kills
+ *   (FOUNDRY_LOOT); the special gear roll gives the Forgeroot / Twinforge Recipe Scrolls or the Rootforged Armor Pattern.
  */
 const D = DELVES.rootbound
 
@@ -35,7 +38,7 @@ const WARDENS: [string, number, string, number, number, string][] = [
   ['Argos, the stone giant', 2, '[Mossfall Ruins](/wiki/mossfall-ruins)', 560, 1792, 'Slams and stone waves. Keep your distance.'],
   ['Draedon', 3, '[Lab of Horrors](/wiki/dungeon)', 600, 1920, 'Below half health only slain **Lost Souls** hurt him. Keep moving in his rain of pain.'],
   ['The Reaper', 4, '[Mossfall Ruins](/wiki/mossfall-ruins)', 620, 1984, 'Hits hard. Watch his swings.'],
-  ['Tiberius, the Undying', 5, '[Gloomhold Keep](/wiki/gloomhold-keep)', 640, 2048, 'The regent of the keep, back once more.'],
+  ['Tiberius, the Undying', 5, 'The old Gloomhold Keep', 640, 2048, 'The regent of the old keep, back once more.'],
 ]
 const ERGEOX = [1150, 2415, 3565, 4600, 5520]
 const n = (x: number) => x.toLocaleString('en-US')
@@ -43,7 +46,7 @@ const n = (x: number) => x.toLocaleString('en-US')
 export const rootboundFoundry: WikiPage = {
   slug: D.slug,
   title: D.name,
-  summary: `The ${D.difficulty} delve: five floors of fights, people who ask for help, two escorts and five wardens from our other dungeons, then the old mech Ergeox. Only dungeon items as loot and a Pet Egg every paid clear. Floor by floor, with gear, omens and rewards.`,
+  summary: `The ${D.difficulty} delve: five floors of fights, people who ask for help, two escorts and five wardens from our other dungeons, then the old mech Ergeox. Only dungeon items as loot, Recipe Scrolls for its own weapons and armor, and a Pet Egg every paid clear. Floor by floor, with gear, omens and rewards.`,
   icon: 'spawner',
   category: 'dungeon',
   order: 5,
@@ -76,9 +79,13 @@ export const rootboundFoundry: WikiPage = {
     'reaper',
     'tiberius',
     'lost souls',
-    'foundry cleaver',
-    'rootwarden plate',
-    'mechbreaker bow',
+    'rootbound sprig',
+    'foundry core',
+    'forgeroot',
+    'twinforge',
+    'rootforged',
+    'recipe scroll',
+    'armor pattern',
     'mech heart',
     'pet egg',
     'warden chest',
@@ -87,7 +94,7 @@ export const rootboundFoundry: WikiPage = {
     'xp',
     '/dungeon solo rootbound',
   ],
-  related: ['delves', 'gloomhold-keep', 'dungeon-items', 'commands'],
+  related: ['delves', 'endless-tower', 'dungeon-merchant', 'commands'],
   body: [
     {
       type: 'p',
@@ -102,15 +109,18 @@ export const rootboundFoundry: WikiPage = {
         ['Players', `1 to ${DELVE_RULES.maxPlayers}. Lives: ${livesFor(1)} alone, ${livesFor(5)} for five.`],
         ['Recommended gear', `${D.gear}.`],
         ['Time limit', `${D.timeLimitMinutes} minutes (par: ${D.par.solo} alone, ${D.par.party} together)`],
-        ['The twist', 'A warden on every floor: four bosses from Mossfall Ruins, the Lab of Horrors and Gloomhold Keep. And people who ask for help.'],
+        ['The twist', 'A warden on every floor: bosses from Mossfall Ruins, the Lab of Horrors and the old Gloomhold Keep. And people who ask for help.'],
         ['Boss', `${D.boss}. Its plates lock three times.`],
-        ['Loot', `Only dungeon items: coins, Key Fragments, Undeciphered Books, Raw Hextech. XP and drops from every kill, and a Pet Egg every paid clear.`],
+        [
+          'Loot',
+          'Only dungeon items: coins, Key Fragments, Undeciphered Books, Raw Hextech, Rootbound Sprigs and Foundry Cores, enchantment books, scrolls and dust, and Recipe Scrolls for the Forgeroot and Twinforge and the Rootforged Armor Pattern. XP and drops from every kill, and a Pet Egg every paid clear.',
+        ],
         ['Start', 'At the Dungeon Master at spawn (`/dungeon` takes you there): click the NPC and pick it, or type `/dungeon solo rootbound`'],
       ],
     },
     {
       type: 'p',
-      text: 'How to start, shared lives, chests, the sidebar and the rules inside are the same in both delves: see [Delves](/wiki/delves). The in-game codex has a page too: `/codex`, then The Rootbound Foundry.',
+      text: 'How to start, shared lives, chests, the sidebar and the rules inside: see [Delves](/wiki/delves). The in-game codex has a page too: `/codex`, then The Rootbound Foundry.',
     },
     { type: 'h2', text: 'How the foundry plays' },
     {
@@ -123,7 +133,7 @@ export const rootboundFoundry: WikiPage = {
         '**People who need help.** Someone with a **!** over the head asks for help. Walk up to them (or right-click them), beat the waves they name, then go back to them (now a **?**). They heal you, give you XP, and a chest appears.',
         '**Escorts.** Bram and Hesk walk with you while you stay close, and they have health. Monsters gather around them but cannot hurt them. When the dead come, a **root** grabs the one you escort: everybody in the run is told, and the arrow points to the root. The root drains their health, a full bar in about a minute, until you break it (hit it, or tap it on Bedrock). Fight the wave and break the root at the same time.',
         '**Save points.** Each escort has two save points on the way. If the health reaches 0, the party goes back to the last one: the monsters vanish, the one you escort stands up with full health, and the waves after that point come again.',
-        '**More troops.** The skeleton pack of Gloomhold Keep with Hard numbers: more health, harder hits, a little faster, and more of them in every wave.',
+        '**More troops.** The skeleton pack of the old Gloomhold Keep with Hard numbers: more health, harder hits, a little faster, and more of them in every wave.',
         '**They hunt you.** Troops know where you are on their whole floor and come for the nearest player, however far. One that falls far behind jumps closer. No more running after them.',
         '**Only what has to die.** When a step asks you to beat waves, only the troops of the goal come, no extras on top. The sidebar shows how many are left, and the step ends when the last one falls.',
         '**Shut gates.** The gate to the next floor closes the whole doorway, up to the top, until the floor is done.',
@@ -136,7 +146,10 @@ export const rootboundFoundry: WikiPage = {
       text: 'The sidebar and the boss bar show your goal, the glowing floor shows the way, and `/dungeon guide` helps when you are lost. Each floor ends at a checkpoint: after a death the party comes back there.',
     },
     { type: 'h3', text: 'Floor 1: The Rootway' },
-    { type: 'p', text: '**Answer the call.** The root keepers still live down here. Help them clear the old roads, beat the Necromancer and open the way to the grove.' },
+    {
+      type: 'p',
+      text: '**Answer the call.** The root keepers still live down here. Help them clear the old roads, beat the Necromancer and open the way to the grove.',
+    },
     {
       type: 'list',
       items: [
@@ -148,7 +161,10 @@ export const rootboundFoundry: WikiPage = {
       ],
     },
     { type: 'h3', text: 'Floor 2: The Altar Grove' },
-    { type: 'p', text: '**Bring the bearer home.** A giant guards the violet hall. Beat him, bring the lantern bearer safely to the altar and help its keeper.' },
+    {
+      type: 'p',
+      text: '**Bring the bearer home.** A giant guards the violet hall. Beat him, bring the lantern bearer safely to the altar and help its keeper.',
+    },
     {
       type: 'list',
       items: [
@@ -161,7 +177,10 @@ export const rootboundFoundry: WikiPage = {
       ],
     },
     { type: 'h3', text: 'Floor 3: The Iron Chapel' },
-    { type: 'p', text: '**Silence the chapel.** The chapel still runs on steam and bones. Cross the bridge, help its engineer, purge the choir and face the doctor.' },
+    {
+      type: 'p',
+      text: '**Silence the chapel.** The chapel still runs on steam and bones. Cross the bridge, help its engineer, purge the choir and face the doctor.',
+    },
     {
       type: 'list',
       items: [
@@ -173,7 +192,10 @@ export const rootboundFoundry: WikiPage = {
       ],
     },
     { type: 'h3', text: 'Floor 4: The Pilgrim Road' },
-    { type: 'p', text: '**Walk the last mile.** The road to the crater. Bring the old pilgrim down the stair alive, clear his road west, pass the Reaper and gather on the crater stair.' },
+    {
+      type: 'p',
+      text: '**Walk the last mile.** The road to the crater. Bring the old pilgrim down the stair alive, clear his road west, pass the Reaper and gather on the crater stair.',
+    },
     {
       type: 'list',
       items: [
@@ -185,10 +207,19 @@ export const rootboundFoundry: WikiPage = {
       ],
     },
     { type: 'h3', text: 'Floor 5: The Crater' },
-    { type: 'p', text: '**Wake the mech.** The foundry fell into the crater long ago. Break its guards, beat the undying king, crush the furnace guard and wake what sleeps below. Every wave climbs out in the middle of the crater floor, and Tiberius waits there too.' },
+    {
+      type: 'p',
+      text: '**Wake the mech.** The foundry fell into the crater long ago. Break its guards, beat the undying king, crush the furnace guard and wake what sleeps below. Every wave climbs out in the middle of the crater floor, and Tiberius waits there too.',
+    },
     {
       type: 'list',
-      items: ['Break the crater guard (3 waves).', 'Defeat Tiberius, the Undying.', 'Crush the furnace guard (2 waves).', 'Gather at the mech cradle: Ergeox wakes.', 'Beat Ergeox.'],
+      items: [
+        'Break the crater guard (3 waves).',
+        'Defeat Tiberius, the Undying.',
+        'Crush the furnace guard (2 waves).',
+        'Gather at the mech cradle: Ergeox wakes.',
+        'Beat Ergeox.',
+      ],
     },
     { type: 'h2', text: 'The wardens' },
     {
@@ -241,15 +272,30 @@ export const rootboundFoundry: WikiPage = {
       caption: 'Per player, for a paid clear',
       head: ['Reward', 'Details'],
       rows: [
-        ['Points', `${D.points} at rank B (S ${clearPoints(D.points, 'S')}, A ${clearPoints(D.points, 'A')}, C ${clearPoints(D.points, 'C')}), plus ${DELVE_REWARDS.firstOfDay} for your first clear of the day`],
-        ['First clear ever', `${D.firstClear.points} points, ${D.firstClear.keys} and {{${D.firstClear.trophyPicture}}} **${D.firstClear.trophy}** (${D.firstClear.trophyItem})`],
+        [
+          'Points',
+          `${D.points} at rank B (S ${clearPoints(D.points, 'S')}, A ${clearPoints(D.points, 'A')}, C ${clearPoints(D.points, 'C')}), plus ${DELVE_REWARDS.firstOfDay} for your first clear of the day`,
+        ],
+        [
+          'First clear ever',
+          `${D.firstClear.points} points, ${D.firstClear.keys} and {{${D.firstClear.trophyPicture}}} **${D.firstClear.trophy}** (${D.firstClear.trophyItem})`,
+        ],
         ['Vault', vaultText(D)],
         ['Dungeon drops', `${F.clear}. See [Dungeon Merchant and drops](/wiki/dungeon-merchant).`],
         ['{{pet-egg}} Pet Egg', `One every paid clear: ${eggOdds(F.petEgg)}. Hatch it in \`/pets\` with **Hatch Eggs**.`],
         ['Crate key', `${keyChanceText(D)}. At most one key per clear.`],
-        ['Special gear', `${D.specialChance}% chance: ${D.special.map((s) => `{{${s.picture}}} **${s.name}** (${s.item})`).join('; ')}`],
-        ['Chests', `${D.chestsPerFloor.slice(0, 4).join(', ')} on floors 1 to 4 (the chest of someone you helped is one of them), plus a secret chest, one more for each optional room, one from each of the five wardens and ${D.mimicPercent}% mimics. Only dungeon items, see below.`],
-        ['Kills', `XP for everyone within ${F.xpRangeBlocks} blocks, dungeon items for the one who kills (see below). Ergeox gives ${n(F.bossXp)} XP to everyone alive in the run.`],
+        [
+          'Special gear',
+          `${D.specialChance}% chance of one of these: ${D.special.map((s) => `{{${s.picture}}} **${s.name}** (${s.item.charAt(0).toLowerCase()}${s.item.slice(1)})`).join('; ')}`,
+        ],
+        [
+          'Chests',
+          `${D.chestsPerFloor.slice(0, 4).join(', ')} on floors 1 to 4 (the chest of someone you helped is one of them), plus a secret chest, one more for each optional room, one from each of the five wardens and ${D.mimicPercent}% mimics. Only dungeon items, see below.`,
+        ],
+        [
+          'Kills',
+          `XP for everyone within ${F.xpRangeBlocks} blocks, dungeon items for the one who kills (see below). Ergeox gives ${n(F.bossXp)} XP to everyone alive in the run.`,
+        ],
         ['Helping people', 'Healing and XP each time: 100, 120, 150, 200 and 250 XP from the five people you help.'],
       ],
     },
@@ -272,7 +318,7 @@ export const rootboundFoundry: WikiPage = {
     },
     {
       type: 'p',
-      text: `You get ${DELVE_REWARDS.paidClearsPerDay} paid clears a day, both delves together. Trade the coins and the crest at the Dungeon Merchant (\`/warp dungeon\`). Ranks, the vault and who gets paid are explained on [Delves](/wiki/delves#rewards).`,
+      text: `You get ${DELVE_REWARDS.paidClearsPerDay} paid clears a day. Trade the coins and the crest at the Dungeon Merchant (\`/warp dungeon\`), and craft there with your Sprigs, Foundry Cores and Recipe Scrolls. Ranks, the vault and who gets paid are explained on [Delves](/wiki/delves#rewards).`,
     },
     { type: 'h2', text: 'Tips' },
     {

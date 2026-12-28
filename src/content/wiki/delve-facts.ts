@@ -3,11 +3,15 @@ import type { ItemKey } from '@/lib/item-icons'
 
 /**
  * The delves (plugin KasadyaDelves 1.8.0, 2026-12-05: Rootbound loot is only dungeon items, troops hunt, kill quota, warden chests, a Pet Egg every
- * paid clear; 1.7.0 the same day: Rootbound as fights, quests and escorts, and the TAB sidebar): Gloomhold Keep (Medium) and The Rootbound Foundry (Hard). Shared facts for the
- * delves, gloomhold-keep, rootbound-foundry, commands and faq wiki pages, the first-delve guide and the home and
+ * paid clear; 1.7.0 the same day: Rootbound as fights, quests and escorts, and the TAB sidebar): The Rootbound Foundry (Hard), and since the
+ * dungeon loot rework (owner 2026-12-28) the Endless Tower (TOWER below) in the place of Gloomhold Keep, which is removed with its loot.
+ * Shared facts for the delves, endless-tower, rootbound-foundry, commands and faq wiki pages, the first-delve guide and the home and
  * /games/minecraft cards, so a retune means one edit here. Not a wiki page itself (index.ts does not list it).
- * Cinderworks (script-B.json) is switched off on live (config.yml disabled-dungeons: [cinderworks]) and is not on the site;
- * /wiki/cinderworks redirects to /wiki/rootbound-foundry (next.config.ts).
+ * Cinderworks (script-B.json) and Gloomhold Keep (script-A.json) are gone for good (owner 2026-12-28); /wiki/cinderworks redirects to
+ * /wiki/rootbound-foundry, /gloomhold and /wiki/gloomhold-keep to /wiki/endless-tower (next.config.ts).
+ * Rework loot (Desktop/MC SERVER/ItemRework/tools/concept.py, the item map src/content/item-map.ts): the Rootbound 'unique' roll gives a
+ * Recipe Scroll or the Rootforged Armor Pattern instead of the old special gear (Foundry Cleaver, Rootwarden Plate, Mechbreaker Bow: no
+ * longer dropped, players keep theirs), and Rootbound drops Sprigs, Foundry Cores, enchantment books and AE items (FOUNDRY_LOOT).
  *
  * Sources (read-only, 2026-11-26, plugin resources in the KasadyaDelves jar; live config.yml re-read 2026-11-27):
  * - config.yml: max-players 5, respawn-delay-seconds 10, protection-seconds 5, rejoin-seconds 300,
@@ -33,12 +37,12 @@ import type { ItemKey } from '@/lib/item-icons'
  * The owner can retune config.yml, rewards.yml and loot.yml: re-read them before every release.
  */
 
-export const DELVES_CHECKED = '2026-12-12'
+export const DELVES_CHECKED = '2026-12-28'
 
-export type DelveId = 'gloomhold' | 'rootbound'
+export type DelveId = 'rootbound'
 export type DelveRank = 'S' | 'A' | 'B' | 'C'
 
-/** config.yml + balance.json rules. Same for both delves, except the time limit (DelveInfo.timeLimitMinutes). */
+/** config.yml + balance.json rules of the delves (The Rootbound Foundry has its own time limit, DelveInfo.timeLimitMinutes). */
 export const DELVE_RULES = {
   maxPlayers: 5,
   livesBase: 2,
@@ -72,7 +76,7 @@ export const DELVE_RULES = {
 /** Shared pool of lives: 2 + 3 per player (solo 5, five players 17). */
 export const livesFor = (players: number): number => DELVE_RULES.livesBase + DELVE_RULES.livesPerPlayer * players
 
-/** rewards.yml + loot.yml. Same for both delves. Paid clears and chests per day count both delves together. */
+/** rewards.yml + loot.yml of the delves. */
 export const DELVE_REWARDS = {
   paidClearsPerDay: 3,
   firstOfDay: 15,
@@ -117,7 +121,7 @@ export interface DelveInfo {
   slug: string
   name: string
   difficulty: 'Medium' | 'Hard'
-  /** The idea that makes it different, short (home card "Twist"): the Gloom meter, or the five wardens. */
+  /** The idea that makes it different, short (home card "Twist"): the five wardens. */
   twist: string
   /** config.yml time-limit-seconds / time-limit-by-dungeon */
   timeLimitMinutes: number
@@ -132,7 +136,7 @@ export interface DelveInfo {
   firstClear: { points: number; keys: string; trophy: string; trophyItem: string; trophyPicture: ItemKey }
   /** rewards.yml keys: one roll per paid clear, at most one key. Percent. */
   keyChances: { vote: number; resource: number; trim: number; epic: number }
-  /** rewards.yml unique.chance, percent */
+  /** rewards.yml unique.chance, percent: since the rework it gives one of the Recipe Scrolls / the Armor Pattern of `special` */
   specialChance: number
   special: SpecialItem[]
   /** rewards.yml vault.guaranteed: diamonds and bottles, or (The Rootbound Foundry since 1.8.0) dungeon items */
@@ -146,31 +150,6 @@ export interface DelveInfo {
 }
 
 export const DELVES: Record<DelveId, DelveInfo> = {
-  gloomhold: {
-    id: 'gloomhold',
-    slug: 'gloomhold-keep',
-    name: 'Gloomhold Keep',
-    difficulty: 'Medium',
-    twist: 'The Gloom meter',
-    timeLimitMinutes: 45,
-    about: 'An old keep in the dark. Bring the light back, floor by floor, and face the Regent.',
-    gear: 'Diamond armour and sword with level II enchantments, food',
-    boss: 'Tiberius, Regent of Gloom',
-    par: { solo: 25, party: 23 },
-    points: 30,
-    firstClear: { points: 50, keys: '1 Trim crate key', trophy: 'The Regent Snuffer', trophyItem: 'a soul lantern', trophyPicture: 'regent-snuffer' },
-    keyChances: { vote: 10, resource: 5, trim: 4, epic: 0.8 },
-    specialChance: 8,
-    special: [
-      { name: 'Lanternwarden Blade', item: 'Netherite sword: Sharpness III, Looting II, Unbreaking II', icon: 'sword', picture: 'lanternwarden-blade' },
-      { name: 'Gloamstep Boots', item: 'Netherite boots: Protection III, Feather Falling III, Depth Strider II, Unbreaking II', icon: 'shield', picture: 'gloamstep-boots' },
-      { name: 'Cryptwatch Crossbow', item: 'Crossbow: Quick Charge II, Piercing II, Unbreaking II', icon: 'crosshair', picture: 'cryptwatch-crossbow' },
-    ],
-    vault: { diamonds: 1, bottles: '8 to 12' },
-    chestsPerFloor: [2, 2, 2, 2, 2],
-    mimicPercent: 12,
-    books: 'Unbreaking II, Protection II, Sharpness II, Power II, Feather Falling II or Efficiency II',
-  },
   rootbound: {
     id: 'rootbound',
     slug: 'rootbound-foundry',
@@ -187,19 +166,37 @@ export const DELVES: Record<DelveId, DelveInfo> = {
     keyChances: { vote: 12, resource: 8, trim: 6, epic: 1.5 },
     specialChance: 10,
     special: [
-      { name: 'Foundry Cleaver', item: 'Netherite axe: Sharpness IV, Efficiency III, Unbreaking III', icon: 'sword', picture: 'foundry-cleaver' },
-      { name: 'Rootwarden Plate', item: 'Netherite chestplate: Protection III, Thorns II, Unbreaking III', icon: 'shield', picture: 'rootwarden-plate' },
-      { name: 'Mechbreaker Bow', item: 'Bow: Power IV, Punch I, Unbreaking III', icon: 'crosshair', picture: 'mechbreaker-bow' },
+      {
+        name: 'Recipe Scroll: Forgeroot',
+        item: 'Crafts Forgeroot, a netherite sword with Sharpness V, Looting II, Unbreaking III and Berserk III, at the Dungeon Merchant',
+        icon: 'scroll',
+        picture: 'rw-scroll-fantasy-sword-12',
+      },
+      {
+        name: 'Recipe Scroll: Twinforge',
+        item: 'Crafts Twinforge, a netherite twin sword with Sharpness V, Sweeping Edge III, Unbreaking III and Featherweight II, at the Dungeon Merchant',
+        icon: 'scroll',
+        picture: 'rw-scroll-fantasy-twinsword-1',
+      },
+      {
+        name: 'Armor Pattern: Rootforged',
+        item: 'Crafts one piece of Rootforged armor (diamond, Protection IV, Unbreaking III) at the Dungeon Merchant',
+        icon: 'shield',
+        picture: 'rw-pattern-rootforged',
+      },
     ],
-    vault: { items: '2 or 3 Silver Dungeon Coins and 8 to 12 Key Fragments' },
+    vault: {
+      items:
+        '2 or 3 Silver Dungeon Coins, 8 to 12 Key Fragments, 4 to 8 Rootbound Sprigs, a Foundry Core (35%), a Unique (20%) or Elite (15%) Enchantment Book, a White Scroll (10%), a Transmog Scroll (6%), a Tool Enchantment Orb (5%), a BlockTrak Creator (5%) and a Unique Slot Increaser (5%)',
+    },
     chestsPerFloor: [3, 2, 3, 3, 0],
     mimicPercent: 15,
   },
 }
 
-export const DELVE_LIST: DelveInfo[] = [DELVES.gloomhold, DELVES.rootbound]
+export const DELVE_LIST: DelveInfo[] = [DELVES.rootbound]
 
-/** "Vote 10%, Resource 5%, Trim 4%, Epic 0.8%" */
+/** "Vote 12%, Resource 8%, Trim 6%, Epic 1.5%" */
 export function keyChanceText(d: DelveInfo): string {
   const k = d.keyChances
   return `Vote ${k.vote}%, Resource ${k.resource}%, Trim ${k.trim}%, Epic ${k.epic}%`
@@ -218,22 +215,33 @@ export function vaultText(d: DelveInfo): string {
  * rewards.yml pet-egg.C and clear-drops C; reward/DelveRewards.XP_RANGE (24 blocks). The kill quota is gone since 1.12.1 (owner 2026-12-16,
  * scriptC/build_script.py EXTRA 0, was 0.5): clear and NPC steps bring only the troops that have to die.
  */
-/** Gloomhold Keep monster XP: loot.yml mob-xp.A, new 2026-12-12 (owner: dungeon XP buff; Gloomhold had none). Same numbers as the Foundry. */
-export const GLOOMHOLD_XP = { monster: 18, elite: 60, minion: 5, boss: 1500, rangeBlocks: 24 } as const
-
 export const FOUNDRY_LOOT = {
   common: '1 to 3 Bronze Dungeon Coins (42%), 1 to 3 Key Fragments (34%), an Undeciphered Book (Common) (16%) or a Silver Dungeon Coin (8%)',
-  uncommon: 'A Silver Dungeon Coin (30%), 2 to 4 Key Fragments (30%), 3 to 6 Bronze Dungeon Coins (18%), an Undeciphered Book (Rare) (14%) or a Raw Hextech (8%)',
+  uncommon:
+    'A Silver Dungeon Coin (30%), 2 to 4 Key Fragments (30%), 3 to 6 Bronze Dungeon Coins (18%), an Undeciphered Book (Rare) (14%) or a Raw Hextech (8%)',
   rare: 'A Gold Dungeon Coin (22%), an Undeciphered Book (Legendary) (20%), 1 or 2 Raw Hextech (20%), 6 to 10 Key Fragments (16%), 2 to 4 Silver Dungeon Coins (12%), the Regent’s Crest (6%) or an Undeciphered Book (Fabled) (4%)',
   onTop: '1 or 2 Bronze Dungeon Coins (60%) and a Silver Dungeon Coin (8%)',
   /** odds.warden: the chest a warden leaves, percent per item */
   wardenOdds: { common: 25, uncommon: 70, rare: 5 },
   /** mob-drops.C and mob-xp.C: [kind, XP, drops]. XP x1.5 since 2026-12-12 (owner: dungeon XP buff; was 12/40/3/200, boss 1000) */
+  /** rework 2026-12-28 (item map): Rootbound Sprig, Foundry Core, Magic Dust (elite 4%) and Mystery Dust (any dungeon monster 2%) on top */
   kills: [
-    ['Troop', 18, '1 or 2 Bronze (12%), a Key Fragment (8%), a Silver (1.5%), an Undeciphered Book (Common) (1%)'],
-    ['Elite troop (glowing)', 60, '2 to 4 Bronze (50%), 1 to 3 Key Fragments (35%), a Silver (15%), an Undeciphered Book (Rare) (2%), a Raw Hextech (1.5%)'],
-    ['Minion of a warden', 5, 'A Bronze (8%)'],
-    ['Warden', 300, '2 to 4 Key Fragments (80%), a Silver (60%), an Undeciphered Book (Rare) (15%), a Raw Hextech (8%), a Gold (4%)'],
+    [
+      'Troop',
+      18,
+      '1 or 2 Bronze (12%), a Rootbound Sprig (10%), a Key Fragment (8%), a Mystery Dust (2%), a Silver (1.5%), an Undeciphered Book (Common) (1%)',
+    ],
+    [
+      'Elite troop (glowing)',
+      60,
+      '2 to 4 Bronze (50%), 1 or 2 Rootbound Sprigs (50%), 1 to 3 Key Fragments (35%), a Silver (15%), an Elite or Ultimate Magic Dust (4%), a Foundry Core (3%), an Undeciphered Book (Rare) (2%), a Mystery Dust (2%), a Raw Hextech (1.5%)',
+    ],
+    ['Minion of a warden', 5, 'A Bronze (8%), a Mystery Dust (2%)'],
+    [
+      'Warden',
+      300,
+      '2 to 4 Rootbound Sprigs (always), 2 to 4 Key Fragments (80%), a Silver (60%), a Foundry Core (25%), an Undeciphered Book (Rare) (15%), a Raw Hextech (8%), a Gold (4%)',
+    ],
   ] as [string, number, string][],
   bossXp: 1500,
   xpRangeBlocks: 24,
@@ -241,3 +249,82 @@ export const FOUNDRY_LOOT = {
   petEgg: { common: 35, uncommon: 35, rare: 20, epic: 8, legendary: 2 },
   clear: '4 to 6 Silver Dungeon Coins, a 65% chance of 1 or 2 Gold Dungeon Coins and a 30% chance of **Regent’s Crest**',
 } as const
+
+/**
+ * The Endless Tower (KasadyaDelves 1.15.0 b12 stage: plugins/KasadyaDelves/tower.yml, tower/*.java; owner 2026-12-28: it opens to every player in
+ * the place of Gloomhold Keep with the dungeon loot rework, tower.yml open: true + replace-gloomhold: true).
+ * - tower.yml: max-players 0 (no limit, b12), time-limit-minutes 60, lives 3 + lives-per-extra-player 1, floors.boss-every 10, checkpoints.every 5
+ *   (heal, lives back, resume; the checkpoints of the week end Monday 00:00 Asia/Manila), themes.every 20 (undead, nature, ember, frost, then again
+ *   with a higher tier), scaling.monsters base 4 + 0.35 a floor, max 16 solo, party-bonus 0.5 a player; health +7% a floor (max x15), damage +4%
+ *   (max x5); elite 5% + 1% a floor (max 40%: x3 health, x1.3 damage); slots 3 (runs at the same time); milestones.every 10, once a day:
+ *   ancient_coin_silver 2-4, ancient_coin_gold 1 30%, rpgbundle_vol3_item13 (Regent's Crest) 15%, floor 30 +1-2 Gold; blocked-worlds.
+ * - TowerGuard: keep inventory and XP on death; a death with no life left = DOWN (spectator) until the floor is cleared, all down = the run ends.
+ * - PartyService.tower: /dungeon tower [fresh]: alone at once, or the party leader takes the online members.
+ * - Rework loot (concept.py, src/content/item-map.ts sources t-undead / t-wilds / t-ember / t-frost): the old Gloomhold 'unique' milestone roll
+ *   (8% + 4% a milestone, max 40%, pity 12) gives a Recipe Scroll or Armor Pattern of the floor's theme; tower monsters drop the theme's materials.
+ */
+export const TOWER = {
+  slug: 'endless-tower',
+  name: 'The Endless Tower',
+  about: 'Floor after floor, each one harder. Four themes, a boss on every 10th floor and a checkpoint on every 5th. How high can you climb?',
+  timeLimitMinutes: 60,
+  lives: 3,
+  livesPerExtraPlayer: 1,
+  bossEvery: 10,
+  checkpointEvery: 5,
+  themeEvery: 20,
+  /** tower.yml slots: runs at the same time */
+  runsAtOnce: 3,
+  monsters: { base: 4, perFloor: 0.35, max: 16, partyBonusPercent: 50 },
+  scaling: { healthPerFloorPercent: 7, healthMax: 15, damagePerFloorPercent: 4, damageMax: 5 },
+  elite: { chancePercent: 5, perFloorPercent: 1, maxPercent: 40, health: 3, damage: 1.3 },
+  milestone: {
+    every: 10,
+    loot: "2 to 4 Silver Dungeon Coins, a Gold Dungeon Coin (30%) and a Regent's Crest (15%); floor 30 adds 1 or 2 Gold Dungeon Coins",
+    scrollChance: 8,
+    scrollPerMilestone: 4,
+    scrollMax: 40,
+    scrollPity: 12,
+  },
+  themes: [
+    {
+      id: 't-undead',
+      name: 'The Undead Crypt',
+      floors: '1 to 20',
+      tier: 'I',
+      monsters: 'Skeletons, lab subjects and the Draedon Disciple',
+      bosses: 'The Necromancer, the Bone Harvester or the Reaper',
+      final: 'Tiberius the Undying King',
+    },
+    {
+      id: 't-wilds',
+      name: 'The Overgrown Wilds',
+      floors: '21 to 40',
+      tier: 'II',
+      monsters: 'Goblins, bokoblins and moblins',
+      bosses: 'The Goblin King, Direfang or Argos',
+      final: 'Ganondorf',
+    },
+    {
+      id: 't-ember',
+      name: 'The Ember Depths',
+      floors: '41 to 60',
+      tier: 'III',
+      monsters: 'Ritual cultists, crimson beasts and possessed cinder armor',
+      bosses: 'The Crimson King, Ergeox or Selenia',
+      final: 'The Sun Dragon',
+    },
+    {
+      id: 't-frost',
+      name: 'The Frozen Bastion',
+      floors: '61 to 80',
+      tier: 'IV',
+      monsters: 'Chromed soldiers and possessed viking and ruin armor',
+      bosses: 'The Yeti or the Peppermint Paladin',
+      final: 'The Chromed Paladin',
+    },
+  ],
+} as const
+
+/** Lives of a tower party: 3, plus 1 for each player after the first. */
+export const towerLivesFor = (players: number): number => TOWER.lives + TOWER.livesPerExtraPlayer * (players - 1)

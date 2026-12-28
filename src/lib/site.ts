@@ -45,7 +45,7 @@ export const network = {
   },
   survival: {
     name: 'Survival',
-    blurb: 'Plots, homes, warps, player shops, quests and four dungeons: the Lab of Horrors, Gloomhold Keep, The Rootbound Foundry and Mossfall Ruins.',
+    blurb: 'Plots, homes, warps, player shops, quests and four dungeons: the Lab of Horrors, The Rootbound Foundry, the Endless Tower and Mossfall Ruins.',
   },
   resourcePack: {
     required: true,
@@ -90,8 +90,7 @@ export const servers: GameServer[] = [
     // Replace with the Roblox group or experience link when it is live.
     joinUrl: 'https://www.roblox.com',
     joinLabel: 'Open Roblox',
-    summary:
-      'Our Roblox group and private experiences. Group sessions, community games and events hosted by the crew.',
+    summary: 'Our Roblox group and private experiences. Group sessions, community games and events hosted by the crew.',
     tags: ['Group', 'Private servers', 'Events'],
     href: '/games/roblox',
   },

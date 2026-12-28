@@ -1,5 +1,5 @@
 import { VERSIONS } from '@/content/guides/facts'
-import { DELVE_RULES, DELVES, livesFor } from '@/content/wiki/delve-facts'
+import { DELVE_RULES, DELVES, livesFor, TOWER, towerLivesFor } from '@/content/wiki/delve-facts'
 import type { WikiPage } from '@/lib/content'
 import { site } from '@/lib/site'
 import { CHECKOUT_MODE } from '@/lib/store'
@@ -45,8 +45,9 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  *   is removed; MythicMobs/NPCs/pets not counted; /summon, plugins and mob conversions never blocked. Sandbox test/cap.js.
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. solo, lab and the other start words only work next to the Dungeon Master.
+ * - Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone; the Endless Tower (./delve-facts.ts TOWER, KasadyaDelves 1.15.0) took its
+ *   place: TowerGuard keeps inventory and XP, /dungeon tower works from spawn or the Wild (DungeonCommands), any party size.
  */
-const G = DELVES.gloomhold
 const C = DELVES.rootbound
 
 export const faq: WikiPage = {
@@ -56,8 +57,44 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-22',
-  keywords: ['faq', 'questions', 'help', 'bedrock', 'version', 'cracked', 'resource pack', 'pvp', 'keep inventory', 'grave', 'combat log', 'vote', 'real money', 'dungeon', 'delve', 'solo', 'fly', 'fishing', 'muted', 'filter', '/ah', 'auction', 'voice chat', 'voice', 'mic', 'simple voice chat', 'stack', 'stacked mobs', 'mob stacking', 'breeding', 'lag', 'mob limit', 'mob cap', 'chunk limit', 'mob farm'],
+  updated: '2026-12-28',
+  keywords: [
+    'faq',
+    'questions',
+    'help',
+    'bedrock',
+    'version',
+    'cracked',
+    'resource pack',
+    'pvp',
+    'keep inventory',
+    'grave',
+    'combat log',
+    'vote',
+    'real money',
+    'dungeon',
+    'delve',
+    'solo',
+    'fly',
+    'fishing',
+    'muted',
+    'filter',
+    '/ah',
+    'auction',
+    'voice chat',
+    'voice',
+    'mic',
+    'simple voice chat',
+    'stack',
+    'stacked mobs',
+    'mob stacking',
+    'breeding',
+    'lag',
+    'mob limit',
+    'mob cap',
+    'chunk limit',
+    'mob farm',
+  ],
   related: ['features', 'commands', 'rules', 'world-and-warps', 'guilds'],
   body: [
     { type: 'h2', text: 'Joining' },
@@ -107,7 +144,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Do I keep my items when I die?' },
     {
       type: 'p',
-      text: 'You keep them at spawn (including the PvP field and duels), in the Shopping Mall and inside the Lab of Horrors and both delves. In the Wild, Nether and End your items go into a grave for 2 hours, and `/grave` shows where it is. Anyone can loot a grave, so hurry. On plots and in Mossfall Ruins your items drop on the spot. See [Graves](/wiki/graves).',
+      text: 'You keep them at spawn (including the PvP field and duels), in the Shopping Mall and inside the Lab of Horrors, the delve and the Endless Tower. In the Wild, Nether and End your items go into a grave for 2 hours, and `/grave` shows where it is. Anyone can loot a grave, so hurry. On plots and in Mossfall Ruins your items drop on the spot. See [Graves](/wiki/graves).',
     },
     { type: 'h3', text: 'Is there PvP?' },
     {
@@ -147,17 +184,17 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Do I lose my gear if I die in a dungeon?' },
     {
       type: 'p',
-      text: `Not in the Lab of Horrors or the delves: there you keep your items and XP. Mossfall Ruins is different: it has PvP and you drop everything when you die. In the Lab of Horrors you come back at the last door you reached. In a delve you come back at the last landing, and the party loses one of its shared lives. See [Lab of Horrors](/wiki/dungeon) and [Delves](/wiki/delves).`,
+      text: `Not in the Lab of Horrors, the delve or the Endless Tower: there you keep your items and XP. Mossfall Ruins is different: it has PvP and you drop everything when you die. In the Lab of Horrors you come back at the last door you reached. In the delve you come back at the last checkpoint, and the party loses one of its shared lives. In the tower the party loses a life too, and without lives left you watch until the floor is cleared. See [Lab of Horrors](/wiki/dungeon), [Delves](/wiki/delves) and [${TOWER.name}](/wiki/${TOWER.slug}).`,
     },
     { type: 'h3', text: 'Which dungeon should I try first?' },
     {
       type: 'p',
-      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. Of the two delves, [${G.name}](/wiki/${G.slug}) is ${G.difficulty}: diamond armour and a sword with level II enchantments are enough. [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. The Dungeon Master at spawn shows them all: \`/dungeon\` takes you there.`,
+      text: `The [Lab of Horrors](/wiki/dungeon) has no limit on deaths, so it is a gentle start. [${TOWER.name}](/wiki/${TOWER.slug}) starts easy and gets harder with every floor, so you climb as far as your gear takes you. The delve [${C.name}](/wiki/${C.slug}) is ${C.difficulty}: netherite or Protection IV diamond armour and a Sharpness IV weapon. The Dungeon Master at spawn shows them all: \`/dungeon\` takes you there.`,
     },
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. All three take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For a delve type \`/dungeon solo gloomhold\` or \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in a delve you get ${livesFor(1)} lives, and the monsters are scaled for one player.`,
+      text: `Yes. The Lab of Horrors and the delve take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For the delve type \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in the delve you get ${livesFor(1)} lives, and the monsters are scaled for one player. The Endless Tower takes any number of players: \`/dungeon tower\` outside a party starts a climb alone at once, with ${towerLivesFor(1)} lives.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

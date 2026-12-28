@@ -37,6 +37,9 @@ import type { WikiPage } from '@/lib/content'
  * KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. lab, delves, solo, create, quick, start, join, list, open and /dungeon <dungeon> (party / invite without a
  *   name when not in a party) only work next to the Dungeon Master (10 blocks).
+ * Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone (rootbound is the one delve word); KasadyaDelves 1.15.0 DungeonCommands +
+ *   Tower.enter: /dungeon tower [fresh] works from spawn or the Wild (no Dungeon Master needed), the leader takes the online party; the
+ *   Dungeon Merchant is one tabbed menu (Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell, Forge), the Cleric Helmet trades are gone.
  * 2026-12-24: KasadyaWings 1.0.0 (LIVE since the survival restart 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; /root/wings): /wings moves wings from the hand or the helmet
  *   slot into a wing slot (player data), /unwings gives them back (default true; Pl-Hide-Pro whitelist).
  */
@@ -47,8 +50,28 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-22',
-  keywords: ['commands', 'help', '/menu', '/help', '/tutorial', 'list', 'cmd', 'how do i', '/dungeon', 'delve', '/fish', '/ae', '/fly', '/msg', '/ah', '/pets', '/loc', 'coordinates', 'coords'],
+  updated: '2026-12-28',
+  keywords: [
+    'commands',
+    'help',
+    '/menu',
+    '/help',
+    '/tutorial',
+    'list',
+    'cmd',
+    'how do i',
+    '/dungeon',
+    'delve',
+    '/fish',
+    '/ae',
+    '/fly',
+    '/msg',
+    '/ah',
+    '/pets',
+    '/loc',
+    'coordinates',
+    'coords',
+  ],
   related: ['world-and-warps', 'ranks', 'economy', 'faq'],
   body: [
     {
@@ -76,15 +99,26 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/menu', description: 'The Guide menu with every feature. `/help`, `/guide` and `/wiki` open it too.' },
-        { command: '/tutorial', description: 'Watch the welcome film again: a two-minute flight over the spawn, the Wild, plots, dungeons and bosses. New players see it by itself.' },
+        {
+          command: '/tutorial',
+          description: 'Watch the welcome film again: a two-minute flight over the spawn, the Wild, plots, dungeons and bosses. New players see it by itself.',
+        },
         { command: '/skip', description: 'Skip the welcome film. Holding sneak works too.' },
         { command: '/rules', description: 'The server rules.' },
         { command: '/warps', description: 'The warp menu.' },
         { command: '/links', description: 'Discord and website links. `/socials` opens it too.' },
         { command: '/discord', description: 'Get the Discord invite in chat.' },
         { command: '/vote', description: 'The vote menu. Click a site to get its link in chat.' },
-        { command: '/stats [player]', description: 'Your stats: player kills, deaths, duel wins and losses, dungeon wins (delve and Lab of Horrors clears) and boss wins (#1 damage on a guild boss, World Boss or Mossfall boss that dies). Add a name to see someone else\'s. Duel and boss wins count from 18 December 2026.' },
-        { command: '/bedrockmenus chest', description: 'Bedrock only: menus open as the normal chest view instead of Bedrock menus with big buttons. `/bedrockmenus forms` switches back. Also `/bmenus`.' },
+        {
+          command: '/stats [player]',
+          description:
+            "Your stats: player kills, deaths, duel wins and losses, dungeon wins (delve and Lab of Horrors clears) and boss wins (#1 damage on a guild boss, World Boss or Mossfall boss that dies). Add a name to see someone else's. Duel and boss wins count from 18 December 2026.",
+        },
+        {
+          command: '/bedrockmenus chest',
+          description:
+            'Bedrock only: menus open as the normal chest view instead of Bedrock menus with big buttons. `/bedrockmenus forms` switches back. Also `/bmenus`.',
+        },
       ],
     },
     { type: 'h2', text: 'Getting around' },
@@ -167,8 +201,16 @@ export const commands: WikiPage = {
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds and where you can claim.' },
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
         { command: '/guild boss', description: 'The Guild Boss: Friday, Saturday and Sunday 8:30 PM (PH time). Join with `/guild boss join`.' },
-        { command: '/boss', description: 'The World Boss: every Wednesday 3 PM (PH time), everyone for themselves. Join, live status and rewards. See [World Boss](/wiki/world-boss).' },
-        { command: '/escort', description: 'Escort Santa, the Christmas event: go to Santa while it is on (`/escort info` = your circle time and damage, `/escort music` = music off/on). See [Escort Santa](/wiki/escort-santa).' },
+        {
+          command: '/boss',
+          description:
+            'The World Boss: every Wednesday 3 PM (PH time), everyone for themselves. Join, live status and rewards. See [World Boss](/wiki/world-boss).',
+        },
+        {
+          command: '/escort',
+          description:
+            'Escort Santa, the Christmas event: go to Santa while it is on (`/escort info` = your circle time and damage, `/escort music` = music off/on). See [Escort Santa](/wiki/escort-santa).',
+        },
         { command: '/gchat <message>', description: 'Talk in guild chat.' },
       ],
     },
@@ -224,11 +266,22 @@ export const commands: WikiPage = {
         { command: '/kit starter', description: 'The starter kit, once a day.' },
         { command: '/tags', description: 'Buy and wear picture tags.' },
         { command: '/cosmetics', description: 'Chat colours, glow and tags.' },
-        { command: '/colors', description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.' },
+        {
+          command: '/colors',
+          description: 'Chat colours: unlock them with points and pick one for your messages or your name. /color and /chatcolor open the same menu.',
+        },
         { command: '/glow', description: 'Glow outline: unlock colours with points, turn one on or off. /glowshop opens the same menu.' },
-        { command: '/wings', description: 'Put the wings in your hand (or on your head) in your wing slot. Then you can wear a real helmet and your wings at the same time. See [Crates](/wiki/crates).' },
+        {
+          command: '/wings',
+          description:
+            'Put the wings in your hand (or on your head) in your wing slot. Then you can wear a real helmet and your wings at the same time. See [Crates](/wiki/crates).',
+        },
         { command: '/unwings', description: 'Take your wings out of the wing slot and back into your inventory.' },
-        { command: '/cosmeticforge', description: 'The Cosmetic Forge: move all the enchants of a normal item onto a cosmetic of the same type, with no anvil and no "Too Expensive". 5 Gold Coins. `/cforge` works too. The NPC stands at spawn. See [Crates](/wiki/crates#cosmetic-forge).' },
+        {
+          command: '/cosmeticforge',
+          description:
+            'The Cosmetic Forge: move all the enchants of a normal item onto a cosmetic of the same type, with no anvil and no "Too Expensive". 5 Gold Coins. `/cforge` works too. The NPC stands at spawn. See [Crates](/wiki/crates#cosmetic-forge).',
+        },
         { command: '/paint', description: 'Draw pixel art, look at your paintings and show them to friends. See [Painting](/wiki/painting).' },
       ],
     },
@@ -236,7 +289,11 @@ export const commands: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/pets', description: 'Your pets. Click a pet to summon it or put it away, pick its boost, feed it treats, ascend or release it. One tap works on Bedrock and phones too. `/pet` works too.' },
+        {
+          command: '/pets',
+          description:
+            'Your pets. Click a pet to summon it or put it away, pick its boost, feed it treats, ascend or release it. One tap works on Bedrock and phones too. `/pet` works too.',
+        },
         { command: '/pets hatch', description: 'Hatch the Pet Eggs you carry. Eggs only drop in the dungeons.' },
         { command: '/pets feed', description: 'Feed a Pet Treat to your active pet.' },
         { command: '/pets boost [pet]', description: 'Pick the boost of your active pet, or of the pet you name.' },
@@ -248,32 +305,64 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/warp dungeon', description: 'Go to the dungeon entrance.' },
-        { command: '/dungeon lab', description: 'The Lab of Horrors page (next to the Dungeon Master): play solo, make a party, quick join, open parties, accept an invite. A click on the Dungeon Master and then on **Lab of Horrors** opens it too.' },
+        {
+          command: '/dungeon lab',
+          description:
+            'The Lab of Horrors page (next to the Dungeon Master): play solo, make a party, quick join, open parties, accept an invite. A click on the Dungeon Master and then on **Lab of Horrors** opens it too.',
+        },
         { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
         { command: '/dungeon accept', description: 'Accept a party invite.' },
-        { command: '/dungeon start', description: 'Start the run of your party (leader, next to the Dungeon Master). Your party gets its own copy of the lab.' },
+        {
+          command: '/dungeon start',
+          description: 'Start the run of your party (leader, next to the Dungeon Master). Your party gets its own copy of the lab.',
+        },
         { command: '/dungeon leave', description: 'Leave a run. In a party the others are asked first, and you leave together.' },
         { command: '/dungeoninfo', description: 'The Dungeon Codex: mobs, boss and loot. `/codex` works too.' },
         { command: '/locksmith', description: 'Decipher dungeon books and trade Lab loot for crate keys.' },
-        { command: '/dungeontrader', description: 'Every Dungeon Merchant trade, in tabs: Chamber Keys, Tavern weapons, the Cleric Helmet, coins and selling materials. The merchant itself is at `/warp dungeon`.' },
-        { command: '/dforge', description: 'The Dungeon Forge: hold a Sharpness V sword or axe and upgrade it to Sharpness VI for 45 Gold Coins. Your other enchants stay. Also a button at the Dungeon Merchant.' },
+        {
+          command: '/dungeontrader',
+          description:
+            'The Dungeon Merchant menu, in tabs: craft dungeon weapons and armor, Tavern weapons, Chamber Keys, the Locksmith, coins, selling materials and the Forge. The merchant itself is at `/warp dungeon`.',
+        },
+        {
+          command: '/dforge',
+          description:
+            'The Dungeon Forge: hold a Sharpness V sword or axe and upgrade it to Sharpness VI for 45 Gold Coins. Your other enchants stay. Also the Forge tab of the Dungeon Merchant.',
+        },
         { command: '/dungeondrops', description: 'Every dungeon coin, boss relic and Lab material: where it drops and what it is for.' },
-        { command: '/dchat <message>', description: 'Talk only to your dungeon party (Lab of Horrors and delves).' },
+        { command: '/dchat <message>', description: 'Talk only to your dungeon party (Lab of Horrors and the delve).' },
       ],
     },
     { type: 'h2', text: 'Delves' },
     {
       type: 'p',
-      text: 'Gloomhold Keep and The Rootbound Foundry. Type `gloomhold` or `rootbound` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
+      text: 'Our delve is The Rootbound Foundry: type `rootbound` where a command needs a delve. How it all works: [Delves](/wiki/delves).',
     },
     {
       type: 'commands',
       title: 'Before a run',
       items: [
-        { command: '/dungeon', description: 'Takes you to the Dungeon Master at spawn (it runs `/warp dungeon`, so you wait 3 seconds). Click the NPC to choose a dungeon: pick a delve, see open parties and invitations, read the codex. In a party it opens your party.' },
+        {
+          command: '/dungeon',
+          description:
+            'Takes you to the Dungeon Master at spawn (it runs `/warp dungeon`, so you wait 3 seconds). Click the NPC to choose a dungeon: pick a delve, see open parties and invitations, read the codex. In a party it opens your party.',
+        },
         { command: '/dungeon solo <delve>', description: 'Go in alone, at once (next to the Dungeon Master).' },
-        { command: '/dungeon mossfall', description: 'The page of [Mossfall Ruins](/wiki/mossfall-ruins), our open PvP dungeon (next to the Dungeon Master). `/dungeon mossfall enter` goes in alone, `/dungeon create mossfall` makes a party for it.' },
-        { command: '/dungeon mossfall spots', description: 'The safe spots of Mossfall Ruins and how far away they are. `/dungeon mossfall bosses` shows the bosses.' },
+        {
+          command: '/dungeon tower',
+          description:
+            'Climb the [Endless Tower](/wiki/endless-tower), from spawn or the Wild. Alone you go in at once; in a party the leader takes everyone online. You start after your checkpoint of the week.',
+        },
+        { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1.' },
+        {
+          command: '/dungeon mossfall',
+          description:
+            'The page of [Mossfall Ruins](/wiki/mossfall-ruins), our open PvP dungeon (next to the Dungeon Master). `/dungeon mossfall enter` goes in alone, `/dungeon create mossfall` makes a party for it.',
+        },
+        {
+          command: '/dungeon mossfall spots',
+          description: 'The safe spots of Mossfall Ruins and how far away they are. `/dungeon mossfall bosses` shows the bosses.',
+        },
         { command: '/dungeon create <delve>', description: 'Make a party for up to 5 players (next to the Dungeon Master).' },
         { command: '/dungeon quick <delve>', description: 'Join an open party, or wait for other players (next to the Dungeon Master).' },
         { command: '/dungeon invite <player>', description: 'Invite a friend to your party.' },
@@ -284,7 +373,10 @@ export const commands: WikiPage = {
         { command: '/dungeon start', description: 'Leader only, next to the Dungeon Master: start the run. `/dungeon stop` stops the countdown.' },
         { command: '/dungeon kick <player>', description: 'Leader only: remove someone from your party.' },
         { command: '/dungeon promote <player>', description: 'Leader only: make someone else the leader.' },
-        { command: '/dungeon leave', description: 'Leave your party. Inside Mossfall Ruins it takes you back to spawn with your loot (only from a safe spot).' },
+        {
+          command: '/dungeon leave',
+          description: 'Leave your party. Inside Mossfall Ruins it takes you back to spawn with your loot (only from a safe spot).',
+        },
         { command: '/dungeon claim', description: 'Delve rewards that did not fit in your inventory.' },
         { command: '/dungeon help', description: 'A short list of these commands in chat.' },
       ],

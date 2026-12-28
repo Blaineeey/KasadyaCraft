@@ -22,6 +22,11 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  *   boss-loot with more coins, hextech, books, soulsteel and scrap; boss-egg (KasadyaDelves 1.10.0); the Dungeon Merchant buys the materials.
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. Going in (/dungeon mossfall, create mossfall) only works next to the Dungeon Master; inside Mossfall /dungeon works as before.
+ * - Dungeon loot rework (owner 2026-12-28; Desktop/MC SERVER/ItemRework/tools/concept.py, the item map src/content/item-map.ts source mossfall):
+ *   monsters add Moss Relic 12 %, Secret Dust 3 %, Mystery Dust 2 % (every dungeon), White Scroll 1 %; bosses add Moss Relics 6-10 (25 %+ damage),
+ *   Mossfall Idol (top damage 2, helpers 50 %), StatTrak 10 %, top damage Ultimate book 20 % / Black Scroll 10 % / Legendary book 8 % /
+ *   Ultimate Slot Increaser 5 %, and the Jadeveil / Morvain's Lance Recipe Scrolls or the Mossguard Armor Pattern (top damage 5 %, helpers 1 %).
+ *   Chamber Keys cost 24 / 40 / 64 Key Fragments. The Key Fragment drops stay as they are (owner decision).
  */
 export const mossfallRuins: WikiPage = {
   slug: 'mossfall-ruins',
@@ -31,7 +36,7 @@ export const mossfallRuins: WikiPage = {
   icon: 'skull',
   category: 'dungeon',
   order: 6,
-  updated: '2026-12-22',
+  updated: '2026-12-28',
   keywords: [
     'mossfall',
     'mossfall ruins',
@@ -65,7 +70,11 @@ export const mossfallRuins: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Open the dungeon menu', text: 'Go to the Dungeon Master at spawn (`/dungeon` takes you there). Click the NPC, then click **Mossfall Ruins**.', command: '/dungeon' },
+        {
+          title: 'Open the dungeon menu',
+          text: 'Go to the Dungeon Master at spawn (`/dungeon` takes you there). Click the NPC, then click **Mossfall Ruins**.',
+          command: '/dungeon',
+        },
         { title: 'Alone', text: 'Click **Enter** and stand still for 3 seconds. Or type the command.', command: '/dungeon mossfall enter' },
         {
           title: 'With friends',
@@ -92,18 +101,24 @@ export const mossfallRuins: WikiPage = {
         ['I Mossy Streets', 'Up to 50 blocks from the center', 'Zombies, skeletons, spiders, husks (normal strength)', '23', '3%'],
         ['II Old Quarter', '50 to 85 blocks', 'Adds strays, creepers and witches. 1.6 x health, chainmail', '54', '6%'],
         ['III Broken Wards', '85 to 115 blocks', 'Wither skeletons, vindicators, pillagers and more. 2.3 x health, iron gear', '115', '10%'],
-        ['IV The Thornwall', 'Past 115 blocks, along the walls', 'Wither skeletons, vindicators, piglin brutes, blazes, evokers. 3.2 x health, diamond gear', '240', '15%'],
+        [
+          'IV The Thornwall',
+          'Past 115 blocks, along the walls',
+          'Wither skeletons, vindicators, piglin brutes, blazes, evokers. 3.2 x health, diamond gear',
+          '240',
+          '15%',
+        ],
       ],
     },
     {
       type: 'p',
-      text: 'Monsters drop dungeon materials (Infected Flesh, Lab Samples, Cobalt, Mithril and Soulsteel Ingots, Undeciphered Books), plus ores, food, XP bottles and pearls. Higher tiers drop more and rarer items. Sell the Infected Flesh, Lab Samples and ingots to the [Dungeon Merchant](/wiki/dungeon-merchant) for coins. Only monsters killed by a player drop anything.',
+      text: 'Monsters drop dungeon materials (Infected Flesh, Lab Samples, Cobalt, Mithril and Soulsteel Ingots, Undeciphered Books), plus ores, food, XP bottles and pearls. Higher tiers drop more and rarer items. Sell the Infected Flesh, Lab Samples and ingots to the [Dungeon Merchant](/wiki/dungeon-merchant) for coins. Monsters also drop a {{rw-moss-relic}} **Moss Relic** (12%), a Secret Dust (3%), a Mystery Dust (2%) and a White Scroll (1%). Only monsters killed by a player drop anything.',
     },
     {
       type: 'callout',
       tone: 'info',
       title: 'No daily limit',
-      text: 'Key Fragments, XP and materials have no daily limit in Mossfall Ruins. Farm as long as you dare: 64 Key Fragments buy a Chamber Key at the Dungeon Merchant.',
+      text: 'Key Fragments, XP and materials have no daily limit in Mossfall Ruins. Farm as long as you dare: 24 to 64 Key Fragments buy a Chamber Key at the Dungeon Merchant.',
     },
     { type: 'p', text: PET_EGG_LINE },
     { type: 'h2', text: 'Safe spots' },
@@ -143,6 +158,9 @@ export const mossfallRuins: WikiPage = {
         'Its own drops for every helper: **2 to 4 Silver Dungeon Coins** for sure, a Gold Dungeon Coin (35%) and its boss relic (15%), at full chance from 25% of the damage.',
         `A **Pet Egg** for every helper with 25% of the damage or more, and always for the top damage: ${eggOdds(BOSS_EGG)}.`,
         'Boss loot: Silver and Gold Dungeon Coins, Lab materials, Raw Hextech, Rare, Legendary and Fabled books, diamonds, emeralds, netherite scrap and golden apples. It goes straight into your inventory.',
+        'Crafting loot: 6 to 10 {{rw-moss-relic}} **Moss Relics** for every helper with 25% of the damage or more, and the {{rw-mossfall-idol}} **Mossfall Idol** (2 for the top damage, a 50% chance for the other helpers). A StatTrak Creator drops 10% of the time.',
+        'The top damage also rolls an Ultimate Enchantment Book (20%), a Black Scroll (10%), a Legendary Enchantment Book (8%) and an Ultimate Slot Increaser (5%).',
+        "A **Recipe Scroll** for {{rw-w-fantasy-twinsword-3}} Jadeveil or {{rw-w-fantasy-spear}} Morvain's Lance, or the {{rw-pattern-mossguard}} **Mossguard Armor Pattern**: 5% for the top damage, 1% for the other helpers. Craft them at the [Dungeon Merchant](/wiki/dungeon-merchant) with Moss Relics and Mossfall Idols.",
       ],
     },
     { type: 'h2', text: 'Rules inside' },

@@ -15,6 +15,7 @@ import { voteRewards } from '@/lib/vote'
  * - Fly Vouchers (2026-12-02): Skript flyvoucher.sk, paper items from the vote crate (15 min / 30 min / 1 hour); right-click or
  *   /flyvoucher use adds the time (not used if it would go over the 8 hour cap); tradeable, the server shop refuses lore items.
  * - 2026-12-12 (TPS set, live after the survival restart): server.properties simulation-distance 4 (was 5; 6 before 2026-12-12).
+ * - 2026-12-26 KasadyaPlotMerge 1.0.0: /plot merge in two steps (see guides/claim-a-plot.ts); merge size mvp+ 5, mvp++ 6.
  */
 export const plots: WikiPage = {
   slug: 'plots',
@@ -75,7 +76,7 @@ export const plots: WikiPage = {
         { command: '/plot visit <player>', description: "Visit someone's plot." },
         { command: '/plot info', description: 'Who owns the plot you are standing on, and who is added.' },
         { command: '/plot list mine', description: 'List your plots.' },
-        { command: '/plot merge', description: 'Join your plot with a neighbouring plot you also own.' },
+        { command: '/plot merge', description: 'Join two of your plots that sit side by side: type it on the first plot, then again on the plot next to it. `/plot merge cancel` stops.' },
         { command: '/plot set biome <biome>', description: 'Change the biome of your plot.' },
       ],
     },

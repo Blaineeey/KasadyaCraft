@@ -52,14 +52,16 @@ const nextConfig: NextConfig = {
       { source: '/ranks', destination: '/wiki/ranks', permanent: false },
       { source: '/commands', destination: '/wiki/commands', permanent: false },
       { source: '/dungeon', destination: '/wiki/dungeon', permanent: false },
-      // The delves (KasadyaDelves): `/dungeon delves`, `/dungeon solo gloomhold|rootbound` in game.
+      // The delves (KasadyaDelves): `/dungeon delves`, `/dungeon solo rootbound` in game. Gloomhold Keep is gone for good (dungeon loot
+      // rework, 2026-12-28): its links land on the Endless Tower that took its place.
       { source: '/delves', destination: '/wiki/delves', permanent: false },
-      { source: '/gloomhold', destination: '/wiki/gloomhold-keep', permanent: false },
+      { source: '/gloomhold', destination: '/wiki/endless-tower', permanent: false },
+      { source: '/wiki/gloomhold-keep', destination: '/wiki/endless-tower', permanent: false },
       { source: '/rootbound', destination: '/wiki/rootbound-foundry', permanent: false },
       { source: '/foundry', destination: '/wiki/rootbound-foundry', permanent: false },
       { source: '/mossfall', destination: '/wiki/mossfall-ruins', permanent: false },
-      // Cinderworks is switched off on the server (2026-12-04): its old links land on the Hard delve that replaced it.
-      // Not permanent, in case it comes back.
+      // Cinderworks is gone for good (switched off 2026-12-04, removed with the dungeon loot rework 2026-12-28): its old links land on
+      // the Hard delve that replaced it.
       { source: '/cinderworks', destination: '/wiki/rootbound-foundry', permanent: false },
       { source: '/wiki/cinderworks', destination: '/wiki/rootbound-foundry', permanent: false },
       { source: '/shop', destination: '/store', permanent: false },
