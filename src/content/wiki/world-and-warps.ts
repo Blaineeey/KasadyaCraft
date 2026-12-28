@@ -18,7 +18,7 @@ import type { WikiPage } from '@/lib/content'
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC, and delves / Mossfall Ruins are started only next to the Dungeon Master.
  * - Endless Tower row (2026-12-28, Gloomhold Keep is gone): KasadyaDelves 1.15.0 TowerGuard keeps inventory and XP on death; DungeonCommands:
- *   /dungeon tower works from spawn or the Wild, no Dungeon Master needed (see ./delve-facts.ts TOWER).
+ *   b14 (owner 2026-12-28 "dont allow any shortcut on dungeon like /dungeon tower"): the tower starts only at the Dungeon Master (./delve-facts.ts TOWER).
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -100,7 +100,7 @@ export const worldAndWarps: WikiPage = {
         ],
         [
           'Endless Tower',
-          '`/dungeon tower`',
+          '`/dungeon`, then the Dungeon Master',
           'Instanced',
           'On during a run',
           'Floor after floor, alone or with your party. See [The Endless Tower](/wiki/endless-tower).',

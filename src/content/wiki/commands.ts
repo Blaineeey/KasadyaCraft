@@ -38,7 +38,8 @@ import type { WikiPage } from '@/lib/content'
  *   by clicking the NPC. lab, delves, solo, create, quick, start, join, list, open and /dungeon <dungeon> (party / invite without a
  *   name when not in a party) only work next to the Dungeon Master (10 blocks).
  * Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone (rootbound is the one delve word); KasadyaDelves 1.15.0 DungeonCommands +
- *   Tower.enter: /dungeon tower [fresh] works from spawn or the Wild (no Dungeon Master needed), the leader takes the online party; the
+ *   Tower.enter: /dungeon tower [fresh], the leader takes the online party (b14, owner 2026-12-28 "dont allow any shortcut on dungeon like
+ *   /dungeon tower": only next to the Dungeon Master, like every other dungeon; b13 allowed it from spawn and the Wild); the
  *   Dungeon Merchant is one tabbed menu (Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell, Forge), the Cleric Helmet trades are gone.
  * 2026-12-24: KasadyaWings 1.0.0 (LIVE since the survival restart 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; /root/wings): /wings moves wings from the hand or the helmet
  *   slot into a wing slot (player data), /unwings gives them back (default true; Pl-Hide-Pro whitelist).
@@ -115,7 +116,10 @@ export const commands: WikiPage = {
             "Your stats: player kills, deaths, duel wins and losses, dungeon wins (delve and Lab of Horrors clears) and boss wins (#1 damage on a guild boss, World Boss or Mossfall boss that dies). Add a name to see someone else's. Duel and boss wins count from 18 December 2026.",
         },
         { command: '/path', description: 'Your Starter Path: five first steps on the server, each with a reward. `/path hide` hides it from your sidebar.' },
-        { command: '/streak', description: 'Your daily login streak: a reward every day you log in, a big one on day 7, and a Rested bonus after 3+ days away.' },
+        {
+          command: '/streak',
+          description: 'Your daily login streak: a reward every day you log in, a big one on day 7, and a Rested bonus after 3+ days away.',
+        },
         { command: '/delver', description: 'Your Delver Rank: it grows with every dungeon run, with a reward at every new rank. `/delverrank` works too.' },
         { command: '/collection', description: 'Your collection log: the dungeon uniques and pets you found, with rewards for finishing parts of it.' },
         {
@@ -208,7 +212,8 @@ export const commands: WikiPage = {
         { command: '/guild boss small', description: 'The Small Guild Boss for guilds with fewer than 5 members: a lighter boss on the same nights.' },
         {
           command: '/guild league',
-          description: "The weekly Guild League: points from members' dungeon clears and guild boss places. Every Monday the top 3 guilds win bank money and member rewards.",
+          description:
+            "The weekly Guild League: points from members' dungeon clears and guild boss places. Every Monday the top 3 guilds win bank money and member rewards.",
         },
         {
           command: '/rift',
@@ -365,13 +370,13 @@ export const commands: WikiPage = {
         {
           command: '/dungeon tower',
           description:
-            'Climb the [Endless Tower](/wiki/endless-tower), from spawn or the Wild. Alone you go in at once; in a party the leader takes everyone online. You start after your checkpoint of the week.',
+            'Climb the [Endless Tower](/wiki/endless-tower), next to the Dungeon Master (or click it in the Dungeon Master menu). Alone you go in at once; in a party the leader takes everyone online. You start after your checkpoint of the week.',
         },
-        { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1.' },
+        { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1 (next to the Dungeon Master).' },
         {
           command: '/dungeon create tower',
           description:
-            'Make an Endless Tower party: no player limit, each player after the first adds 50% more monsters. Invite with `/dungeon invite name`, start with `/dungeon start`. `/dungeon quick tower` joins an open one, `/dungeon list tower` shows them.',
+            'Make an Endless Tower party next to the Dungeon Master: no player limit, each player after the first adds 50% more monsters. Invite with `/dungeon invite name`, start with `/dungeon start`. `/dungeon quick tower` joins an open one, `/dungeon list tower` shows them.',
         },
         {
           command: '/dungeon starter',

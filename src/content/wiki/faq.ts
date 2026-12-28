@@ -46,7 +46,8 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. solo, lab and the other start words only work next to the Dungeon Master.
  * - Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone; the Endless Tower (./delve-facts.ts TOWER, KasadyaDelves 1.15.0) took its
- *   place: TowerGuard keeps inventory and XP, /dungeon tower works from spawn or the Wild (DungeonCommands), any party size.
+ *   place: TowerGuard keeps inventory and XP, any party size; b14 (owner 2026-12-28 "dont allow any shortcut on dungeon like /dungeon tower"):
+ *   the tower starts only at the Dungeon Master, like the other dungeons.
  */
 const C = DELVES.rootbound
 
@@ -194,7 +195,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. The Lab of Horrors and the delve take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For the delve type \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in the delve you get ${livesFor(1)} lives, and the monsters are scaled for one player. The Endless Tower takes any number of players: \`/dungeon tower\` outside a party starts a climb alone at once, with ${towerLivesFor(1)} lives.`,
+      text: `Yes. The Lab of Horrors and the delve take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For the delve type \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in the delve you get ${livesFor(1)} lives, and the monsters are scaled for one player. The Endless Tower takes any number of players: Climb solo on its page at the Dungeon Master starts a climb alone at once, with ${towerLivesFor(1)} lives.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

@@ -60,7 +60,7 @@ export const patchNotes: PatchNote[] = [
           '**Five new dungeon armor sets** (Gloamwarden, Hexbound, Mossguard, Rootforged and Spireborn) and **new dungeon weapons**, crafted from Recipe Scrolls, Armor Patterns and dungeon materials that drop in the dungeons. Every dungeon drops its own.',
           '**Enchant items** like White Scrolls, dusts, orbs and slot increasers now drop in set dungeons and have new pictures, and the Lab of Horrors items got new pictures too.',
           '**One Dungeon Merchant menu** with tabs: Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell and Forge. The MERCHANT at spawn opens it straight away, and `/dungeontrader` works from anywhere. See [Dungeon Merchant](/wiki/dungeon-merchant).',
-          '**Careful with enchant books:** a failed book now **destroys the item** unless the item has a **White Scroll** on it. Crate cosmetics never break. See [Custom Enchants](/wiki/custom-enchants).',
+          '**Enchant books never break your item:** a failed book is only used up. See [Custom Enchants](/wiki/custom-enchants).',
           'The old Dungeon Items v2 weapons are gone. The weapons to grind for are now the Fantasy and tower weapons, plus the Tavern weapons at the Dungeon Merchant.',
         ],
       },

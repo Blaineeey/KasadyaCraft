@@ -259,7 +259,8 @@ export const FOUNDRY_LOOT = {
  *   (max x5); elite 5% + 1% a floor (max 40%: x3 health, x1.3 damage); slots 3 (runs at the same time); milestones.every 10, once a day:
  *   ancient_coin_silver 2-4, ancient_coin_gold 1 30%, rpgbundle_vol3_item13 (Regent's Crest) 15%, floor 30 +1-2 Gold; blocked-worlds.
  * - TowerGuard: keep inventory and XP on death; a death with no life left = DOWN (spectator) until the floor is cleared, all down = the run ends.
- * - PartyService.tower: /dungeon tower [fresh]: alone at once, or the party leader takes the online members.
+ * - PartyService.tower: /dungeon tower [fresh]: alone at once, or the party leader takes the online members. b14 (owner 2026-12-28 "dont allow any
+ *   shortcut on dungeon like /dungeon tower"): every tower word only works next to the Dungeon Master (DungeonCommands, after master.redirect).
  * - Rework loot (concept.py, src/content/item-map.ts sources t-undead / t-wilds / t-ember / t-frost): the old Gloomhold 'unique' milestone roll
  *   (8% + 4% a milestone, max 40%, pity 12) gives a Recipe Scroll or Armor Pattern of the floor's theme; tower monsters drop the theme's materials.
  */
