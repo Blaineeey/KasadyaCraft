@@ -6,6 +6,9 @@ import { CHECKED, PLOT, RANK_LADDER } from './facts'
  * economy.use false, natural_mob_spawning false, mob_spawner_spawning false), PlotSquared plugin.yml
  * (plots.permpack.basic: claim, auto, home, trust, add, remove, deny, undeny, kick, merge, clear, delete,
  * set home, set biome), LuckPerms plots.plot.1..6 per rank, Citizens NPC at spawn running "plot home".
+ * 2026-12-26: KasadyaPlotMerge 1.0.0 (/plot merge in two steps: first plot, then a plot touching it; /plot merge cancel;
+ * staff only: /plot merge <direction|all>). Merge size = plots.merge.<n>: 4 from the basic pack, mvp+ 5, mvp++ 6
+ * (LuckPerms 2026-12-26), so every rank can merge all the plots it may own.
  */
 export const claimAPlot: Guide = {
   slug: 'claim-a-plot',
@@ -88,7 +91,7 @@ export const claimAPlot: Guide = {
     },
     {
       type: 'p',
-      text: 'Own two plots side by side? Stand on one, face the other and type `/plot merge` to join them into one big build area. Ranks are explained in [Ranks and kits](/guides/ranks-and-kits).',
+      text: 'Own two plots side by side? Stand on one and type `/plot merge`, then walk onto the other and type `/plot merge` again: they become one big build area. You can keep adding plots that touch it, up to as many plots as your rank lets you own. Changed your mind after the first step? Type `/plot merge cancel`. Ranks are explained in [Ranks and kits](/guides/ranks-and-kits).',
     },
     { type: 'h2', text: 'Good to know' },
     {
