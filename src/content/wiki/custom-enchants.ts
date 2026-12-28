@@ -24,6 +24,8 @@ import { mapItems, mapRaidChests } from '@/content/item-map'
  *   -> confirm. Same price per book (enchanter.yml), the same unopened books as a single buy.
  * - Dungeon loot rework (owner 2026-12-28; Desktop/MC SERVER/ItemRework/tools/pictures.py + concept.py, the item map src/content/item-map.ts):
  *   every AE item and each book tier has its own picture (rw-ae-* / rw-tome-*); AE config.yml destroy-item true (item breaking ON);
+ *   AE 9.23.1 only really destroys an item with chances.destroy-if-fail true (tested 2026-12-28): then EVERY failed book breaks the item
+ *   (the destroy % on the book no longer counts), a White Scroll saves it once; set by /root/enchant/r151/aewarn.py --breaking;
  *   KasadyaEnchant 1.5.0 Protect.java cancels EnchantDestroyItemEvent for the crate cosmetics (never-break prefixes); the dungeons drop
  *   books, scrolls and dust (where: item map; rift and starter sources left out, they have no page here).
  */
@@ -142,14 +144,14 @@ export const customEnchants: WikiPage = {
     {
       type: 'steps',
       items: [
-        { title: 'Open the book', text: 'Right-click it. It shows the enchant, its **success** chance and its **destroy** chance.' },
+        { title: 'Open the book', text: 'Right-click it. It shows the enchant and its **success** chance.' },
         {
           title: 'Drop it onto your item',
           text: 'In your inventory, pick up the book and drop it onto the item. On a phone or console use `/usebook` instead. Books do not work in an anvil.',
         },
         {
           title: 'Success or not',
-          text: 'On success the enchant goes on. On a fail the destroy chance decides whether your item **breaks**: it is gone. A White Scroll on the item saves it once, and the scroll is used up. Crate cosmetics never break from a failed book.',
+          text: 'On success the enchant goes on. On a fail your item **breaks**: it is gone, together with the book. Put a **White Scroll** on the item first: it saves the item once and is used up. Crate cosmetics never break from a failed book, they only lose the book.',
         },
       ],
     },

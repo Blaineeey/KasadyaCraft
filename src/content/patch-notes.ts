@@ -46,7 +46,7 @@ export const patchNotes: PatchNote[] = [
           '**Starter Dungeon** (`/dungeon starter`): a short, easy dungeon for new players with a guide at every step. You can clear it once, and you get a pet egg and iron gear at the end.',
           '**Starter Path** (`/path`): five first steps on the server, each with a reward.',
           '**Daily streak** (`/streak`): log in every day for a growing reward, with a big one on day 7. Away for 3 days or more? You get a Rested bonus when you come back.',
-          '**Delver Rank** (`/delver`): your rank grows with every dungeon run and shows next to your name in the tab list. `/collection` tracks the dungeon uniques and pets you found, with rewards for finishing parts of it.',
+          '**Delver Rank** (`/delver`): your rank grows with every dungeon run, with a reward at every new rank. `/collection` tracks the dungeon uniques and pets you found, with rewards for finishing parts of it.',
           '**Dungeon Rifts:** every 1 to 2 hours, when 3 or more players are online, a rift opens in the Wild. A portal rift is fought around the portal with PvP on; an inside rift takes you into a peaceful arena. `/rift` shows where it is. Everyone who helps gets loot, the top fighters the most.',
           '**Guild League** (`/guild league`): guilds earn weekly points from their members\' dungeon clears and guild boss places. Every Monday the top 3 guilds win guild bank money and rewards for their members.',
           '**Small Guild Boss:** guilds with fewer than 5 members get their own, lighter guild boss on the same nights as the guild boss (Friday, Saturday and Sunday, 8:30 PM Philippine time).',
