@@ -114,6 +114,10 @@ export const commands: WikiPage = {
           description:
             "Your stats: player kills, deaths, duel wins and losses, dungeon wins (delve and Lab of Horrors clears) and boss wins (#1 damage on a guild boss, World Boss or Mossfall boss that dies). Add a name to see someone else's. Duel and boss wins count from 18 December 2026.",
         },
+        { command: '/path', description: 'Your Starter Path: five first steps on the server, each with a reward. `/path hide` hides it from your sidebar.' },
+        { command: '/streak', description: 'Your daily login streak: a reward every day you log in, a big one on day 7, and a Rested bonus after 3+ days away.' },
+        { command: '/delver', description: 'Your Delver Rank: it grows with every dungeon run, with a reward at every new rank. `/delverrank` works too.' },
+        { command: '/collection', description: 'Your collection log: the dungeon uniques and pets you found, with rewards for finishing parts of it.' },
         {
           command: '/bedrockmenus chest',
           description:
@@ -201,6 +205,16 @@ export const commands: WikiPage = {
         { command: '/guild map', description: 'A map of the chunks around you: your land, other guilds and where you can claim.' },
         { command: '/guild home', description: 'Teleport to the guild home (level 2+).' },
         { command: '/guild boss', description: 'The Guild Boss: Friday, Saturday and Sunday 8:30 PM (PH time). Join with `/guild boss join`.' },
+        { command: '/guild boss small', description: 'The Small Guild Boss for guilds with fewer than 5 members: a lighter boss on the same nights.' },
+        {
+          command: '/guild league',
+          description: "The weekly Guild League: points from members' dungeon clears and guild boss places. Every Monday the top 3 guilds win bank money and member rewards.",
+        },
+        {
+          command: '/rift',
+          description:
+            'Dungeon Rifts in the Wild (every 1 to 2 hours when 3+ players are online): where the rift is. A portal rift is fought with PvP on, an inside rift is a peaceful arena. Everyone who helps gets loot.',
+        },
         {
           command: '/boss',
           description:
@@ -354,6 +368,16 @@ export const commands: WikiPage = {
             'Climb the [Endless Tower](/wiki/endless-tower), from spawn or the Wild. Alone you go in at once; in a party the leader takes everyone online. You start after your checkpoint of the week.',
         },
         { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1.' },
+        {
+          command: '/dungeon create tower',
+          description:
+            'Make an Endless Tower party: no player limit, each player after the first adds 50% more monsters. Invite with `/dungeon invite name`, start with `/dungeon start`. `/dungeon quick tower` joins an open one, `/dungeon list tower` shows them.',
+        },
+        {
+          command: '/dungeon starter',
+          description:
+            'New players only: the Starter Dungeon, a short guided dungeon you can clear once (a pet egg and iron gear at the end). It is not in the Dungeon Master menu; the Starter Path (`/path`) leads you there.',
+        },
         {
           command: '/dungeon mossfall',
           description:

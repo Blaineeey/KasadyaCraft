@@ -11,7 +11,7 @@ import { mapArmor, mapItems, mapRecipes, mapSources, type MapItem, type MapKind,
 import s from './ItemMap.module.css'
 
 /*
- * The item map of /wiki/item-map (DRAFT, 2026-12-28): every item of the dungeon loot rework, by where it drops,
+ * The item map of /wiki/item-map (dungeon loot rework, LIVE since 2026-12-28): every item of the dungeon loot rework, by where it drops,
  * the weapon recipes and the armor sets. Data: src/content/item-map.ts (generated from Desktop/MC SERVER/ItemRework/tools/concept.py).
  * Owner: WIKI WRITER.
  */

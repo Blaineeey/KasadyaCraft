@@ -57,6 +57,8 @@ export const endlessTower: WikiPage = {
     'gloomhold',
     '/dungeon tower',
     '/dungeon tower fresh',
+    'xp',
+    'experience',
   ],
   related: ['delves', 'dungeon-merchant', 'rootbound-foundry', 'commands'],
   body: [
@@ -77,6 +79,10 @@ export const endlessTower: WikiPage = {
         ['Time limit', `${T.timeLimitMinutes} minutes a run`],
         ['Boss floors', `Every ${T.bossEvery}th floor. The last floor of each theme has its final boss.`],
         ['Checkpoints', `Every ${T.checkpointEvery}th floor: health, food and lives back to full`],
+        [
+          'Experience',
+          `Every monster gives XP to everyone in the room: ${T.xp.monster} (an elite ${T.xp.elite}) on the first ${T.themeEvery} floors, ${T.xp.boss} for a floor boss and ${T.xp.finalBoss} for a theme's final boss. Each tier after the first gives ${T.xp.perTierPercent}% more.`,
+        ],
         ['If you die', 'You keep your items and XP.'],
         ['Start', '`/dungeon tower`, or the Endless Tower in the Dungeon Master’s menu (`/dungeon` takes you there)'],
       ],
@@ -86,9 +92,14 @@ export const endlessTower: WikiPage = {
       type: 'steps',
       items: [
         {
-          title: 'Go in',
-          text: 'Alone you go in at once. In a party only the leader can start, and takes every party member who is online.',
+          title: 'Go in alone',
+          text: 'Alone you go in at once, from the spawn or the Wild.',
           command: '/dungeon tower',
+        },
+        {
+          title: 'Or make a party',
+          text: `An Endless Tower party has no player limit. Make one with \`/dungeon create tower\` (or the Party button on the Endless Tower page of the Dungeon Master’s menu), invite friends with \`/dungeon invite name\` or open it with \`/dungeon open\`. \`/dungeon quick tower\` joins an open tower party, and \`/dungeon list tower\` shows them all. The leader starts with \`/dungeon start\`: after a short countdown every party member who is online climbs. Each player after the first adds ${T.monsters.partyBonusPercent}% more monsters.`,
+          command: '/dungeon create tower',
         },
         {
           title: 'Pick up where you were',

@@ -278,6 +278,8 @@ export const TOWER = {
   monsters: { base: 4, perFloor: 0.35, max: 16, partyBonusPercent: 50 },
   scaling: { healthPerFloorPercent: 7, healthMax: 15, damagePerFloorPercent: 4, damageMax: 5 },
   elite: { chancePercent: 5, perFloorPercent: 1, maxPercent: 40, health: 3, damage: 1.3 },
+  /** tower.yml xp (owner 2026-12-28 "dont forget the XP drops in the endless tower"): Tier I numbers, +perTierPercent for every tier after it */
+  xp: { monster: 18, elite: 60, boss: 750, finalBoss: 1500, perTierPercent: 50 },
   milestone: {
     every: 10,
     loot: "2 to 4 Silver Dungeon Coins, a Gold Dungeon Coin (30%) and a Regent's Crest (15%); floor 30 adds 1 or 2 Gold Dungeon Coins",
