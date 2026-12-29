@@ -19,7 +19,8 @@ import { CHECKOUT_MODE } from '@/lib/store'
  *   LuckPerms groups media_youtube / media_tiktok / media_facebook, given by staff; TAB condition mediatag between ranktag and
  *   moneytag in tabprefix + tagprefix (tab list, nametag, chat). Not on the sidebar. /root/ranks1229 on the VPS.
  * - 2026-12-30 (owner 2026-12-29: "for media rank display the full rank in the TAB like TIKTOK + icon, and do with others"): the tab list
- *   shows YOUTUBE / TIKTOK / FACEBOOK logos (TAB mediapill), nametag + chat keep the icons. /root/media1230 restart-media.sh.
+ *   shows YOUTUBE / TIKTOK / FACEBOOK logos (TAB mediapill), chat keeps the icons. Above the head (owner: "put it above players head between
+ *   guild name and name so it becomes 3 rows for media ranks only"): UnlimitedNameTags row medialine. /root/media1230 restart-media.sh.
  */
 const storeOff = CHECKOUT_MODE === 'off'
 
@@ -103,7 +104,7 @@ export const ranks: WikiPage = {
     { type: 'h2', text: 'Media rank' },
     {
       type: 'p',
-      text: 'Content creators can have the **Media** rank, right after their rank and before their in-game rank: a **YOUTUBE**, **TIKTOK** or **FACEBOOK** logo in the tab list, and the YouTube, TikTok or Facebook icon in chat and above their head. The staff give it out. It is not sold.',
+      text: 'Content creators can have the **Media** rank, right after their rank and before their in-game rank: a **YOUTUBE**, **TIKTOK** or **FACEBOOK** logo in the tab list and on its own row above their head (between their guild and their name), and the YouTube, TikTok or Facebook icon in chat. The staff give it out. It is not sold.',
     },
   ],
 }

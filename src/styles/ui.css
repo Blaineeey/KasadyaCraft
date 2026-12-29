@@ -547,6 +547,17 @@
   animation: kc-tip-pop var(--dur-fast) steps(2) both;
 }
 
+/* The open panel lives on <body> (ItemTooltip renders it in a portal), at the viewport spot ItemTooltip worked out,
+   so no clip-path or overflow of a card around the slot can cut it off. */
+.kc-tip__panel--float {
+  position: fixed;
+  bottom: auto;
+  display: block;
+  transform: none;
+  pointer-events: auto;
+  animation: kc-tip-pop var(--dur-fast) steps(2) both;
+}
+
 @keyframes kc-tip-pop {
   from { opacity: 0; }
   to { opacity: 1; }
