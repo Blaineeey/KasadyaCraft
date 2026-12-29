@@ -28,6 +28,15 @@ import { mapItems, mapRaidChests } from '@/content/item-map'
  *   failed book only loses the book (/root/rel1228/after-1228/nows1228.py); the White Scroll stays in the drops and menus as it was;
  *   KasadyaEnchant 1.5.0 Protect.java cancels EnchantDestroyItemEvent for the crate cosmetics (never-break prefixes); the dungeons drop
  *   books, scrolls and dust (where: item map; rift and starter sources left out, they have no page here).
+ * - Spears (owner 2026-12-28 "also add AE for spear and just make it balance"; LIVE 2026-12-29 03:48 via /root/rel1228/restart-spear.sh, /root/spear):
+ *   AE 9.23.1 has no spear group, so every enchant whose applies list has ALL_SWORD (59) also lists the 7 spear materials, the
+ *   "Swords" applies-to texts say "Swords, Spears", and config.yml items.settings.can-apply-to has them (scrolls, dust, orbs).
+ *   Balance = the vanilla spear itself (netherite: 5 damage at ~0.87 hits/s vs the sword's 8 at 1.6/s, but 4.5 reach, line pierce,
+ *   charge), no per-type caps. Enchant Guide Spears pages (spear_1/2.yml, button slot 30) added 2026-12-29 by /root/aeguide/spear-guide.py. Sandbox spear-sbx.sh run3: sword books apply, armor books refused, a 0 % book fails without breaking,
+ *   White Scroll works, CEs trigger on spear hits.
+ * - Attribute swapping (owner 2026-12-29 "people keep asking to add spear attribute swap ... add it"): survival paper-global.yml
+ *   unsupported-settings.update-equipment-on-player-actions false (Paper's default true blocks it). Sandbox /root/swap1229: sword -> spear
+ *   or mace in the same tick hits for the sword's 8 (spear alone 5); Paper default ~0. Goes live with restart-events.sh (golive-swap.sh).
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -69,7 +78,7 @@ export const customEnchants: WikiPage = {
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   keywords: [
     '/ae',
     '/enchants',
@@ -152,6 +161,10 @@ export const customEnchants: WikiPage = {
     {
       type: 'p',
       text: 'An item holds up to **9 custom enchants**, or **13** with Slot Increasers and Orbs. A grindstone takes custom enchants off again and gives back a little XP.',
+    },
+    {
+      type: 'p',
+      text: '**Spears** take the same custom enchants as swords, and books and scrolls work on them just like on a sword. A spear jabs slower than a sword but reaches further and hits everything in a line, so its enchants can hit more than one target. The Enchant Guide in `/ae` has its own **Spears** page. Attribute swapping works like in vanilla: switch to your spear (or mace) in the same moment you hit, and the hit keeps the damage of the weapon you held before, with the spear’s or mace’s own effects.',
     },
     { type: 'h2', text: 'On a phone or console' },
     {

@@ -1,4 +1,4 @@
-import { VERSIONS } from '@/content/guides/facts'
+import { COMBAT_PEARL_COOLDOWN_SECONDS, COMBAT_TAG_SECONDS, VERSIONS } from '@/content/guides/facts'
 import { DELVE_RULES, DELVES, livesFor, TOWER, towerLivesFor } from '@/content/wiki/delve-facts'
 import type { WikiPage } from '@/lib/content'
 import { site } from '@/lib/site'
@@ -58,7 +58,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   keywords: [
     'faq',
     'questions',
@@ -131,10 +131,10 @@ export const faq: WikiPage = {
       type: 'p',
       text: 'That is the hub. Walk through the portal, click the Survival Guide NPC, use the compass in the middle hotbar slot (key 5), or type `/survival`.',
     },
-    { type: 'h3', text: 'Can I skip the film at the start, or watch it again?' },
+    { type: 'h3', text: 'Why can I not leave the spawn at the start?' },
     {
       type: 'p',
-      text: 'Both. Hold **sneak** for a second or type `/skip` to skip it. Type `/tutorial` to watch it again, for example at `/spawn`. Stand on the ground and not in a fight. If you lose the connection during the film, it starts once more the next time you join.',
+      text: 'New players stay at the spawn until they have talked to the Guide and started the Overgrown Outpost (`/dungeon starter`). Follow the gold arrow: it takes a few minutes. After 20 minutes the Wild opens anyway. `/tutorial` shows what to do next.',
     },
     { type: 'h2', text: 'Playing' },
     { type: 'h3', text: 'How do I protect my stuff?' },
@@ -150,7 +150,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Is there PvP?' },
     {
       type: 'p',
-      text: 'Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at `/warp pvp` and in duels at `/warp duel` (you keep your items at both). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
+      text: `Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at \`/warp pvp\` and in duels at \`/warp duel\` (you keep your items at both). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for ${COMBAT_TAG_SECONDS} seconds: no commands, no safe zone and no elytra. Ender pearls still work in the Wild, the Nether and the End, with a ${COMBAT_PEARL_COOLDOWN_SECONDS}-second cooldown after each throw, but not anywhere else. If you log out in combat, you die.`,
     },
     { type: 'h3', text: 'Why can my animals not breed on my plot?' },
     {

@@ -28,6 +28,9 @@ import type { WikiPage } from '@/lib/content'
  *   1.8.0 (owner 2026-12-22): bases by rank ("make the /guild home differnt from roles so guild admins can set the guild home for
  *     recruit or not set ..."): per rank main base / own base / no base, leader + admins (admins: ranks below admin), leader always main;
  *     /gchat toggle ("make the /gchat can be toggle instead of doing /gchat everytime"): /gchat with no message = guild chat mode.
+ *   1.9.1 (owner 2026-12-29 "in guild base dont allow outsiders to kill any mobs hostile or non hostile ... nothing is allowed in other
+ *     guild's base as an outsider", PvP kept; claims.outsider-lock): outsiders cannot hurt/kill/push/burn/use ANY mob or thing (hostile
+ *     too), their arrows/potions/pets/wind charges do nothing there (buttons, doors, TNT, bells); pearls/elytra/wind charges still move them.
  *   1.8.1 (owner 2026-12-22 "dont allow outsiders to sethome somewhere in any guilds's land"; LIVE since the survival restart
  *     2026-12-23 15:29 PH, with Escort Santa): EssentialsX homes cannot be set or moved onto a guild's land by non-members (any rank of that guild
  *     can, staff can); homes already there and /home untouched; claims.outsider-homes: true + guild admin reload = off.
@@ -158,7 +161,7 @@ export const guilds: WikiPage = {
       type: 'callout',
       tone: 'tip',
       title: 'What the protection does',
-      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild can still walk in, fight (PvP is the same as in the rest of the Wild, except that members of the same guild cannot hurt each other there) and loot graves, but they cannot set a home there with `/sethome`. Homes they set before stay.',
+      text: 'At first only guild members can build, break, open chests and doors, use things, and hurt animals on guild land, and explosions cannot damage it. The leader can change who may do what in **Guild settings** (below). Fire, and lava or water flowing in from outside, never damage it. Players outside the guild cannot hurt or kill any mob there, hostile mobs included, and their arrows, potions, pets and wind charges do nothing to mobs, minecarts, armor stands, doors, buttons or TNT on the land. They can still walk in, use ender pearls, elytra and wind charges to move, fight (PvP is the same as in the rest of the Wild, except that members of the same guild cannot hurt each other there) and loot graves, but they cannot set a home there with `/sethome`. Homes they set before stay.',
     },
     { type: 'h2', text: 'Guild settings' },
     {

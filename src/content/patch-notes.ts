@@ -22,6 +22,99 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // LIVE 2026-12-29 23:32-23:34 PH (owner "lets do restart", one network restart): /root/events1229/restart-events.sh go (log
+    // restart-events-go-2329.log, backup /root/events1229/backup-233256) = KasadyaAlerts 1.1.0, KasadyaRifts 1.3.0, KasadyaGuild 1.9.1,
+    // KasadyaGuard 1.2.1, KasadyaEnchant 1.5.2, KasadyaDelves b15, KasadyaWings 1.0.4, KasadyaJourney 1.3.1 guided tutorial, attribute swap,
+    // KasadyaToggles 1.0.0 + restart-ranks.sh apply-stopped (media icons, tag/Delver logos, chat rank icons, backup /root/ranks1229/backup-233256)
+    // + proxy 3 GB / survival 14 GB / 2048 threads. Also never posted before: combat timer 20 s (live 12-29 10:44), Thunderlord trigger
+    // (Skript, live 12-29 16:21), Goblin + Crimson Bud nerf (live 12-29 11:57). Enchant books never breaking was already in the 12-28 entry.
+    // Discord "Tutorial & Rank Icons Update" message 1587494364643594355 (it also carries the real-spears lines, never posted there).
+    slug: 'tutorial-and-rank-icons',
+    title: 'Guided Tutorial + Rank Icons',
+    date: '2026-12-29',
+    summary: 'One guided tutorial for new players, rank icons and tag logos, /togglechat and /togglescoreboard, new combat rules and changes to rifts, Mossfall bosses and guild land.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Guided tutorial:** new players get one guided tutorial instead of the welcome film. A gold arrow shows the way, the next NPC glows (only you see it) and a box shows the command to type. Six steps: talk to the Guide, clear the Overgrown Outpost (`/dungeon starter`), hatch your first pet (`/pets hatch`), leave the spawn (`/rtp`), gear up (a stone pickaxe and 10 monsters) and claim a plot (`/plot auto`). Every step has a reward, and finishing gives a Gold Dungeon Coin and an Epic Key. New players stay at the spawn until they have talked to the Guide and started the Overgrown Outpost.',
+          '**Rank icons in chat:** your rank shows as a small icon in front of your name in chat; the tab list stays the same. Hover a name in chat to see their guild and Delver Rank. See [Chat](/wiki/chat).',
+          '**MEDIA rank:** for YouTube, TikTok and Facebook creators, with its own icon. See [Ranks](/wiki/ranks).',
+          '**Tag logos:** Gloom Runner, Root Runner, Lab Runner, Tower Climber, Pet Collector and Collector are logos now. See [Tags](/wiki/tags).',
+          '**Delver Rank logo:** your Delver Rank shows as a logo on the scoreboard.',
+          '**Hide the chat or the scoreboard:** `/togglechat` hides everyone\'s public chat for you. Private messages, guild chat and announcements still come, and while it is hidden you can\'t talk in public chat. `/togglescoreboard` (or `/togglesb`) hides the scoreboard. Both choices are saved. See [Commands](/wiki/commands).',
+          '**Attribute swapping** works like in vanilla: switch hotbar slots as you hit, and the hit uses the damage of the item you held with the enchants and abilities of the new one (spear, mace).',
+          '**Event alerts in game:** rifts, the World Boss, guild bosses, vote parties and Mossfall bosses are announced in game too, not only on Discord.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Combat timer:** 20 seconds.',
+          '**No elytra in combat.**',
+          '**Ender pearls:** a 10 second cooldown in combat and no cooldown at all out of combat. In combat, pearls only work in the Wild, the Nether and the End.',
+          '**Sharpness Hook:** its hits count against the target\'s armor, Protection and custom enchants.',
+          '**Thunderlord:** fires after 3 hits in a row (each within 3 seconds). Getting hit no longer resets it, and it has a 5 second cooldown. See [Custom Enchants](/wiki/custom-enchants).',
+          '**Dungeon Rifts:** every 1 to 2 hours there is a 30% chance a rift opens (3+ players online), every day.',
+          '**Mossfall bosses** come back 1 to 2 hours after they die. See [Mossfall Ruins](/wiki/mossfall-ruins).',
+          '**Guild land:** outsiders can\'t hurt any mob on another guild\'s land, hostile ones included, and their arrows, potions, pets, fire and wind charges do nothing there. PvP stays as it was, and the guild\'s Visitors settings can still allow things. See [Guilds](/wiki/guilds).',
+          '**Mobs:** Goblins are slower and easier to catch, and the Crimson Bud\'s knockback is much smaller.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          'Your own wings no longer block your first-person view.',
+          'More memory for the whole network and a fix for the crash on 29 December, for less lag.',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: ['Bedrock players see the rank icons and logos as colored text for now.'],
+      },
+    ],
+  },
+  {
+    // LIVE 2026-12-29 03:45-03:48 PH (owner "restart now"): /root/rel1228/restart-spear.sh go (network restart + re-pin restart,
+    // backup /root/rel1228/after-1228/spear-backup-034519). Owner 2026-12-28: "make all cosmetic weapons spear as actual spear type and also Morvain's Lance is a
+    // Spear" + "also add AE for spear and just make it balance" + the dungeon helmet fix ("if I wear it its only shows this").
+    // The plot revert in the same restart is one player's account matter: left out. Facts: ./wiki/crates.ts, ./wiki/custom-enchants.ts.
+    // + owner 2026-12-28 "fix the forge bug": Cosmetic Forge 1.1.0 custom enchant cap (same jar, same restart).
+    slug: 'real-spears',
+    title: 'Real Spears + Spear Enchants',
+    date: '2026-12-29',
+    summary: 'The cosmetic spears and Morvain\'s Lance are real netherite spears now, spears take every sword custom enchant, and the new dungeon helmets show their model when you wear them.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Custom enchants on spears:** every custom enchant that goes on a sword now goes on a spear too, and White Scrolls work on spears as well. See [Custom Enchants](/wiki/custom-enchants).',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic spears are real spears:** the spear of every cosmetic set (Cardael, Eagle Ascendant, Aurion, Star Devourer, Thunderbolt, Crimson Emperor, Dracula, Fairy, Nora, Ghost, Fantasy and Christmas 2025) and **Morvain\'s Lance** now work like a netherite spear: longer reach, a jab that hits everything in a line and a charge attack. Spears you already have change the first time you join or open the chest they are in, and keep their name and all their enchants. See [Crates](/wiki/crates).',
+          '**Cosmetic Forge:** forge a normal spear onto a cosmetic spear, the same way as a sword onto a sword.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          'The new dungeon helmets (Gloamwarden, Hexbound, Mossguard, Rootforged and Spireborn) show their model when you wear them instead of a purple square.',
+          '**Cosmetic Forge:** forging onto a cosmetic that already had custom enchants could stack them past the enchant slot limit. A forge now stops at the slots (13 at most), tells you, and uses nothing.',
+        ],
+      },
+    ],
+  },
+  {
     // 2026-12-28 ~14:34 PH network restart (/root/rel1228/golive-1228.sh, owner: "announce the update and restart the server",
     // scope "everything tested locally"): Paper 1.21.11 (spears) + plugin updates; the roadmap chain: KasadyaDelves 1.13 -> 1.14
     // (Starter Dungeon) -> 1.15 (Endless Tower, OPEN, replaces Gloomhold), KasadyaJourney 1.2.0 (/path, /streak, /delver,

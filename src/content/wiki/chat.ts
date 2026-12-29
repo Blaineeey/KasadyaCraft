@@ -2,6 +2,11 @@ import type { WikiPage } from '@/lib/content'
 
 /*
  * Sources (read-only, 2026-11-27):
+ * - 2026-12-29 (owner: "only display the in game rank icon in chat so prem ranks gets more attention in chat only, keep the tab configuration. and
+ *   if hover over a name in chat add guild and delverrank"): chat name = TAB chatrank + mediatag + chatmoney (rankup ranks + Member as icons),
+ *   hover + Delver + Guild. /root/ranks1229 chat_patch.py, goes live with restart-ranks.sh.
+ * - 2026-12-30 (owner 2026-12-29: "display the delver rank icon in the chat so it goes like this (prem)(media)(ingame)(delver)"): chat name =
+ *   chatrank + mediatag + chatmoney + chatdelver (Delver Rank icon). /root/media1230 chat_patch.py, goes live with restart-media.sh.
  * - LPC Pro 2.1.5 (chat): formats/chat.yml (rank tag + name + " | " + message; name hover = rank, name, tokens, money, points;
  *   click = /msg), chat/mentions.yml (@name, sound + title, @everyone / @here need lpcpro.mention.everyone / .here),
  *   chat/sounds.yml (private-message sound block.note_block.bell), chat/grammar.yml (auto-capitalize, auto-period),
@@ -18,11 +23,12 @@ import type { WikiPage } from '@/lib/content'
 export const chat: WikiPage = {
   slug: 'chat',
   title: 'Chat and messages',
-  summary: 'Private messages with a bell, @mentions, showing off items in chat, chat colours and the automatic chat filter: what it blocks and what happens if you keep swearing.',
+  summary:
+    'Private messages with a bell, @mentions, showing off items in chat, chat colours and the automatic chat filter: what it blocks and what happens if you keep swearing.',
   icon: 'chat',
   category: 'basics',
   order: 5,
-  updated: '2026-12-06',
+  updated: '2026-12-29',
   keywords: [
     '/msg',
     '/tell',
@@ -52,7 +58,7 @@ export const chat: WikiPage = {
   body: [
     {
       type: 'p',
-      text: 'Chat shows your rank tag, your name, a bar and your message. **Hover over a name** to see that player’s rank, tokens, money and points. **Click a name** to start a private message to them.',
+      text: 'Chat shows your rank tag, your name, a bar and your message. VIP, MVP and staff ranks show their full rank tag. After it come small icons: the Media icon, your `/rankup` rank (or Member) and your Delver Rank, in that order. **Hover over a name** to see that player’s full rank, Delver Rank, guild, tokens, money and points. **Click a name** to start a private message to them.',
     },
     { type: 'h2', text: 'Private messages' },
     {

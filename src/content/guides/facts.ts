@@ -37,8 +37,15 @@ export const RTP_COOLDOWN_SECONDS = 60
 /** World border of the wild (functional tester log + RTP menu lore "10,000 x 10,000"). */
 export const WILD_SIZE = '10,000 x 10,000'
 
-/** CombatLogX config.yml timer.default-timer, kill-time QUIT. */
-export const COMBAT_TAG_SECONDS = 10
+/** CombatLogX config.yml timer.default-timer (20 since 2026-12-29, owner "increase the in combat duration to 20seconds"), kill-time QUIT. */
+export const COMBAT_TAG_SECONDS = 20
+
+/**
+ * KasadyaGuard 1.2.1 config combat-pearl-cooldown-seconds (owner 2026-12-29 "disable ely while in combat and add 10 secs cd for ender
+ * pearl while in combat and if not in combat then it has no CD at all"): pearl cooldown after a throw in combat, ends with the tag.
+ * Out of combat pearl-cooldown-seconds 0 (not even vanilla's 1 s). Elytra: combat-elytra-worlds [] (never in combat).
+ */
+export const COMBAT_PEARL_COOLDOWN_SECONDS = 10
 
 /** PlotSquared config/worlds.yml (PlotWorld): plot.size 51, road.width 17, economy.use false. */
 export const PLOT = { size: 51, road: 17 } as const

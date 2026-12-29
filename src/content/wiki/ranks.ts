@@ -15,6 +15,11 @@ import { CHECKOUT_MODE } from '@/lib/store'
  * - Ranks are permanent (owner, 2026-11-28; the old Ranks.yml buy items ran a permanent `lp user <p> parent set <rank>`)
  * - Essentials kits.yml lore "Cannot be sold to the shop", ESGUI allow-lore-items false
  * - LuckPerms prefixes shown in chat (LPC) and tab (TAB)
+ * - Media rank (owner 2026-12-29: "add the MEDIA rank but only icons like tiktok yt or fb icons ... (prem)(media)(ingame)(IGN)"):
+ *   LuckPerms groups media_youtube / media_tiktok / media_facebook, given by staff; TAB condition mediatag between ranktag and
+ *   moneytag in tabprefix + tagprefix (tab list, nametag, chat). Not on the sidebar. /root/ranks1229 on the VPS.
+ * - 2026-12-30 (owner 2026-12-29: "for media rank display the full rank in the TAB like TIKTOK + icon, and do with others"): the tab list
+ *   shows YOUTUBE / TIKTOK / FACEBOOK logos (TAB mediapill), nametag + chat keep the icons. /root/media1230 restart-media.sh.
  */
 const storeOff = CHECKOUT_MODE === 'off'
 
@@ -25,8 +30,31 @@ export const ranks: WikiPage = {
   icon: 'crown',
   category: 'ranks',
   order: 1,
-  updated: '2026-11-28',
-  keywords: ['vip', 'vip+', 'mvp', 'mvp+', 'mvp++', 'rank', 'ranks', 'perks', '/ranks', 'web store', 'tebex', 'price', 'upgrade', 'kit', '/purchase', 'donate', 'buy rank'],
+  updated: '2026-12-29',
+  keywords: [
+    'vip',
+    'vip+',
+    'mvp',
+    'mvp+',
+    'mvp++',
+    'rank',
+    'ranks',
+    'perks',
+    '/ranks',
+    'web store',
+    'tebex',
+    'price',
+    'upgrade',
+    'kit',
+    '/purchase',
+    'donate',
+    'buy rank',
+    'media',
+    'youtube',
+    'tiktok',
+    'facebook',
+    'content creator',
+  ],
   related: ['economy', 'rewards', 'commands', 'crates'],
   body: [
     {
@@ -71,6 +99,11 @@ export const ranks: WikiPage = {
         'Rank kit items say "Cannot be sold to the shop" and the shop really will not take them.',
         'Your rank shows in chat and in the tab list.',
       ],
+    },
+    { type: 'h2', text: 'Media rank' },
+    {
+      type: 'p',
+      text: 'Content creators can have the **Media** rank, right after their rank and before their in-game rank: a **YOUTUBE**, **TIKTOK** or **FACEBOOK** logo in the tab list, and the YouTube, TikTok or Facebook icon in chat and above their head. The staff give it out. It is not sold.',
     },
   ],
 }

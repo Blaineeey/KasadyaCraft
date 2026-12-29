@@ -1,6 +1,6 @@
 import type { Guide } from '@/lib/content'
 import { site } from '@/lib/site'
-import { CHECKED, COMBAT_TAG_SECONDS } from './facts'
+import { CHECKED, COMBAT_PEARL_COOLDOWN_SECONDS, COMBAT_TAG_SECONDS } from './facts'
 
 /*
  * Sources: Survival DeluxeMenus gui_menus/BASIC/Rules.yml (rules 1.0-3.4, opened by /rules),
@@ -57,7 +57,7 @@ export const safetyAndRules: Guide = {
     { type: 'h2', text: 'Combat logging' },
     {
       type: 'p',
-      text: `When you hit another player or get hit by one, you are in combat for ${COMBAT_TAG_SECONDS} seconds. Log out during that time and you die on the spot. Until the timer runs out you also cannot use commands (messages still work), fly, use an elytra or run into a safe zone.`,
+      text: `When you hit another player or get hit by one, you are in combat for ${COMBAT_TAG_SECONDS} seconds. Log out during that time and you die on the spot. Until the timer runs out you also cannot use commands (messages still work), fly, open an elytra or run into a safe zone. In the Wild, the Nether and the End you can still throw ender pearls in a fight, with a ${COMBAT_PEARL_COOLDOWN_SECONDS}-second cooldown after each throw. Anywhere else you cannot throw them until the timer runs out. Out of combat, ender pearls have no cooldown at all.`,
     },
     { type: 'h2', text: 'Trading safely' },
     {

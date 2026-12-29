@@ -43,6 +43,9 @@ import type { WikiPage } from '@/lib/content'
  *   Dungeon Merchant is one tabbed menu (Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell, Forge), the Cleric Helmet trades are gone.
  * 2026-12-24: KasadyaWings 1.0.0 (LIVE since the survival restart 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; /root/wings): /wings moves wings from the hand or the helmet
  *   slot into a wing slot (player data), /unwings gives them back (default true; Pl-Hide-Pro whitelist).
+ *   1.0.4 (STAGED 2026-12-29 for the next survival restart; owner "I can see the parts of the wings in first person"): your own copy (F5)
+ *   turns toward your view or hides where a part would be on your first-person screen (FOV 110, up to 21:9). Arsenal Wings, Eagle
+ *   Ascendant Wing and Star Devourer Wings reach past the eyes, so their wearer never sees them; other players always see all wings.
  */
 export const commands: WikiPage = {
   slug: 'commands',
@@ -100,11 +103,8 @@ export const commands: WikiPage = {
       type: 'commands',
       items: [
         { command: '/menu', description: 'The Guide menu with every feature. `/help`, `/guide` and `/wiki` open it too.' },
-        {
-          command: '/tutorial',
-          description: 'Watch the welcome film again: a two-minute flight over the spawn, the Wild, plots, dungeons and bosses. New players see it by itself.',
-        },
-        { command: '/skip', description: 'Skip the welcome film. Holding sneak works too.' },
+        { command: '/tutorial', description: 'New players: shows your current Tutorial step again (the box with what to do and the command to type).' },
+        { command: '/skip', description: 'Skip the cinematic at the start of the Starter Dungeon. Holding sneak works too.' },
         { command: '/rules', description: 'The server rules.' },
         { command: '/warps', description: 'The warp menu.' },
         { command: '/links', description: 'Discord and website links. `/socials` opens it too.' },
@@ -115,13 +115,22 @@ export const commands: WikiPage = {
           description:
             "Your stats: player kills, deaths, duel wins and losses, dungeon wins (delve and Lab of Horrors clears) and boss wins (#1 damage on a guild boss, World Boss or Mossfall boss that dies). Add a name to see someone else's. Duel and boss wins count from 18 December 2026.",
         },
-        { command: '/path', description: 'Your Starter Path: five first steps on the server, each with a reward. `/path hide` hides it from your sidebar.' },
+        { command: '/path', description: 'Your Tutorial: six first steps on the server, each with a reward. `/path hide` hides it from your sidebar.' },
         {
           command: '/streak',
           description: 'Your daily login streak: a reward every day you log in, a big one on day 7, and a Rested bonus after 3+ days away.',
         },
-        { command: '/delver', description: 'Your Delver Rank: it grows with every dungeon run, with a reward at every new rank. `/delverrank` works too.' },
+        {
+          command: '/delver',
+          description:
+            'Your Delver Rank: it grows with every dungeon run, with a reward at every new rank, and shows on your sidebar. `/delverrank` works too.',
+        },
         { command: '/collection', description: 'Your collection log: the dungeon uniques and pets you found, with rewards for finishing parts of it.' },
+        {
+          command: '/togglescoreboard',
+          description:
+            'Hide the scoreboard on the right of your screen (dungeon and event boards too), or show it again. Your choice is saved. `/togglesb` works too.',
+        },
         {
           command: '/bedrockmenus chest',
           description:
@@ -218,7 +227,7 @@ export const commands: WikiPage = {
         {
           command: '/rift',
           description:
-            'Dungeon Rifts in the Wild (every 1 to 2 hours when 3+ players are online): where the rift is. A portal rift is fought with PvP on, an inside rift is a peaceful arena. Everyone who helps gets loot.',
+            'Dungeon Rifts in the Wild (every 1 to 2 hours there is a 30% chance one opens, when 3+ players are online; everyone is told in chat and on Discord when one opens): where the rift is. A portal rift is fought with PvP on, an inside rift is a peaceful arena. Everyone who helps gets loot.',
         },
         {
           command: '/boss',
@@ -293,7 +302,7 @@ export const commands: WikiPage = {
         {
           command: '/wings',
           description:
-            'Put the wings in your hand (or on your head) in your wing slot. Then you can wear a real helmet and your wings at the same time. See [Crates](/wiki/crates).',
+            'Put the wings in your hand (or on your head) in your wing slot. Then you can wear a real helmet and your wings at the same time. Other players always see them. In F5 you see your own wings too, but they hide when you look far up or down, so they never block your view in first person. Arsenal Wings, Eagle Ascendant Wing and Star Devourer Wings are too big for that: only other players see them. See [Crates](/wiki/crates).',
         },
         { command: '/unwings', description: 'Take your wings out of the wing slot and back into your inventory.' },
         {
@@ -348,7 +357,11 @@ export const commands: WikiPage = {
           description:
             'The Dungeon Forge: hold a Sharpness V sword or axe and upgrade it to Sharpness VI for 45 Gold Coins. Your other enchants stay. Also the Forge tab of the Dungeon Merchant.',
         },
-        { command: '/dungeondrops', description: 'Every dungeon coin, boss relic and Lab material: where it drops and what it is for.' },
+        {
+          command: '/dungeondrops',
+          description:
+            'Every dungeon drop on 7 pages (coins, relics, Pet Eggs, Lab items, materials, cores, Recipe Scrolls, Armor Patterns, enchanting items): where it drops and what it is for.',
+        },
         { command: '/dchat <message>', description: 'Talk only to your dungeon party (Lab of Horrors and the delve).' },
       ],
     },
@@ -381,7 +394,7 @@ export const commands: WikiPage = {
         {
           command: '/dungeon starter',
           description:
-            'New players only: the Starter Dungeon, a short guided dungeon you can clear once (a pet egg and iron gear at the end). It is not in the Dungeon Master menu; the Starter Path (`/path`) leads you there.',
+            'New players only: the Starter Dungeon, a short guided dungeon you can clear once (a pet egg and iron gear at the end). It is not in the Dungeon Master menu; the Tutorial (`/path`) leads you there.',
         },
         {
           command: '/dungeon mossfall',
@@ -432,6 +445,11 @@ export const commands: WikiPage = {
         { command: '/msg <player> <message>', description: 'Private message with a bell sound. `/tell`, `/w`, `/whisper`, `/m` and `/t` work too.' },
         { command: '/r <message>', description: 'Reply to your last private message. `/reply` works too.' },
         { command: '/ignore <player>', description: 'Hide chat and private messages from a player.' },
+        {
+          command: '/togglechat',
+          description:
+            "Hide everyone's public chat for you, or show it again. Private messages, guild chat and announcements still come. While it is hidden you can't talk in public chat. Your choice is saved.",
+        },
         { command: '/mail send <player> <message>', description: 'Leave a message for someone who is offline.' },
         { command: '/mail read', description: 'Read your mail.' },
         { command: '/report <player> <reason>', description: 'Report a player to the staff.' },

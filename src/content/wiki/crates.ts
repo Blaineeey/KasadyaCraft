@@ -31,6 +31,9 @@ import { voteRewards } from '@/lib/vote'
  *   Moves every vanilla + AE enchant, extra AE slots, white and holy scroll from a plain item of the same kind (sword->sword...)
  *   onto a crate cosmetic; higher level wins, a conflicting enchant is replaced; the plain item is used up. Plain = no custom model,
  *   no Nexo/MythicMobs/ExecutableItems data. The 24 PAPER cosmetics (wings, backpack ...) are not in the list.
+ *   1.1.0 (LIVE 2026-12-29 03:48 via /root/rel1228/restart-spear.sh; owner 2026-12-28 "fix the forge bug"): a forge is refused when the cosmetic
+ *   would get more custom enchants than its slots or the normal item's allow, never above 13 (AE max-increase-of-slots). 1.0.0
+ *   stacked them with no limit (one scythe got 42 from 8 forges).
  * - 2026-12-24 KasadyaWings 1.0.0 (LIVE 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; owner: "a special slot ... only for the wings ... /wings /unwings"):
  *   wings in the wing slot are only a look (no armour points), so a real helmet can be worn with them. Bedrock players see the
  *   wings of others as an off-hand item (1.0.1+, was the helmet look) and do not see their own.
@@ -210,7 +213,7 @@ export const crates: WikiPage = {
     },
     {
       type: 'p',
-      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out. The Thunderbolt, Fairy, Nora and Christmas 2025 hammers and the Crimson Emperor, Ghost and Christmas 2025 maces work like a real mace too.',
+      text: 'More sets have their own crate too: **Thunderbolt**, **Crimson Emperor**, **Dracula**, **Fairy**, **Nora**, **Ghost**, **Arsenal**, **Fantasy**, **Christmas 2025** and **Christmas Spirit**. Their keys are not sold: staff hand them out. The Thunderbolt, Fairy, Nora and Christmas 2025 hammers and the Crimson Emperor, Ghost and Christmas 2025 maces work like a real mace too. The spear of every cosmetic set, here and in the four crates above, is a real netherite spear: longer reach, a jab that hits everything in a line and a charge attack.',
     },
     {
       type: 'table',
@@ -248,14 +251,14 @@ export const crates: WikiPage = {
         },
         {
           title: 'Pick the enchanted item',
-          text: 'Pick a normal item of the same type with the enchants you want: a sword for a sword, a helmet for a helmet, and so on. The menu only shows the items that fit. Dungeon gear and other special items cannot be used.',
+          text: 'Pick a normal item of the same type with the enchants you want: a sword for a sword, a spear for a spear, a helmet for a helmet, and so on. The menu only shows the items that fit. Dungeon gear and other special items cannot be used.',
         },
         { title: 'Check and confirm', text: 'You see the result before you pay. One forge costs **5 Gold Coins**.' },
       ],
     },
     {
       type: 'p',
-      text: 'Every enchant moves onto the cosmetic: normal enchants and custom enchants, plus extra enchant slots and white or holy scrolls. If both items have the same enchant, the higher level stays. If two enchants cannot go together (like Sharpness and Smite), the one from the normal item replaces the old one. The cosmetic keeps its look, and the normal item is used up.',
+      text: 'Every enchant moves onto the cosmetic: normal enchants and custom enchants, plus extra enchant slots and white or holy scrolls. If both items have the same enchant, the higher level stays. If two enchants cannot go together (like Sharpness and Smite), the one from the normal item replaces the old one. The cosmetic keeps its look, and the normal item is used up. A forge never takes a cosmetic past its custom enchant slots (13 at most): if the custom enchants would not fit, the forge tells you and nothing is used.',
     },
     { type: 'h2', text: 'How the odds work' },
     {
