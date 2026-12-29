@@ -185,8 +185,7 @@ export default function DungeonTeaser() {
         </ul>
         <ol className={s.howto}>
           <li>
-            <code className="kc-cmd-inline">/dungeon</code> takes you to the Dungeon Master at spawn. Click the NPC and pick the delve or the tower.{' '}
-            <code className="kc-cmd-inline">/dungeon tower</code> starts a climb.
+            <code className="kc-cmd-inline">/dungeon</code> takes you to the Dungeon Master at spawn. Click the NPC and pick the delve or the tower.
           </li>
           <li>
             In the delve the party shares {livesFor(1)} lives alone, {DELVE_RULES.livesPerPlayer} more per extra player. You keep your items when you die, in

@@ -2,17 +2,7 @@ import { DAILY_QUESTS_LINE, DAILY_REWARDS, dailyRewardText, shopPrice, type Shop
 import type { Guide } from '@/lib/content'
 import { site } from '@/lib/site'
 import { VOTE_REWARD_TEXT, voteSites } from '@/lib/vote'
-import {
-  CHECKED,
-  PLAYTIME_COMMAND,
-  PLAYTIME_LEVELS,
-  PLOT,
-  RAW_ORES_SELL,
-  RTP_COOLDOWN_SECONDS,
-  STARTING_BALANCE,
-  WILD_SIZE,
-  money,
-} from './facts'
+import { CHECKED, PLAYTIME_COMMAND, PLAYTIME_LEVELS, PLOT, RAW_ORES_SELL, RTP_COOLDOWN_SECONDS, STARTING_BALANCE, WILD_SIZE, money } from './facts'
 
 /*
  * Sources: Essentials config.yml (newbies.kit starter, kit-auto-equip, sethome-multiple member 1,
@@ -49,10 +39,25 @@ export const firstDay: Guide = {
       type: 'p',
       text: 'You just arrived at the Survival spawn. Here is a plan that works for most new players. Go at your own pace, nobody is timing you.',
     },
-    { type: 'h2', text: 'Watch the welcome film' },
+    { type: 'h2', text: 'Follow the Tutorial' },
     {
       type: 'p',
-      text: 'The first time you enter Survival, a short film starts by itself. In about two minutes a flying camera shows you the spawn, the Wild, plots, dungeons, bosses, duels and more. It works on Java and Bedrock. In a hurry? Hold **sneak** or type `/skip`. Type `/tutorial` to watch it again later.',
+      text: 'The first time you enter Survival, the Tutorial starts by itself: six steps, each with a reward. A floating **gold arrow** a few blocks ahead and a gold trail lead you to the next NPC, which gets a turning gold ring and a big **!** above it (only you see them). The bar at the top of your screen always says what to do, and a box tells you the command to type. It works on Java and Bedrock.',
+    },
+    {
+      type: 'list',
+      items: [
+        '**Talk to the Guide** ($250).',
+        '**Clear the Overgrown Outpost**, your first dungeon: `/dungeon starter` (1 Vote Key).',
+        '**Hatch your first pet** with `/pets hatch` ($1,500).',
+        '**Leave the spawn**: `/rtp` or the RTP NPC ($500).',
+        '**Gear up**: a stone pickaxe and 10 monsters ($1,000).',
+        '**Claim a plot** with `/plot auto` ($2,500). Finishing everything adds a Gold Dungeon Coin and an Epic Key.',
+      ],
+    },
+    {
+      type: 'p',
+      text: 'You stay at the spawn until you have talked to the Guide and started the Overgrown Outpost, so you do not miss the basics. `/tutorial` shows your current step again and `/path` lists every step.',
     },
     { type: 'h2', text: 'Check your starter kit' },
     {

@@ -93,7 +93,10 @@ export const dungeonMerchant: WikiPage = {
         ['From anywhere', '`/dungeontrader` shows the same tabs, with every price and reward'],
         ['Dungeon Forge', '`/dforge`, or the Forge tab: Sharpness VI for 45 Gold Coins (see below)'],
         ['From the menus', "The Dungeon Merchant button in the Dungeon Master's menu and in the Dungeon Codex (`/codex`)"],
-        ['Every drop on one page', '`/dungeondrops`: each coin, relic and Lab material, where it drops and what it is for'],
+        [
+          'Every drop in one menu',
+          '`/dungeondrops`: 7 pages with every dungeon drop (coins, relics, Pet Eggs, Lab items, materials, cores, Recipe Scrolls, Armor Patterns, enchanting items), where it drops and what it is for',
+        ],
       ],
     },
     {

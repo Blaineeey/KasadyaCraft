@@ -1,4 +1,4 @@
-import { VERSIONS } from '@/content/guides/facts'
+import { COMBAT_PEARL_COOLDOWN_SECONDS, COMBAT_TAG_SECONDS, VERSIONS } from '@/content/guides/facts'
 import { DELVE_RULES, DELVES, livesFor, TOWER, towerLivesFor } from '@/content/wiki/delve-facts'
 import type { WikiPage } from '@/lib/content'
 import { site } from '@/lib/site'
@@ -46,7 +46,8 @@ import { VOTE_PARTY_TEXT, VOTE_REWARD_TEXT, voteRewards, voteSites } from '@/lib
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC. solo, lab and the other start words only work next to the Dungeon Master.
  * - Dungeon loot rework (owner 2026-12-28): Gloomhold Keep is gone; the Endless Tower (./delve-facts.ts TOWER, KasadyaDelves 1.15.0) took its
- *   place: TowerGuard keeps inventory and XP, /dungeon tower works from spawn or the Wild (DungeonCommands), any party size.
+ *   place: TowerGuard keeps inventory and XP, any party size; b14 (owner 2026-12-28 "dont allow any shortcut on dungeon like /dungeon tower"):
+ *   the tower starts only at the Dungeon Master, like the other dungeons.
  */
 const C = DELVES.rootbound
 
@@ -57,7 +58,7 @@ export const faq: WikiPage = {
   icon: 'question',
   category: 'help',
   order: 1,
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   keywords: [
     'faq',
     'questions',
@@ -130,10 +131,10 @@ export const faq: WikiPage = {
       type: 'p',
       text: 'That is the hub. Walk through the portal, click the Survival Guide NPC, use the compass in the middle hotbar slot (key 5), or type `/survival`.',
     },
-    { type: 'h3', text: 'Can I skip the film at the start, or watch it again?' },
+    { type: 'h3', text: 'Why can I not leave the spawn at the start?' },
     {
       type: 'p',
-      text: 'Both. Hold **sneak** for a second or type `/skip` to skip it. Type `/tutorial` to watch it again, for example at `/spawn`. Stand on the ground and not in a fight. If you lose the connection during the film, it starts once more the next time you join.',
+      text: 'New players stay at the spawn until they have talked to the Guide and started the Overgrown Outpost (`/dungeon starter`). Follow the gold arrow: it takes a few minutes. After 20 minutes the Wild opens anyway. `/tutorial` shows what to do next.',
     },
     { type: 'h2', text: 'Playing' },
     { type: 'h3', text: 'How do I protect my stuff?' },
@@ -149,7 +150,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Is there PvP?' },
     {
       type: 'p',
-      text: 'Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at `/warp pvp` and in duels at `/warp duel` (you keep your items at both). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for 10 seconds: no commands, no elytra, no safe zone. If you log out in combat, you die.',
+      text: `Yes, in the Wild, the Nether and the End, in [Mossfall Ruins](/wiki/mossfall-ruins) outside its safe spots, and at \`/warp pvp\` and in duels at \`/warp duel\` (you keep your items at both). The rest of spawn and the Mall are safe zones. A fight with a player puts you in combat for ${COMBAT_TAG_SECONDS} seconds: no commands, no safe zone and no elytra. Ender pearls still work in the Wild, the Nether and the End, with a ${COMBAT_PEARL_COOLDOWN_SECONDS}-second cooldown after each throw, but not anywhere else. If you log out in combat, you die.`,
     },
     { type: 'h3', text: 'Why can my animals not breed on my plot?' },
     {
@@ -194,7 +195,7 @@ export const faq: WikiPage = {
     { type: 'h3', text: 'Can I play the dungeons alone?' },
     {
       type: 'p',
-      text: `Yes. The Lab of Horrors and the delve take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For the delve type \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in the delve you get ${livesFor(1)} lives, and the monsters are scaled for one player. The Endless Tower takes any number of players: \`/dungeon tower\` outside a party starts a climb alone at once, with ${towerLivesFor(1)} lives.`,
+      text: `Yes. The Lab of Horrors and the delve take 1 to 5 players. Go to the Dungeon Master at spawn first (\`/dungeon\` takes you there). For the Lab of Horrors type \`/dungeon solo lab\`, or click Play solo on its page (\`/dungeon lab\`). For the delve type \`/dungeon solo rootbound\`, or click the Dungeon Master and then Play solo. Alone in the delve you get ${livesFor(1)} lives, and the monsters are scaled for one player. The Endless Tower takes any number of players: Climb solo on its page at the Dungeon Master starts a climb alone at once, with ${towerLivesFor(1)} lives.`,
     },
     { type: 'h3', text: 'Do the delves work on Bedrock?' },
     {

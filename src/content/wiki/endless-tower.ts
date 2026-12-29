@@ -84,7 +84,7 @@ export const endlessTower: WikiPage = {
           `Every monster gives XP to everyone in the room: ${T.xp.monster} (an elite ${T.xp.elite}) on the first ${T.themeEvery} floors, ${T.xp.boss} for a floor boss and ${T.xp.finalBoss} for a theme's final boss. Each tier after the first gives ${T.xp.perTierPercent}% more.`,
         ],
         ['If you die', 'You keep your items and XP.'],
-        ['Start', '`/dungeon tower`, or the Endless Tower in the Dungeon Master’s menu (`/dungeon` takes you there)'],
+        ['Start', 'The Endless Tower in the Dungeon Master’s menu at spawn (`/dungeon` or `/warp dungeon` takes you there)'],
       ],
     },
     { type: 'h2', text: 'Start a climb' },
@@ -93,18 +93,16 @@ export const endlessTower: WikiPage = {
       items: [
         {
           title: 'Go in alone',
-          text: 'Alone you go in at once, from the spawn or the Wild.',
-          command: '/dungeon tower',
+          text: '`/dungeon` takes you to the Dungeon Master at spawn. Click the NPC, pick the Endless Tower and click Climb solo: alone you go in at once.',
+          command: '/dungeon',
         },
         {
           title: 'Or make a party',
-          text: `An Endless Tower party has no player limit. Make one with \`/dungeon create tower\` (or the Party button on the Endless Tower page of the Dungeon Master’s menu), invite friends with \`/dungeon invite name\` or open it with \`/dungeon open\`. \`/dungeon quick tower\` joins an open tower party, and \`/dungeon list tower\` shows them all. The leader starts with \`/dungeon start\`: after a short countdown every party member who is online climbs. Each player after the first adds ${T.monsters.partyBonusPercent}% more monsters.`,
-          command: '/dungeon create tower',
+          text: `An Endless Tower party has no player limit. Make one with the Party button on the Endless Tower page of the Dungeon Master’s menu, invite friends with \`/dungeon invite name\` or open it with \`/dungeon open\`. Quick join on that page joins an open tower party, and Open parties shows them all. The leader starts with \`/dungeon start\`: after a short countdown every party member who is online climbs. Each player after the first adds ${T.monsters.partyBonusPercent}% more monsters.`,
         },
         {
           title: 'Pick up where you were',
-          text: `The tower remembers your checkpoint for the week. \`/dungeon tower\` starts on the floor after it. A party starts after the lowest checkpoint of its players (one without a checkpoint: floor 1). Your own checkpoint only goes up, so climbing with a weaker party never costs you one. \`/dungeon tower fresh\` starts at floor 1.`,
-          command: '/dungeon tower fresh',
+          text: `The tower remembers your checkpoint for the week. A climb starts on the floor after it. A party starts after the lowest checkpoint of its players (one without a checkpoint: floor 1). Your own checkpoint only goes up, so climbing with a weaker party never costs you one. Climb from floor 1 on the tower page starts at floor 1.`,
         },
         {
           title: 'Clear the floor',

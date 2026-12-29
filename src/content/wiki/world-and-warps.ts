@@ -1,3 +1,4 @@
+import { COMBAT_PEARL_COOLDOWN_SECONDS, COMBAT_TAG_SECONDS } from '@/content/guides/facts'
 import type { WikiPage } from '@/lib/content'
 
 /*
@@ -18,7 +19,9 @@ import type { WikiPage } from '@/lib/content'
  * - KasadyaDelves 1.12.4 (2026-12-22): /dungeon outside a dungeon takes players to the Dungeon Master NPC (warp dungeon); the menu opens
  *   by clicking the NPC, and delves / Mossfall Ruins are started only next to the Dungeon Master.
  * - Endless Tower row (2026-12-28, Gloomhold Keep is gone): KasadyaDelves 1.15.0 TowerGuard keeps inventory and XP on death; DungeonCommands:
- *   /dungeon tower works from spawn or the Wild, no Dungeon Master needed (see ./delve-facts.ts TOWER).
+ *   b14 (owner 2026-12-28 "dont allow any shortcut on dungeon like /dungeon tower"): the tower starts only at the Dungeon Master (./delve-facts.ts TOWER).
+ * - PvP field traps (2026-12-29, owner: pistons and plates in /warp pvp only): WG region arena in world spawn has pistons allow,
+ *   interact allow and block-place/block-break allow for group owners (pistons, not players); the rest of spawn is unchanged.
  */
 export const worldAndWarps: WikiPage = {
   slug: 'world-and-warps',
@@ -27,7 +30,7 @@ export const worldAndWarps: WikiPage = {
   icon: 'compass',
   category: 'basics',
   order: 2,
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   keywords: [
     '/warp',
     '/warps',
@@ -83,7 +86,7 @@ export const worldAndWarps: WikiPage = {
           'On',
           'Shop NPCs, crates, the AFK pool and the dungeon entrance. Fully protected. No pearls, wind charges, chorus fruit or elytra here.',
         ],
-        ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in.'],
+        ['PvP field', '`/warp pvp`', 'At spawn', 'On', 'An open field to fight in. Pressure plates and pistons work here, so watch out for traps.'],
         ['Duel arena', '`/warp duel`', 'At spawn', 'On', 'One-on-one duels through the Referee. See [Duels](#duels).'],
         ['The Wild', '`/wild`', '10,000 blocks across', 'Off', 'Mining, exploring, farms. Only guild land is protected.'],
         ['Nether', '`/nethertp` or a portal', '5,000 blocks across', 'Off', 'Quartz, gold, netherite and blazes.'],
@@ -100,7 +103,7 @@ export const worldAndWarps: WikiPage = {
         ],
         [
           'Endless Tower',
-          '`/dungeon tower`',
+          '`/dungeon`, then the Dungeon Master',
           'Instanced',
           'On during a run',
           'Floor after floor, alone or with your party. See [The Endless Tower](/wiki/endless-tower).',
@@ -214,7 +217,7 @@ export const worldAndWarps: WikiPage = {
       type: 'list',
       items: [
         "In the Wild only guild land is protected. Anything else you build there can be broken, so keep your main base on your plot or on your [guild](/wiki/guilds)'s land.",
-        'Hitting a player or being hit by one puts you in combat for 10 seconds. While in combat you cannot use commands (messages still work), fly, use an elytra or run into a safe zone, and logging out kills you.',
+        `Hitting a player or being hit by one puts you in combat for ${COMBAT_TAG_SECONDS} seconds. While in combat you cannot use commands (messages still work), fly, use an elytra or run into a safe zone, ender pearls have a ${COMBAT_PEARL_COOLDOWN_SECONDS}-second cooldown, and logging out kills you.`,
         'You are never kicked for being AFK. After 5 minutes you are just marked as AFK.',
         'The Wild is big. Note your coordinates (F3) before you leave a good spot, or set a home there.',
       ],

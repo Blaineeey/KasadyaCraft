@@ -23,11 +23,20 @@ import { mapItems, mapRaidChests } from '@/content/item-map'
  *   /enchanter; tier -> Buy 1 / 5 / 10 / 25 / All you can afford (XP / price, capped by inventory room; unopened books stack to 64)
  *   -> confirm. Same price per book (enchanter.yml), the same unopened books as a single buy.
  * - Dungeon loot rework (owner 2026-12-28; Desktop/MC SERVER/ItemRework/tools/pictures.py + concept.py, the item map src/content/item-map.ts):
- *   every AE item and each book tier has its own picture (rw-ae-* / rw-tome-*); AE config.yml destroy-item true (item breaking ON);
- *   AE 9.23.1 only really destroys an item with chances.destroy-if-fail true (tested 2026-12-28): then EVERY failed book breaks the item
- *   (the destroy % on the book no longer counts), a White Scroll saves it once; set by /root/enchant/r151/aewarn.py --breaking;
+ *   every AE item and each book tier has its own picture (rw-ae-* / rw-tome-*). Item breaking OFF (owner, later on 2026-12-28: "keep white
+ *   scroll function just the advance enchantments no more item destroy"): AE destroy.destroy-item false + chances.destroy-if-fail false, so a
+ *   failed book only loses the book (/root/rel1228/after-1228/nows1228.py); the White Scroll stays in the drops and menus as it was;
  *   KasadyaEnchant 1.5.0 Protect.java cancels EnchantDestroyItemEvent for the crate cosmetics (never-break prefixes); the dungeons drop
  *   books, scrolls and dust (where: item map; rift and starter sources left out, they have no page here).
+ * - Spears (owner 2026-12-28 "also add AE for spear and just make it balance"; LIVE 2026-12-29 03:48 via /root/rel1228/restart-spear.sh, /root/spear):
+ *   AE 9.23.1 has no spear group, so every enchant whose applies list has ALL_SWORD (59) also lists the 7 spear materials, the
+ *   "Swords" applies-to texts say "Swords, Spears", and config.yml items.settings.can-apply-to has them (scrolls, dust, orbs).
+ *   Balance = the vanilla spear itself (netherite: 5 damage at ~0.87 hits/s vs the sword's 8 at 1.6/s, but 4.5 reach, line pierce,
+ *   charge), no per-type caps. Enchant Guide Spears pages (spear_1/2.yml, button slot 30) added 2026-12-29 by /root/aeguide/spear-guide.py. Sandbox spear-sbx.sh run3: sword books apply, armor books refused, a 0 % book fails without breaking,
+ *   White Scroll works, CEs trigger on spear hits.
+ * - Attribute swapping (owner 2026-12-29 "people keep asking to add spear attribute swap ... add it"): survival paper-global.yml
+ *   unsupported-settings.update-equipment-on-player-actions false (Paper's default true blocks it). Sandbox /root/swap1229: sword -> spear
+ *   or mace in the same tick hits for the sword's 8 (spear alone 5); Paper default ~0. Goes live with restart-events.sh (golive-swap.sh).
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -69,7 +78,7 @@ export const customEnchants: WikiPage = {
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-12-28',
+  updated: '2026-12-29',
   keywords: [
     '/ae',
     '/enchants',
@@ -151,13 +160,17 @@ export const customEnchants: WikiPage = {
         },
         {
           title: 'Success or not',
-          text: 'On success the enchant goes on. On a fail your item **breaks**: it is gone, together with the book. Put a **White Scroll** on the item first: it saves the item once and is used up. Crate cosmetics never break from a failed book, they only lose the book.',
+          text: 'On success the enchant goes on. On a fail only the book is used up: your item never breaks.',
         },
       ],
     },
     {
       type: 'p',
       text: 'An item holds up to **9 custom enchants**, or **13** with Slot Increasers and Orbs. A grindstone takes custom enchants off again and gives back a little XP.',
+    },
+    {
+      type: 'p',
+      text: '**Spears** take the same custom enchants as swords, and books and scrolls work on them just like on a sword. A spear jabs slower than a sword but reaches further and hits everything in a line, so its enchants can hit more than one target. The Enchant Guide in `/ae` has its own **Spears** page. Attribute swapping works like in vanilla: switch to your spear (or mace) in the same moment you hit, and the hit keeps the damage of the weapon you held before, with the spear’s or mace’s own effects.',
     },
     { type: 'h2', text: 'On a phone or console' },
     {

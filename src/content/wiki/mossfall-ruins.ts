@@ -12,7 +12,8 @@ import { BOSS_EGG, PET_EGG_LINE, eggOdds } from '@/content/facts'
  *   report/dungeon/list/ping/rules/discord/ignore, combat-seconds 12 (no safe spot after a PvP hit), no elytra/fly, blocks and
  *   containers protected, keep-inventory false on death, respawn at /spawn
  * - mossfall.yml tiers (50/85/115 blocks), monsters (health x1/1.6/2.3/3.2, XP 23/54/115/240 since 2026-12-12 (owner: x1.5/x1.8/x2.3/x3 of the 2026-12-02 15/30/50/80)), fragment-chance
- *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min, xp 4500 (2026-12-12, was 3000), fragments 16, max 8 each,
+ *   3/6/10/15 %, loot, spawner afk-seconds 180, bosses (rotmaw in the NW factory -87 68 -81, hollow_king, mossback: respawn 25 min -> owner 2026-12-29 "every 1-2 hours but 100%": 90 min LIVE 11:18, then
+ *   KasadyaDelves b15 random 60-120 min (boss-defaults respawn-minutes 60 + respawn-max-minutes 120, STAGED in restart-events.sh), xp 4500 (2026-12-12, was 3000), fragments 16, max 8 each,
  *   min-share 2 %, rolls 1 + share x 6, top damage +1), safe spots (The Heart + 6 camps)
  * - KasadyaDelves 1.11.1 (owner 2026-12-12: "uniform in all dungeon"): TAB sidebar "mossfall": zone (tier + name), PvP (On / Off, safe spot / In
  *   combat Ns), objective (hunt / beat the boss near you + its status), bosses x/3 ready + next respawn, Key Fragments today, kills, players. STAGED
@@ -141,7 +142,7 @@ export const mossfallRuins: WikiPage = {
     { type: 'h2', text: 'Bosses' },
     {
       type: 'table',
-      caption: 'They come back 25 minutes after they die',
+      caption: 'They always come back 1 to 2 hours after they die',
       head: ['Boss', 'Where', 'Strength'],
       rows: [
         ['Reaper, the Souls Collector', 'The Northwest Factory', '2,600 health'],

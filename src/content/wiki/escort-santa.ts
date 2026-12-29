@@ -9,7 +9,8 @@ import type { WikiPage } from '@/lib/content'
  *   gives up after 35 min (no rewards). He only walks while a player is inside his circle (radius 10, red + green particles; 20 while a
  *   boss is out) and stops while an attacker is on him. Attackers = no-drop melee copies of /mobs menu mobs, 4 tiers by route
  *   (0/25/50/75 %: goblin warriors + assassins, then bokoblin swordsmen/warriors + skeleton guards, then moblin brutes/ravagers, then
- *   goblin soldiers), waves every 12/10/9/8 s, wave = 4 + 1 per player in the circle (max 20), alive 10 + 1.5 per player (max 40).
+ *   goblin soldiers), waves every 12/10/9/8 s, wave = 4 + 1 per player in the circle (max 20), alive 10 + 0.3 per player (max 15; was 1.5 / 40 until
+ *   2026-12-29: 40 model attackers sent ~2.5 Mbit/s to each player near Santa, ping spikes).
  *   Bosses at 30 % (Yeti), 60 % (Peppermint Paladin), 88 % (Crimson King): the boss stuns Santa in a cage where he stands, the
  *   attackers flee and no waves come; the boss only fights players; after 5 min Santa loses 2 % every 15 s until it dies; health
  *   4500/6750/9000 + 1800/2250/2700 per player. Obstacles every

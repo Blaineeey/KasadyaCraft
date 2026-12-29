@@ -15,6 +15,9 @@ import { HEXTECH_TAG, LOCKSMITH } from './locksmith'
  * - DeluxeMenus COSMETICS/Glow.yml opens with /glow, /glowshop, /fancyglow: 16 colours 500 or 750 points, Flashing 2000,
  *   Rainbow 3000; unlock, pick, click again or Turn Glow Off to stop. FancyGlow's own menu is off (Open_Glow_Menu false).
  * Tag names are written in plain caps here.
+ * - 2026-12-29 (owner: "I saw new tags make their custom tags too"): the earned tags fastest_rootbound / fastest_lab / fastest_tower
+ *   (KasadyaDelves weekly top 3, until Monday), collector_pets / collector (KasadyaJourney /collection) became picture tags like
+ *   worldboss_slayer (Nexo glyphs EC33-EC37, /root/ranks1229). fastest_gloomhold (EC32) is retired with Gloomhold Keep: not listed.
  */
 const tag = (name: string, price: string, rarity: 'uncommon' | 'rare' | 'legendary') => ({
   label: `[${name}] tag`,
@@ -43,7 +46,7 @@ export const tags: WikiPage = {
   icon: 'tag',
   category: 'features',
   order: 2,
-  updated: '2026-12-06',
+  updated: '2026-12-29',
   keywords: [
     '/tags',
     'tag',
@@ -63,6 +66,12 @@ export const tags: WikiPage = {
     '/fancyglow',
     '/color',
     '/glowshop',
+    'world boss slayer',
+    'root runner',
+    'lab runner',
+    'tower climber',
+    'collector',
+    'pet collector',
   ],
   related: ['economy', 'rewards', 'afk-pool', 'dungeon-items'],
   body: [
@@ -119,6 +128,24 @@ export const tags: WikiPage = {
     {
       type: 'p',
       text: `This one you earn in the [Lab of Horrors](/wiki/dungeon). Trade ${LOCKSMITH.crystalsForTag} Hextech Crystals at \`/locksmith\`, or decipher a Fabled book there. It shows up in \`/tags\` straight away, ready to wear. Money cannot buy it. Details on [Lab of Horrors items](/wiki/dungeon-items).`,
+    },
+    { type: 'h2', text: 'Earned tags' },
+    {
+      type: 'p',
+      text: 'These tags cannot be bought either. You earn them, and they show as pictures like the others. Once you have one, pick it in `/tags`.',
+    },
+    {
+      type: 'table',
+      caption: 'Earned tags',
+      head: ['Tag', 'How to get it'],
+      rows: [
+        ['[WORLD BOSS SLAYER]', 'The most damage on the last [World Boss](/wiki/world-boss). Yours until the next fight starts.'],
+        ['[ROOT RUNNER]', 'One of the 3 fastest [Rootbound Foundry](/wiki/rootbound-foundry) (Hard) clears of the week. Yours until the next Monday.'],
+        ['[LAB RUNNER]', 'One of the 3 fastest [Lab of Horrors](/wiki/dungeon) clears of the week. Yours until the next Monday.'],
+        ['[TOWER CLIMBER]', 'One of the 3 highest [Endless Tower](/wiki/endless-tower) floors of the week. Yours until the next Monday.'],
+        ['[PET COLLECTOR]', 'Hatch every pet in your collection log (`/collection`).'],
+        ['[COLLECTOR]', 'Complete the whole collection log (`/collection`).'],
+      ],
     },
     { type: 'h2', text: 'Chat colours' },
     {
