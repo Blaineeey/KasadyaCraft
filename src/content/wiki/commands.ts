@@ -8,7 +8,8 @@ import type { WikiPage } from '@/lib/content'
  * - plugin.yml commands/aliases/defaults: Essentials, PlotSquared, MythicDungeons, ODailyQuests, DailyReward, GSit,
  *   AxTrade (trade, default true), FreeCoinFlip, CustomFishing commands.yml,
  *   EconomyShopGUI (shop/sellall/sellgui default true), CombatLogX
- * - DeluxeMenus open_command lists, Skript scripts (commanddixes.sk, rtp.sk, nightvision.sk, discord.sk, website.sk)
+ * - DeluxeMenus open_command lists, Skript scripts (commanddixes.sk, rtp.sk, nightvision.sk, discord.sk, website.sk,
+ *   sitelinks.sk = /patch /items /wiki since 2026-12-30; /wiki no longer opens the Guide)
  * - KasadyaVote (/vote)
  * - KasadyaDelves 1.0.0 (2026-11-26): /dungeon outside a run opens its Dungeons menu (config dungeon-hub true; the Lab of Horrors
  *   button opens the old menu). Words from core/command/DungeonCommands.java (leave, stay/no, agree/yes, cancel, vote, menu),
@@ -30,6 +31,8 @@ import type { WikiPage } from '@/lib/content'
  * 2026-12-09: KasadyaGuild 1.0.0: /guild + subcommands (/guilds = every guild since 1.1.2, 2026-12-12; /guild boss since 1.2.0, 2026-12-12), /gchat (alias /guildchat; EssentialsX owns /gc). See ./guilds.ts.
  * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
  *   click / tap (Menus.java), so it works the same on Bedrock and phones.
+ * 2026-12-30: KasadyaPets 1.5.0: /pets rename <name> | reset (alias /pets name), kasadyapets.rename = LP group mvp+ (mvp++ inherits),
+ *   ops. Rename button next to the pet in its menu. Goes live with the media1230 restart.
  * 2026-12-06: KasadyaForms 1.0.0 (own plugin, survival + hub, bridge on the proxy): /bedrockmenus [forms|chest] (alias /bmenus,
  *   default true) picks Bedrock forms or chest menus for yourself. Java players are not affected.
  * 2026-12-06: KasadyaLocation 1.0.0 (own plugin, survival): /location (alias /loc, default true) = own place + coordinates;
@@ -102,13 +105,16 @@ export const commands: WikiPage = {
     {
       type: 'commands',
       items: [
-        { command: '/menu', description: 'The Guide menu with every feature. `/help`, `/guide` and `/wiki` open it too.' },
+        { command: '/menu', description: 'The Guide menu with every feature. `/help` and `/guide` open it too.' },
         { command: '/tutorial', description: 'New players: shows your current Tutorial step again (the box with what to do and the command to type).' },
         { command: '/skip', description: 'Skip the cinematic at the start of the Starter Dungeon. Holding sneak works too.' },
         { command: '/rules', description: 'The server rules.' },
         { command: '/warps', description: 'The warp menu.' },
         { command: '/links', description: 'Discord and website links. `/socials` opens it too.' },
         { command: '/discord', description: 'Get the Discord invite in chat.' },
+        { command: '/wiki', description: 'Get the link to this wiki in chat.' },
+        { command: '/items', description: 'Get the link to the Item map in chat: every dungeon item and where it drops.' },
+        { command: '/patch', description: 'Get the link to the patch notes in chat.' },
         { command: '/vote', description: 'The vote menu. Click a site to get its link in chat.' },
         {
           command: '/stats [player]',
@@ -326,6 +332,11 @@ export const commands: WikiPage = {
         { command: '/pets feed', description: 'Feed a Pet Treat to your active pet.' },
         { command: '/pets boost [pet]', description: 'Pick the boost of your active pet, or of the pet you name.' },
         { command: '/pets index', description: 'Every pet there is, and which ones you have found.' },
+        {
+          command: '/pets rename <name>',
+          description:
+            'MVP+ and MVP++: give your pet its own name, shown above it and in the menus (up to 16 letters). It names the pet you clicked **Rename** for in its menu, or your active pet. `/pets rename reset` takes the name off.',
+        },
       ],
     },
     { type: 'h2', text: 'Lab of Horrors' },

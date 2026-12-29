@@ -247,6 +247,11 @@ ol.kc-prose__list > li::before {
   min-width: 0;
 }
 
+/* What a page search hides (the item search of /wiki/item-map, ItemMapSearch). Wins over every display rule. */
+[data-kc-search-hide] {
+  display: none !important;
+}
+
 /* ---------- Tables ------------------------------------------------------------------ */
 .kc-table-wrap {
   /* positioned, so absolutely positioned .kc-sr-only labels inside the table stay in this

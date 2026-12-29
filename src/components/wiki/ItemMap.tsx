@@ -1,7 +1,7 @@
 'use client'
 
 import Image from 'next/image'
-import { useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import ItemIcon from '@/components/ui/ItemIcon'
 import type { ItemKey } from '@/lib/item-icons'
 import Slot from '@/components/ui/Slot'
@@ -101,7 +101,7 @@ export function ItemMapRecipes() {
       </p>
       <ul className={`kc-grid ${s.recipes}`}>
         {mapRecipes.map((r) => (
-          <li key={r.key}>
+          <li key={r.key} data-im-card="">
             <TooltipCard
               title={r.name}
               item={r.key}
@@ -153,7 +153,7 @@ export function ItemMapArmor() {
       </p>
       <ul className={`kc-grid ${s.recipes}`}>
         {mapArmor.map((a) => (
-          <li key={a.key}>
+          <li key={a.key} data-im-card="">
             <TooltipCard
               title={`${a.name} armor`}
               item={a.pieces[1]}
@@ -173,6 +173,182 @@ export function ItemMapArmor() {
           </li>
         ))}
       </ul>
+    </div>
+  )
+}
+
+// ------------------------------------------------------------------ item search (owner 2026-12-30)
+
+/** The attribute the search puts on what it hides (rule in src/styles/content.css). */
+const HIDE = 'data-kc-search-hide'
+/** What one search hit is: a weapon/armor card, a slot, a table row, a list item. */
+const UNIT = '[data-im-card], .kc-slotgrid__cell, tbody > tr, li'
+const textOf = new WeakMap<Element, string>()
+
+/** Lower case, no accents, single spaces: "Rimeshot", "rimeshot" and "RIMESHOT" all match. */
+function norm(s: string): string {
+  return s.normalize('NFD').replace(/\p{M}+/gu, '').toLowerCase().replace(/\s+/g, ' ').trim()
+}
+
+/**
+ * The text a unit is matched against. A slot: its name and its tooltip (where it drops, what it is for). A weapon or
+ * armor card: its own words (name, type, tier, dungeon, enchants, look) and the names of its ingredients, not the
+ * ingredients' tooltips (or "Rift" would list every card with one Rift material). Others: their text and picture names.
+ */
+function unitText(el: Element): string {
+  const cached = textOf.get(el)
+  if (cached !== undefined) return cached
+  const parts: string[] = []
+  const card = el.hasAttribute('data-im-card')
+  const walk = document.createTreeWalker(el, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+    acceptNode: (n) =>
+      card && n instanceof Element && n.getAttribute('role') === 'tooltip' ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
+  })
+  for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+    if (n.nodeType === Node.TEXT_NODE) parts.push(n.nodeValue ?? '')
+    else if (n instanceof HTMLImageElement && n.alt) parts.push(n.alt)
+  }
+  if (!card) {
+    // an open tooltip is on <body>, not inside the slot: read it by its id
+    el.querySelectorAll('[aria-describedby]').forEach((t) => {
+      for (const id of (t.getAttribute('aria-describedby') ?? '').split(' ')) {
+        const d = id ? document.getElementById(id) : null
+        if (d && !el.contains(d)) parts.push(d.textContent ?? '')
+      }
+    })
+  }
+  const text = norm(parts.join(' '))
+  textOf.set(el, text)
+  return text
+}
+
+/**
+ * Filters the article (body = the element around the search box) for these words and returns how many units match, or
+ * null with no words (everything shown again). Units that miss a word are hidden; so are slot grids, tables, lists and
+ * dungeon panels left empty, and whole sections (an h2 and what follows it) without a hit. In a section with hits the
+ * text paragraphs stay, as context.
+ */
+function applySearch(body: HTMLElement, box: HTMLElement, words: string[]): number | null {
+  if (!words.length) {
+    body.querySelectorAll(`[${HIDE}]`).forEach((e) => e.removeAttribute(HIDE))
+    return null
+  }
+  // the article as one list of blocks: the paragraphs/tables/slots of the prose parts, and the live inserts as a whole
+  const blocks: Element[] = []
+  for (const c of Array.from(body.children)) {
+    if (c.classList.contains('kc-prose')) blocks.push(...Array.from(c.children))
+    else blocks.push(c)
+  }
+  const sections: { blocks: Element[]; hits: number }[] = [{ blocks: [], hits: 0 }]
+  let total = 0
+  const show = (el: Element, on: boolean) => el.toggleAttribute(HIDE, !on)
+  for (const b of blocks) {
+    if (b.tagName === 'H2') sections.push({ blocks: [], hits: 0 })
+    const sec = sections[sections.length - 1]
+    sec.blocks.push(b)
+    if (b.contains(box)) continue
+    const units = Array.from(b.querySelectorAll(UNIT)).filter(
+      (u) => !u.classList.contains('kc-tooltip__line') && !u.parentElement?.closest('[data-im-card]'),
+    )
+    if (!units.length) continue
+    let hits = 0
+    for (const u of units) {
+      const t = unitText(u)
+      const hit = words.every((w) => t.includes(w))
+      show(u, hit)
+      if (hit) hits++
+    }
+    const visible = (c: Element) => units.some((u) => !u.hasAttribute(HIDE) && c.contains(u))
+    b.querySelectorAll('.kc-slotgrid, .kc-tframe, ul, ol, section').forEach((c) => {
+      if (units.some((u) => c.contains(u))) show(c, visible(c))
+    })
+    show(b, hits > 0)
+    b.setAttribute('data-im-units', '')
+    sec.hits += hits
+    total += hits
+  }
+  for (const sec of sections) {
+    for (const b of sec.blocks) {
+      if (b.contains(box)) continue
+      if (sec.hits === 0) show(b, false)
+      else if (!b.hasAttribute('data-im-units')) show(b, true) // headings and text of a section with hits
+    }
+  }
+  return total
+}
+
+/**
+ * The item search at the top of /wiki/item-map (owner 2026-12-30: "add search bar to search items"). Type any part of
+ * an item's name, a dungeon or tower theme, an enchant or a tier: every word must match, in any order. The page itself
+ * stays server-rendered; this only hides what does not match.
+ */
+export function ItemMapSearch() {
+  const boxRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const [query, setQuery] = useState('')
+  const [hits, setHits] = useState<number | null>(null)
+  const id = useId()
+
+  useEffect(() => {
+    const box = boxRef.current
+    const body = box?.parentElement
+    if (!box || !body) return
+    const words = norm(query).split(' ').filter(Boolean)
+    const run = () => setHits(applySearch(body, box, words))
+    run()
+    if (!words.length) return
+    // the dungeon buttons (and tooltips) re-render parts of the page: filter the new parts too
+    let frame = 0
+    const mo = new MutationObserver((records) => {
+      if (records.every((r) => box.contains(r.target))) return
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(run)
+    })
+    mo.observe(body, { childList: true, subtree: true })
+    return () => {
+      mo.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [query])
+
+  const clear = () => {
+    setQuery('')
+    inputRef.current?.focus()
+  }
+
+  return (
+    <div ref={boxRef} className={s.search} role="search">
+      <label htmlFor={`${id}-q`} className={s.searchLabel}>
+        Search items
+      </label>
+      <div className={s.searchRow}>
+        <input
+          ref={inputRef}
+          id={`${id}-q`}
+          className={s.searchInput}
+          type="search"
+          value={query}
+          placeholder="Item, dungeon, enchant... e.g. Rimeshot"
+          autoComplete="off"
+          spellCheck={false}
+          aria-describedby={`${id}-n`}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape' && query) {
+              e.preventDefault()
+              setQuery('')
+            }
+          }}
+        />
+        {query ? (
+          <button type="button" className={s.searchClear} onClick={clear} aria-label="Clear the search">
+            ×
+          </button>
+        ) : null}
+      </div>
+      <p id={`${id}-n`} className={s.searchCount} aria-live="polite">
+        {hits === null ? '' : hits === 0 ? `No items match "${query.trim()}".` : `${hits} ${hits === 1 ? 'match' : 'matches'}`}
+      </p>
     </div>
   )
 }

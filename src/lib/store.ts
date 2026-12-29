@@ -575,6 +575,11 @@ const mvpPlus = buildRank(
         review: 'LuckPerms world contexts (plotworld, shoppingmall) since the gameplay fix; flight switches off when you change world.',
       },
       { command: '/beezooka', description: 'Launch a bee, just for fun' },
+      {
+        command: '/pets rename',
+        description: 'Give your pets their own name (shown above the pet)',
+        review: 'KasadyaPets 1.5.0 (2026-12-30): permission kasadyapets.rename on LuckPerms group mvp+, mvp++ inherits it.',
+      },
     ],
     kit: {
       name: 'MVP+',

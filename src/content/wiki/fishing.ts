@@ -199,7 +199,7 @@ export const fishing: WikiPage = {
         ['Lucky', 'Casting gives you Luck, which raises your rod luck by 1 while it lasts, so a better fish can bite.'],
         ['Auto Reel', 'When a fish bites you catch it at once, without the minigame. If it does not work that time, you play the minigame as usual.'],
         ['Snap', 'Pulls a player you hooked towards you when you reel in. Only where PvP is on.'],
-        ['Sharpness Hook', 'Hurts the mob or player you hooked when you reel in. It counts as a normal hit: armor, Protection and their custom enchants lower it, like against a sword.'],
+        ['Sharpness Hook', 'Hurts the mob or player you hooked when you reel in. It counts as a normal hit: armor, Protection and their custom enchants lower it, like against a sword. Level IX hits about as hard as a critical hit with a Sharpness V netherite sword.'],
         ['Poisoned Hook, Fire Hook', 'Poison or burn the mob you hooked. Undead mobs cannot be poisoned.'],
       ],
     },
