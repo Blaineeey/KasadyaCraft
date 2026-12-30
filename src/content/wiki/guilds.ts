@@ -80,8 +80,8 @@ export const guilds: WikiPage = {
   icon: 'flag',
   category: 'features',
   order: 9,
-  updated: '2026-12-22',
-  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard'],
+  updated: '2026-12-30',
+  keywords: ['guild', 'guilds', '/guild', '/gchat', 'guild boss', '/guild boss', 'boss', 'aloc', 'boss fight', 'weekend boss', 'team', 'clan', 'faction', 'party', 'guild bank', 'guild home', 'guild base', 'guild settings', 'guild icon', 'guild ranks', 'guild admin', 'recruit', 'setrank', 'tnt', 'raid', 'permissions', 'trust', 'guild level', 'guild land', 'guild lot', 'claim', 'chunk', 'chunks', 'land', 'wild', 'xp boost', 'objectives', 'guild tag', 'scoreboard', 'guild league', '/guild league', 'league', 'weekly'],
   related: ['plots', 'world-and-warps', 'graves', 'economy', 'world-boss'],
   body: [
     {
@@ -241,6 +241,37 @@ export const guilds: WikiPage = {
         ['Boss killed: 2nd to 5th', '—', '+1 Spawner crate key for the fighter with the most damage'],
       ],
       caption: 'A fighter is a guild member who did at least 0.5% of the boss\'s health in damage. The money goes into the guild bank, not to players. Boss loot items are diamonds, golden apples, bottles o\' enchanting, netherite scrap, ancient debris or, rarely, an enchanted golden apple. If you are offline when the boss dies, you get your rewards the next time you join.',
+    },
+    { type: 'h2', text: 'Guild League' },
+    {
+      type: 'p',
+      text: 'Every week the guilds race for points. `/guild league` shows the table, your place and your points. On **Monday at midnight** (Philippine time) the week closes, the top 3 guilds get their rewards and everyone starts again from 0. Your guild hears about it in guild messages.',
+    },
+    {
+      type: 'table',
+      caption: 'Points for your guild',
+      head: ['What', 'Points'],
+      rows: [
+        ['A member clears The Rootbound Foundry', '5 (Hard: 10)'],
+        ['A member clears the Endless Tower', '6'],
+        ['A member clears the Lab of Horrors', '4'],
+        ['Guild Boss place 1st / 2nd / 3rd / rest', '40 / 30 / 20 / 10'],
+        ['Small Guild Boss place 1st / 2nd / 3rd / rest', '20 / 15 / 10 / 5'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Each member can earn at most **40 clear points** a day for the guild. Boss points have no limit.',
+    },
+    {
+      type: 'table',
+      caption: 'Weekly rewards. Each member who earned at least 1 point that week gets the member rewards (offline members when they next join).',
+      head: ['Place', 'Guild bank', 'Each member who helped'],
+      rows: [
+        ['1st', '$150,000', '1 Epic Key, 2 Gold Dungeon Coins'],
+        ['2nd', '$100,000', '2 Vote Keys, 1 Gold Dungeon Coin'],
+        ['3rd', '$50,000', '1 Vote Key, 1 Gold Dungeon Coin'],
+      ],
     },
     { type: 'h2', text: 'Ranks' },
     {

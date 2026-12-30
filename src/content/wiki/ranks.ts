@@ -62,6 +62,10 @@ export const ranks: WikiPage = {
       type: 'p',
       text: 'Ranks give you more room (plots, homes and Mall stalls), handy commands and a rank kit. Each rank includes everything in the ranks below it, and you can buy any rank directly.',
     },
+    {
+      type: 'p',
+      text: 'Need one more plot? Every player, on any rank, can buy **one extra plot** with `/buyplot` for $500,000. It adds 1 to the plot limit of your rank and stays when you rank up. See [Plots](/wiki/plots#buy-an-extra-plot).',
+    },
     { type: 'h2', text: 'How to get a rank' },
     {
       type: 'steps',

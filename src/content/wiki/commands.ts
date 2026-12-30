@@ -31,8 +31,10 @@ import type { WikiPage } from '@/lib/content'
  * 2026-12-09: KasadyaGuild 1.0.0: /guild + subcommands (/guilds = every guild since 1.1.2, 2026-12-12; /guild boss since 1.2.0, 2026-12-12), /gchat (alias /guildchat; EssentialsX owns /gc). See ./guilds.ts.
  * 2026-12-06: KasadyaPets 1.3.0 PetsCommand: /pets (alias /pet), /pets index | hatch | feed | boost [pet]. Every menu action is one
  *   click / tap (Menus.java), so it works the same on Bedrock and phones.
- * 2026-12-30: KasadyaPets 1.5.0: /pets rename <name> | reset (alias /pets name), kasadyapets.rename = LP group mvp+ (mvp++ inherits),
- *   ops. Rename button next to the pet in its menu. Goes live with the media1230 restart.
+ * 2026-12-30 release: /cropshop (/crops, /cshop) + /sellcrops menu (KasadyaCrops 1.1.0, crops open to everyone), /buyplot (/extraplot),
+ *   /skin (SkinsRestorer on the proxy, for everyone since 2026-12-16).
+ * 2026-12-30: KasadyaPets 1.5.0: /pets rename <name> | reset (alias /pets name), Rename button next to the pet in its menu. LIVE 03:21;
+ *   kasadyapets.rename first on LP group mvp+, since ~03:35 on group default (owner: "make pet name chaing accesable to everyone").
  * 2026-12-06: KasadyaForms 1.0.0 (own plugin, survival + hub, bridge on the proxy): /bedrockmenus [forms|chest] (alias /bmenus,
  *   default true) picks Bedrock forms or chest menus for yourself. Java players are not affected.
  * 2026-12-06: KasadyaLocation 1.0.0 (own plugin, survival): /location (alias /loc, default true) = own place + coordinates;
@@ -57,7 +59,7 @@ export const commands: WikiPage = {
   icon: 'scroll',
   category: 'basics',
   order: 4,
-  updated: '2026-12-28',
+  updated: '2026-12-30',
   keywords: [
     'commands',
     'help',
@@ -76,6 +78,10 @@ export const commands: WikiPage = {
     '/ah',
     '/pets',
     '/loc',
+    '/cropshop',
+    '/sellcrops',
+    '/buyplot',
+    '/skin',
     'coordinates',
     'coords',
   ],
@@ -182,6 +188,8 @@ export const commands: WikiPage = {
         { command: '/sellall hand', description: 'Sell the stack in your hand.' },
         { command: '/season', description: 'This season: the items the shop pays 50% more for, and when it ends. See [Economy](/wiki/economy).' },
         { command: '/fishmarket', description: 'Sell your fish. Pays far more than `/sell`. See [Fishing](/wiki/fishing).' },
+        { command: '/cropshop', description: 'Buy seeds, Crop Pots and the Watering Can for the custom crops. `/crops` and `/cshop` work too. See [Custom crops](/wiki/crops).' },
+        { command: '/sellcrops', description: 'The Sell Crops menu: click a crop to sell all of it, or Sell All. Nothing sells until you click.' },
         { command: '/trade <player>', description: 'Safe trade window. Stand within 10 blocks.' },
         { command: '/coinflip <amount> <heads|tails>', description: 'Bet money against another player. Minimum $1,000. `/cf` for short.' },
         { command: '/points', description: 'Your points.' },
@@ -208,6 +216,7 @@ export const commands: WikiPage = {
         { command: '/fly', description: 'Use your vote fly time, on your own plots and plots you are trusted on.' },
         { command: '/tempfly', description: 'How much fly time you have left.' },
         { command: '/flyvoucher use', description: 'Use the Fly Voucher in your hand (right-clicking it does the same).' },
+        { command: '/buyplot', description: 'Buy one extra plot for $500,000, once per player, on any rank. `/extraplot` works too. See [Plots](/wiki/plots#buy-an-extra-plot).' },
       ],
     },
     { type: 'p', text: 'All plot commands, and how fly time works, are on [Plots](/wiki/plots).' },
@@ -298,6 +307,7 @@ export const commands: WikiPage = {
         { command: '/rewards', description: 'Daily, weekly and monthly rewards.' },
         { command: '/levels', description: 'Playtime levels and their rewards.' },
         { command: '/kit starter', description: 'The starter kit, once a day.' },
+        { command: '/skin <player>', description: 'Wear the skin of any Java player name. `/skin clear` gives you your own skin back.' },
         { command: '/tags', description: 'Buy and wear picture tags.' },
         { command: '/cosmetics', description: 'Chat colours, glow and tags.' },
         {
@@ -326,7 +336,7 @@ export const commands: WikiPage = {
         {
           command: '/pets',
           description:
-            'Your pets. Click a pet to summon it or put it away, pick its boost, feed it treats, ascend or release it. One tap works on Bedrock and phones too. `/pet` works too.',
+            'Your pets. Click a pet to summon it or put it away, pick its boost, feed it treats, ascend or release it. One tap works on Bedrock and phones too. `/pet` works too. See [Pets](/wiki/pets).',
         },
         { command: '/pets hatch', description: 'Hatch the Pet Eggs you carry. Eggs only drop in the dungeons.' },
         { command: '/pets feed', description: 'Feed a Pet Treat to your active pet.' },
@@ -335,7 +345,7 @@ export const commands: WikiPage = {
         {
           command: '/pets rename <name>',
           description:
-            'MVP+ and MVP++: give your pet its own name, shown above it and in the menus (up to 16 letters). It names the pet you clicked **Rename** for in its menu, or your active pet. `/pets rename reset` takes the name off.',
+            'Give your pet its own name, shown above it and in the menus (up to 16 letters). It names the pet you clicked **Rename** for in its menu, or your active pet. `/pets rename reset` takes the name off.',
         },
       ],
     },

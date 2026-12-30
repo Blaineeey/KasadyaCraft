@@ -20,7 +20,7 @@ export const features: WikiPage = {
   icon: 'star',
   category: 'basics',
   order: 1,
-  updated: '2026-12-28',
+  updated: '2026-12-30',
   keywords: ['overview', 'features', 'what to do', 'survival', 'hub', 'start', 'new player'],
   related: ['world-and-warps', 'plots', 'guilds', 'economy', 'fishing', 'custom-enchants', 'dungeon', 'delves', 'endless-tower', 'rewards', 'faq'],
   body: [
@@ -40,7 +40,11 @@ export const features: WikiPage = {
     { type: 'h2', text: 'Your base: a free plot' },
     {
       type: 'p',
-      text: 'Everyone gets **1 free plot** of 51 by 51 blocks. Type `/plot auto` and it is yours. Only people you add can build there. Fly time from voting works on your own plots and plots you are trusted on. More on [Plots](/wiki/plots).',
+      text: 'Everyone gets **1 free plot** of 51 by 51 blocks. Type `/plot auto` and it is yours. Only people you add can build there. Fly time from voting works on your own plots and plots you are trusted on. Ranks give more plots, and anyone can buy one extra plot with `/buyplot`. More on [Plots](/wiki/plots).',
+    },
+    {
+      type: 'p',
+      text: 'Your plot is also your farm: grow 12 [custom crops](/wiki/crops) in pots, from strawberries to pineapples, and sell the harvest at `/sellcrops`. Better harvests have more stars and pay more.',
     },
     { type: 'h2', text: 'The Wild' },
     {
@@ -77,7 +81,12 @@ export const features: WikiPage = {
     { type: 'h2', text: 'Custom enchants' },
     {
       type: 'p',
-      text: 'On top of the normal enchants there are custom ones, from Simple to Fabled. Buy books with XP at `/enchanter` and drop them onto your gear. `/ae` has a guide that shows which enchants go on which item. See [Custom enchants](/wiki/custom-enchants).',
+      text: 'On top of the normal enchants there are custom ones, from Simple to Fabled. Buy books with XP at `/enchanter` and drop them onto your gear. `/ae` has a guide that shows which enchants go on which item. See [Custom enchants](/wiki/custom-enchants) and [every custom enchant](/wiki/enchant-list).',
+    },
+    { type: 'h2', text: 'Pets' },
+    {
+      type: 'p',
+      text: 'Pet Eggs drop in the dungeons. Hatch one in `/pets` and your pet follows you, levels up and boosts your mining, farming, fishing, XP or damage. Give it a name with `/pets rename`. See [Pets](/wiki/pets).',
     },
     { type: 'h2', text: 'The Lab of Horrors' },
     {

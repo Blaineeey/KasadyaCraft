@@ -16,6 +16,9 @@ import { voteRewards } from '@/lib/vote'
  *   /flyvoucher use adds the time (not used if it would go over the 8 hour cap); tradeable, the server shop refuses lore items.
  * - 2026-12-12 (TPS set, live after the survival restart): server.properties simulation-distance 4 (was 5; 6 before 2026-12-12).
  * - 2026-12-26 KasadyaPlotMerge 1.0.0: /plot merge in two steps (see guides/claim-a-plot.ts); merge size mvp+ 5, mvp++ 6.
+ * - 2026-12-30 (owner: "all players can buy extra plot but it cost 500k first plot and only 1 plot is buyable and even prem rank can buy"):
+ *   /buyplot (/extraplot) confirm menu, $500,000, once per player, your rank's plot limit +1 for good (also after a rank-up);
+ *   button in the /plot menu. Custom crops grow on plots only (wiki/crops.ts).
  */
 export const plots: WikiPage = {
   slug: 'plots',
@@ -24,9 +27,9 @@ export const plots: WikiPage = {
   icon: 'plot',
   category: 'basics',
   order: 3,
-  updated: '2026-12-12',
-  keywords: ['/plot auto', '/plot home', '/plot add', '/plot trust', '/plot visit', '/fly', '/tempfly', 'fly time', 'fly voucher', '/flyvoucher', 'plotsquared', 'claim', 'base', 'land', 'protect', 'build'],
-  related: ['player-shops', 'world-and-warps', 'spawners', 'ranks'],
+  updated: '2026-12-30',
+  keywords: ['/buyplot', '/extraplot', 'extra plot', 'buy plot', 'more plots', '/plot auto', '/plot home', '/plot add', '/plot trust', '/plot visit', '/fly', '/tempfly', 'fly time', 'fly voucher', '/flyvoucher', 'plotsquared', 'claim', 'base', 'land', 'protect', 'build'],
+  related: ['crops', 'player-shops', 'world-and-warps', 'ranks'],
   body: [
     {
       type: 'p',
@@ -48,11 +51,30 @@ export const plots: WikiPage = {
         ['Size', '51 x 51 blocks. Roads between plots are 17 blocks wide.'],
         ['Height', 'The ground is at Y 120. You can build up to Y 320 and dig down to Y -63.'],
         ['Price', 'Free.'],
-        ['How many', '1 for everyone. Ranks add more, see [Ranks](/wiki/ranks).'],
+        ['How many', '1 for everyone. Ranks add more, see [Ranks](/wiki/ranks). Everyone can buy **one extra plot** for $500,000, see below.'],
         ['Expiry', 'Plots do not expire right now.'],
         ['Biome', 'Forest. Change it with `/plot set biome <biome>`.'],
       ],
     },
+    { type: 'h2', text: 'Buy an extra plot' },
+    {
+      type: 'p',
+      text: 'Want one more plot than your rank gives? Type `/buyplot` (or `/extraplot`), or click **Buy Extra Plot** in the `/plot` menu, and confirm. It costs **$500,000** and you can buy it **once**. It adds 1 to your plot limit for good, on any rank, and you keep it when you rank up.',
+    },
+    {
+      type: 'table',
+      caption: 'Plots you can own',
+      head: ['Rank', 'Without the extra plot', 'With the extra plot'],
+      rows: [
+        ['Default', '1', '2'],
+        ['VIP', '2', '3'],
+        ['VIP+', '3', '4'],
+        ['MVP', '4', '5'],
+        ['MVP+', '5', '6'],
+        ['MVP++', '6', '7'],
+      ],
+    },
+    { type: 'p', text: 'After buying, claim the new plot with `/plot auto` as usual.' },
     { type: 'h2', text: 'Friends and helpers' },
     {
       type: 'commands',
@@ -78,7 +100,12 @@ export const plots: WikiPage = {
         { command: '/plot list mine', description: 'List your plots.' },
         { command: '/plot merge', description: 'Join two of your plots that sit side by side: type it on the first plot, then again on the plot next to it. `/plot merge cancel` stops.' },
         { command: '/plot set biome <biome>', description: 'Change the biome of your plot.' },
+        { command: '/buyplot', description: 'Buy one extra plot for $500,000 (once per player).' },
       ],
+    },
+    {
+      type: 'p',
+      text: 'Plots are also where the [custom crops](/wiki/crops) grow: plant them in Crop Pots on your plot.',
     },
     { type: 'h2', text: 'Fly time' },
     {

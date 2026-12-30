@@ -22,6 +22,131 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // LIVE 2026-12-30 12:03 PH with a survival restart: /root/crops/potfix/restart-potfix.sh go (Paper block-updates
+    // disable-noteblock-updates + disable-tripwire-updates true, Nexo noteblock.reimplement_noteblock_features true, KasadyaCrops 1.1.2:
+    // PotLook pot/crop look repair, NoteSound = plain note blocks at vanilla volume/category, NoteTunes kept 12 old tunes).
+    // Before this, redstone did not reach plain note blocks at all and pistons could not move them (tested on the local server).
+    // Discord "Crop Pot + Note Block Fix" message 1587683433042280479 (no ping), posted 12:07 PH.
+    slug: 'crop-pot-and-note-block-fix',
+    title: 'Crop Pot + Note Block Fix',
+    date: '2026-12-30',
+    summary: 'Crop Pots no longer turn into note blocks, watered pots show as watered, and note blocks work with redstone again.',
+    body: [
+      { type: 'h3', text: 'Fixed: Crop Pots' },
+      {
+        type: 'list',
+        items: [
+          'Crop Pots no longer turn into plain note blocks when you right-click them.',
+          'Pots that already changed fix themselves the next time someone visits the plot.',
+          'Watered Crop Pots now show as watered after you use a water bucket or the **Watering Can**.',
+        ],
+      },
+      { type: 'h3', text: 'Fixed: note blocks work like vanilla again' },
+      {
+        type: 'list',
+        items: [
+          'Redstone plays note blocks again: repeaters, clocks, buttons and levers.',
+          'Observers and sculk sensors react to them, pistons can move them and keep the tune, and mob heads on top work.',
+          'They are heard from as far away as in vanilla and follow your **Jukebox/Note Blocks** volume slider.',
+          'Note blocks you tuned before keep their tune.',
+        ],
+      },
+    ],
+  },
+  {
+    // LIVE 2026-12-30 PH with one network restart: /root/rel1230b/restart-1230b.sh go (KasadyaCrops 1.1.1 + crops for everyone via
+    // lp group default kasadyacrops.use, /shop CROPS button (ESGUI sections/Crops.yml + cropshopbtn.sk), KasadyaExtraPlot 1.0.0 /buyplot,
+    // KasadyaForms crops/extra plot, Bedrock /root/bedrock/r1230b (KasadyaExtras pack: crop items + blocks, b1230 glyph pictures,
+    // Lab of Horrors look, pet icons, Voidrend). Dawg The Farmer NPC 61 live 04:59 (no restart). Website: enchant-list, crops, pets, rifts.
+    // Fixes the known limits of 12-28 (Lab look on Bedrock), 12-29 (rank icons as text) and 12-30 (MEDIA/Delver as text).
+    // Discord "Crops & Extra Plots Update" message 1587583049871269939 (no ping; no website section there, site not deployed yet).
+    slug: 'crops-and-extra-plots',
+    title: 'Crops + Extra Plots',
+    date: '2026-12-30',
+    summary: 'Grow 12 custom crops on your plot, buy one extra plot for $500,000, and Bedrock now shows the crops, rank icons and new item pictures.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Custom crops:** 12 crops to grow on your plot: Cabbage, Lettuce, Moolis, Strawberry, Corn, Grape, Pineapple, Tomato, Banana, Lemon, Orange and Pomegranate. Place a **Crop Pot**, plant seeds on top and keep it watered with the **Watering Can**, a water bucket or rain. Right-click a ripe crop with an empty hand to harvest it; it replants itself. Every harvest is ★, ★★ or ★★★, and more stars sell for more. Crops only grow on plots. See [Custom crops](/wiki/crops).',
+          '**Dawg The Farmer** at spawn opens the **Crop Shop** and the **Sell Crops** menu. The Crop Shop is also the new **CROPS** button in `/shop` and `/cropshop`; its **Buy amount** button switches between 1 and 16 per click.',
+          '**Sell Crops menu:** `/sellcrops` now opens a menu instead of selling everything at once. Click one crop to sell just that one, or **Sell All**.',
+          '**Extra plot:** every player can buy **one extra plot** for **$500,000** with `/buyplot` or the new button in the `/plot` menu. It adds 1 to your rank\'s plot limit (Default 1 → 2 up to MVP++ 6 → 7) and you keep it when you rank up. One per player. See [Plots](/wiki/plots).',
+        ],
+      },
+      { type: 'h3', text: 'Bedrock' },
+      {
+        type: 'list',
+        items: [
+          'Custom crops, Crop Pots and every growth stage show their real models, and the crop items look like on Java.',
+          'Rank icons, MEDIA logos, Delver icons, tags and staff badges are pictures now instead of colored text.',
+          'Lab of Horrors items show their new look.',
+          'The Bakunawa, Penguin, Phoenix and Star Whale pet icons and the Voidrend sword show properly.',
+        ],
+      },
+      { type: 'h3', text: 'Website' },
+      {
+        type: 'list',
+        items: [
+          '[Every custom enchant](/wiki/enchant-list): all 181, with what each goes on, what it does per level, its chance and cooldown, and how enchants on several armor pieces stack.',
+          'New pages: [Custom crops](/wiki/crops), [Pets](/wiki/pets) and [Dungeon Rifts](/wiki/rifts), plus a Guild League section in [Guilds](/wiki/guilds).',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: [
+          'On Bedrock the tall crops (Corn, Tomato, Lemon, Orange, Pomegranate, the last Banana stage) look a little smaller, and aiming at a crop selects the whole plant.',
+        ],
+      },
+    ],
+  },
+  {
+    // LIVE 2026-12-30 PH: Sharpness Hook damage x0.6 (kguard reload 00:23), /patch /items /wiki (sitelinks.sk 02:00), release 03:21
+    // (/root/media1230/restart-media.sh go: KasadyaGuard 1.2.2 border wall, KasadyaPets 1.5.0 pet names, media1230 TAB + above-head
+    // MEDIA logos, chat Delver icon, TikTok icon), pet names for everyone 03:35 (lp group default kasadyapets.rename), chat Delver icons
+    // without the tile 04:31 (/root/crops/live1230/restart-crops.sh go, pin 637f0c57). Left out: /checkinv /checkec (staff), custom
+    // crops (staff test only), Bedrock pictures (not live). Discord "Pet Names & Border Update" message 1587570089350271180.
+    slug: 'pet-names-and-border',
+    title: 'Pet Names + World Border',
+    date: '2026-12-30',
+    summary: 'Name your pets, a world border you can\'t pearl past, new MEDIA and Delver icons, a weaker Sharpness Hook and three link commands.',
+    body: [
+      { type: 'h3', text: 'New' },
+      {
+        type: 'list',
+        items: [
+          '**Pet names:** give your pet its own name with `/pets rename <name>` or the **Rename** button next to your pet in its menu. The name shows above your pet and in the menus. Up to 16 characters: letters, numbers, spaces and . _ ! ? - (no colors). Names with blocked words are refused, and `/pets rename reset` takes the name off. Every player can do it, no rank needed. See [Commands](/wiki/commands).',
+          '**Website links in game:** `/patch` gives the link to these patch notes, `/items` to the [Item Map](/wiki/item-map) and `/wiki` to the wiki. `/wiki` no longer opens the Guide menu; `/guide` still does.',
+        ],
+      },
+      { type: 'h3', text: 'Changes' },
+      {
+        type: 'list',
+        items: [
+          '**MEDIA logos:** MEDIA creators now show a full **YOUTUBE**, **TIKTOK** or **FACEBOOK** logo in the tab list and on their own row above their head, between the guild name and their name. See [Ranks](/wiki/ranks).',
+          '**Delver Rank in chat:** chat shows your Delver Rank icon after your rank icons. It has no background, so you can tell it apart from the rank icons. See [Chat](/wiki/chat).',
+          'The TikTok icon no longer looks like it has extra space around it.',
+          '**Sharpness Hook** hits less hard at every level (about 40% less). Sharpness Hook IX now hits about as hard as a crit with a Sharpness V netherite sword.',
+        ],
+      },
+      { type: 'h3', text: 'Fixes' },
+      {
+        type: 'list',
+        items: [
+          '**World border:** an ender pearl can\'t take you past the world border anymore. A pearl that reaches the border drops back on the inside, like it hit a wall.',
+          'Nether and End portals never put you outside the border. You come out at least 16 blocks inside it.',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: ['Bedrock players see the MEDIA logos and the Delver icon as colored text for now.'],
+      },
+    ],
+  },
+  {
     // LIVE 2026-12-29 23:32-23:34 PH (owner "lets do restart", one network restart): /root/events1229/restart-events.sh go (log
     // restart-events-go-2329.log, backup /root/events1229/backup-233256) = KasadyaAlerts 1.1.0, KasadyaRifts 1.3.0, KasadyaGuild 1.9.1,
     // KasadyaGuard 1.2.1, KasadyaEnchant 1.5.2, KasadyaDelves b15, KasadyaWings 1.0.4, KasadyaJourney 1.3.1 guided tutorial, attribute swap,

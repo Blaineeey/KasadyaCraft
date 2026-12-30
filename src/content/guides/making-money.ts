@@ -33,7 +33,7 @@ export const makingMoney: Guide = {
   stage: 'first-day',
   order: 3,
   minutes: 5,
-  updated: '2026-11-28',
+  updated: '2026-12-30',
   next: 'claim-a-plot',
   related: ['economy', 'player-shops', 'rewards'],
   body: [
@@ -82,6 +82,11 @@ export const makingMoney: Guide = {
     {
       type: 'p',
       text: 'Fishing is a steady way to earn: about **$1,100 an hour** with a starter rod and up to about **$2,800** with better rods. Sell your catch at `/fishmarket`, not in `/shop` (the shop pays only $1 a fish). Everything about rods and bait: [Fishing](/wiki/fishing).',
+    },
+    { type: 'h2', text: 'Custom crops' },
+    {
+      type: 'p',
+      text: 'On your plot you can grow 12 custom crops in pots. Seeds cost $10 to $20 at `/cropshop`, a harvest sells for $2 to $16 a crop at `/sellcrops`, and the rare 2 and 3 star harvests pay double and four times as much. Right-click a ripe crop with an empty hand and it replants itself. See [Custom crops](/wiki/crops).',
     },
     { type: 'h2', text: 'Free money most players miss' },
     {

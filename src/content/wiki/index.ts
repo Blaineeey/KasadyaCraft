@@ -17,6 +17,7 @@ import { chat } from './chat'
 import { chatGames } from './chat-games'
 import { commands } from './commands'
 import { crates } from './crates'
+import { crops } from './crops'
 import { customEnchants } from './custom-enchants'
 import { enchantList } from './enchant-list'
 import { delves } from './delves'
@@ -35,11 +36,13 @@ import { itemMap } from './item-map'
 import { mossfallRuins } from './mossfall-ruins'
 import { legendaryWeapons } from './legendary-weapons'
 import { painting } from './painting'
+import { pets } from './pets'
 import { rootboundFoundry } from './rootbound-foundry'
 import { playerShops } from './player-shops'
 import { plots } from './plots'
 import { ranks } from './ranks'
 import { rewards } from './rewards'
+import { rifts } from './rifts'
 import { rules } from './rules'
 import { spawners } from './spawners'
 import { tags } from './tags'
@@ -57,6 +60,7 @@ export const wikiPages: WikiPage[] = [
   // economy
   economy,
   playerShops,
+  crops,
   // features
   rewards,
   tags,
@@ -67,6 +71,7 @@ export const wikiPages: WikiPage[] = [
   chatGames,
   crates,
   spawners,
+  pets,
   legendaryWeapons,
   painting,
   guilds,
@@ -79,6 +84,7 @@ export const wikiPages: WikiPage[] = [
   rootboundFoundry,
   endlessTower,
   mossfallRuins,
+  rifts,
   dungeonMerchant,
   itemMap,
   // ranks, rules, help
@@ -90,13 +96,13 @@ export const wikiPages: WikiPage[] = [
 /** Category order on /wiki, with an icon and a one-line blurb for each section. */
 export const wikiCategories: { id: WikiCategory; label: string; icon: PixelIconName; blurb: string }[] = [
   { id: 'basics', label: wikiCategoryLabels.basics, icon: 'compass', blurb: 'The map, your plot, warps, chat and every command.' },
-  { id: 'economy', label: wikiCategoryLabels.economy, icon: 'coin', blurb: 'Money, the server shop and player shops.' },
-  { id: 'features', label: wikiCategoryLabels.features, icon: 'star', blurb: 'Rewards, fishing, custom enchants, crates, spawners and the fun extras.' },
+  { id: 'economy', label: wikiCategoryLabels.economy, icon: 'coin', blurb: 'Money, the server shop, player shops and custom crops.' },
+  { id: 'features', label: wikiCategoryLabels.features, icon: 'star', blurb: 'Rewards, fishing, custom enchants, pets, crates, spawners and the fun extras.' },
   {
     id: 'dungeon',
     label: wikiCategoryLabels.dungeon,
     icon: 'skull',
-    blurb: 'The Lab of Horrors, the delve The Rootbound Foundry, the Endless Tower, the open PvP dungeon Mossfall Ruins, their loot and the Dungeon Merchant.',
+    blurb: 'The Lab of Horrors, the delve The Rootbound Foundry, the Endless Tower, the open PvP dungeon Mossfall Ruins, Dungeon Rifts in the Wild, their loot and the Dungeon Merchant.',
   },
   { id: 'ranks', label: wikiCategoryLabels.ranks, icon: 'crown', blurb: 'What each rank adds and how to get it.' },
   { id: 'rules', label: wikiCategoryLabels.rules, icon: 'shield', blurb: 'How we keep the server friendly.' },
