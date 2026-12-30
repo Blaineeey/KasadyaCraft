@@ -26,19 +26,29 @@ export const patchNotes: PatchNote[] = [
     // disable-noteblock-updates + disable-tripwire-updates true, Nexo noteblock.reimplement_noteblock_features true, KasadyaCrops 1.1.2:
     // PotLook pot/crop look repair, NoteSound = plain note blocks at vanilla volume/category, NoteTunes kept 12 old tunes).
     // Before this, redstone did not reach plain note blocks at all and pistons could not move them (tested on the local server).
-    // Discord: not posted yet.
+    // Discord "Crop Pot + Note Block Fix" message 1587683433042280479 (no ping), posted 12:07 PH.
     slug: 'crop-pot-and-note-block-fix',
     title: 'Crop Pot + Note Block Fix',
     date: '2026-12-30',
     summary: 'Crop Pots no longer turn into note blocks, watered pots show as watered, and note blocks work with redstone again.',
     body: [
-      { type: 'h3', text: 'Fixes' },
+      { type: 'h3', text: 'Fixed: Crop Pots' },
       {
         type: 'list',
         items: [
-          '**Crop Pots** no longer turn into plain note blocks when you right-click them. Pots that already changed fix themselves the next time someone visits the plot.',
+          'Crop Pots no longer turn into plain note blocks when you right-click them.',
+          'Pots that already changed fix themselves the next time someone visits the plot.',
           'Watered Crop Pots now show as watered after you use a water bucket or the **Watering Can**.',
-          '**Note blocks work like vanilla again:** redstone plays them (repeaters, clocks, buttons), observers and sculk sensors react to them, pistons can move them and keep the tune, and mob heads on top work. They are heard from as far away as in vanilla and follow the Jukebox/Note Blocks volume slider. Note blocks you tuned before keep their tune.',
+        ],
+      },
+      { type: 'h3', text: 'Fixed: note blocks work like vanilla again' },
+      {
+        type: 'list',
+        items: [
+          'Redstone plays note blocks again: repeaters, clocks, buttons and levers.',
+          'Observers and sculk sensors react to them, pistons can move them and keep the tune, and mob heads on top work.',
+          'They are heard from as far away as in vanilla and follow your **Jukebox/Note Blocks** volume slider.',
+          'Note blocks you tuned before keep their tune.',
         ],
       },
     ],
