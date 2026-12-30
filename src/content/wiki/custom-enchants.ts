@@ -37,6 +37,13 @@ import { mapItems, mapRaidChests } from '@/content/item-map'
  * - Attribute swapping (owner 2026-12-29 "people keep asking to add spear attribute swap ... add it"): survival paper-global.yml
  *   unsupported-settings.update-equipment-on-player-actions false (Paper's default true blocks it). Sandbox /root/swap1229: sword -> spear
  *   or mace in the same tick hits for the sword's 8 (spear alone 5); Paper default ~0. Goes live with restart-events.sh (golive-swap.sh).
+ * - 2026-12-30 (owner: "the full CE guide ... what enchants can be used in every armor and only works in one armor not stackable"):
+ *   every enchant is on /wiki/enchant-list (generated from the live enchantments.yml by scripts/make-enchant-list.py). Stacking tested in
+ *   a sandbox on a copy of the live AE (/root/ceguide/tstk.js): each armor piece rolls its own chance, the cooldown is shared per player
+ *   and enchant, potion effects take the highest level worn. AE config: slots max 9 / 13, chances random (book success + destroy
+ *   rates are rolled per book), destroy.destroy-item false (the Destroy Rate line on a book does nothing), black-scroll success 95,
+ *   holywhitescroll keep-after-death false, collect-souls-from-mobs/players false (souls only from the soul enchants), no enchant
+ *   lists MACE. Sharpness Hook damage: KasadyaGuard 1.2.2 sharpness-hook-damage (1..16 by level, a normal hit on reel-in).
  */
 const ae = { text: 'Custom Enchants', color: 'dark-gray' } as const
 
@@ -74,11 +81,11 @@ export const customEnchants: WikiPage = {
   slug: 'custom-enchants',
   title: 'Custom enchants',
   summary:
-    'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items (or use /usebook on a phone), and use the Enchant Guide in /ae to see what goes on each item.',
+    'Extra enchants for your gear, from Simple up to Fabled. Buy books with XP at /enchanter, drop them onto your items (or use /usebook on a phone). How chances, cooldowns, stacking and slots work, and a link to the full list of every enchant.',
   icon: 'enchant',
   category: 'features',
   order: 5,
-  updated: '2026-12-29',
+  updated: '2026-12-30',
   keywords: [
     '/ae',
     '/enchants',
@@ -105,8 +112,16 @@ export const customEnchants: WikiPage = {
     'item breaking',
     'destroy',
     'cosmetics',
+    'stacking',
+    'stack',
+    'cooldown',
+    'souls',
+    'soul tracker',
+    'thunderlord',
+    'sharpness hook',
+    'kill aura',
   ],
-  related: ['dungeon-items', 'dungeon-merchant', 'crates', 'commands'],
+  related: ['enchant-list', 'dungeon-items', 'dungeon-merchant', 'crates'],
   body: [
     {
       type: 'p',
@@ -115,6 +130,11 @@ export const customEnchants: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
+      title: 'Every enchant in one list',
+      text: '[Every custom enchant](/wiki/enchant-list) lists all of them by item: what each does at every level, its chance, its cooldown, and which ones go on every armor piece or on one piece only.',
+    },
+    {
+      type: 'p',
       text: 'The enchanting table and anvil only give normal enchants. Custom enchants come from books.',
     },
     { type: 'h2', text: 'Rarities and the Enchanter' },
@@ -154,13 +174,13 @@ export const customEnchants: WikiPage = {
         },
         {
           title: 'Success or not',
-          text: 'On success the enchant goes on. On a fail only the book is used up: your item never breaks.',
+          text: 'On success the enchant goes on. On a fail only the book is used up: your item never breaks. The **Destroy Rate** printed on books does nothing here.',
         },
       ],
     },
     {
       type: 'p',
-      text: 'An item holds up to **9 custom enchants**, or **13** with Slot Increasers and Orbs. A grindstone takes custom enchants off again and gives back a little XP.',
+      text: 'An item holds up to **9 custom enchants**, or **13** with Slot Increasers and Orbs. Normal enchants do not use these slots. Every book rolls its own success chance when you get it, so two books of the same enchant can have different chances. A grindstone takes custom enchants off again and gives back a little XP. Putting a book of a higher level on an item that already has that enchant upgrades it.',
     },
     {
       type: 'p',
@@ -194,7 +214,7 @@ export const customEnchants: WikiPage = {
           label: 'White Scroll',
           item: 'white-scroll',
           rarity: 'uncommon',
-          lines: ['Drop onto an item:', 'it does not break on a failed book.', 'Used up when it saves it.', ae],
+          lines: ['Drop onto an item:', 'protects it from breaking.', 'Items never break here anyway.', ae],
         },
         { label: 'Black Scroll', item: 'black-scroll', rarity: 'rare', lines: ['Drop onto an item:', 'takes an enchant off.', ae] },
         { label: 'Slot Increaser', item: 'slot-increaser', rarity: 'epic', lines: ['More enchant slots', 'on an item (up to 13).', ae] },
@@ -205,9 +225,9 @@ export const customEnchants: WikiPage = {
       head: ['Item', 'What it does', 'Dungeons that drop it'],
       rows: [
         ['{{magic-dust}} Magic Dust', 'More success chance on a book.', dropsAt('rw-ae-magic-dust')],
-        ['{{white-scroll}} White Scroll', 'The item does not break if a book fails. Used up when it saves the item.', dropsAt('rw-ae-white-scroll')],
-        ['{{holy-white-scroll}} Holy White Scroll', 'You keep the item when you die.', dropsAt('rw-ae-holy-white-scroll')],
-        ['{{black-scroll}} Black Scroll', 'Takes an enchant off an item.', dropsAt('rw-ae-black-scroll')],
+        ['{{white-scroll}} White Scroll', 'Marks an item as protected from breaking on a failed book. On this server a failed book never breaks an item anyway: it only uses up the book.', dropsAt('rw-ae-white-scroll')],
+        ['{{holy-white-scroll}} Holy White Scroll', 'You keep the item when you die. The protection is used up then.', dropsAt('rw-ae-holy-white-scroll')],
+        ['{{black-scroll}} Black Scroll', 'Takes a random custom enchant off an item and gives it back as a book with 95% success.', dropsAt('rw-ae-black-scroll')],
         ['{{randomization-scroll}} Randomization Scroll', 'Rolls new success and destroy chances for a book.', dropsAt('rw-ae-randomization-scroll')],
         [
           '{{slot-increaser}} Slot Increaser, Orbs',
@@ -229,10 +249,36 @@ export const customEnchants: WikiPage = {
       ],
     },
     { type: 'p', text: 'Drop scrolls and dust onto the book or the item, the same way as a book, or use `/usebook`.' },
+    { type: 'h2', text: 'Chance, cooldown and stacking' },
+    {
+      type: 'list',
+      items: [
+        '**Chance:** most enchants trigger only sometimes. The chance goes up with the level (for example Lifesteal 9% at I up to 25% at V).',
+        '**Cooldown:** after an enchant triggered, it waits a few seconds before it can trigger again. Each enchant has its own cooldown.',
+        '**Same enchant on several armor pieces:** always-on effects (Overload, Gears, Springs, Obsidianshield) do **not** add up, you get the highest level you wear. Chance enchants roll once per piece, so they trigger sooner, but the cooldown is shared: one trigger, then every piece waits. Details: [Stacking](/wiki/enchant-list#stacking).',
+        '**Armor-only pieces:** some enchants go on every armor piece, others only on a helmet, a chestplate, leggings or boots. See the [list by item](/wiki/enchant-list#by-item).',
+        '**Maces** take no custom enchants. **Spears** take every sword enchant.',
+      ],
+    },
     { type: 'h2', text: 'Where they work' },
     {
       type: 'p',
       text: 'Your enchants work wherever you can fight. At spawn that is the PvP field (`/warp pvp`): lightning strikes and guards that fight for you work there too. In the safe zones of spawn and in the duel arena there is no lightning, and guards do no damage. In the delves, guards do not appear and Strength is capped at Strength I. Kill Aura only kills mobs with 100 health or less, so bosses and the big dungeon mobs never die from it in one hit. Snap (fishing rods) pulls a player you hooked towards you when you reel in. It works only on players, and only where PvP is on.',
+    },
+    {
+      type: 'list',
+      items: [
+        '**Thunderlord** strikes after **3 hits in a row** on a monster (each hit less than 3 seconds after the last). Getting hit does not break the row. Then 25%, 45% or 75% (level I, II, III), at most once every 5 seconds. The lightning is an effect: the damage is your own hit.',
+        '**Sharpness Hook** hits the player or mob on your hook when you reel in, like a normal hit: 1, 2, 4, 5, 7, 9, 11, 14 or 16 damage for level I to IX. Armor, Protection and their custom enchants count, and players only take it where PvP is on.',
+        '**Kill Aura** never kills a mob with more than 100 max health: bosses and the big dungeon mobs are safe from it.',
+        '**Netherling** and **Endmaster** only work in the Nether and the End, **Night Owl** and **Nightwalker** only at night.',
+        'Enchants that need you to be low on health (Disappear, Smoke Bomb, Explosive Demise, Rocket Escape, Shockwave) only trigger at a few hearts or less.',
+      ],
+    },
+    { type: 'h2', text: 'Souls' },
+    {
+      type: 'p',
+      text: 'A few Fabled enchants run on **souls** stored on the item. Put a **Soul Tracker** on a weapon or tool so it can hold souls, then collect them with **Soulgrind** (killing mobs), **Spiritmaster** and **Axe of Spirits** (killing players) or **Soulminer** (mining), or add them with a **Soul Gem**. Normal kills give no souls by themselves. Nulify costs 40 souls each time it triggers, Rush 10, Diploid and Multiplication 5. `/withdrawsouls` takes the souls off the item in your hand as a Soul Gem.',
     },
     { type: 'h2', text: 'Tinkerer and Alchemist' },
     {

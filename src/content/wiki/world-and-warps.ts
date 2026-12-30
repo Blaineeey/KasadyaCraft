@@ -13,6 +13,7 @@ import type { WikiPage } from '@/lib/content'
  * - Delves row (2026-11-26): KasadyaDelves 1.0.0, world delves with gamerule keepInventory true (DelveWorld.java), started
  *   from /dungeon (Engine.refusal only blocks combat, the Lab of Horrors, legendary weapons and the daily limits)
  * - Graves (2026-12-08): KasadyaGrave 1.0.0, worlds world/world_nether/world_the_end only, 2 h, not protected (see ./graves.ts)
+ * - Border wall (2026-12-30): KasadyaGuard 1.2.2 border-wall true (a pearl stops at the border and lands inside), portal-border-margin 16
  * - Duels (2026-12-20): KasadyaDuels 1.0.0 config.yml (Referee queue, keep-items true, countdown 3, max-seconds 300), duel
  *   leaderboards = KasadyaStats 1.1.0 DuelRanking (wins / best streak / Wilson lower bound of the win rate)
  * - Guild land (2026-12-09): KasadyaGuild 1.1.0, chunks in world only: first 3x3 chunks $3,000,000, then 1 chunk next to it $333,333 (see ./guilds.ts)
@@ -120,6 +121,10 @@ export const worldAndWarps: WikiPage = {
     {
       type: 'p',
       text: 'PvP is on in the Wild, the Nether, the End, the PvP field and Mossfall Ruins (outside its safe spots), and between the two fighters of a duel. The rest of spawn and the Shopping Mall are safe zones.',
+    },
+    {
+      type: 'p',
+      text: 'The world border works like a wall: an ender pearl that reaches it drops back on the inside, and a Nether or End portal always puts you at least 16 blocks inside the border of the other world.',
     },
     {
       type: 'callout',

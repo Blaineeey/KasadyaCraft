@@ -91,6 +91,10 @@ export const claimAPlot: Guide = {
     },
     {
       type: 'p',
+      text: 'Every player can also buy **one extra plot** on top of their rank: `/buyplot` (or **Buy Extra Plot** in the `/plot` menu), **$500,000**, once per player. It stays when you rank up, so an MVP++ with it can own 7 plots. See [Plots](/wiki/plots#buy-an-extra-plot).',
+    },
+    {
+      type: 'p',
       text: 'Own two plots side by side? Stand on one and type `/plot merge`, then walk onto the other and type `/plot merge` again: they become one big build area. You can keep adding plots that touch it, up to as many plots as your rank lets you own. Changed your mind after the first step? Type `/plot merge cancel`. Ranks are explained in [Ranks and kits](/guides/ranks-and-kits).',
     },
     { type: 'h2', text: 'Good to know' },

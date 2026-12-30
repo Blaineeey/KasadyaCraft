@@ -122,7 +122,7 @@ export const economy: WikiPage = {
   icon: 'coin',
   category: 'economy',
   order: 1,
-  updated: '2026-12-10',
+  updated: '2026-12-30',
   keywords: [
     '/shop',
     '/season',
@@ -145,7 +145,7 @@ export const economy: WikiPage = {
     'prices',
     'starting money',
   ],
-  related: ['player-shops', 'rewards', 'tags', 'crates'],
+  related: ['player-shops', 'crops', 'rewards', 'crates'],
   body: [
     { type: 'p', text: 'You start with **$250**. Check it any time with `/bal`.' },
     { type: 'h2', text: 'Three currencies' },
@@ -180,6 +180,7 @@ export const economy: WikiPage = {
       items: [
         'Selling pays much less than buying: most raw materials sell for about a twentieth of their buy price.',
         'Crops pay the most per item when you harvest and replant them by hand: wheat and beetroot $2, potatoes and carrots $0.80. Cactus, sugar cane and pumpkins pay $1 and can run on their own.',
+        'The 12 [custom crops](/wiki/crops) (strawberries, corn, oranges and more) grow on your plot and sell at `/sellcrops` for $2 to $16 each, more for 2 and 3 star harvests.',
         'Seeds, crafted items, gear (tools, armour, weapons), rank kit items, crate gear, dungeon loot and loot-only treasure (like the Heart of the Sea or Echo Shards) cannot be sold to the shop.',
         'Some things are buy-only, like emeralds, stone and netherite ingots.',
         `Ores pay by how rare they are: coal ${money(sells('Coal'))}, iron ingots ${money(sells('Iron Ingot'))}, gold ingots ${money(sells('Gold Ingot'))}, diamonds ${money(sells('Diamond'))}. Iron and gold nuggets sell for a ninth of an ingot.`,

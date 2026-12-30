@@ -60,6 +60,10 @@ export const ranksAndKits: Guide = {
         `\`/kit ${r.kit}\` every ${r.kitEvery}`,
       ]),
     },
+    {
+      type: 'p',
+      text: 'On top of the plots in this table, every player (any rank) can buy **one extra plot** once with `/buyplot` for $500,000. It stays when you rank up. See [Plots](/wiki/plots#buy-an-extra-plot).',
+    },
     { type: 'h2', text: 'New commands by rank' },
     { type: 'p', text: 'Each rank keeps everything from the ranks below it and adds:' },
     {
