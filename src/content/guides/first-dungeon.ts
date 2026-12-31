@@ -100,7 +100,7 @@ export const firstDungeon: Guide = {
         'Up close he sends out a shockwave called Wave of Pain. From range he uses Soul Blast and Sonic Boom.',
         'He calls lab subjects to fight for him.',
         'At 80%, 50%, 25% and 10% health he floats up and rains soul lanterns. Keep moving.',
-        'At 50% he turns **immune**. Kill the **Lost Souls** to make him take damage again.',
+        'At 50% he calls **Lost Souls**. He still takes damage, and every Lost Soul you kill hits him hard.',
       ],
     },
     { type: 'h2', text: 'Loot and raid chests' },

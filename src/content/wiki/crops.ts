@@ -14,6 +14,16 @@ import type { WikiPage } from '@/lib/content'
  *   Stages: 3 cabbage/lettuce/moolis/strawberry, 4 corn/grape/pineapple/tomato, 5 banana/lemon/orange/pomegranate.
  * - Harvests are food (Nexo food component nutrition 3, saturation 3.6, crops/gen_nexo.py).
  * - Dawg The Farmer: Citizens NPC 61 at spawn, DeluxeMenus CROPS/Farmer.yml (Crop Shop / Sell Crops).
+ * - Default crops (2026-12-30, owner's CustomCrops default models, Tripwire variant; Desktop/customCrops -> crops2/gen_default.py):
+ *   Nexo items kc_* + CustomCrops contents/crops/kasadya_default.yml, same Crop Pot / water rules. KasadyaCrops 1.1.3: 12 crops per
+ *   menu page (page 1 = the crops above, page 2 = these), Previous/Next arrows, Sell All sells every page. Stages (incl. the first):
+ *   apple 6, grape 6, pitaya 6, redpacket 6, pepper 5, the rest 4. Crops per harvest: apple 1-4, cabbage/chinese cabbage/corn/
+ *   pineapple 1, eggplant 2-5, garlic 4, grape 3-5, hop 2-5, pepper 3-6, pitaya 3-5, redpacket 1-4. Apple, grape, pitaya: harvest
+ *   (empty hand) sends the plant back to stage 4 (regrows fruit, no replanting); the others replant like the crops above. Breaking a
+ *   ripe one: its harvest + the seed (always for apple/grape/pitaya, 50% for the others). Same star odds; harvests are food.
+ *   Prices (config.yml): Orchard Apple seed 20 sell 2/4/8, Green Cabbage 10 3/6/12, Chinese Cabbage 10 3/6/12, Sweet Corn 10 3/6/12,
+ *   Eggplant 10 1/2/4, Garlic 10 1/2/4, Wine Grapes 20 1/2/4, Hops 10 1/2/4, Chili Pepper 15 1/2/4, Wild Pineapple 10 3/6/12,
+ *   Dragon Fruit 20 1/2/4, Red Packet 15 2/4/8.
  */
 
 const TIERS = [
@@ -22,10 +32,26 @@ const TIERS = [
   { crops: 'Banana, Lemon, Orange, Pomegranate', seed: 20, sell: [4, 8, 16], stages: 5 },
 ] as const
 
+// Page 2 of /cropshop and /sellcrops (the CustomCrops default crops). harvest = crops one harvest gives; regrow = fruits again.
+const PAGE2 = [
+  { name: 'Orchard Apple', stages: 6, seed: 20, sell: [2, 4, 8], harvest: '1-4', regrow: true },
+  { name: 'Wine Grapes', stages: 6, seed: 20, sell: [1, 2, 4], harvest: '3-5', regrow: true },
+  { name: 'Dragon Fruit', stages: 6, seed: 20, sell: [1, 2, 4], harvest: '3-5', regrow: true },
+  { name: 'Green Cabbage', stages: 4, seed: 10, sell: [3, 6, 12], harvest: '1', regrow: false },
+  { name: 'Chinese Cabbage', stages: 4, seed: 10, sell: [3, 6, 12], harvest: '1', regrow: false },
+  { name: 'Sweet Corn', stages: 4, seed: 10, sell: [3, 6, 12], harvest: '1', regrow: false },
+  { name: 'Wild Pineapple', stages: 4, seed: 10, sell: [3, 6, 12], harvest: '1', regrow: false },
+  { name: 'Eggplant', stages: 4, seed: 10, sell: [1, 2, 4], harvest: '2-5', regrow: false },
+  { name: 'Garlic', stages: 4, seed: 10, sell: [1, 2, 4], harvest: '4', regrow: false },
+  { name: 'Hops', stages: 4, seed: 10, sell: [1, 2, 4], harvest: '2-5', regrow: false },
+  { name: 'Chili Pepper', stages: 5, seed: 15, sell: [1, 2, 4], harvest: '3-6', regrow: false },
+  { name: 'Red Packet', stages: 6, seed: 15, sell: [2, 4, 8], harvest: '1-4', regrow: false },
+] as const
+
 export const crops: WikiPage = {
   slug: 'crops',
   title: 'Custom crops',
-  summary: 'Grow 12 new crops in pots on your plot, from cabbage to pomegranate. Better harvests have more stars and sell for more at /sellcrops.',
+  summary: 'Grow 24 crops in pots on your plot, from cabbage to dragon fruit and apple trees. Better harvests have more stars and sell for more at /sellcrops.',
   icon: 'flower',
   category: 'economy',
   order: 3,
@@ -54,12 +80,26 @@ export const crops: WikiPage = {
     'pomegranate',
     'strawberry',
     'tomato',
+    'apple',
+    'orchard apple',
+    'apple tree',
+    'chinese cabbage',
+    'eggplant',
+    'garlic',
+    'wine grapes',
+    'hops',
+    'chili pepper',
+    'dragon fruit',
+    'pitaya',
+    'red packet',
+    'sweet corn',
+    'wild pineapple',
   ],
   related: ['plots', 'economy', 'commands'],
   body: [
     {
       type: 'p',
-      text: 'Next to wheat and carrots there are **12 custom crops** to grow: banana, cabbage, corn, grape, lemon, lettuce, moolis, orange, pineapple, pomegranate, strawberry and tomato. You plant them in a **Crop Pot**, keep the pot watered and sell what you harvest. They grow on **plots only**: claim one with `/plot auto` (see [Plots](/wiki/plots)).',
+      text: 'Next to wheat and carrots there are **24 custom crops** to grow. The first 12: banana, cabbage, corn, grape, lemon, lettuce, moolis, orange, pineapple, pomegranate, strawberry and tomato. Then 12 more: Orchard Apple, Wine Grapes, Dragon Fruit, Green Cabbage, Chinese Cabbage, Sweet Corn, Wild Pineapple, Eggplant, Garlic, Hops, Chili Pepper and Red Packet. You plant them in a **Crop Pot**, keep the pot watered and sell what you harvest. They grow on **plots only**: claim one with `/plot auto` (see [Plots](/wiki/plots)).',
     },
     { type: 'h2', text: 'Where to buy and sell' },
     {
@@ -68,6 +108,7 @@ export const crops: WikiPage = {
         '**Dawg The Farmer** at spawn: click him and pick **Crop Shop** or **Sell Crops**.',
         '`/cropshop` (or `/crops`): seeds, Crop Pots and the Watering Can. The **CROPS** button in `/shop` opens it too.',
         '`/sellcrops`: opens the **Sell Crops** menu. It shows every crop, how many you carry of each star and what they pay. Click a crop to sell all of that crop, or **Sell All** to sell every crop at once. Nothing is sold until you click.',
+        'Both menus have **2 pages** of 12 crops: use the **Next** and **Previous** arrows at the bottom. **Sell All** sells the crops of both pages.',
       ],
     },
     {
@@ -87,7 +128,7 @@ export const crops: WikiPage = {
         },
         {
           title: 'Wait for it to ripen',
-          text: 'Each crop grows through 3 to 5 stages. Bone meal speeds it up a little. Breaking a crop before it is ripe gives the seed back.',
+          text: 'Each crop grows through 3 to 6 stages. Bone meal speeds it up a little. Breaking a crop before it is ripe gives the seed back.',
         },
         {
           title: 'Harvest',
@@ -99,16 +140,35 @@ export const crops: WikiPage = {
       type: 'p',
       text: 'The **Watering Can** ($150) holds 8 water. Right-click water to fill it, then right-click a pot: it waters 3 pots in a row.',
     },
+    { type: 'h2', text: 'Trees and vines' },
+    {
+      type: 'p',
+      text: '**Orchard Apple** (a small tree), **Wine Grapes** (a vine on a trellis) and **Dragon Fruit** do not replant from a seed after a harvest. Right-click a ripe one with an empty hand: the fruit drops and the plant goes back a few stages, then fruits again. Breaking a grown one gives its fruit and its sapling or seeds back, and the plant is gone.',
+    },
     { type: 'h2', text: 'Stars and prices' },
     {
       type: 'p',
-      text: 'A harvest gives 1 to 3 crops. Each crop has **1, 2 or 3 stars**: about 85% are 1 star, 10% 2 stars and 5% 3 stars. More stars sell for more. Harvests are also food (one fills 1.5 drumsticks).',
+      text: 'A harvest of the first 12 crops gives 1 to 3 crops; the crops of page 2 each give their own amount (see the second table). Each crop has **1, 2 or 3 stars**: about 85% are 1 star, 10% 2 stars and 5% 3 stars. More stars sell for more. Harvests are also food (one fills 1.5 drumsticks).',
     },
     {
       type: 'table',
-      caption: 'Seed prices and what one crop sells for',
+      caption: 'Page 1: seed prices and what one crop sells for',
       head: ['Crops', 'Stages', 'Seed', '1 star', '2 stars', '3 stars'],
       rows: TIERS.map((t) => [t.crops, String(t.stages), `$${t.seed}`, `$${t.sell[0]}`, `$${t.sell[1]}`, `$${t.sell[2]}`]),
+    },
+    {
+      type: 'table',
+      caption: 'Page 2: seed prices, crops per harvest and what one crop sells for',
+      head: ['Crop', 'Stages', 'Seed', 'Per harvest', '1 star', '2 stars', '3 stars'],
+      rows: PAGE2.map((c) => [
+        c.regrow ? `${c.name} (fruits again)` : c.name,
+        String(c.stages),
+        `$${c.seed}`,
+        c.harvest,
+        `$${c.sell[0]}`,
+        `$${c.sell[1]}`,
+        `$${c.sell[2]}`,
+      ]),
     },
     {
       type: 'table',
