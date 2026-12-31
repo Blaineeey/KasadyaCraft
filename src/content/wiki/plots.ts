@@ -105,7 +105,7 @@ export const plots: WikiPage = {
     },
     {
       type: 'p',
-      text: 'Plots are also where the [custom crops](/wiki/crops) grow: plant them in Crop Pots on your plot.',
+      text: 'Plots are also where the [custom crops](/wiki/crops) grow: plant them in Wooden Planters on your plot.',
     },
     { type: 'h2', text: 'Fly time' },
     {

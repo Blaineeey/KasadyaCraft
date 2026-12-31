@@ -35,6 +35,11 @@ import type { WikiPage } from '@/lib/content'
  *   Quality $1500 (8 around), Iridium $4000 (24, 5x5), all hold 4 water; Scarecrow $500; Greenhouse Glass $10; Soil Surveyor $100;
  *   15 fertilizers $10/$25/$50 (quality 28 uses, yield 14, Speed-Gro 14, retaining soil 28 any time, Magic Bottle 14; the others
  *   go on the pot before planting). Every crop grows in both pots; every can waters both pots and fills the sprinklers.
+ * - KasadyaCrops 1.4.0 (2026-12-31, owner: remove the Crop Pot + the old Watering Can, seeds look like the Cabbage Seed packet,
+ *   balance tool prices; /root/crops/kc140/restart-kc140.sh): the Crop Shop sells the Wooden Planter $50 + Copper Watering Can $750;
+ *   Farm Supplies: cans $750/$3,000/$8,000/$20,000 holding 3/5/7/10 water, Soil Surveyor $1,000, Scarecrow $5,000, sprinklers
+ *   $2,500/$7,500/$25,000, Greenhouse Glass $150, fertilizers unchanged. Old Crop Pots (items + placed) -> Wooden Planters (water,
+ *   fertilizer, crop kept), old Watering Can -> Steel Watering Can, swapped in place (inventory, ender chest, containers, pickups).
  */
 
 const TIERS = [
@@ -63,17 +68,17 @@ const PAGE2 = [
 
 // Farm Supplies (button in the Crop Shop, 2026-12-31). Buy only.
 const SUPPLIES = [
-  ['Wooden Planter', '$25', 'A pot for any crop seed, holds 5 water.'],
-  ['Copper Watering Can', '$150', 'Holds 3 water, waters 1 pot.'],
-  ['Steel Watering Can', '$400', 'Holds 4 water, waters 3 pots in a row.'],
-  ['Golden Watering Can', '$1,000', 'Holds 5 water, waters 2x2 pots.'],
-  ['Iridium Watering Can', '$2,500', 'Holds 3 water, waters 3x2 pots.'],
-  ['Sprinkler', '$500', 'Waters the 4 pots next to it. Holds 4 water.'],
-  ['Quality Sprinkler', '$1,500', 'Waters the 8 pots around it. Holds 4 water.'],
-  ['Iridium Sprinkler', '$4,000', 'Waters the 24 pots around it (5x5). Holds 4 water.'],
-  ['Scarecrow', '$500', 'Keeps crows off crops within 7 blocks.'],
-  ['Greenhouse Glass', '$10', 'Crops up to 5 blocks below it grow in every season.'],
-  ['Soil Surveyor', '$100', 'Right-click a pot, crop or sprinkler: shows its water, fertilizer, growth and the season.'],
+  ['Wooden Planter', '$50', 'A pot for any crop seed, holds 5 water.'],
+  ['Copper Watering Can', '$750', 'Holds 3 water, waters 1 pot.'],
+  ['Steel Watering Can', '$3,000', 'Holds 5 water, waters 3 pots in a row.'],
+  ['Golden Watering Can', '$8,000', 'Holds 7 water, waters 2x2 pots.'],
+  ['Iridium Watering Can', '$20,000', 'Holds 10 water, waters 3x2 pots.'],
+  ['Sprinkler', '$2,500', 'Waters the 4 pots next to it. Holds 4 water.'],
+  ['Quality Sprinkler', '$7,500', 'Waters the 8 pots around it. Holds 4 water.'],
+  ['Iridium Sprinkler', '$25,000', 'Waters the 24 pots around it (5x5). Holds 4 water.'],
+  ['Scarecrow', '$5,000', 'Keeps crows off crops within 7 blocks.'],
+  ['Greenhouse Glass', '$150', 'Crops up to 5 blocks below it grow in every season.'],
+  ['Soil Surveyor', '$1,000', 'Right-click a pot, crop or sprinkler: shows its water, fertilizer, growth and the season.'],
 ] as const
 
 // The 15 fertilizers: 5 kinds x 3 strengths ($10 / $25 / $50).
@@ -151,14 +156,14 @@ export const crops: WikiPage = {
   body: [
     {
       type: 'p',
-      text: 'Next to wheat and carrots there are **25 custom crops** to grow. The first 12: banana, cabbage, corn, grape, lemon, lettuce, moolis, orange, pineapple, pomegranate, strawberry and tomato. Then 13 more that follow the **seasons**: Orchard Apple, Wine Grapes, Dragon Fruit, Green Cabbage, Chinese Cabbage, Sweet Corn, Wild Pineapple, Eggplant, Garlic, Hops, Chili Pepper, Red Packet and Vine Tomato. You plant them in a **Crop Pot** or a **Wooden Planter**, keep the pot watered and sell what you harvest. They grow on **plots only**: claim one with `/plot auto` (see [Plots](/wiki/plots)).',
+      text: 'Next to wheat and carrots there are **25 custom crops** to grow. The first 12: banana, cabbage, corn, grape, lemon, lettuce, moolis, orange, pineapple, pomegranate, strawberry and tomato. Then 13 more that follow the **seasons**: Orchard Apple, Wine Grapes, Dragon Fruit, Green Cabbage, Chinese Cabbage, Sweet Corn, Wild Pineapple, Eggplant, Garlic, Hops, Chili Pepper, Red Packet and Vine Tomato. You plant them in a **Wooden Planter**, keep the pot watered and sell what you harvest. They grow on **plots only**: claim one with `/plot auto` (see [Plots](/wiki/plots)).',
     },
     { type: 'h2', text: 'Where to buy and sell' },
     {
       type: 'list',
       items: [
         '**Dawg The Farmer** at spawn: click him and pick **Crop Shop** or **Sell Crops**.',
-        '`/cropshop` (or `/crops`): seeds, Crop Pots and the Watering Can. The **CROPS** button in `/shop` opens it too.',
+        '`/cropshop` (or `/crops`): seeds, the Wooden Planter and the Copper Watering Can. The **CROPS** button in `/shop` opens it too.',
         '**Farm Supplies**: the button in the Crop Shop. Wooden Planters, 4 watering cans, 3 sprinklers, 15 fertilizers, the Scarecrow, Greenhouse Glass and the Soil Surveyor (see the tables below).',
         '`/sellcrops`: opens the **Sell Crops** menu. It shows every crop, how many you carry of each star and what they pay. Click a crop to sell all of that crop, or **Sell All** to sell every crop at once. Nothing is sold until you click.',
         'Both menus have **3 pages**: use the **Next** and **Previous** arrows at the bottom. The rare harvests (Golden Tomato, Overgrown crops) are on the last page of Sell Crops. **Sell All** sells everything on every page.',
@@ -168,17 +173,17 @@ export const crops: WikiPage = {
     {
       type: 'callout',
       tone: 'info',
-      text: 'Seeds, pots, cans and farm supplies are buy-only: the shop does not buy them back. Harvests are sell-only. In `/cropshop`, shift + left-click a seed or a pot to buy 16 at once.',
+      text: 'Seeds, pots, cans and farm supplies are buy-only: the shop does not buy them back. Harvests are sell-only. In `/cropshop`, shift + left-click a seed or a planter to buy 16 at once.',
     },
     { type: 'h2', text: 'Growing' },
     {
       type: 'steps',
       items: [
-        { title: 'Place a pot', text: 'A Crop Pot or a Wooden Planter on your plot, $25 each. Every crop grows in both.' },
-        { title: 'Plant a seed', text: 'Right-click the pot with the seed.' },
+        { title: 'Place a planter', text: 'A **Wooden Planter** on your plot, $50 each. Every crop grows in it.' },
+        { title: 'Plant a seed', text: 'Right-click the planter with the seed.' },
         {
           title: 'Water it',
-          text: 'A crop only grows while its pot has water. A pot holds up to 5 water: right-click it with a water bucket (+3, you keep the bucket) or with the Watering Can. Rain and water next to the pot fill it too. Right-click the pot to see its water bar.',
+          text: 'A crop only grows while its pot has water. A pot holds up to 5 water: right-click it with a water bucket (+3, you keep the bucket) or with a watering can. Rain and water next to the pot fill it too. Right-click the pot to see its water bar.',
         },
         {
           title: 'Wait for it to ripen',
@@ -192,7 +197,7 @@ export const crops: WikiPage = {
     },
     {
       type: 'p',
-      text: 'The **Watering Can** ($150) holds 8 water. Right-click water to fill it, then right-click a pot: it waters 3 pots in a row. The four new cans in Farm Supplies water bigger areas, and every can also fills **sprinklers**, which then water the pots around them on their own.',
+      text: 'The **Copper Watering Can** ($750) holds 3 water and waters 1 pot. Right-click water to fill it, then right-click a pot. The Steel, Golden and Iridium cans in Farm Supplies hold more water and water bigger areas, and every can also fills **sprinklers**, which then water the pots around them on their own.',
     },
     { type: 'h2', text: 'Seasons' },
     {
@@ -253,8 +258,8 @@ export const crops: WikiPage = {
       caption: 'Tools (Crop Shop)',
       head: ['Item', 'Price', 'What it does'],
       rows: [
-        ['Crop Pot', '$25', 'Holds one crop and up to 5 water.'],
-        ['Watering Can', '$150', 'Holds 8 water, waters 3 pots in a row.'],
+        ['Wooden Planter', '$50', 'Holds one crop and up to 5 water.'],
+        ['Copper Watering Can', '$750', 'Holds 3 water, waters 1 pot.'],
       ],
     },
     {
@@ -276,12 +281,13 @@ export const crops: WikiPage = {
         'A dry pot pauses its crop until you water it again (only Wine Grapes die in a dry pot, in Summer).',
         'Right-click a pot, crop or sprinkler with the **Soil Surveyor** to see its water, fertilizer, growth and the season.',
         'Crops and pots also show on Bedrock (phones, consoles, Windows).',
+        'The old **Crop Pot** and the old **Watering Can** are gone. Crop Pots you placed are Wooden Planters now, with their water, fertilizer and crop kept. Crop Pots in your inventory, ender chest or chests turn into Wooden Planters, and the old Watering Can into a **Steel Watering Can**, the next time you join or open them.',
       ],
     },
     {
       type: 'commands',
       items: [
-        { command: '/cropshop', description: 'Buy seeds, Crop Pots and the Watering Can, and open Farm Supplies (also `/crops`, `/cshop`).' },
+        { command: '/cropshop', description: 'Buy seeds, Wooden Planters and the Copper Watering Can, and open Farm Supplies (also `/crops`, `/cshop`).' },
         { command: '/sellcrops', description: 'The Sell Crops menu: sell one crop or all of them.' },
       ],
     },
