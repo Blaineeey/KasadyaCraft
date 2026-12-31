@@ -22,6 +22,68 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // LIVE 2026-12-31 PH with two restarts: /root/crops/default1230/restart-crops.sh go (FORCE=1, owner: "dont wait for anything"):
+    // KasadyaCrops 1.3.0 + CustomCrops default items (13 seasonal crops, Wooden Planter, 4 cans, 3 sprinklers, 15 fertilizers,
+    // Scarecrow, Greenhouse Glass, Soil Surveyor, rare harvests), seasons + crows on (PlotWorld, started at Spring day 1), PLAYBOX
+    // crop sheet fix (Java angles), set chests = CHEST storage + KasadyaChestSafe, KasadyaGrave 1.2.0 chest graves, shield poses
+    // (/root/shield1231/golive-shield.sh, Bedrock KasadyaSets 1.11.2). Earlier on 12-31 (no restart): Lab of Horrors vases locked
+    // (labvase.sk), Draedon without Resistance X during Lost Souls (mm reload 03:07), anti-bot (flood guard + Sonar DURING_ATTACK).
+    // Left out: the account move (not public). Earlier notes checked: 12-30 crops note covers the first 12 crops, Crop Pot,
+    // Watering Can, Dawg, /cropshop, /sellcrops; nothing here was posted before. Discord "Farm Supplies & Seasons Update" message
+    // 1588020115046137917 (no ping), posted 10:25 PH.
+    slug: 'farm-supplies-and-seasons',
+    title: 'Farm Supplies + Seasons',
+    date: '2026-12-31',
+    summary: '13 new crops with seasons and crows, sprinklers, fertilizers and more in Farm Supplies, real storage set chests, chest graves and fixed shields.',
+    body: [
+      { type: 'h3', text: 'New: 13 crops' },
+      {
+        type: 'list',
+        items: [
+          '**Orchard Apple, Wine Grapes, Dragon Fruit, Green Cabbage, Chinese Cabbage, Sweet Corn, Wild Pineapple, Eggplant, Garlic, Hops, Chili Pepper, Red Packet and Vine Tomato.** Apples, grapes and dragon fruit fruit again after a harvest.',
+          '**Rare harvests:** a golden Vine Tomato broken with a **Golden Hoe** gives Golden Tomatoes, and a ripe Green Cabbage, Wild Pineapple or Vine Tomato left on the plant can grow into an **Overgrown** one. They sell for $20 to $60.',
+          'The Crop Shop and Sell Crops menus now have 3 pages. See [Custom crops](/wiki/crops) for every price.',
+        ],
+      },
+      { type: 'h3', text: 'New: seasons and crows' },
+      {
+        type: 'list',
+        items: [
+          'The plots now have **Spring, Summer, Autumn and Winter**. The new crops only grow in their seasons, and some die when a season they cannot stand starts. A chat line tells you when the season changes. It is Spring now.',
+          '**Greenhouse Glass** keeps the crops below it growing in every season.',
+          '**Crows** can eat some of the new crops. A **Scarecrow** keeps them off every crop within 7 blocks.',
+          'The first 12 crops have no seasons and no crows.',
+        ],
+      },
+      { type: 'h3', text: 'New: Farm Supplies' },
+      {
+        type: 'list',
+        items: [
+          'A new button in the **Crop Shop**: Wooden Planter, 4 new watering cans, 3 **sprinklers** that water the pots around them, 15 **fertilizers** (more stars, bigger harvests, faster growth, less water, more rare crops), the Scarecrow, Greenhouse Glass and the **Soil Surveyor**, which shows a pot\'s water, fertilizer, growth and the season.',
+        ],
+      },
+      { type: 'h3', text: 'Changed' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic set chests are real chests now:** place one on the floor and open **6 rows of storage** with the set look. They cannot be burned, put on a donkey or turned into a plain chest.',
+          '**Graves are real chests now.** They cannot be broken, blown up or emptied by hoppers. Old graves turn into chests on their own.',
+          '**All cosmetic shields** now have the size and pose of the Star Devourer shield: in your hand, when blocking, in your inventory and in item frames. The Eagle Ascendant shield no longer lies flat.',
+        ],
+      },
+      { type: 'h3', text: 'Fixed' },
+      {
+        type: 'list',
+        items: [
+          'Custom crops no longer look cut off from some angles on Java.',
+          'Lab of Horrors: the vases are decoration only, so items can no longer get stuck in them.',
+          '**Draedon** keeps taking damage while his Lost Souls are out.',
+          'New anti-bot protection: during a bot attack, new players get a short automatic check when they join.',
+        ],
+      },
+    ],
+  },
+  {
     // LIVE 2026-12-30 12:03 PH with a survival restart: /root/crops/potfix/restart-potfix.sh go (Paper block-updates
     // disable-noteblock-updates + disable-tripwire-updates true, Nexo noteblock.reimplement_noteblock_features true, KasadyaCrops 1.1.2:
     // PotLook pot/crop look repair, NoteSound = plain note blocks at vanilla volume/category, NoteTunes kept 12 old tunes).
