@@ -36,7 +36,7 @@ const D = DELVES.rootbound
 const WARDENS: [string, number, string, number, number, string][] = [
   ['The Necromancer', 1, '[Mossfall Ruins](/wiki/mossfall-ruins)', 460, 1472, 'Raises bone guards around him. Kill them fast.'],
   ['Argos, the stone giant', 2, '[Mossfall Ruins](/wiki/mossfall-ruins)', 560, 1792, 'Slams and stone waves. Keep your distance.'],
-  ['Draedon', 3, '[Lab of Horrors](/wiki/dungeon)', 600, 1920, 'Below half health only slain **Lost Souls** hurt him. Keep moving in his rain of pain.'],
+  ['Draedon', 3, '[Lab of Horrors](/wiki/dungeon)', 600, 1920, 'Below half health he calls **Lost Souls**; each one slain hits him hard. Keep moving in his rain of pain.'],
   ['The Reaper', 4, '[Mossfall Ruins](/wiki/mossfall-ruins)', 620, 1984, 'Hits hard. Watch his swings.'],
   ['Tiberius, the Undying', 5, 'The old Gloomhold Keep', 640, 2048, 'The regent of the old keep, back once more.'],
 ]

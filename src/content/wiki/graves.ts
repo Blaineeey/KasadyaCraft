@@ -5,7 +5,11 @@ import type { WikiPage } from '@/lib/content'
  *   worlds [world, world_nether, world_the_end]; expire-minutes 120; keep-xp true (first opener gets the XP);
  *   teleport.cooldown-minutes 60, warmup-seconds 3, blocked-worlds [delves, dungeons, mossfall];
  *   kasadyagrave.tp on LuckPerms group vip+ (mvp, mvp+, mvp++ inherit it); death-messages for everyone except in delves;
- *   time-zone Asia/Manila. Graves are the Nexo furniture "Bin" (ec_summer_v3_bin) and can not be broken.
+ *   time-zone Asia/Manila. Graves were the Nexo furniture "Bin" (ec_summer_v3_bin) and can not be broken.
+ * 2026-12-30 KasadyaGrave 1.2.0 (owner: "make the /grave item as chest type cause it has a lot of bug"): a grave is a real chest
+ *   block (single, faces where you came from, hologram 2.05 above). Right-click opens the loot window (sneak = take all), hits
+ *   show the hint (Bedrock: a tap opens it). It can not be broken, blown up, emptied or filled by hoppers, and no chest can be
+ *   placed right next to it (no double chest). Old Bin graves turn into chests when their chunk loads.
  * Owner decisions 2026-12-08: only the Wild (not spawn, the PvP field, the duel pit, Mossfall, plots, the Mall or dungeons),
  * graves are NOT protected, /grave tells you where yours is (owner changed the paper note to /grave the same day),
  * VIP+ and up teleport with a 1 hour cooldown, 2 hour expiry,
@@ -20,13 +24,13 @@ export const graves: WikiPage = {
   icon: 'skull',
   category: 'basics',
   order: 3,
-  updated: '2026-12-08',
+  updated: '2026-12-30',
   keywords: ['grave', 'graves', '/grave', '/grave tp', 'death', 'die', 'died', 'items', 'drop', 'loot', 'where did i die', 'death location', 'death message', 'keep inventory'],
   related: ['world-and-warps', 'ranks', 'rules'],
   body: [
     {
       type: 'p',
-      text: 'When you die in **the Wild, the Nether or the End**, your items and XP do not fall on the ground. They go into a grave, a bin with your name floating above it, right where you died.',
+      text: 'When you die in **the Wild, the Nether or the End**, your items and XP do not fall on the ground. They go into a grave, a chest with your name floating above it, right where you died.',
     },
     {
       type: 'steps',
@@ -84,7 +88,8 @@ export const graves: WikiPage = {
       type: 'list',
       items: [
         'You can only take items out of a grave. You cannot put anything in.',
-        'Graves cannot be broken or moved. Open them instead.',
+        'Graves cannot be broken, blown up or moved, and hoppers cannot take anything out. Open them instead.',
+        'You cannot place a chest right next to a grave.',
         'Items that stay with you when you die (soulbound items, for example from a Holy White Scroll) stay with you. They are not put in the grave.',
         'Run `/grave` again on the way: the distance and direction update from where you stand.',
         'Died more than once? `/grave` lists every grave you still have, numbered. `/grave tp 2` teleports to the second one.',

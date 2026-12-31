@@ -155,13 +155,13 @@ export const dungeon: WikiPage = {
         '**Soul Blast** and **Sonic Boom**: ranged hits. Keep moving.',
         'He summons lab subjects to fight for him.',
         'At 80%, 50%, 25% and 10% health he floats up and rains soul lanterns from the sky.',
-        'At 50% he becomes immune. Kill the **Lost Souls** to make him take damage again.',
+        'At 50% he calls **Lost Souls**. He still takes damage, and every Lost Soul you kill hits him hard.',
       ],
     },
     {
       type: 'callout',
       tone: 'tip',
-      text: 'Bring a party and give one player Lost Soul duty at 50%. The fight goes much faster.',
+      text: 'Bring a party and give one player Lost Soul duty at 50%. The fight goes much faster. The vases in the Lab are decoration: items can not go in them.',
     },
     { type: 'h2', text: 'Points per clear' },
     {

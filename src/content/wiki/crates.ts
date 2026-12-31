@@ -28,6 +28,10 @@ import { voteRewards } from '@/lib/vote'
  * - 2026-12-22 (LIVE 21:32 PH, /root/cforge/golive-forge.sh): Cosmetic Forge, KasadyaCosmeticForge 1.0.0
  *   (owner: "a trader where all cosmetics can be forge to a normal armos/weapons/tools with full enchants with CE ... only for cosmetics").
  *   NPC 52 COSMETIC FORGE at spawn 443.5 100 -45.5 (moved there 21:39, owner; first next to the COSMETIC NPC), /cosmeticforge (/cforge). 5 Gold Coins (Nexo ancient_coin_gold) per forge.
+ * - 2026-12-30 (owner: "make all cosmetic chest a chest type item so it can be use, dont make it paper"): the 10 set chests
+ *   (Cardael, Aurion, Eagle Ascendant, Star Devourer, Crimson Emperor, Dracula, Fairy, Nora, Thunderbolt, Christmas 2025) are
+ *   CHEST items and all are 6-row storage furniture (Nexo storage STORAGE; placed on the floor only). KasadyaChestSafe 1.0.0:
+ *   never furnace fuel, never on a donkey/mule/llama, never in a Crafter recipe, never a plain chest block.
  *   Moves every vanilla + AE enchant, extra AE slots, white and holy scroll from a plain item of the same kind (sword->sword...)
  *   onto a crate cosmetic; higher level wins, a conflicting enchant is replaced; the plain item is used up. Plain = no custom model,
  *   no Nexo/MythicMobs/ExecutableItems data. The 24 PAPER cosmetics (wings, backpack ...) are not in the list.
@@ -210,6 +214,10 @@ export const crates: WikiPage = {
     {
       type: 'p',
       text: 'Four crates hold a full set of gear each: **Cardael**, **Eagle Ascendant**, **Aurion** and **Star Devourer**. Every reward is a piece of that set. Their keys are sold on our [web store](/store) for $0.99 each. Armour, weapons and tools are exactly as strong as netherite, the hats and crowns are real helmets (they protect like a netherite helmet and take helmet enchantments), and the wings protect like a netherite helmet too. Or put your wings in your wing slot with `/wings`: then you can wear a real helmet with them (the wings are only for looks there, the helmet protects you), and `/unwings` takes them off again. The maces and the Eagle Ascendant, Aurion and Star Devourer hammers work like a real mace. Crate cosmetics never break from a failed [custom enchant](/wiki/custom-enchants) book.',
+    },
+    {
+      type: 'p',
+      text: 'Every set chest is a real chest: place it on the floor and right-click it to open **6 rows of storage**, with the set look. Break it and it drops itself and everything inside.',
     },
     {
       type: 'p',

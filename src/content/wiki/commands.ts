@@ -188,7 +188,7 @@ export const commands: WikiPage = {
         { command: '/sellall hand', description: 'Sell the stack in your hand.' },
         { command: '/season', description: 'This season: the items the shop pays 50% more for, and when it ends. See [Economy](/wiki/economy).' },
         { command: '/fishmarket', description: 'Sell your fish. Pays far more than `/sell`. See [Fishing](/wiki/fishing).' },
-        { command: '/cropshop', description: 'Buy seeds, Crop Pots and the Watering Can for the custom crops. `/crops` and `/cshop` work too. See [Custom crops](/wiki/crops).' },
+        { command: '/cropshop', description: 'Buy seeds, Wooden Planters and watering cans for the custom crops. `/crops` and `/cshop` work too. See [Custom crops](/wiki/crops).' },
         { command: '/sellcrops', description: 'The Sell Crops menu: click a crop to sell all of it, or Sell All. Nothing sells until you click.' },
         { command: '/trade <player>', description: 'Safe trade window. Stand within 10 blocks.' },
         { command: '/coinflip <amount> <heads|tails>', description: 'Bet money against another player. Minimum $1,000. `/cf` for short.' },
