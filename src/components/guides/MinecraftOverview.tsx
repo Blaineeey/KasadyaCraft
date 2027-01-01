@@ -40,7 +40,7 @@ const features: { icon: PixelIconName; title: string; body: string; href: string
   {
     icon: 'lantern',
     title: 'The delve and the tower',
-    body: `${DELVES.rootbound.name} (${DELVES.rootbound.difficulty}): five floors and a boss, solo or up to ${DELVE_RULES.maxPlayers}. ${TOWER.name}: floor after floor, a boss every ${TOWER.bossEvery}th, with any number of friends. Start them at the Dungeon Master (/dungeon takes you there).`,
+    body: `${DELVES.rootbound.name} (${DELVES.rootbound.difficulty}): five floors and a boss, solo or up to ${DELVE_RULES.maxPlayers}. ${TOWER.name}: floor after floor, a boss every ${TOWER.bossEvery}th, with any number of friends. Start the delves at the Dungeon Master (/dungeon takes you there) and the tower at the Tower Master (/dungeon tower).`,
     href: '/wiki/delves',
   },
   {

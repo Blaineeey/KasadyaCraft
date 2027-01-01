@@ -90,7 +90,7 @@ export const delves: WikiPage = {
       type: 'callout',
       tone: 'info',
       title: 'Gloomhold Keep made way for the Endless Tower',
-      text: `Gloomhold Keep is gone. In its place the Dungeon Master opens [${TOWER.name}](/wiki/${TOWER.slug}): floor after floor, each harder than the last, for any number of players. The Dungeon Master at spawn opens one menu with all our dungeons: the [Lab of Horrors](/wiki/dungeon), ${C.name}, the Endless Tower and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins). \`/dungeon\` takes you there.`,
+      text: `Gloomhold Keep is gone. In its place came [${TOWER.name}](/wiki/${TOWER.slug}): floor after floor, each harder than the last, for any number of players. It has its own NPC, the Tower Master at spawn (\`/dungeon tower\` takes you there). The Dungeon Master at spawn opens one menu with the other dungeons: the [Lab of Horrors](/wiki/dungeon), ${C.name} and the open PvP dungeon [Mossfall Ruins](/wiki/mossfall-ruins). \`/dungeon\` takes you there.`,
     },
     {
       type: 'table',

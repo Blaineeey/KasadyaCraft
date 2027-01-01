@@ -118,7 +118,7 @@ export const itemMap: WikiPage = {
         "**Dungeon armor.** Five new armor sets (Rootforged, Hexbound, Mossguard, and the tower's Gloamwarden and Spireborn), drawn for KasadyaCraft, made to go with the Cleric Helmets: cleric armor with holy crosses and a 3D hood or bishop's-mitre crown (worn the same way). An Armor Pattern crafts one piece. They are a step below the crate cosmetics: Tier I-II diamond stats, Tier III-IV netherite stats, vanilla enchants only.",
         '**Enchanting items drop in dungeons.** Black Scrolls, dusts, slot increasers, orbs, White and Holy White Scrolls and more: the harder the place, the better the item. A failed enchant book never breaks your item: only the book is used up.',
         '**New looks.** Weapons use the Fantasy Weapons 3D models; every other item uses Dungeon Items v2 models (the Dungeon Items v2 weapons are removed). The /ce enchantment books are tomes now (one per tier), and every Lab of Horrors model was replaced. Players kept the items they already had: only the picture changed.',
-        '**One Dungeon Merchant with tabs.** Crafting, the Tavern weapons, keys, the Locksmith, coins, selling and the Forge, all in one menu. The Cleric Helmet left it: the helmets in the game stay and are rare now.',
+        '**One Dungeon Merchant with tabs.** Crafting, the Tavern weapons, keys, the Locksmith, coins, selling and the Forge, all in one menu. The Cleric Helmet is still sold there too.',
         '**Raid chests that differ.** The Diamond, Emerald and Star chests of the Lab cost 24, 40 and 64 Key Fragments and each has its own loot; the Star chest has the best.',
       ],
     },
