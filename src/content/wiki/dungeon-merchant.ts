@@ -21,7 +21,8 @@ import { TOWER } from './delve-facts'
  *   one Dungeon Merchant menu with tabs (Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell, Forge); the NPC opens it straight away, the
  *   Wandering Trader button goes. Weapons: Recipe Scroll + materials + 10 Gold Coins; armor: Armor Pattern + materials + coins (scrolls and
  *   patterns are used up). Tavern weapons 15 Gold Coins + a relic (was 5). Chamber Keys 24 / 40 / 64 Key Fragments (were all 64), the Star
- *   chest 4 picks. The Cleric Helmet trades go (the helmets players have stay). Gloomhold Keep is gone (GH_* lines); the Endless Tower
+ *   chest 4 picks. The Cleric Helmet trades went with the rework and came back 2027-01-01 (owner: "put them back"): same 5 tiers and
+ *   prices, a Cleric Helmet button in the bottom-right corner of the merchant (DUNGEON/TraderCleric.yml). Gloomhold Keep is gone (GH_* lines); the Endless Tower
  *   milestones give Silver, Gold and the Regent's Crest.
  * Change the numbers here when the generator changes.
  */
@@ -37,11 +38,11 @@ export const dungeonMerchant: WikiPage = {
   slug: 'dungeon-merchant',
   title: 'Dungeon Merchant and drops',
   summary:
-    'Dungeon Coins and boss relics from every dungeon, where they drop, and the Dungeon Merchant: one menu with tabs to craft the dungeon weapons and armor, buy Chamber Keys and Tavern weapons, use the Locksmith, change coins, sell Lab materials and forge Sharpness VI.',
+    'Dungeon Coins and boss relics from every dungeon, where they drop, and the Dungeon Merchant: one menu with tabs to craft the dungeon weapons and armor, buy Chamber Keys, Tavern weapons and the Cleric Helmet, use the Locksmith, change coins, sell Lab materials and forge Sharpness VI.',
   icon: 'trade',
   category: 'dungeon',
   order: 7,
-  updated: '2026-12-28',
+  updated: '2027-01-01',
   keywords: [
     'dungeon merchant',
     'dungeon forge',
@@ -67,6 +68,7 @@ export const dungeonMerchant: WikiPage = {
     'weapons',
     'armor',
     'tavern weapons',
+    'cleric helmet',
     'chamber key',
     'key fragment',
     'locksmith',
@@ -149,10 +151,10 @@ export const dungeonMerchant: WikiPage = {
         [
           "{{regents-crest}} Regent's Crest",
           `The Rootbound Foundry (paid clears 30%, rare chests 6%) and the Endless Tower (every ${TOWER.milestone.every}th floor, 15%)`,
-          'Celestial Staff',
+          'Celestial Staff, Cleric Helmet V',
         ],
         ["{{reapers-pendant}} Reaper's Skull Pendant", 'The Reaper, Mossfall Ruins (15%)', 'Bloodmoon'],
-        ["{{necromancers-phylactery}} Necromancer's Phylactery", 'The Necromancer, Mossfall Ruins (15%)', 'Twilight Grandstaff'],
+        ["{{necromancers-phylactery}} Necromancer's Phylactery", 'The Necromancer, Mossfall Ruins (15%)', 'Twilight Grandstaff, Cleric Helmet IV'],
         ['{{eye-of-argos}} Eye of Argos', 'Argos, Mossfall Ruins (15%)', 'Axe, Kuzans Wrath'],
       ],
     },
@@ -205,10 +207,26 @@ export const dungeonMerchant: WikiPage = {
       type: 'p',
       text: 'All of them are netherite with their own look. The swords and staffs have Sharpness V, Unbreaking III, Looting III and Sweeping Edge III. The Axe has Sharpness V, Unbreaking III and Efficiency V.',
     },
+    { type: 'h2', text: 'Cleric Helmet' },
     {
-      type: 'callout',
-      tone: 'info',
-      text: 'The Cleric Helmet is no longer sold. The helmets already in the game stay, so they are rare now.',
+      type: 'p',
+      text: 'Click the **Cleric Helmet** in the bottom-right corner of the Dungeon Merchant.',
+    },
+    {
+      type: 'table',
+      caption: 'A netherite helmet in five tiers. From tier II on you hand in the tier before it.',
+      head: ['Tier', 'Price', 'Enchantments'],
+      rows: [
+        ['I', '{{coin-bronze}} {{coin-silver}} 32 Bronze and 4 Silver Dungeon Coins', 'Protection II, Unbreaking II'],
+        ['II', 'Cleric Helmet I and 2 Gold Dungeon Coins', 'Protection III, Unbreaking III'],
+        ['III', 'Cleric Helmet II and 3 Gold Dungeon Coins', 'Protection IV, Unbreaking III'],
+        ['IV', "Cleric Helmet III and a {{necromancers-phylactery}} Necromancer's Phylactery", 'Protection IV, Unbreaking III, Respiration III, Aqua Affinity'],
+        ['V', "Cleric Helmet IV and a {{regents-crest}} Regent's Crest", 'Protection IV, Unbreaking III, Respiration III, Aqua Affinity, Mending'],
+      ],
+    },
+    {
+      type: 'p',
+      text: 'Enchants you added yourself are lost when you upgrade.',
     },
     { type: 'h2', text: 'Chamber Keys' },
     {

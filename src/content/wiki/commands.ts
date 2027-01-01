@@ -46,6 +46,8 @@ import type { WikiPage } from '@/lib/content'
  *   Tower.enter: /dungeon tower [fresh], the leader takes the online party (b14, owner 2026-12-28 "dont allow any shortcut on dungeon like
  *   /dungeon tower": only next to the Dungeon Master, like every other dungeon; b13 allowed it from spawn and the Wild); the
  *   Dungeon Merchant is one tabbed menu (Weapons, Armor, Tavern, Keys, Locksmith, Coins, Sell, Forge), the Cleric Helmet trades are gone.
+ * KasadyaDelves 1.15.0 b16 (owner 2027-01-02 "separate the endless tower dungeon and only accessable in TOWER MASTER npc"): every tower word
+ *   only works next to the Tower Master NPC (away: /warp dungeon); /dungeon tower there opens the tower page (the NPC click runs it).
  * 2026-12-24: KasadyaWings 1.0.0 (LIVE since the survival restart 2026-12-24 10:00, 1.0.3 since 2026-12-26 08:10; /root/wings): /wings moves wings from the hand or the helmet
  *   slot into a wing slot (player data), /unwings gives them back (default true; Pl-Hide-Pro whitelist).
  *   1.0.4 (STAGED 2026-12-29 for the next survival restart; owner "I can see the parts of the wings in first person"): your own copy (F5)
@@ -404,13 +406,13 @@ export const commands: WikiPage = {
         {
           command: '/dungeon tower',
           description:
-            'Climb the [Endless Tower](/wiki/endless-tower), next to the Dungeon Master (or click it in the Dungeon Master menu). Alone you go in at once; in a party the leader takes everyone online. You start after your checkpoint of the week.',
+            'Opens the [Endless Tower](/wiki/endless-tower) page next to the Tower Master at spawn (from anywhere else it takes you there first, then click the Tower Master). Climb solo goes in at once; Party makes a tower party. You start after your checkpoint of the week.',
         },
-        { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1 (next to the Dungeon Master).' },
+        { command: '/dungeon tower fresh', description: 'Climb the Endless Tower from floor 1 (next to the Tower Master).' },
         {
           command: '/dungeon create tower',
           description:
-            'Make an Endless Tower party next to the Dungeon Master: no player limit, each player after the first adds 50% more monsters. Invite with `/dungeon invite name`, start with `/dungeon start`. `/dungeon quick tower` joins an open one, `/dungeon list tower` shows them.',
+            'Make an Endless Tower party next to the Tower Master: no player limit, each player after the first adds 50% more monsters. Invite with `/dungeon invite name`, start with `/dungeon start`. `/dungeon quick tower` joins an open one, `/dungeon list tower` shows them.',
         },
         {
           command: '/dungeon starter',

@@ -140,6 +140,7 @@ export const plots: WikiPage = {
         ['Spawn eggs', 'No'],
         ['Mobs from spawners', 'No. Spawners only spawn mobs in the Wild, Nether and End.'],
         ['Keep inventory', 'Off'],
+        ['Armor stands', 'Nobody can push them with a spear or any other hit, not even you, so the armor on them stays where you put it.'],
       ],
     },
     {

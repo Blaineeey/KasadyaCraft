@@ -79,7 +79,7 @@ export const features: Feature[] = [
     rarity: 'epic',
     recipe: ['sword', _, 'shield', _, 'skull', _, 'potion', 'key', 'lantern'],
     flavour: 'Four dungeons. Big bosses. Bring friends.',
-    body: 'The Lab of Horrors and The Rootbound Foundry, each with a boss at the end: go alone or bring up to 4 friends, and keep your items when you die. The Endless Tower has no top: climb floor after floor with any number of friends. Mossfall Ruins is the open PvP city. Type /dungeon to go to the Dungeon Master and pick one there, and craft dungeon weapons and armor at the Dungeon Merchant.',
+    body: 'The Lab of Horrors and The Rootbound Foundry, each with a boss at the end: go alone or bring up to 4 friends, and keep your items when you die. The Endless Tower has no top: climb floor after floor with any number of friends. Mossfall Ruins is the open PvP city. Type /dungeon to go to the Dungeon Master and pick one there (the tower has its own Tower Master: /dungeon tower), and craft dungeon weapons and armor at the Dungeon Merchant.',
     commands: ['/dungeon', '/codex', '/warp dungeon', '/dungeontrader'],
     href: '/wiki/delves',
     linkLabel: 'The delves',

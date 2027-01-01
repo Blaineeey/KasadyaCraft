@@ -22,6 +22,61 @@ export interface PatchNote {
 
 export const patchNotes: PatchNote[] = [
   {
+    // Everything live since the 12-31 10:25 note: 12-31 12:12 player maximum 250; 12-31 18:58 /root/crops/kc140/restart-kc140.sh
+    // part 1 (KasadyaCrops 1.4.0: Crop Pot + old Watering Can swapped to Wooden Planter / Steel can, new tool prices, Greenhouse Glass
+    // stacking; chest fix: set chest sizes = Cardael, solid, Valkyrie chest storage; KasadyaChestSafe 1.1.0 plot guard); 2027-01-01
+    // 10:17 Cleric Helmet trades back (DUNGEON/TraderCleric.yml); 2027-01-02 NPC 62 Tower Master (00:36 + 01:33, no restart) and
+    // restart-kc140.sh part2 02:14-02:18 (Java pin 0e922175: seed packets, wings like Cardael, shields = vanilla hold + block;
+    // Bedrock KasadyaSets 1.11.4 + KasadyaExtras; KasadyaDelves b16 tower only at the Tower Master + KasadyaBoards 1.2.0 wall board;
+    // KasadyaChestSafe 1.2.0 spear stand guard). Left out: account moves, item restores. Discord "Tower Master Update" message
+    // 1588624063532900353 (no ping), posted 02:24 PH.
+    slug: 'tower-master',
+    title: 'Tower Master',
+    date: '2027-01-02',
+    summary: 'The Endless Tower now starts at the Tower Master with a leaderboard at spawn, cosmetic shields move like a real shield, and lots of farming and chest fixes.',
+    body: [
+      { type: 'h3', text: 'New: the Tower Master' },
+      {
+        type: 'list',
+        items: [
+          'The Endless Tower now starts at the **Tower Master**, a new NPC at spawn near the Dungeon Master. Click the Tower Master to open the tower.',
+          'The Dungeon Master no longer opens the tower. `/dungeon tower` works next to the Tower Master; anywhere else it takes you to `/warp dungeon`.',
+          '**Tower leaderboard** on the spawn wall: the 10 highest floors ever reached, plus your own best floor.',
+        ],
+      },
+      { type: 'h3', text: 'Changed' },
+      {
+        type: 'list',
+        items: [
+          '**Cosmetic shields now move like the normal shield:** held at your side, raised in front of you when you block, in first and third person and in either hand, on Java and Bedrock.',
+          '**Wings** in your hand and in item frames now have the same size and pose as the Cardael wings.',
+          '**The Crop Pot and the old Watering Can are gone.** Your Crop Pots, placed ones too, turned into **Wooden Planters** and kept their water, fertilizer and crop. The old Watering Can turned into the **Steel Watering Can**, which does the same.',
+          'The seeds of the 13 new crops now look like **seed packets**.',
+          '**New Farm Supplies prices:** Copper Watering Can $750, Steel $3,000, Golden $8,000, Iridium $20,000 (now holds 10 water). Sprinkler $2,500, Quality Sprinkler $7,500, Iridium Sprinkler $25,000. Scarecrow $5,000, Soil Surveyor $1,000, Greenhouse Glass $150.',
+          '**The Cleric Helmet is back** at the Dungeon Merchant: click it in the bottom-right corner. Same 5 tiers and prices as before.',
+          '**Set chests** all have the size of the Cardael chest now, and you can no longer walk through them.',
+          'The **Valkyrie chest** is a real chest now too, with 6 rows of storage. Old copies turn into the chest on their own.',
+          'The server now has room for **250 players**.',
+        ],
+      },
+      { type: 'h3', text: 'Fixed' },
+      {
+        type: 'list',
+        items: [
+          'Players you did not trust can no longer open the set chests on your plot.',
+          '**Spears** can no longer push armor stands on plots.',
+          'Greenhouse Glass can be placed on top of Greenhouse Glass.',
+          'Bedrock: the seed packets, Greenhouse Glass and the Valkyrie chest show their own look.',
+        ],
+      },
+      { type: 'h3', text: 'Known limits' },
+      {
+        type: 'list',
+        items: ['On Bedrock, the tower leaderboard shows as floating text instead of writing on the wall.'],
+      },
+    ],
+  },
+  {
     // LIVE 2026-12-31 PH with two restarts: /root/crops/default1230/restart-crops.sh go (FORCE=1, owner: "dont wait for anything"):
     // KasadyaCrops 1.3.0 + CustomCrops default items (13 seasonal crops, Wooden Planter, 4 cans, 3 sprinklers, 15 fertilizers,
     // Scarecrow, Greenhouse Glass, Soil Surveyor, rare harvests), seasons + crows on (PlotWorld, started at Spring day 1), PLAYBOX

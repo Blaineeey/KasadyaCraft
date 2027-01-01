@@ -32,6 +32,10 @@ import { voteRewards } from '@/lib/vote'
  *   (Cardael, Aurion, Eagle Ascendant, Star Devourer, Crimson Emperor, Dracula, Fairy, Nora, Thunderbolt, Christmas 2025) are
  *   CHEST items and all are 6-row storage furniture (Nexo storage STORAGE; placed on the floor only). KasadyaChestSafe 1.0.0:
  *   never furnace fuel, never on a donkey/mule/llama, never in a Crafter recipe, never a plain chest block.
+ * - 2026-12-31 (owner: "other player can open it even if they are not trusted to the plot", "make them actual block", "sizes of the
+ *   chest to be uniform so get Nora and Cardael size as bases"): KasadyaChestSafe 1.1.0 = a set chest on a plot opens only for the
+ *   plot owner + players trusted there; every set chest is a solid (barrier) block; sizes between Nora and Cardael.
+ *   /root/chestfix0101/golive-chestfix.sh (rides in restart-kc140.sh).
  *   Moves every vanilla + AE enchant, extra AE slots, white and holy scroll from a plain item of the same kind (sword->sword...)
  *   onto a crate cosmetic; higher level wins, a conflicting enchant is replaced; the plain item is used up. Plain = no custom model,
  *   no Nexo/MythicMobs/ExecutableItems data. The 24 PAPER cosmetics (wings, backpack ...) are not in the list.
@@ -217,7 +221,7 @@ export const crates: WikiPage = {
     },
     {
       type: 'p',
-      text: 'Every set chest is a real chest: place it on the floor and right-click it to open **6 rows of storage**, with the set look. Break it and it drops itself and everything inside.',
+      text: 'Every set chest is a real chest: place it on the floor and right-click it to open **6 rows of storage**, with the set look. It is a solid block, and on a plot only the plot owner and players trusted there can open it. Break it and it drops itself and everything inside.',
     },
     {
       type: 'p',

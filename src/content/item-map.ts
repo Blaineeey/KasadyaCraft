@@ -239,15 +239,15 @@ export const mapMerchantTabs: MapTab[] = [
   { name: "Coins", what: "9 Bronze = 1 Silver, 9 Silver = 1 Gold, 30 Gold = Elytra.", change: "same" },
   { name: "Sell", what: "Sell Lab items (Infected Flesh, Lab Samples, ingots) for coins.", change: "same" },
   { name: "Forge", what: "/dforge: 45 Gold Coins, Sharpness V -> VI.", change: "same" },
+  { name: "Cleric Helmet", what: "Button in the bottom-right corner: the Cleric Helmet, Tier I (32 Bronze + 4 Silver Coins) up to Tier V; each tier hands in the one before it + Gold Coins or a relic (Necromancer's Phylactery, Regent's Crest).", change: "back, same prices" },
 ]
 
-export const mapMerchantGone = "The Cleric tab is gone (the Cleric Helmets players have stay, so they are rare now). The Merchant NPC opens the Dungeon Merchant straight away: its old second button (the Wandering Trader) is gone; its 23 trades were the same keys, coins, Tavern weapons, Cleric Helmets and Elytra."
+export const mapMerchantGone = "The Merchant NPC opens the Dungeon Merchant straight away: its old second button (the Wandering Trader) is gone; its 23 trades were the same keys, coins, Tavern weapons, Cleric Helmets and Elytra."
 
 export const mapRemoved: string[] = [
   "Gloomhold Keep: the dungeon, its loot, Gloom Shard and Lantern Core. The Endless Tower is open to every player in its place.",
   "Cinderworks (already off): the dungeon and its content are gone for good.",
   "The Dungeon Items v2 weapons (401) and their models.",
-  "The Cleric Helmet trades: the helmets players have stay, so they are rare now.",
   "The old armour uniques (Gloamstep Boots, Rootwarden Plate, Emberwright Apron): no longer dropped, the new armor sets replace them.",
   "The Lab of Horrors models: the items stay (same ids), only the picture changed.",
 ]
@@ -264,7 +264,7 @@ export const mapDecisions: string[] = [
   "Lab of Horrors items keep their ids, so everything players own gets the new picture.",
   "Chamber Keys 24 / 40 / 64 Key Fragments, every chest with different loot, the Star chest the best.",
   "Hextech Crystal: 1-2 at a time, more often.",
-  "Tavern weapons stay in the Dungeon Merchant at 15 Gold Coins + the relic (was 5), so the relics keep their use. The Cleric Helmet leaves it; the helmets in the game stay and become rare.",
+  "Tavern weapons stay in the Dungeon Merchant at 15 Gold Coins + the relic (was 5), so the relics keep their use. The Cleric Helmet trades stay too (taken out at first, put back on 2027-01-01).",
   "New weapons are a bit harder to get: every new weapon recipe takes 10 Gold Coins.",
   "Crate cosmetics are protected: a failed book never destroys them, it only loses the book.",
   "Pictures: the owner tests everything on the local server first, then decides on any model swap.",

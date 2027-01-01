@@ -40,6 +40,9 @@ import type { WikiPage } from '@/lib/content'
  *   Farm Supplies: cans $750/$3,000/$8,000/$20,000 holding 3/5/7/10 water, Soil Surveyor $1,000, Scarecrow $5,000, sprinklers
  *   $2,500/$7,500/$25,000, Greenhouse Glass $150, fertilizers unchanged. Old Crop Pots (items + placed) -> Wooden Planters (water,
  *   fertilizer, crop kept), old Watering Can -> Steel Watering Can, swapped in place (inventory, ender chest, containers, pickups).
+ * - 2026-12-31 (owner: "the greenhouse glass ... cant be place the right on top of each other, make the item type a glass"):
+ *   Greenhouse Glass is a GLASS item, stacks on itself (KasadyaCrops GreenhouseStack + Nexo require_supporting false) and every
+ *   stacked pane counts as a greenhouse; rides in the same restart.
  */
 
 const TIERS = [
@@ -77,7 +80,7 @@ const SUPPLIES = [
   ['Quality Sprinkler', '$7,500', 'Waters the 8 pots around it. Holds 4 water.'],
   ['Iridium Sprinkler', '$25,000', 'Waters the 24 pots around it (5x5). Holds 4 water.'],
   ['Scarecrow', '$5,000', 'Keeps crows off crops within 7 blocks.'],
-  ['Greenhouse Glass', '$150', 'Crops up to 5 blocks below it grow in every season.'],
+  ['Greenhouse Glass', '$150', 'Crops up to 5 blocks below it grow in every season. Stacks on top of itself, so you can build walls and a roof; you can walk through it.'],
   ['Soil Surveyor', '$1,000', 'Right-click a pot, crop or sprinkler: shows its water, fertilizer, growth and the season.'],
 ] as const
 
